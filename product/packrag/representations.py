@@ -24,17 +24,19 @@ class GeneratorRepresentation:
 def english(language):return type(language) is str and valid_tag(language) and language.lower().split('-')[0]=='en'
 def nonblank(value):return type(value) is str and bool(value.strip())
 
-def select_representation(chunk, derived):
+def select_representation(chunk, derived, *, preferred_language='en'):
     canonical=chunk['canonical_text'];canonical_hash=chunk['text_sha256'];language=chunk['language']
     if not valid_tag(language):raise RuntimeContractError('INVALID_GENERATOR_PROVENANCE')
     if hashlib.sha256(canonical.encode('utf-8')).hexdigest()!=canonical_hash:
         raise RuntimeContractError('GENERATOR_REPRESENTATION_HASH_MISMATCH')
     if not nonblank(canonical):raise RuntimeContractError('INVALID_GENERATOR_PROVENANCE')
-    if english(language):
+    if not valid_tag(preferred_language):raise RuntimeContractError('INVALID_GENERATOR_PROVENANCE')
+    matches = english if preferred_language == 'en' else lambda value: value.lower() == preferred_language.lower()
+    if matches(language):
         return GeneratorRepresentation(canonical,language,canonical_hash,'canonical',None,None,None,language,canonical_hash)
-    eligible=[row for row in derived if row['purpose']=='generator' and english(row['language'])
+    eligible=[row for row in derived if row['purpose']=='generator' and matches(row['language'])
               and row['derivation_method'] in ('official_translation','human_reviewed_translation')]
-    preferred=[row for row in eligible if row['language'].lower()=='en']
+    preferred=[row for row in eligible if row['language'].lower()==preferred_language.lower()]
     choices=preferred or eligible
     if not choices:raise RuntimeContractError('NO_ELIGIBLE_GENERATOR_REPRESENTATION')
     if len(choices)!=1:raise RuntimeContractError('AMBIGUOUS_GENERATOR_REPRESENTATION')

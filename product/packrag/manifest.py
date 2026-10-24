@@ -44,7 +44,8 @@ def validate_manifest(m, profile, developer_mode):
     def hash_(v): require(re.fullmatch(r"[0-9a-f]{64}", v))
     try:
         fields(m, ("schema_version", "pack_id", "name", "version", "release_timestamp", "publisher", "languages", "jurisdictions", "domain", "freshness", "embedding_profile", "compatible_retrieval_profile", "generator_compatibility", "counts", "calibration", "build", "files"))
-        require(text(m, "schema_version") == "1.0")
+        schema = text(m, "schema_version")
+        require(schema in ("1.0", "1.1"))
         pack_id = text(m, "pack_id")
         require(re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)+", pack_id) and len(pack_id.encode("utf-8")) <= 255, "Pack ID exceeds portable installation component")
         text(m, "name"); text(m, "domain")
@@ -63,7 +64,13 @@ def validate_manifest(m, profile, developer_mode):
         require(type(m["embedding_profile"]) is dict and canonical(m["embedding_profile"]) == canonical(profile))
         require(text(m, "compatible_retrieval_profile") == "mobile-v1")
         g = m["generator_compatibility"]; fields(g, ("core_api", "preferred_generator_language", "neural_cache_required"))
-        require(text(g, "core_api") == "1.x" and text(g, "preferred_generator_language") == "en" and g["neural_cache_required"] is False)
+        if schema == '1.0':
+            require(text(g, "core_api") == "1.x" and text(g, "preferred_generator_language") == "en" and g["neural_cache_required"] is False)
+        else:
+            preferred = text(g, 'preferred_generator_language')
+            require(text(g, 'core_api') == '1.1' and valid_tag(preferred) and
+                    preferred.lower() in {v.lower() for v in languages} and g['neural_cache_required'] is False,
+                    'Unsupported generator language compatibility')
         counts = m["counts"]; fields(counts, ("sources", "chunks", "relations"))
         for key in counts: integer(counts, key, 2147483647)
         c = m["calibration"]

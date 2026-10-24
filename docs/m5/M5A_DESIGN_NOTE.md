@@ -86,5 +86,22 @@ acceptance. ADR-009's general-chat/routing revision remains separate pending wor
   free claim text. Preserved full final-only output/timing. Colon is now excluded
   from claim prose so section headings cannot be smuggled into claim lines;
   ordinary explanations still use free wording. Dependent work waits for retry.
+- H3 fixture failures retained: language-parent-contract-0001 used the legacy
+  v1.0-only writer, which correctly rejected schema1.1. Added an explicit v1.1
+  fixture writer reusing canonical signatures/KDX and unchanged ZIP layout,
+  followed by full product verification; legacy builder remains unchanged.
+  0002 exposed missing metadata on a test double, repaired only the fixture.
+  0003 passed73 tests, including Arabic canonical rendering and eligibility/caps.
+- Arabic walking-0001 returned QUOTES_ONLY because the model repeated S1 four
+  times. Independent validation rejected that explanation. Grammar now enumerates
+  unique supplied citation combinations rather than permitting duplicate IDs.
+  Its repetitive explanation and generic safety assurance also illustrate why
+  structural acceptance is not semantic approval. Original final is preserved.
 
 - H1/H2: English walking-0002 passed actual pinned LFM2.5 via verified signed pack, real Granite retrieval, admission, selection, official-template token parity, grounded generation and independent validation. It emitted1169 tokens (1138 reasoning), finished eos, accepted one explanation with original quote reference. First full host regression:1102 passed/0failed. These are synthetic functional results, not expertise accuracy. Source grammar changed during that first broad run; final frozen-source regression will run after remaining host work.
+
+- H3 actual Arabic walking-0002 passed structural acceptance with signed schema1.1 canonical Arabic, real Granite and pinned LFM. Repetition/safety assurance remain unreviewed; this is not semantic approval.
+- Reasoning experiment: off-walking-0001 did not cap thinking because the raw API only initializes forced end-tag tokens when reasoning_budget_message is explicitly provided. Added the supported empty-message field; off-walking-0002 emitted exactly one closing reasoning token and accepted the explanation. Actual template/prompt bytes are unchanged. Runtime now rejects a completed capped generation if emitted IDs show that the requested control was not applied. Cap256 pilot pending; default remains uncapped.
+- Final host-profile adjacent gate passed57 tests (new profile/language/parent/evaluation-integrity/generator API subset). The 40-case dataset is fictional development material, with separately frozen required-unit rubrics and blank human review fields. Paired QUOTES/GROUNDED receives byte-identical user evidence, with separate complete runtime checks and four-case reasoning-mode controls.
+
+- Cap256 walking pilot accepted and naturally closed reasoning at195 tokens (below cap; this alone does not demonstrate forced256 termination). The zero-budget run demonstrates the actual forcing mechanism. New profile's application-owned legal reference notice is conditional on authenticated domain metadata; repair prompts and old profiles remain unchanged.

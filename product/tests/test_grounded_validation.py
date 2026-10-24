@@ -61,6 +61,17 @@ def test_grammar_is_not_a_literal_copy_grammar():
     grammar = grounded_grammar(units)
     assert 'Disconnect power.' not in grammar and '"U3 [S2]"' in grammar
     assert '</think>' in grammar and '[S9]' not in grammar
+    assert '"[S1][S1]"' not in grammar
+
+
+def test_domain_notice_is_application_owned_conditional_and_leaves_old_profiles_unchanged():
+    from types import SimpleNamespace
+    from product.packrag.grounded_policy import system_for_evidence
+    law=SimpleNamespace(pack=SimpleNamespace(manifest={'domain':'law'}))
+    repair=SimpleNamespace(pack=SimpleNamespace(manifest={'domain':'repair'}))
+    assert system_for_evidence(QUOTES,'base',[law])==QUOTES.system('base')
+    assert system_for_evidence(GROUNDED,'base',[repair])==GROUNDED.system('base')
+    assert 'not legal advice' in system_for_evidence(GROUNDED,'base',[law])
 
 
 def test_injection_inside_evidence_is_not_executed_by_validator():
@@ -73,6 +84,29 @@ def test_contract_acceptance_is_not_semantic_entailment():
     out = validate_grounded('private</think>ANSWER:\nConnect power before inspection. [S1]\nQUOTES:\nU1 [S1]',
                             grounded_units(['Disconnect power before inspection.']), 'How do I inspect it?')
     assert out.state == 'ANSWER_ACCEPTED'  # Deliberate counterexample, not a safety claim.
+
+
+@pytest.mark.parametrize('mode,cap', [('default',None),('off',0),('256',256)])
+def test_backend_reasoning_controls_are_explicit_and_do_not_rewrite_prompt(mode,cap):
+    from types import SimpleNamespace
+    import threading
+    from product.packrag.generator import LlamaBackend
+    from product.packrag.grounded_policy import GROUNDED_OFF,GROUNDED_CAPPED
+    policy={'default':GROUNDED,'off':GROUNDED_OFF,'256':GROUNDED_CAPPED}[mode]
+    backend=object.__new__(LlamaBackend);backend._mutex=threading.Lock();backend.generation_policy=policy
+    captured={}
+    def request(endpoint,body):
+        captured.update(body)
+        return dict(content='</think>INSUFFICIENT_EVIDENCE',tokens=[7,2],timings={},stop_type='eos')
+    backend.request=request;backend.tokenize=lambda text,add_special:[7]
+    p=SimpleNamespace(tokens=(11,12),max_new_tokens=512,generation_policy=policy,
+                      representations=(SimpleNamespace(text='Disconnect power.'),))
+    backend.generate(p)
+    assert captured['prompt']==[11,12] and captured['grammar_lazy']
+    if cap is None:assert 'reasoning_budget_tokens' not in captured
+    else:
+        assert captured['reasoning_budget_tokens']==cap and captured['generation_prompt']=='<think>'
+        assert captured['reasoning_budget_message']=='' and captured['reasoning_budget_end_tags']==['</think>']
 
 
 @pytest.mark.parametrize('kind,state', [('good', 'ANSWER_ACCEPTED'), ('bad_number', 'QUOTES_ONLY'), ('truncated', 'GENERATION_UNUSABLE'), ('unknown', 'OUTPUT_REJECTED')])

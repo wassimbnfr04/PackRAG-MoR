@@ -1,0 +1,80 @@
+...............................FFFFF...................................  [100%]
+================================== FAILURES ===================================
+_ test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses _
+product\tests\test_grounded_language_parent.py:28: in test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses
+    path, public, _ = build_pack(tmp_path/'ar', data, UnitEncoder(), language='ar')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\m5_synthetic_pack.py:59: in build_pack
+    write_archive(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+kpack_builder\core.py:192: in write_archive
+    audit_manifest(m)
+kpack_builder\core.py:70: in audit_manifest
+    require(m['schema_version']=='1.0' and bool(SEMVER.fullmatch(m['version'])), 'Schema/SemVer mismatch')
+kpack_builder\core.py:33: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Schema/SemVer mismatch
+___ test_parent_expansion_only_admitted_eligible_identity_order_and_budgets ___
+product\tests\test_grounded_language_parent.py:48: in test_parent_expansion_only_admitted_eligible_identity_order_and_budgets
+    path, public, ids=build_pack(tmp_path/'parent',rows(),UnitEncoder())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\m5_synthetic_pack.py:59: in build_pack
+    write_archive(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+kpack_builder\core.py:192: in write_archive
+    audit_manifest(m)
+kpack_builder\core.py:70: in audit_manifest
+    require(m['schema_version']=='1.0' and bool(SEMVER.fullmatch(m['version'])), 'Schema/SemVer mismatch')
+kpack_builder\core.py:33: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Schema/SemVer mismatch
+_ test_parent_metadata_never_invents_document_order[mod0-UNKNOWN_DOCUMENT_ORDER] _
+product\tests\test_grounded_language_parent.py:70: in test_parent_metadata_never_invents_document_order
+    path,public,_=build_pack(tmp_path/'pack',data,UnitEncoder())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\m5_synthetic_pack.py:59: in build_pack
+    write_archive(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+kpack_builder\core.py:192: in write_archive
+    audit_manifest(m)
+kpack_builder\core.py:70: in audit_manifest
+    require(m['schema_version']=='1.0' and bool(SEMVER.fullmatch(m['version'])), 'Schema/SemVer mismatch')
+kpack_builder\core.py:33: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Schema/SemVer mismatch
+_ test_parent_metadata_never_invents_document_order[mod1-OVERLAPPING_DOCUMENT_OFFSETS] _
+product\tests\test_grounded_language_parent.py:70: in test_parent_metadata_never_invents_document_order
+    path,public,_=build_pack(tmp_path/'pack',data,UnitEncoder())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\m5_synthetic_pack.py:59: in build_pack
+    write_archive(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+kpack_builder\core.py:192: in write_archive
+    audit_manifest(m)
+kpack_builder\core.py:70: in audit_manifest
+    require(m['schema_version']=='1.0' and bool(SEMVER.fullmatch(m['version'])), 'Schema/SemVer mismatch')
+kpack_builder\core.py:33: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Schema/SemVer mismatch
+_ test_parent_metadata_never_invents_document_order[mod2-NO_PARENT_METADATA] __
+product\tests\test_grounded_language_parent.py:70: in test_parent_metadata_never_invents_document_order
+    path,public,_=build_pack(tmp_path/'pack',data,UnitEncoder())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\m5_synthetic_pack.py:59: in build_pack
+    write_archive(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+kpack_builder\core.py:192: in write_archive
+    audit_manifest(m)
+kpack_builder\core.py:70: in audit_manifest
+    require(m['schema_version']=='1.0' and bool(SEMVER.fullmatch(m['version'])), 'Schema/SemVer mismatch')
+kpack_builder\core.py:33: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Schema/SemVer mismatch
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5\language-parent-contract-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_grounded_language_parent.py::test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses
+FAILED product/tests/test_grounded_language_parent.py::test_parent_expansion_only_admitted_eligible_identity_order_and_budgets
+FAILED product/tests/test_grounded_language_parent.py::test_parent_metadata_never_invents_document_order[mod0-UNKNOWN_DOCUMENT_ORDER]
+FAILED product/tests/test_grounded_language_parent.py::test_parent_metadata_never_invents_document_order[mod1-OVERLAPPING_DOCUMENT_OFFSETS]
+FAILED product/tests/test_grounded_language_parent.py::test_parent_metadata_never_invents_document_order[mod2-NO_PARENT_METADATA]
+5 failed, 66 passed in 3.89s

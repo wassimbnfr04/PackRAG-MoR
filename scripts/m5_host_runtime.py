@@ -33,7 +33,8 @@ class HostBackend(LlamaBackend):
         self.metadata = dict(model_sha256=file_sha(model), template_sha256=file_sha(template),
             runtime_binary_sha256=file_sha(binary), llama_cpp_commit=PIN['llama_cpp_commit'],
             backend='llama.cpp-windows-cpu-research', quantization='QAD-Q4_0',
-            generation_profile_id=policy.profile_id, research_only=True)
+            generation_profile_id=policy.profile_id, research_only=True,
+            reasoning_budget_tokens=getattr(policy,'reasoning_budget_tokens',None))
         self.last_final = None
         self.last_prompt = None
 

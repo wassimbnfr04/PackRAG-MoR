@@ -40,3 +40,5 @@ claimed. Post-M4 working-tree code/experiments are outside this snapshot.
 24 October: owner authorized host work first. Phase0 tracing complete; branch m5a-grounded-answer, ADR-010 experimental contract written. H1 profile/validator/adjacent integration next. No new model results or Android acceptance yet. ADR-009 imported unchanged from the owner's earlier requirements; implementation remains pending.
 
 M5a H1/H2 passed:65 targeted and1102 full Python tests; actual English signed-pack walking-0002 accepted. walking-0001 failure preserved. Next H3: explicit schema1.1 Arabic compatibility and conservative parent evidence. Android remains deferred.
+
+M5a H3 passed73 targeted tests and actual signed Arabic host smoke. New-profile/evaluation-integrity subset57 passed. Zero-budget host control verified (1 closing token); original unsuccessful request preserved. Preparing final frozen40-case paired evaluation,6 actual runtime checks and4-case reasoning-mode comparison. Android and human semantic review remain pending.

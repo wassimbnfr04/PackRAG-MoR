@@ -15,14 +15,14 @@ from .source_metadata import source_metadata
 from .source_attribution import source_attribution,source_location
 from .generation_policy import BASELINE, QUOTES, quote_units, matches_quote_units
 from .output import ValidatedOutput
-from .grounded_policy import GROUNDED, grounded_units
+from .grounded_policy import GROUNDED, grounded_units, is_grounded
 from .grounded_validation import validate_grounded
 
 
 class PackRAG:
     def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE):
         self.registry, self.encoder, self.generator = registry, encoder, generator
-        if generation_policy not in (BASELINE, QUOTES, GROUNDED):
+        if generation_policy not in (BASELINE, QUOTES) and not is_grounded(generation_policy):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
         self.generation_policy = generation_policy
 
@@ -47,6 +47,8 @@ class PackRAG:
         if not packs:
             return result
         try:
+            if not is_grounded(policy) and any(pack.manifest['schema_version'] == '1.1' for pack in packs):
+                raise RuntimeContractError('UNSUPPORTED_GENERATOR_COMPATIBILITY')
             phase = time.perf_counter()
             vector = self.encoder.encode(query.normalized)
             result["timings"]["embedding_ms"] = (time.perf_counter() - phase) * 1000
@@ -108,7 +110,7 @@ class PackRAG:
             if getattr(self.generator,'generation_policy',BASELINE)!=policy:
                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
             generated = self.generator.generate(prompt)
-            if policy == GROUNDED:
+            if is_grounded(policy):
                 output = validate_grounded(generated.buffer,
                     grounded_units(item.text for item in prompt.representations), query.raw,
                     truncated=generated.truncated)
@@ -117,6 +119,7 @@ class PackRAG:
                           'Explanation unavailable' if output.state == 'QUOTES_ONLY' else None,
                     quotes=[asdict(unit) for unit in output.quotes], checks=list(output.checks),
                     semantic_faithfulness='NOT_AUTOMATICALLY_VERIFIED')
+                result['grounded']['parent_evidence'] = [asdict(value) for value in prompt.parent_evidence]
             else:
                 output = validate_output(generated.buffer, {item["id"] for item in result["selected"]},
                                          truncated=generated.truncated)

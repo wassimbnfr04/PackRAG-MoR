@@ -1,0 +1,14 @@
+...............................F.......................................  [100%]
+================================== FAILURES ===================================
+_ test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses _
+product\tests\test_grounded_language_parent.py:38: in test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses
+    assert PackRAG(registry,UnitEncoder(),UnitTokenizer(),QUOTES).answer(query)['state']=='UNSUPPORTED_GENERATOR_COMPATIBILITY'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+product\packrag\runtime.py:38: in answer
+    initial_generator=own(self.generator.metadata)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'UnitTokenizer' object has no attribute 'metadata'
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5\language-parent-contract-0002\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_grounded_language_parent.py::test_new_signed_arabic_pack_selects_canonical_without_translation_and_old_profile_refuses
+1 failed, 70 passed in 3.08s

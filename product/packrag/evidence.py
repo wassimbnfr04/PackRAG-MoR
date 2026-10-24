@@ -97,17 +97,18 @@ class FrozenEvidence:
     conflicts: tuple[ConflictDecision,...]
     final_rank: int | None
     rendering: GeneratorRepresentation
+    parent_scope: str = 'unassessed'
 
     @property
     def origin_key(self):
         return f"{self.pack.identity[0]}@{self.pack.identity[1]}:{self.pack.identity[2]}#{self.chunk['chunk_id']}"
 
 
-def freeze_candidate(item):
+def freeze_candidate(item, *, preferred_language='en'):
     identity=tuple(item.pack.identity)
     row=own(item.chunk)
     pack=EvidencePack(identity,own(item.pack.manifest),own(item.pack.relations),own(item.pack.derived_by_chunk))
-    rendering=select_representation(row,pack.derived_by_chunk.get(row['chunk_id'],()))
+    rendering=select_representation(row,pack.derived_by_chunk.get(row['chunk_id'],()),preferred_language=preferred_language)
     origins=tuple(tuple(value) for value in item.origins)
     records=tuple(item.origin_records) if item.origin_records else (capture_origin(item),)
     if identity!=tuple(item.pack.identity):raise RuntimeContractError('ACTIVE_PACK_CHANGED')

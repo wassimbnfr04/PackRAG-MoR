@@ -17,7 +17,7 @@ from transformers.utils.chat_template_utils import _compile_jinja_template
 from .config import LOCK, RuntimeContractError, file_sha, verify_file
 from .generator_api import Generated
 from .generation_policy import BASELINE, QUOTES, quote_units, quote_grammar
-from .grounded_policy import GROUNDED, grounded_units, grounded_grammar
+from .grounded_policy import GROUNDED, grounded_units, grounded_grammar, is_grounded
 
 
 class LlamaBackend:
@@ -31,7 +31,7 @@ class LlamaBackend:
         self.url = f"http://127.0.0.1:{port}"
         self.http = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self._mutex = threading.Lock()
-        if generation_policy not in (BASELINE, QUOTES, GROUNDED):
+        if generation_policy not in (BASELINE, QUOTES) and not is_grounded(generation_policy):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
         self.generation_policy = generation_policy
         self.template = _compile_jinja_template(template.read_text(encoding="utf-8"))
@@ -42,9 +42,10 @@ class LlamaBackend:
         if generation_policy.quoted:
             self.metadata.update(generation_profile_id=generation_policy.profile_id,
                                  decoding_contract='literal-selected-lines-numbered-v1')
-        if generation_policy == GROUNDED:
+        if is_grounded(generation_policy):
             self.metadata.update(generation_profile_id=GROUNDED.profile_id,
-                                 decoding_contract='cited-sentence-lines-unit-references-v1')
+                                 decoding_contract='cited-sentence-lines-unit-references-v1',
+                                 reasoning_budget_tokens=generation_policy.reasoning_budget_tokens)
 
     def request(self, endpoint: str, body: dict | None = None) -> dict:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
@@ -98,7 +99,7 @@ class LlamaBackend:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
                 body.update(grammar=quote_grammar(quote_units(item.text for item in prompt.representations)),
                             grammar_lazy=True,grammar_triggers=[dict(type=0,value='</think>',token=closing[0])])
-            elif policy == GROUNDED:
+            elif is_grounded(policy):
                 if prompt.generation_policy != policy:
                     raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
                 if not (1 <= prompt.max_new_tokens <= policy.generated and
@@ -110,6 +111,13 @@ class LlamaBackend:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
                 body.update(grammar=grounded_grammar(grounded_units(item.text for item in prompt.representations)),
                             grammar_lazy=True, grammar_triggers=[dict(type=0, value='</think>', token=closing[0])])
+                if policy.reasoning_budget_tokens is not None:
+                    # Pinned raw-completion API: arm the official sampler with
+                    # the actual template suffix. No prompt token is appended
+                    # or replaced; the sampler emits the forced closing tag.
+                    body.update(reasoning_budget_tokens=policy.reasoning_budget_tokens,
+                        reasoning_budget_start_tag='<think>', reasoning_budget_end_tags=['</think>'],
+                        reasoning_budget_message='', generation_prompt='<think>')
             result = self.request("/completion", body)
             tokens = tuple(result.get("tokens", ()))
             # llama-server's `truncated` describes INPUT truncation. Output cap
@@ -123,6 +131,12 @@ class LlamaBackend:
             if len(closing) != 1:
                 raise RuntimeContractError("Unexpected reasoning closing token")
             partition = tokens.index(closing[0]) + 1 if closing[0] in tokens else None
+            if is_grounded(policy) and policy.reasoning_budget_tokens is not None and not output_truncated:
+                cap = policy.reasoning_budget_tokens
+                # Up to three extra byte tokens can complete UTF-8, then the
+                # one closing token. Zero budget must close immediately.
+                if partition is None or (cap == 0 and partition != 1) or partition > cap + 4:
+                    raise RuntimeContractError('REASONING_CONTROL_NOT_APPLIED')
             timing.update(host_generation_wall_ms=(time.perf_counter() - start) * 1000,
                           emitted_token_count=len(tokens), reasoning_token_count=partition,
                           final_and_terminal_token_count=len(tokens) - partition if partition is not None else None,
