@@ -38,3 +38,5 @@ claimed. Post-M4 working-tree code/experiments are outside this snapshot.
 
 ## M5a host-first work in progress
 24 October: owner authorized host work first. Phase0 tracing complete; branch m5a-grounded-answer, ADR-010 experimental contract written. H1 profile/validator/adjacent integration next. No new model results or Android acceptance yet. ADR-009 imported unchanged from the owner's earlier requirements; implementation remains pending.
+
+M5a H1/H2 passed:65 targeted and1102 full Python tests; actual English signed-pack walking-0002 accepted. walking-0001 failure preserved. Next H3: explicit schema1.1 Arabic compatibility and conservative parent evidence. Android remains deferred.

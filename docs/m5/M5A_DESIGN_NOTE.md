@@ -79,3 +79,12 @@ acceptance. ADR-009's general-chat/routing revision remains separate pending wor
 
 - Phase 0: traced Python/Kotlin boundaries; no baseline changes. Plan records
   host-first acceptance and deferred Android gates.
+- H1 adjacent gate: 65 tests passed. Initial sandbox attempt had 13 Windows
+  temp-directory fixture setup errors, then passed unchanged under normal user
+  access. English walking-0001 produced a QUOTES_ONLY fallback, not an accepted
+  explanation: the lenient grammar allowed repeated `QUOTES:` headings inside
+  free claim text. Preserved full final-only output/timing. Colon is now excluded
+  from claim prose so section headings cannot be smuggled into claim lines;
+  ordinary explanations still use free wording. Dependent work waits for retry.
+
+- H1/H2: English walking-0002 passed actual pinned LFM2.5 via verified signed pack, real Granite retrieval, admission, selection, official-template token parity, grounded generation and independent validation. It emitted1169 tokens (1138 reasoning), finished eos, accepted one explanation with original quote reference. First full host regression:1102 passed/0failed. These are synthetic functional results, not expertise accuracy. Source grammar changed during that first broad run; final frozen-source regression will run after remaining host work.

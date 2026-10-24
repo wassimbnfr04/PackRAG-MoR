@@ -17,6 +17,7 @@ from transformers.utils.chat_template_utils import _compile_jinja_template
 from .config import LOCK, RuntimeContractError, file_sha, verify_file
 from .generator_api import Generated
 from .generation_policy import BASELINE, QUOTES, quote_units, quote_grammar
+from .grounded_policy import GROUNDED, grounded_units, grounded_grammar
 
 
 class LlamaBackend:
@@ -30,7 +31,7 @@ class LlamaBackend:
         self.url = f"http://127.0.0.1:{port}"
         self.http = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self._mutex = threading.Lock()
-        if generation_policy not in (BASELINE, QUOTES):
+        if generation_policy not in (BASELINE, QUOTES, GROUNDED):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
         self.generation_policy = generation_policy
         self.template = _compile_jinja_template(template.read_text(encoding="utf-8"))
@@ -41,6 +42,9 @@ class LlamaBackend:
         if generation_policy.quoted:
             self.metadata.update(generation_profile_id=generation_policy.profile_id,
                                  decoding_contract='literal-selected-lines-numbered-v1')
+        if generation_policy == GROUNDED:
+            self.metadata.update(generation_profile_id=GROUNDED.profile_id,
+                                 decoding_contract='cited-sentence-lines-unit-references-v1')
 
     def request(self, endpoint: str, body: dict | None = None) -> dict:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
@@ -94,6 +98,18 @@ class LlamaBackend:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
                 body.update(grammar=quote_grammar(quote_units(item.text for item in prompt.representations)),
                             grammar_lazy=True,grammar_triggers=[dict(type=0,value='</think>',token=closing[0])])
+            elif policy == GROUNDED:
+                if prompt.generation_policy != policy:
+                    raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+                if not (1 <= prompt.max_new_tokens <= policy.generated and
+                        1 <= len(prompt.tokens) <= 1536 and
+                        len(prompt.tokens) + prompt.max_new_tokens <= policy.context):
+                    raise RuntimeContractError('INPUT_TOO_LONG')
+                closing = self.tokenize('</think>', add_special=False)
+                if len(closing) != 1:
+                    raise RuntimeContractError('GENERATION_UNUSABLE')
+                body.update(grammar=grounded_grammar(grounded_units(item.text for item in prompt.representations)),
+                            grammar_lazy=True, grammar_triggers=[dict(type=0, value='</think>', token=closing[0])])
             result = self.request("/completion", body)
             tokens = tuple(result.get("tokens", ()))
             # llama-server's `truncated` describes INPUT truncation. Output cap

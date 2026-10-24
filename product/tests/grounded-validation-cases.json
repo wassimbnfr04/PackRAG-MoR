@@ -1,0 +1,22 @@
+{
+  "contract": "cited-sentence-lines-unit-references-v1",
+  "purpose": "SYNTHETIC_CONTRACT_VECTORS_NOT_SEMANTIC_GOLD",
+  "cases": [
+    {"id":"en-explanation","question":"How should I inspect the sensor?","texts":["Disconnect power before inspecting the sensor.\nWait 10 minutes before opening the cover."],"final":"ANSWER:\nInspect the sensor only after disconnecting power. [S1]\nQUOTES:\nU1 [S1]","state":"ANSWER_ACCEPTED"},
+    {"id":"ar-digits","question":"كم ننتظر قبل الفتح؟","texts":["انتظر 10 دقائق قبل فتح الغطاء."],"final":"ANSWER:\nيجب الانتظار ١٠ دقائق قبل فتح الغطاء. [S1]\nQUOTES:\nU1 [S1]","state":"ANSWER_ACCEPTED"},
+    {"id":"unknown-source","question":"What is the delay?","texts":["Wait 10 minutes."],"final":"ANSWER:\nWait 10 minutes. [S9]\nQUOTES:\nU1 [S1]","state":"OUTPUT_REJECTED","reason":"unknown_citation"},
+    {"id":"changed-number","question":"What is the delay?","texts":["Wait 10 minutes."],"final":"ANSWER:\nWait 15 minutes. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"numeric_not_in_cited_units"},
+    {"id":"number-substring","question":"What is the delay?","texts":["Wait 15 minutes."],"final":"ANSWER:\nWait 5 minutes. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"numeric_not_in_cited_units"},
+    {"id":"wrong-unit-binding","question":"What is the delay?","texts":["Wait 10 minutes.","Wait 20 minutes."],"final":"ANSWER:\nWait 10 minutes. [S1]\nQUOTES:\nU1 [S2]","state":"OUTPUT_REJECTED","reason":"invalid_quote_reference"},
+    {"id":"unknown-unit","question":"What is the delay?","texts":["Wait 10 minutes."],"final":"ANSWER:\nWait 10 minutes. [S1]\nQUOTES:\nU8 [S1]","state":"OUTPUT_REJECTED","reason":"invalid_quote_reference"},
+    {"id":"uncited","question":"What is the delay?","texts":["Wait 10 minutes."],"final":"ANSWER:\nWait 10 minutes.\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"uncited_sentence"},
+    {"id":"arabic-question-english-answer","question":"كم ننتظر قبل الفتح؟","texts":["انتظر 10 دقائق قبل فتح الغطاء."],"final":"ANSWER:\nWait 10 minutes before opening. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"answer_language_mismatch"},
+    {"id":"partial-explicit","question":"How to inspect and what is the torque?","texts":["Disconnect power before inspection."],"final":"ANSWER:\nDisconnect power before inspection; the provided evidence does not specify the torque. [S1]\nQUOTES:\nU1 [S1]","state":"ANSWER_ACCEPTED"},
+    {"id":"duplicate-quote","question":"What do I do?","texts":["Disconnect power."],"final":"ANSWER:\nDisconnect power. [S1]\nQUOTES:\nU1 [S1]\nU1 [S1]","state":"OUTPUT_REJECTED","reason":"invalid_quote_reference"},
+    {"id":"reasoning-leak","question":"What do I do?","texts":["Disconnect power."],"final":"ANSWER:\n<think>private</think>Disconnect power. [S1]\nQUOTES:\nU1 [S1]","state":"GENERATION_UNUSABLE","reason":"unfinished_reasoning_or_truncated"},
+    {"id":"spoof","question":"What do I do?","texts":["Disconnect power."],"final":"ANSWER:\nDisconnect power. [S01]\nQUOTES:\nU1 [S1]","state":"OUTPUT_REJECTED","reason":"malformed_citation"},
+    {"id":"exact-abstention","question":"What is the torque?","texts":["Disconnect power."],"final":"INSUFFICIENT_EVIDENCE","state":"INSUFFICIENT_EVIDENCE"},
+    {"id":"two-sentences-one-line","question":"How do I inspect it?","texts":["Disconnect power. Wait 10 minutes."],"final":"ANSWER:\nDisconnect power. Wait 10 minutes. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"multiple_sentences_on_line"},
+    {"id":"changed-id","question":"Which sensor should I inspect?","texts":["Inspect sensor A10 and A20."],"final":"ANSWER:\nInspect sensor B10. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"identifier_not_in_cited_units"}
+  ]
+}

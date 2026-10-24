@@ -15,12 +15,14 @@ from .source_metadata import source_metadata
 from .source_attribution import source_attribution,source_location
 from .generation_policy import BASELINE, QUOTES, quote_units, matches_quote_units
 from .output import ValidatedOutput
+from .grounded_policy import GROUNDED, grounded_units
+from .grounded_validation import validate_grounded
 
 
 class PackRAG:
     def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE):
         self.registry, self.encoder, self.generator = registry, encoder, generator
-        if generation_policy not in (BASELINE, QUOTES):
+        if generation_policy not in (BASELINE, QUOTES, GROUNDED):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
         self.generation_policy = generation_policy
 
@@ -106,8 +108,18 @@ class PackRAG:
             if getattr(self.generator,'generation_policy',BASELINE)!=policy:
                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
             generated = self.generator.generate(prompt)
-            output = validate_output(generated.buffer, {item["id"] for item in result["selected"]},
-                                     truncated=generated.truncated)
+            if policy == GROUNDED:
+                output = validate_grounded(generated.buffer,
+                    grounded_units(item.text for item in prompt.representations), query.raw,
+                    truncated=generated.truncated)
+                result['grounded'] = dict(explanation_available=output.explanation_available,
+                    label='Explanation based on cited sources' if output.explanation_available else
+                          'Explanation unavailable' if output.state == 'QUOTES_ONLY' else None,
+                    quotes=[asdict(unit) for unit in output.quotes], checks=list(output.checks),
+                    semantic_faithfulness='NOT_AUTOMATICALLY_VERIFIED')
+            else:
+                output = validate_output(generated.buffer, {item["id"] for item in result["selected"]},
+                                         truncated=generated.truncated)
             if policy.quoted and output.state == 'ANSWER_ACCEPTED':
                 units=quote_units(item.text for item in prompt.representations)
                 if not matches_quote_units(output.text,units):
@@ -116,7 +128,7 @@ class PackRAG:
                           rejection_reason=output.reason)
             result["timings"]["generation"] = generated.timings
             # Canonical records only for references actually used by the accepted answer.
-            if output.state == "ANSWER_ACCEPTED":
+            if output.state in ("ANSWER_ACCEPTED", "QUOTES_ONLY"):
                 result["sources"] = [dict(id=f"S{index}", canonical_text=item.chunk["canonical_text"],
                                            title=item.chunk["source_title"], locator=item.chunk["locator"],
                                            publisher=item.chunk["publisher"], canonical_uri=item.chunk["canonical_uri"],
