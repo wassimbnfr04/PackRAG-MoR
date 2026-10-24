@@ -35,3 +35,6 @@ Fresh publication-copy Python regression:1054 passed,0failures/errors/skips.
 All640 recorded Android build inputs,176 Kotlin and3 Java files match the
 accepted source hashes. No new Android build, phone or emulator acceptance is
 claimed. Post-M4 working-tree code/experiments are outside this snapshot.
+
+## M5a host-first work in progress
+24 October: owner authorized host work first. Phase0 tracing complete; branch m5a-grounded-answer, ADR-010 experimental contract written. H1 profile/validator/adjacent integration next. No new model results or Android acceptance yet. ADR-009 imported unchanged from the owner's earlier requirements; implementation remains pending.

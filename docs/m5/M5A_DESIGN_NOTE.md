@@ -1,0 +1,81 @@
+# M5a host-first design and implementation log
+
+24 October 2026. Branch: `m5a-grounded-answer`. Owner explicitly requested host
+implementation and tests before Android. No Android source/build/device change is
+part of this stage. M4 tags, model, template, encoder and historical evidence stay
+unchanged. This is experimental, not a new product default.
+
+## Existing integrated path
+
+Python `runtime.PackRAG.answer` snapshots active verified packs, embeds with
+Granite, calls `retrieval.retrieve`, applies exact/sparse/dense relevance and
+conflict admission, then `prompt.prepare`. `evidence.freeze_candidate` owns source,
+manifest, origins and representation. `selection.select` budgets complete rendered
+trials and mandatory conflict companions. The runtime rechecks identities,
+eligibility and live chunk bytes before calling `LlamaBackend.generate`.
+`output.validate_output` removes the one completed thinking section and rejects
+truncation, malformed finals and missing/unknown citations. QUOTES adds an exact
+literal-unit check. Sources are exported only for accepted citations.
+
+Kotlin equivalents: `kpack-registry` PackVerifier/ManifestSchema/PackRegistry;
+`retrieval.Retrieval`; core-model FrozenEvidence/representations/selection;
+grounded-runtime Prompt/PackRag/OutputValidator; generator-api GenerationPolicy
+and QuoteProtocol; generator-llama LlamaGenerator and JNI. ProductSession and the
+app factory select QUOTES explicitly. JNI owns actual emitted IDs and cancellation;
+the runtime clears the private reasoning buffer after use. Android is read for
+design context only in this stage.
+
+English is enforced in Python manifest.py, representations.py and freezing in
+evidence.py. Kotlin ManifestSchema and PackVerifier independently require English,
+and its representation selector does too. Quote-only assumptions occur in the
+SHA-pinned profile, GenerationPolicy, prompt instruction, grammar/backend dispatch,
+runtime exact-unit gate and corresponding Kotlin code. The original Python typed
+default remains mobile-v1, while the app explicitly uses QUOTES.
+
+## Agreed refinements to the proposal
+
+Use `ANSWER:` with one cited claim/sentence per physical line, followed by
+`QUOTES:` containing frozen unit references such as `U1 [S1]`. The host renders
+the authenticated complete original quote; it never regenerates or repairs a
+claim/citation. This reduces duplicated model output. Unknown citations, malformed
+reasoning, truncation and control tokens fail closed. A structurally valid quote
+reference section may provide a distinctly labelled quotes-only fallback for
+ordinary explanation validation failures. It is never an accepted explanation.
+
+Contract checks do not prove semantic support. Reversed conditions, inappropriate
+instructions, missing steps and changed units can survive simple numeric checks;
+human review is separate and its judgement cells remain empty.
+
+Manifest 1.1/core API 1.1 is explicit host-only compatibility for canonical content
+language rendering under the new profile; v1.0 remains unchanged. No SQLite or
+archive layout change. Old profiles must not silently consume new compatibility.
+Pack text cannot add system instructions or domain policy. Legal advice wording,
+if needed, is application-owned conditional policy, not executable pack content.
+
+Parent expansion must retain pack/version/hash/source identity, eligibility,
+conflict companions and verified document order. Missing parent IDs never group
+an entire source. Unavailable/oversized companions are partial evidence, not a
+complete procedure. No inference from dense-row order. New selection and unchanged
+selection are evaluated separately.
+
+## Validation order
+
+1. Profile/validator/shared vectors and adjacent runtime checks; old regression.
+2. Real pinned-model English walking smoke before expanding other subsystems.
+3. Signed Arabic compatibility and bounded evidence enrichment, relevant tests
+   and a real Arabic smoke.
+4. Freeze synthetic development cases and input identities before generation;
+   same-evidence QUOTES versus grounded comparison, separate integrated checks,
+   tokenizer counts, timing/caps, empty human-review CSV. Preserve failed pilots.
+5. Full Python regression, reproducible results and pending Android runbook.
+
+Reasoning controls are investigated against the pinned source. The official
+template always opens thinking. Removing its text afterward does not save tokens;
+unsupported off controls will be recorded as unsupported, not emulated by editing
+the template. Host results cannot establish Android speed, parity or physical
+acceptance. ADR-009's general-chat/routing revision remains separate pending work.
+
+## Log
+
+- Phase 0: traced Python/Kotlin boundaries; no baseline changes. Plan records
+  host-first acceptance and deferred Android gates.
