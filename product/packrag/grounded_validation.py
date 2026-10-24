@@ -29,14 +29,30 @@ def script_language(text):
 
 
 def numeric_form(text):
-    text = unicodedata.normalize('NFKC', text).replace('\u066b', '.').replace('\u066c', ',')
+    text = unicodedata.normalize('NFKC', text).replace('\u066b', '.').replace('\u066c', ',').replace('\u066a', '%').replace('\u2212', '-')
     return ''.join(str(unicodedata.decimal(c)) if unicodedata.category(c) == 'Nd' else c for c in text)
 
 
 def numeric_tokens(text):
     # Exact contiguous numeric forms; never allow 5 because 15 is present. ASCII
     # model/law IDs containing digits are additionally matched as whole tokens.
-    return frozenset(re.findall(r'[0-9]+(?:[.,:/-][0-9]+)*', numeric_form(text)))
+    text = numeric_form(text)
+    values = set()
+    for match in re.finditer(r'[+-]?[0-9]+(?:[.,:/-][0-9]+)*(?:\s*%)?', text):
+        value = re.sub(r'\s+', '', match[0])
+        left, right = text[:match.start()].rstrip(), text[match.end():].lstrip()
+        # Unicode currency symbols are domain-independent numeric markers;
+        # do not equate $12, €12, 12%, -12 and a bare 12.
+        if left and unicodedata.category(left[-1]) == 'Sc':
+            before_currency = left[:-1].rstrip()
+            if before_currency and before_currency[-1] in '+-' and value[0] not in '+-':
+                value = before_currency[-1] + value
+            value = left[-1] + value
+        if (right and unicodedata.category(right[0]) == 'Sc' and
+                not re.match(r'\s*[+-]?[0-9]', right[1:])):
+            value = right[0] + value
+        values.add(value)
+    return frozenset(values)
 
 
 def identifiers(text):
@@ -102,6 +118,6 @@ def validate_grounded(buffer, units, question, *, truncated=False):
     prose = '\n'.join(_TAIL.sub('', line) for line in lines)
     if script_language(prose) != question_language:
         return fallback('answer_language_mismatch')
-    return GroundedOutput('ANSWER_ACCEPTED', answer, tuple(dict.fromkeys(citations)),
+    return GroundedOutput('ANSWER_ACCEPTED', answer, tuple(dict.fromkeys(tuple(citations) + quote_sources)),
         None, quotes, True, ('structure_valid', 'citation_ids_valid',
                             'quote_reference_valid', 'numeric_identifier_tokens_present', 'script_compatible'))

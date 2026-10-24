@@ -21,8 +21,11 @@ class ParentDecision:
 
 
 def group_key(identity, row):
-    parent = ('article', row['article']) if row.get('article') else (
-        ('section', row['parent_section_id']) if row.get('parent_section_id') else None)
+    article, section = row.get('article'), row.get('parent_section_id')
+    article = article if isinstance(article, str) and article.strip() else None
+    section = section if isinstance(section, str) and section.strip() else None
+    parent = ('article', article) if article is not None else (
+        ('section', section) if section is not None else None)
     if parent is None:
         return None
     return tuple(identity), row['source_id'], row['sha256_original'], parent

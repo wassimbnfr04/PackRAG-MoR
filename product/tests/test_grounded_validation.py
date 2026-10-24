@@ -22,6 +22,7 @@ def test_shared_contract_vectors(case):
     out = validate_grounded('private reasoning</think>' + case['final'], grounded_units(case['texts']), case['question'])
     assert out.state == case['state']
     assert out.reason == case.get('reason')
+    if 'citations' in case:assert list(out.citations)==case['citations']
     assert out.explanation_available == (out.state == 'ANSWER_ACCEPTED')
     assert 'private reasoning' not in str(out)
     if out.state == 'QUOTES_ONLY':

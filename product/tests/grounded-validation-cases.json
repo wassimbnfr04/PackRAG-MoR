@@ -17,6 +17,10 @@
     {"id":"spoof","question":"What do I do?","texts":["Disconnect power."],"final":"ANSWER:\nDisconnect power. [S01]\nQUOTES:\nU1 [S1]","state":"OUTPUT_REJECTED","reason":"malformed_citation"},
     {"id":"exact-abstention","question":"What is the torque?","texts":["Disconnect power."],"final":"INSUFFICIENT_EVIDENCE","state":"INSUFFICIENT_EVIDENCE"},
     {"id":"two-sentences-one-line","question":"How do I inspect it?","texts":["Disconnect power. Wait 10 minutes."],"final":"ANSWER:\nDisconnect power. Wait 10 minutes. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"multiple_sentences_on_line"},
-    {"id":"changed-id","question":"Which sensor should I inspect?","texts":["Inspect sensor A10 and A20."],"final":"ANSWER:\nInspect sensor B10. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"identifier_not_in_cited_units"}
+    {"id":"changed-id","question":"Which sensor should I inspect?","texts":["Inspect sensor A10 and A20."],"final":"ANSWER:\nInspect sensor B10. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"identifier_not_in_cited_units"},
+    {"id":"changed-sign","question":"What is the threshold?","texts":["The threshold is 12 degrees."],"final":"ANSWER:\nThe threshold is -12 degrees. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"numeric_not_in_cited_units"},
+    {"id":"changed-percent","question":"What is the delay?","texts":["The delay is 12 minutes."],"final":"ANSWER:\nThe delay is 12%. [S1]\nQUOTES:\nU1 [S1]","state":"QUOTES_ONLY","reason":"numeric_not_in_cited_units"},
+    {"id":"ar-percent","question":"ما الحد الأقصى؟","texts":["الحد الأقصى هو 12%."],"final":"ANSWER:\nالحد الأقصى هو ١٢٪. [S1]\nQUOTES:\nU1 [S1]","state":"ANSWER_ACCEPTED"},
+    {"id":"extra-quote-source-binding","question":"How do I inspect the sensor?","texts":["Disconnect power before inspection.","Wait for the indicator."],"final":"ANSWER:\nDisconnect power before inspection. [S1]\nQUOTES:\nU1 [S1]\nU2 [S2]","state":"ANSWER_ACCEPTED","citations":["S1","S2"]}
   ]
 }
