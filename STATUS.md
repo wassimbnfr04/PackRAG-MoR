@@ -1,5 +1,22 @@
 # PackRAG implementation through M4
 
+Current development branch: `m5a-grounded-answer`, host-first at owner request.
+New profile/validator, explicit schema 1.1 canonical Arabic compatibility,
+conservative admitted-parent evidence and supported host reasoning controls are
+implemented experimentally. Host execution is finished: final regression 1,133
+passed, zero failures/errors/skips; 94 frozen model records; 54 saved grounded
+finals revalidated with 0 state changes and 4 source-binding extensions; one actual
+post-audit runtime smoke passed. Main comparison: GROUNDED 18/40 structural accepts,
+9 quotes-only, 10 abstentions, 1 rejection and 2 unusable; QUOTES 26/40 accepts,
+11 abstentions and 3 rejections. These are not semantic accuracy scores. A changed
+procedural sequence was observed even in an accepted answer; do not promote.
+Results: docs/m5/M5A_RESULTS.md. Human review of 221 rows remains blank/pending.
+Android source/build/parity/UI/device work is deferred. The M4
+QUOTES product/default and historical evidence remain unchanged. Nothing from
+this feature branch has been pushed or released. General-chat/routing and full
+M5–M8 acceptance remain separate pending work. Next action: review semantic and
+usefulness failures before deciding the next explanation revision/Android port.
+
 ## 24 October: distribution/setup repair
 
 The cumulative M0–M4 app behavior is retained. New setup changes add the exact
@@ -42,3 +59,5 @@ claimed. Post-M4 working-tree code/experiments are outside this snapshot.
 M5a H1/H2 passed:65 targeted and1102 full Python tests; actual English signed-pack walking-0002 accepted. walking-0001 failure preserved. Next H3: explicit schema1.1 Arabic compatibility and conservative parent evidence. Android remains deferred.
 
 M5a H3 passed73 targeted tests and actual signed Arabic host smoke. New-profile/evaluation-integrity subset57 passed. Zero-budget host control verified (1 closing token); original unsuccessful request preserved. Preparing final frozen40-case paired evaluation,6 actual runtime checks and4-case reasoning-mode comparison. Android and human semantic review remain pending.
+
+Closure audit found bounded numeric-sign/percentage/currency token and blank-parent issues, plus quote-source export coverage. Regression expectations are prepared in test_grounded_post_audit.py; these are deliberately pending the repair after the already-running frozen model batch finishes. The earlier1120-pass result applies to its recorded test/source scope, not these new expectations. Original model inputs remain unchanged.

@@ -1,0 +1,16 @@
+...........................................F..................           [100%]
+================================== FAILURES ===================================
+________ test_numeric_markers_normalize_without_losing_value_identity _________
+product\tests\test_grounded_post_audit.py:27: in test_numeric_markers_normalize_without_losing_value_identity
+    assert numeric_tokens('−١٢ ١٢٪ $ １２ ٨٫٥٪')=={'-12','12%','$12','8.5%'}
+E   AssertionError: assert frozenset({'$...-12', '8.5%'}) == {'$12', '-12', '12%', '8.5%'}
+E     
+E     Extra items in the left set:
+E     '$12%'
+E     Extra items in the right set:
+E     '12%'
+E     Use -v to get more diff
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5\post-audit-targeted-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_grounded_post_audit.py::test_numeric_markers_normalize_without_losing_value_identity
+1 failed, 61 passed in 9.03s

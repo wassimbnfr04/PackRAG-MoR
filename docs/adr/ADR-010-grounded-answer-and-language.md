@@ -55,3 +55,6 @@ Host-first is explicitly authorized. Android port/shared-vector/prompt/grammar
 parity, RTL/UI, native and physical gates are deferred. QUOTES remains product
 default until separately validated and approved. General conversation without
 packs remains a separate ADR-009 requirement, not implemented by this profile.
+
+## Host validation outcome
+Host execution completed24October2026:1133Python regressions,94fixed model generations and one post-audit actual smoke. MainGROUNDED18/40structural accepts,9quote fallbacks; known accepted procedural-sequence error and poor partial-answer usefulness block promotion.54finals revalidated after numeric-marker/source-binding/blank-parent repairs;0state changes. These implementation repairs strengthen the stated contract and add shared regression vectors; they do not rewrite claims or infer semantic entailment. Human review/Android gates and product-default approval remain pending. See docs/m5/M5A_RESULTS.md.

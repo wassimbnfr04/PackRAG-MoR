@@ -1,0 +1,71 @@
+{
+  "baseline_commit": "6d754183f410c6a9880d6d14336656b3d171313d",
+  "changed_tracked_files": [
+    "DECISIONS.md",
+    "PLAN.md",
+    "STATUS.md",
+    "artifacts/m5/arabic-walking-0001/result.json",
+    "artifacts/m5/arabic-walking-0002/result.json",
+    "artifacts/m5/english-walking-0001/result.json",
+    "artifacts/m5/english-walking-0001/server-command.json",
+    "artifacts/m5/english-walking-0002/result.json",
+    "artifacts/m5/english-walking-0002/server-command.json",
+    "artifacts/m5/host-contract-0001/full-junit.xml",
+    "artifacts/m5/host-contract-0001/full-pytest.txt",
+    "artifacts/m5/host-contract-0001/junit.xml",
+    "artifacts/m5/host-contract-0001/pytest.txt",
+    "artifacts/m5/host-contract-0001/sandbox-attempt.txt",
+    "artifacts/m5/host-profile-contract-0001/junit.xml",
+    "artifacts/m5/host-profile-contract-0001/pytest.txt",
+    "artifacts/m5/language-parent-contract-0001/junit.xml",
+    "artifacts/m5/language-parent-contract-0001/pytest.txt",
+    "artifacts/m5/language-parent-contract-0002/junit.xml",
+    "artifacts/m5/language-parent-contract-0002/pytest.txt",
+    "artifacts/m5/language-parent-contract-0003/junit.xml",
+    "artifacts/m5/language-parent-contract-0003/pytest.txt",
+    "artifacts/m5/reasoning-cap256-walking-0001/result.json",
+    "artifacts/m5/reasoning-off-walking-0001/result.json",
+    "artifacts/m5/reasoning-off-walking-0002/result.json",
+    "docs/adr/ADR-009-pack-agnostic-assistant-and-optional-knowledge.md",
+    "docs/adr/ADR-010-grounded-answer-and-language.md",
+    "docs/m5/M5A_DESIGN_NOTE.md",
+    "product/config/generation-profile-grounded-answer-v1.json",
+    "product/config/m5-host-native-runtime.json",
+    "product/packrag/evidence.py",
+    "product/packrag/generator.py",
+    "product/packrag/grounded_policy.py",
+    "product/packrag/grounded_validation.py",
+    "product/packrag/manifest.py",
+    "product/packrag/parent_evidence.py",
+    "product/packrag/prompt.py",
+    "product/packrag/representations.py",
+    "product/packrag/runtime.py",
+    "product/tests/grounded-validation-cases.json",
+    "product/tests/test_grounded_language_parent.py",
+    "product/tests/test_grounded_validation.py",
+    "product/tests/test_m5_eval_contract.py",
+    "scripts/m5_grounded_eval.py",
+    "scripts/m5_grounded_smoke.py",
+    "scripts/m5_host_runtime.py",
+    "scripts/m5_synthetic_cases.py",
+    "scripts/m5_synthetic_pack.py"
+  ],
+  "protected_changes": [],
+  "android_or_adb_tests_launched": false,
+  "android_deferred_by_owner": true,
+  "new_source_branch": "m5a-grounded-answer",
+  "protected_byte_identities": {
+    "product/packrag/generation_policy.py": {
+      "sha256": "b7373900d73214aff9ae55b131f1ff3da9a891c5910099f83e661a9566e9a399",
+      "equals_M4": true
+    },
+    "product/config/generation-profile-quotes-v1.json": {
+      "sha256": "dae71e602caa7f10e9030f4a19e21b44d513067ebccbc9ccee600b996965225d",
+      "equals_M4": true
+    },
+    "product/config/toolchain.lock.json": {
+      "sha256": "f0c567c52aa550ed2ca92c104bf1e89c838ab6879d50c3f041476a86a096117c",
+      "equals_M4": true
+    }
+  }
+}

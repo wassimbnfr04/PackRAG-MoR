@@ -1,0 +1,464 @@
+{
+  "status": "PASS_WITH_UNPROMOTED_MODEL_CANDIDATE",
+  "baseline_commit": "6d754183f410c6a9880d6d14336656b3d171313d",
+  "protected_changes": [],
+  "python_tests_passed": 1133,
+  "runtime_and_test_sources_unchanged_after_tests": true,
+  "report_only_source_changed_after_tests": [
+    "scripts/summarize_grounded_host.py"
+  ],
+  "report_generator_validation": "Executed successfully against original records; no new model call",
+  "model_records": 94,
+  "post_audit_saved_finals": 54,
+  "post_audit_state_changes": 0,
+  "additional_actual_runtime_smokes": 1,
+  "android_changes_or_tests": false,
+  "semantic_approval": "PENDING_OBSERVED_FAILURES",
+  "public_push_or_release": false,
+  "files": {
+    "artifacts/m5/arabic-walking-0001-launch.txt": {
+      "bytes": 1302,
+      "sha256": "44947a60a3c4dee5724a8e12d84c18638053934b48e8b5915cf550a3cd238e7d"
+    },
+    "artifacts/m5/arabic-walking-0002-launch.txt": {
+      "bytes": 1222,
+      "sha256": "ccd8d2acaca48d9797637cc842d582142bfc576ed6fb0d0ec59a679d6a179028"
+    },
+    "artifacts/m5/english-walking-0001-launch.txt": {
+      "bytes": 1129,
+      "sha256": "de9efc8f509fc9eec96b7f48190883c320708a31c149802ec6eb90ea06a70c31"
+    },
+    "artifacts/m5/english-walking-0002-launch.txt": {
+      "bytes": 855,
+      "sha256": "1dfd4b74e54ae3d60bc7ac32b86eda39285b084d11a9941307fc6dd36240dfa2"
+    },
+    "artifacts/m5/grounded-host-eval-0001-launch.txt": {
+      "bytes": 4760,
+      "sha256": "166bd519992e8f1babd233fb9ba98645f49347f0b05ad7a59065e695c7998497"
+    },
+    "artifacts/m5/m4-prompt-parity-0001.json": {
+      "bytes": 1023,
+      "sha256": "f4be3bf6537f193b395022e682ee37ba3340c391f2a21dd48aeedf3e085783ee"
+    },
+    "artifacts/m5/post-audit-revalidation-0001-launch.txt": {
+      "bytes": 78,
+      "sha256": "fd71f2c36ebbf90ddc33fee58e41d74b7978c126d0098f850479098226978cb6"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001-launch.txt": {
+      "bytes": 866,
+      "sha256": "00801f5f077528b216b8ac7032db9e36688409846884e413f7bb53e645f76147"
+    },
+    "artifacts/m5/reasoning-off-walking-0001-launch.txt": {
+      "bytes": 996,
+      "sha256": "2bc32e8378c7329c4a8c137786ae8275830480d1f486a46249b8e04ed7d19c84"
+    },
+    "artifacts/m5/reasoning-off-walking-0002-launch.txt": {
+      "bytes": 880,
+      "sha256": "10377bf4ec1446bf79db50108b6b6ff9dc7000c5206e34bac45c164ed8193091"
+    },
+    "artifacts/m5/scope-audit-0001.json": {
+      "bytes": 3166,
+      "sha256": "c76589c83e45f615d48e09f93523a580580d779af5b19567b64a82a8df406d79"
+    },
+    "artifacts/m5/validator-audit-before-fix-0001.json": {
+      "bytes": 1120,
+      "sha256": "3a6e392469420d831c32592e977a0aebb694ee183c0ff30179d9280f7b11e675"
+    },
+    "artifacts/m5/arabic-walking-0001/result.json": {
+      "bytes": 24590,
+      "sha256": "123eb5aeb65db87c74550f4d6f4429bf97efc1643c700015d18e693cb9f134ab"
+    },
+    "artifacts/m5/arabic-walking-0001/server-command.json": {
+      "bytes": 568,
+      "sha256": "a6d23192680b8da4039e76f52da0ed439369eb7d7ed30aaa2bf794d9c9d15cd5"
+    },
+    "artifacts/m5/arabic-walking-0001/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/arabic-walking-0001/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/arabic-walking-0002/result.json": {
+      "bytes": 25136,
+      "sha256": "b373c013353d8b5eb0ccd6589ea4c5674e4a765c6b0a5855edeac9ba4314dc67"
+    },
+    "artifacts/m5/arabic-walking-0002/server-command.json": {
+      "bytes": 568,
+      "sha256": "d824ca7e60e792508ddf4d54ef80741784aa49e618672784c66bd4d107bfdbdc"
+    },
+    "artifacts/m5/arabic-walking-0002/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/arabic-walking-0002/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/english-walking-0001/result.json": {
+      "bytes": 24029,
+      "sha256": "ead6fc509595f7fa4a55f4fe0a464965e49b0e80eb914772019c8cfbaefd2025"
+    },
+    "artifacts/m5/english-walking-0001/server-command.json": {
+      "bytes": 568,
+      "sha256": "2d6f77951affcc1d5adfee7fe1369a4b7505c00ab2bc3fc9e207a2b8d9a91070"
+    },
+    "artifacts/m5/english-walking-0001/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/english-walking-0001/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/english-walking-0002/result.json": {
+      "bytes": 24015,
+      "sha256": "9f9697ec59fa23574656d3f5b0112790deb73bd1a39cc8b4783fa96eb9d6b593"
+    },
+    "artifacts/m5/english-walking-0002/server-command.json": {
+      "bytes": 568,
+      "sha256": "e6ed44930ae10ae3f94e234f3879bdef516b9d7897bd8582734d471c51c29be7"
+    },
+    "artifacts/m5/english-walking-0002/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/english-walking-0002/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/final-host-regression-0001/environment.json": {
+      "bytes": 454,
+      "sha256": "e56fec20632aae2f821d65291099c85d2a916f84548ecc15a216507ab630c479"
+    },
+    "artifacts/m5/final-host-regression-0001/junit.xml": {
+      "bytes": 157323,
+      "sha256": "e41ea62958d78139019e87770cbd433d90e4a9504ba882f6012d06c279e011fa"
+    },
+    "artifacts/m5/final-host-regression-0001/pytest.txt": {
+      "bytes": 1450,
+      "sha256": "1ae5cbd00bf871d0cddf039d78ec7dd535cda50a75d1fb670b0d32525e6b0034"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/dataset.json": {
+      "bytes": 26092,
+      "sha256": "d02c6945c3aec1a825f62130e74c1cd158af4829e9fe9bb4387672ffca49c57f"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/FROZEN_INPUTS.json": {
+      "bytes": 5059,
+      "sha256": "1eb63ee8f64535edf34fa36da6b4d5a2af73a232c127804bdd0ee088e4d006b0"
+    },
+    "artifacts/m5/grounded-host-eval-0001/frozen-inputs.json": {
+      "bytes": 5059,
+      "sha256": "1eb63ee8f64535edf34fa36da6b4d5a2af73a232c127804bdd0ee088e4d006b0"
+    },
+    "artifacts/m5/grounded-host-eval-0001/human-review.csv": {
+      "bytes": 111023,
+      "sha256": "c45fa95dad3dba49820bd65118b6a2a2a653927817b68402a82851ed20c7b45e"
+    },
+    "artifacts/m5/grounded-host-eval-0001/records.jsonl": {
+      "bytes": 977490,
+      "sha256": "3b138847cca33906e4228ca0a0b6a0b2e484be8ae4b263969fee4bec87d08b39"
+    },
+    "artifacts/m5/grounded-host-eval-0001/server-command.json": {
+      "bytes": 568,
+      "sha256": "817b04fa8e009910feb2bc47b8f0e957aee05100d46c1af897d58dabe7852557"
+    },
+    "artifacts/m5/grounded-host-eval-0001/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/grounded-host-eval-0001/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/grounded-host-eval-0001/summary.json": {
+      "bytes": 12515,
+      "sha256": "3070c14155ee42433e564052c52a9fff9349f277930e7cfaac1aa79872bf6e81"
+    },
+    "artifacts/m5/grounded-host-eval-0001/token-measurements.json": {
+      "bytes": 1939,
+      "sha256": "8aa78e9a020b0e617274c25b9a4d356e8667403498506cc374005bca90c3368f"
+    },
+    "artifacts/m5/host-contract-0001/full-junit.xml": {
+      "bytes": 154263,
+      "sha256": "d6a885c2068107846a43c59776961d88d534ace38ccd49aaecd28596fbcadbd5"
+    },
+    "artifacts/m5/host-contract-0001/full-pytest.txt": {
+      "bytes": 1447,
+      "sha256": "fbd62af5cca0ab960a9a73ecb35cf83a7a5f3316b1b151b7f03f5b633e452b3a"
+    },
+    "artifacts/m5/host-contract-0001/junit.xml": {
+      "bytes": 10114,
+      "sha256": "fdfc871e46e1a6e7d6ee0fd5e4dd9fe47ba18a185bb95135674cf1a1c98c4e32"
+    },
+    "artifacts/m5/host-contract-0001/pytest.txt": {
+      "bytes": 224,
+      "sha256": "ad28b815f52929a0745475ac5f1958b827dddbe07a288de05e98776f5045bdf0"
+    },
+    "artifacts/m5/host-contract-0001/sandbox-attempt.txt": {
+      "bytes": 237,
+      "sha256": "45b91b74ad59a739620ba364cb74fe6c7c052b16b8f0f045904e81554dda1cd6"
+    },
+    "artifacts/m5/host-profile-contract-0001/junit.xml": {
+      "bytes": 8752,
+      "sha256": "d30a6a3dbc52db9d71b52cfa5a3083f748ac9b1ae63e8c406b498829343e2e26"
+    },
+    "artifacts/m5/host-profile-contract-0001/pytest.txt": {
+      "bytes": 232,
+      "sha256": "33d1d90efb61ceae4478fb8005a243a79c5cbf8c8f4ba59b415994ccab9ea28a"
+    },
+    "artifacts/m5/language-parent-contract-0001/junit.xml": {
+      "bytes": 15533,
+      "sha256": "bd33416a1c8a2743d2f0d3f5a03d09953c0370989715f62732f0dfbfd1b7b31e"
+    },
+    "artifacts/m5/language-parent-contract-0001/pytest.txt": {
+      "bytes": 5515,
+      "sha256": "c0cc495bfd0ed4c8aa672b082411fe66ca05192e5e76ed911debe1c86c1a5f3d"
+    },
+    "artifacts/m5/language-parent-contract-0002/junit.xml": {
+      "bytes": 11767,
+      "sha256": "f062f377bbb520fd292e194f8017a9512eb45554cf080a19951a058f8bcb2556"
+    },
+    "artifacts/m5/language-parent-contract-0002/pytest.txt": {
+      "bytes": 1220,
+      "sha256": "f5ac352da5280ae768bb9c3db158039de0bcf139d6341cfc14f200b363206595"
+    },
+    "artifacts/m5/language-parent-contract-0003/junit.xml": {
+      "bytes": 11389,
+      "sha256": "d9643e7016dc8449108f11155c0c92203b497ddbf604417d22474ebbe815eeec"
+    },
+    "artifacts/m5/language-parent-contract-0003/pytest.txt": {
+      "bytes": 316,
+      "sha256": "030a7ced0aff34e75876c0162805c5f2d5567e47340921961ca7979557bedd67"
+    },
+    "artifacts/m5/post-audit-regression-0001/junit.xml": {
+      "bytes": 159441,
+      "sha256": "81e58ae731644def6eb7d5b1a7306100199565c57e5ecb7f6731f93958f93af4"
+    },
+    "artifacts/m5/post-audit-regression-0001/pytest.txt": {
+      "bytes": 1450,
+      "sha256": "26b19dda895e2a951471cdacf42fe7505cc5e8e4b6a86d16449e09e99fd7ddf7"
+    },
+    "artifacts/m5/post-audit-regression-0001/source-guard.json": {
+      "bytes": 174,
+      "sha256": "82aa7009cfe76fd0d026036f272e238b2a65a9969470aed75fea9a69ff18ed14"
+    },
+    "artifacts/m5/post-audit-regression-0001/source-inputs.json": {
+      "bytes": 15742,
+      "sha256": "ae096765fa7a8c66b1f74520779661d6e14a0be844b49094662e98ae58d017d6"
+    },
+    "artifacts/m5/post-audit-revalidation-0001/revalidation.json": {
+      "bytes": 79784,
+      "sha256": "cdd334bdcb3a3b575105c057889174c20a5c9bbfc4ef453738b3396dfc8f8ce0"
+    },
+    "artifacts/m5/post-audit-targeted-0001/junit.xml": {
+      "bytes": 10337,
+      "sha256": "3fe06e8e0654ddec70a1aa5a5261645f24eba1c51e81e1175f320c377d8f5886"
+    },
+    "artifacts/m5/post-audit-targeted-0001/pytest.txt": {
+      "bytes": 1028,
+      "sha256": "445afaf792b25e8580cd001ecb29c700244c046ba9e5aff8b049598225d5035a"
+    },
+    "artifacts/m5/post-audit-targeted-0002/junit.xml": {
+      "bytes": 9648,
+      "sha256": "0d13549b657455aa4cc803516061788cf97958c2b99184750ecb75473ef2f368"
+    },
+    "artifacts/m5/post-audit-targeted-0002/pytest.txt": {
+      "bytes": 230,
+      "sha256": "92ae76be09bd74e8a08611485fe2658a072eea85f74260cdbb98e88a7975c7f7"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/result.json": {
+      "bytes": 24443,
+      "sha256": "294a343e4b7f0c75d2f6bb039d4105db035f2d7ab00032e8cccac0f22a047fc4"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/server-command.json": {
+      "bytes": 568,
+      "sha256": "3f5d1007b13c8ac350910bc0a21385361cc6553926695cbec2094a232e6fcbec"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/result.json": {
+      "bytes": 24299,
+      "sha256": "bb1c34d8b994dab2a0ec072579a836b2213c066a5f983653def5d1858e0b9117"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/server-command.json": {
+      "bytes": 568,
+      "sha256": "1da91bd192065f510a0e5b336e9d481b315d4c97d85fb22ffd4ba3f19a5f2121"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/result.json": {
+      "bytes": 24471,
+      "sha256": "bbaf40afe04b90496cf2ad8148f17a45ae1f1bc872f944d1213471746345d603"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/server-command.json": {
+      "bytes": 568,
+      "sha256": "fe37dd387a4e806b015c51d8c39e0bb82c8a339e3c948a6a52852e1faea85cd8"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/arabic-walking-0001/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "c6e85db4b596d5f99f2fbc901e2a2f5cdbca9f8aa269b620e2945fb3ef2dbfcf"
+    },
+    "artifacts/m5/arabic-walking-0001/synthetic-pack/public-key.raw": {
+      "bytes": 32,
+      "sha256": "f28d1f2f1e2a1c5c2ef92e258091eb25410c03fa7ce97bc93231382858676c0d"
+    },
+    "artifacts/m5/arabic-walking-0001/synthetic-pack/synthetic.kpack": {
+      "bytes": 5698,
+      "sha256": "d206c3313212e2dc6ca5959fef01c9dd966590ebdb7e69abf8cb842d70699b2c"
+    },
+    "artifacts/m5/arabic-walking-0002/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "c6e85db4b596d5f99f2fbc901e2a2f5cdbca9f8aa269b620e2945fb3ef2dbfcf"
+    },
+    "artifacts/m5/arabic-walking-0002/synthetic-pack/public-key.raw": {
+      "bytes": 32,
+      "sha256": "f42633f8a486dc5329174ce556bd1ac60cbbb8a6099c5616b7cfca607d286f1f"
+    },
+    "artifacts/m5/arabic-walking-0002/synthetic-pack/synthetic.kpack": {
+      "bytes": 5699,
+      "sha256": "3628ada0d3907ba71dbd7b5d8dc9db50d98789a98023b793b63d759b8e686c26"
+    },
+    "artifacts/m5/english-walking-0001/synthetic-pack/build-provenance.json": {
+      "bytes": 2382,
+      "sha256": "0c68cdf89cb96d878b097bac794861a229b07e8c72409036d037496b4fdbfbee"
+    },
+    "artifacts/m5/english-walking-0001/synthetic-pack/developer-public-key.raw": {
+      "bytes": 32,
+      "sha256": "9deef7b50d15000851b1ed39842b04d956068caeae4e0cf13ae0a854e644391a"
+    },
+    "artifacts/m5/english-walking-0001/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "42e57a4cf0f292604fb101c1fd23e24f031cd9dbdf74ee705ca7b8bc724060cd"
+    },
+    "artifacts/m5/english-walking-0001/synthetic-pack/walking-skeleton.kpack": {
+      "bytes": 5751,
+      "sha256": "5d2bfa79dca319ddb0d279f1d8f03e11c27ec1a4a2a79033cf4dc345729369d7"
+    },
+    "artifacts/m5/english-walking-0002/synthetic-pack/build-provenance.json": {
+      "bytes": 2382,
+      "sha256": "6c66efe80444b81219a5cbf0719eda73aafa60c666832217f8d9b473462fd977"
+    },
+    "artifacts/m5/english-walking-0002/synthetic-pack/developer-public-key.raw": {
+      "bytes": 32,
+      "sha256": "6459239f6e260ba19608579b05e19e5394902fde661905ad48970d7717ff6cbb"
+    },
+    "artifacts/m5/english-walking-0002/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "42e57a4cf0f292604fb101c1fd23e24f031cd9dbdf74ee705ca7b8bc724060cd"
+    },
+    "artifacts/m5/english-walking-0002/synthetic-pack/walking-skeleton.kpack": {
+      "bytes": 5752,
+      "sha256": "5bc5456e7c7e1d49b02b6bf70b2e41a7784b3259b61095fa6e3d63cf3dfd37cc"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/ar/knowledge.sqlite": {
+      "bytes": 77824,
+      "sha256": "886ac12049cc393738776443d4d37a4f9c4805097505c0430b66f80ce40f920b"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/ar/public-key.raw": {
+      "bytes": 32,
+      "sha256": "84c9a65819c6540fe6b10b00df37e0090becf6ae61b71d30ab3cbf7b7235a352"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/ar/synthetic.kpack": {
+      "bytes": 21471,
+      "sha256": "7f7e77379bfde31ecc6f56800c675d79df9f98e864021532d8d88735deb34ded"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/en/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "3da691d3e89101d802ba88283d91d69a73688c0ecf4619f72601f3a37346ba40"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/en/public-key.raw": {
+      "bytes": 32,
+      "sha256": "ca386885be5ee657c77952befb847125f5e2a85a4abb1037d6d3925e28fb66c9"
+    },
+    "artifacts/m5/grounded-dev-synthetic-0001/en/synthetic.kpack": {
+      "bytes": 19598,
+      "sha256": "9bbaf2adc95f4ecb3a6899d7adb255e28f2779c2949b77dec112db13c582345a"
+    },
+    "artifacts/m5/post-audit-revalidation-0001/native-walk/result.json": {
+      "bytes": 109814,
+      "sha256": "fe22efdcec9fa4631706e76f112bc445908ff30d5cd8273eba3f21ce0180a56d"
+    },
+    "artifacts/m5/post-audit-revalidation-0001/native-walk/server-command.json": {
+      "bytes": 568,
+      "sha256": "893b77756f62ddb2fd46ed0b25df41ebc70bf42130e92ce3d21050d94ef962bf"
+    },
+    "artifacts/m5/post-audit-revalidation-0001/native-walk/server-stderr.txt": {
+      "bytes": 209,
+      "sha256": "e5ebb4522e06c8c244724b3ce5199a29a12d84b5b6cfbcd8214f697b236edb19"
+    },
+    "artifacts/m5/post-audit-revalidation-0001/native-walk/server-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/synthetic-pack/build-provenance.json": {
+      "bytes": 2382,
+      "sha256": "bb1bd10c49cfba47b4645d21fe8c674a81e17a0327bc2c36ebe131849bd056df"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/synthetic-pack/developer-public-key.raw": {
+      "bytes": 32,
+      "sha256": "15787394d929a508cfb05e66ef1612e4e8e88bcadeb09da1a5fc084d8b8dd2bc"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "42e57a4cf0f292604fb101c1fd23e24f031cd9dbdf74ee705ca7b8bc724060cd"
+    },
+    "artifacts/m5/reasoning-cap256-walking-0001/synthetic-pack/walking-skeleton.kpack": {
+      "bytes": 5750,
+      "sha256": "50c8e74840b1d546079968eee5e170bb4468d6dcff9865806b8248db1d3be6bc"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/synthetic-pack/build-provenance.json": {
+      "bytes": 2382,
+      "sha256": "c24b453bbeb3910563532c107e5d2a745aefd24d5210de446ec6342b580aef73"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/synthetic-pack/developer-public-key.raw": {
+      "bytes": 32,
+      "sha256": "4cb6a0e54572ce0a0cdd589e706043b7ee14d39fc7cfcf02d026ee07b4a9aa45"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "42e57a4cf0f292604fb101c1fd23e24f031cd9dbdf74ee705ca7b8bc724060cd"
+    },
+    "artifacts/m5/reasoning-off-walking-0001/synthetic-pack/walking-skeleton.kpack": {
+      "bytes": 5750,
+      "sha256": "fa89b1a6ab3802b8953547616d7661ea51f59b1ace2045e6a0d05e9f4040f009"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/synthetic-pack/build-provenance.json": {
+      "bytes": 2382,
+      "sha256": "2a10d61f60386943ca089392b50e99e6211927a7c0af6f0ae649b34575a36a56"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/synthetic-pack/developer-public-key.raw": {
+      "bytes": 32,
+      "sha256": "ada138892e37d544dc695457b5c69e913c24b520decd1ee2a6b0a3a00cfdf49a"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/synthetic-pack/knowledge.sqlite": {
+      "bytes": 69632,
+      "sha256": "42e57a4cf0f292604fb101c1fd23e24f031cd9dbdf74ee705ca7b8bc724060cd"
+    },
+    "artifacts/m5/reasoning-off-walking-0002/synthetic-pack/walking-skeleton.kpack": {
+      "bytes": 5750,
+      "sha256": "155cab6685d031d0d0eb2b56208790afdbf3f32866e680d7f1b5d430ba4e41df"
+    }
+  }
+}

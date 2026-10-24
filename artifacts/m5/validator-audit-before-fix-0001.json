@@ -1,0 +1,28 @@
+{
+  "purpose": "PRE_REPAIR_DETERMINISTIC_AUDIT_NOT_GENERATOR_EVIDENCE",
+  "cases": [
+    {
+      "id": "sign",
+      "source": "The threshold is 12 degrees.",
+      "final": "ANSWER:\nThe threshold is -12 degrees. [S1]\nQUOTES:\nU1 [S1]",
+      "actual_state": "ANSWER_ACCEPTED",
+      "problem": "SYNTHETIC_FALSE_ACCEPTANCE_COUNTEREXAMPLE_NOT_MODEL_RESULT"
+    },
+    {
+      "id": "percent",
+      "source": "The delay is 12 minutes.",
+      "final": "ANSWER:\nThe delay is 12% of the interval. [S1]\nQUOTES:\nU1 [S1]",
+      "actual_state": "ANSWER_ACCEPTED",
+      "problem": "SYNTHETIC_FALSE_ACCEPTANCE_COUNTEREXAMPLE_NOT_MODEL_RESULT"
+    },
+    {
+      "id": "unit-semantic-limit",
+      "source": "The threshold is 12 degrees Celsius.",
+      "final": "ANSWER:\nThe threshold is 12 degrees Fahrenheit. [S1]\nQUOTES:\nU1 [S1]",
+      "actual_state": "ANSWER_ACCEPTED",
+      "problem": "SYNTHETIC_FALSE_ACCEPTANCE_COUNTEREXAMPLE_NOT_MODEL_RESULT"
+    }
+  ],
+  "blank_parent_was_grouped": true,
+  "validator_sha256": "a23a0ed8220872e4d256568bf890884cb5ed4b1c77b9b883a78b4302baa44842"
+}

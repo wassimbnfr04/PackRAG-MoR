@@ -1,5 +1,18 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Current development: M5a host-first execution finished on 24 October 2026.
+H1/H2 immutable profile/contracts and actual English walking path passed;
+H3 signed canonical Arabic/parent evidence passed; H4 frozen 40-case paired
+comparison plus controls/integrated checks finished; H5 bounded audit repairs,
+54-final revalidation/one actual source-binding smoke and 1,133-test full regression
+passed. See docs/m5/M5A_RESULTS.md. Model semantic/usefulness failures remain;
+the experimental profile is not promoted. Human review and all Android
+port/parity/UI/native/physical gates are pending. QUOTES remains product default.
+This is not completion of full M5–M8 or ADR-009 general-chat/routing work.
+
+The following M4 plan text is retained as closure history, superseded for current
+execution state by the paragraph above and STATUS.md.
+
 Current phase: M4 validation complete; exact public checkpoint pending. Actual ARM native, primary app guide/source/visible diagnostics, reviewed original images, matched compiled nondevelopment policy, verified debug restoration and owner/historical/source auditsPASS. No requiredM4 functional test remains. Commit and verify the explicit public whitelist, then proceed toM5 software. Original optional emulator remains undisturbed on0119 and its frozen source capsule; no emulator pass inferred. Final owner packs excluded; no full-project completion claim.
 
 Scope: implement the full RAG system and mobile app incrementally. Final owner knowledge-pack content is excluded; signed synthetic/sample testing packs are authorized. Preserve all historical MoR/SmolLM2/LFM/KPack/phone outputs and unrelated changes. Owner authorized the separate versioned runtime revision; literal v1.3 remains a reproducible baseline. Necessary affected tests only; use emulator for suitable UI/policy checks and actual phone for native/physical acceptance. Mobile data remains on. No global font/radio/security/RAM/governor changes or destructive owner-data reset.
