@@ -1,5 +1,23 @@
 # Implementation decisions
 
+English/French result,25October2026:20calls complete/56cumulative, no interim
+tuning. Fully adequate supported English5/8,French6/8; French requested core
+facts8/8but two citations lack the required passage support. Keep semantic
+content and citation scores separate. Both financial requests correctly refused
+in both languages, but both cite nonexistentS1for empty-sourceF09notice, which
+the normal app blocks before generation. French is promising on this translated
+development fixture; no claim of general language ranking, official legal
+translation, French retrieval/mobile readiness or MSA requirement satisfaction.
+Full1,400tests passed, existing user edits unchanged, no promotion/publication.
+
+25October2026 owner authorized measuring English and French. Reuse the same10
+MSA questions/source identities as matched assistant-translated development
+fixtures, with1024reasoning/2048total and unchanged native pins/sampler. Exactly
+20new calls, separate ledger/allocation; prior36remain immutable. Do not import
+official French text, alter canonical Arabic/signed packs or claim a French
+retriever was tested. Translation/prose/prompt differences limit pure language
+causal attribution; manual source-side review is not independent legal approval.
+
 MSA-only budget result,25October2026: complete20call paired experiment,36total
 including prior history. Raising256to1024let all10high-cap reasoning blocks end
 naturally, but strict source-based supported adequacy was4/8low,3/8high. Do not

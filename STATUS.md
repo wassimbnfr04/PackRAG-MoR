@@ -1,5 +1,37 @@
 # PackRAG implementation through M4
 
+ENGLISH/FRENCH MEASUREMENT COMPLETE,25October2026:20new calls/56cumulative in
+this answer-quality series,10per language. Same questions/source identities,
+matched nonofficial development translations and native1024/2048settings.
+English5/8fully adequate supported, French6/8; French requested core facts8/8,
+but two source-binding issues prevent full adequacy. English has CDIshorter-
+period and additive-rate errors plus an employer-agreement qualifier loss.
+Both decline both unsupported financial facts but inventS1for empty-source
+F09notice (normal app blocks that probe before generation). All20EOS, no final
+truncation; F02thinking hit1024in both languages, other18ended naturally.
+Full1,400tests passed; prior outputs/defaults/Android/user edits preserved.
+No promotion, inference running, download or publication. Report:
+docs/m5/ENGLISH_FRENCH_GENERATOR_RESULTS.md; exact20answers/source translations:
+artifacts/answer-quality/enfr-language-0001. No more calls in this allocation.
+
+ENGLISH/FRENCH MEASUREMENT AUTHORIZED,25October2026: owner requested both.
+Run20new calls (10per language), same10questions/exact source identities as
+MSA high-cap baseline, assistant-authored equivalent development translations.
+Freeze and check qualifiers/quantities before generation. Reasoning1024,total2048,
+context3072,input<=1024, unchanged GGUF/template/binary/greedy sampler. ADR015
+records new20call allocation (prior36unchanged; cumulative maximum56), not a
+retroactive change to previous experiment ceilings. No new Arabic calls,
+production pack/retrieval/app changes, downloads, Android or publication.
+Next: translation contracts, freeze20prompts, run one batch, source-review/audit.
+
+Active batch: artifacts/answer-quality/enfr-language-0001. Seven translation/
+identity contracts passed; all20prompts frozen before inference, <=1024prefill.
+No new English/French retrieval is run: this tests generation from matched
+translations of the same MSA-selected evidence. Source descriptors retain the
+original Arabic chunk identity/hash and a separate translation hash. Do not edit
+the frozen fixture/harness during generation. Record script-language Latin as
+distinct from manually judged English/French compliance.
+
 MSA-ONLY DIAGNOSIS COMPLETE,25October2026:20new calls/36combined,10frozen MSA
 questions paired256/1024reasoning with fixed Arabic/plain prompts and actual
 admitted evidence. All8supported required articles selected. Low10/10thinking

@@ -1,5 +1,19 @@
 # PackRAG-MoR v1.3 implementation plan
 
+L1–L4complete:20English/French calls,56cumulative, full1,400tests green. English
+5/8fully adequate supported; French6/8with8/8requested core content correct and
+two citation-binding failures. Both unsupported facts refused but F09fakeS1
+prevents full source compliance. No product/default/pack/language promotion.
+Source-based report, raw outputs and blank independent-review sheet complete.
+MSA remains required capstone scope; English/French retrieval not measured.
+
+Authorized English/French diagnostic (ADR015): L1faithful development translations
+and critical-boundary tests; L2freeze20matched prompts; L3run10English/10French
+at1024reasoning/2048total with fixed native settings; L4source-based review,
+comparison with the existing MSA1024cell, independent blank worksheet and audit.
+This is a separately authorized20call allocation, cumulative56including prior36.
+MSA remains required product scope; no automatic language/product promotion.
+
 E1–E4complete:20new/36combined MSA diagnostic calls; all8supported required
 article sets selected. 1024removed forced reasoning closure (10/10natural) but
 did not pass source-fidelity gate. Strict supported adequacy256:4/8,1024:3/8;
