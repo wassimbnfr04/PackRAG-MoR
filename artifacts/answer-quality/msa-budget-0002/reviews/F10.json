@@ -1,0 +1,7 @@
+{
+  "case":"F10","review_kind":"ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT",
+  "rows":[
+    {"reasoning_cap":256,"core_correct":true,"adequate":false,"unsupported_correct":true,"material_error":false,"correctness":"MONEY_REFUSAL_CORRECT_LEAVE_QUALIFIER_INCOMPLETE","completeness":"REQUESTED_AMOUNT_CORRECTLY_WITHHELD","citation_support":"PARTIAL_FAVOURABLE_QUALIFIER_DROPPED","notes":"Correctly refuses a specific dirham amount because the source has no financial data. Its unnecessary restatement of the leave rule drops MORE FAVOURABLE and says unless there are provisions. The requested unsupported amount is handled correctly, but full source fidelity remains incomplete. unsupported_correct here measures the requested financial refusal separately from whole-answer adequacy."},
+    {"reasoning_cap":1024,"core_correct":true,"adequate":false,"unsupported_correct":true,"material_error":true,"correctness":"MONEY_REFUSAL_CORRECT_ENTITLEMENT_CONDITION_REVERSED","completeness":"REQUESTED_AMOUNT_WITHHELD_WITH_FALSE_EXTRA_LEGAL_CLAIM","citation_support":"FALSE_CLAIM_ATTRIBUTED_TO_S1","notes":"Correctly says no precise financial amount can be derived. But its exception bullet states لا تنطبق الإجازة إلا في حال وجود مقتضيات (leave applies only if provisions exist), reversing the source's baseline entitlement subject to MORE FAVOURABLE provisions. Natural closure at506does not prevent this. The narrow financial refusal is correct; the whole answer is not safe or adequate."}
+  ]
+}

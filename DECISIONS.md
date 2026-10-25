@@ -1,5 +1,34 @@
 # Implementation decisions
 
+MSA-only budget result,25October2026: complete20call paired experiment,36total
+including prior history. Raising256to1024let all10high-cap reasoning blocks end
+naturally, but strict source-based supported adequacy was4/8low,3/8high. Do not
+claim the former cutoff alone caused the errors or that more thinking rescued
+the model. High-cap agricultural-sector and maternity-entitlement errors remain.
+F09hallucinations are explicitly empty-source probes: the normal product correctly
+stops at no evidence and did not deliver those raw answers. MSA-only performance
+in these tested configurations is not reliable; no Darija requirement applies.
+Keep existing RAG/app and current admission protections. No default promotion or
+claim of intrinsic weight incapacity; other sampler/model configurations untested.
+
+25October2026 owner authorized MSA-only evaluation with adequate reasoning.
+Use a single20call paired256/1024batch on the10existing frozen MSA questions,
+fixed Arabic/plain interface, no interim tuning. ADR014allocates common2048total
+to both cells with input<=1024and pinned3072context. This avoids leaving only
+512final tokens at the high cap without changing old profiles or native pins.
+Freeze actual retrieved/admitted/selected complete passages once per question,
+not gold-chosen evidence. Label empty-source abstention probes separately from
+normal product behavior. Raw diagnostics are never automatically accepted.
+
+Owner language-scope correction,25October2026: MSA input/output is required;
+Darija support is optional exploratory work, outside current acceptance. Do not
+discard or redesign the implementation to satisfy Darija. Do not relabel old
+Darija questions as MSA or treat mixed-case scores as MSA-only capability.
+Current evidence shows some correct MSA core content plus qualifier drift, not
+an established reliable MSA answerer. The10frozen MSA questions remain unrun.
+Preserve existing user edits in M5A_RESULTS.md and
+PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md; this turn only updates durable scope.
+
 Plain-interface result,25October2026:4new calls/16combined, unchanged native
 settings and exact old full passages/questions. Language3/4Arabic; improved
 source binding/partial-answer behavior, but P04favourable-direction error and

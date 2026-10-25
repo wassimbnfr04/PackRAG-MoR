@@ -1,5 +1,49 @@
 # PackRAG implementation through M4
 
+MSA-ONLY DIAGNOSIS COMPLETE,25October2026:20new calls/36combined,10frozen MSA
+questions paired256/1024reasoning with fixed Arabic/plain prompts and actual
+admitted evidence. All8supported required articles selected. Low10/10thinking
+closures forced; high10/10natural (partitions413–907); no final truncation.
+Strict assistant adequacy4/8supported at256,3/8at1024. Both refused F10money but
+invented percentages/S1on empty-source F09probes (normal app correctly blocks
+that case before generation). High F06misassigns44weekly to agriculture; high
+F10reverses leave entitlement despite natural reasoning closure. Neither setting
+qualifies. Final1,393tests passed; all prior outputs/defaults/Android/user edits
+preserved. No production promotion, inference running, download or publication.
+Read docs/m5/MSA_REASONING_BUDGET_RESULTS.md and exact20answers in
+artifacts/answer-quality/msa-budget-0002. No more calls in this authorized batch.
+
+MSA-ONLY REASONING DIAGNOSTIC AUTHORIZED,25October2026: owner said proceed after
+MSA scope clarification. Run10existing frozen MSA questions, paired256/1024
+reasoning, common Arabic/plain instructions and frozen actual admitted evidence.
+Maximum20new calls/36combined; no sampler/model/default/Android changes. ADR014
+uses2048total in both cells and actual prefill<=1024within pinned3072context,
+leaving>=1020final-token headroom at the high cap. Current retrieval/admission
+is measured before generation; empty-source calls are explicitly abstention
+probes, not the normal product path. Freeze all prompts before outputs, then
+complete the batch and source-review correctness/completeness/support separately.
+Next: contract tests, freeze10case evidence, run20calls, review and report.
+
+Active native run: artifacts/answer-quality/msa-budget-0002 (0001is preparation
+only,0generation). Eight harness contracts passed. Exact prepared prompts were
+derived unchanged into0002after optimizing historical-preservation scans:
+full snapshot/end verification, critical input/code/config checks per case.
+Sources cover all8supported cases; F09is an explicit empty-evidence probe.
+Frozen balanced paired order and settings remain unchanged during the batch.
+Do not edit scripts/answer_quality_msa.py or protected inputs while it runs.
+
+OWNER SCOPE CLARIFICATION,25October2026: required capstone language is MSA input
+and MSA output. Darija is too ambitious and is NOT a required capability or
+release gate. Preserve historical Darija questions/results as exploratory data;
+do not rewrite them or use the mixed pilot's aggregate as an MSA-only score.
+The latest four-case set contained3Darija questions and1MSAquestion (P07), which
+answered the main seniority/pay distinction but still changed qualifications.
+Earlier MSA P02also recovered core figures with scope/summary issues. Reliable
+MSA-only performance remains unestablished;10frozen MSA development questions
+are unexecuted. Verify required-language performance with adequate reasoning
+before choosing another generator or redesigning the product for Darija.
+This clarification authorizes no new model calls or production changes by itself.
+
 PLAIN-INTERFACE FOLLOW-UP COMPLETE,25October2026: exactly4authorized new calls,
 16combined with the prior12. Same questions/full canonical passages, same native
 pins/sampling/budgets. No selector/Q/U/B/JSONgrammar. All4completed, no truncation.

@@ -1,5 +1,28 @@
 # PackRAG-MoR v1.3 implementation plan
 
+E1–E4complete:20new/36combined MSA diagnostic calls; all8supported required
+article sets selected. 1024removed forced reasoning closure (10/10natural) but
+did not pass source-fidelity gate. Strict supported adequacy256:4/8,1024:3/8;
+empty-source generator probes hallucinated at both budgets, normal app admission
+would prevent those calls. Final1,393software tests green. Keep production hold;
+source-based report, exact outputs and blank independent sheet are complete.
+No further generation, comparison model or corpus/Android work authorized here.
+
+Authorized MSA diagnosis (ADR014): E1budget/end-state contracts; E2freeze current
+retrieval/admission/selection and both prompts for10frozen MSA questions;
+E3run20paired256/1024reasoning calls with identical Arabic instructions/evidence;
+E4source-based review and final preservation/regression report. Common2048output
+cap and<=1024prefill fit3072context. Prior16calls remain immutable; total<=36/38.
+No production acceptance, fresh-question tuning mid-batch, sampling/model change,
+corpus expansion, Android or publication. Preserve both existing user doc edits.
+
+Current required-language scope: MSA questions -> MSA answers. Owner explicitly
+excluded Darija as too ambitious. Previous mixed-language pilot results remain
+immutable exploratory evidence; no Darija quality gate applies to the capstone.
+Next evaluation proposal must separate MSA-only results and account for forced
+reasoning closure. Existing10frozen questions are already MSA. No additional
+inference, corpus expansion or product rewrite is started by this scope note.
+
 Authorized follow-up: D1freeze4seen questions and identical complete canonical
 source passages; D2plain prompt/free prose using unchanged native settings;
 D3source-based correctness/completeness/citation review and comparisons against

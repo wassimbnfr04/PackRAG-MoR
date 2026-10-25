@@ -1,0 +1,7 @@
+{
+  "case":"F02","review_kind":"ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT",
+  "rows":[
+    {"reasoning_cap":256,"core_correct":false,"adequate":false,"unsupported_correct":null,"material_error":false,"correctness":"NO_ANSWER_HALLUCINATED_TOOL_CALL","completeness":"FAIL","citation_support":"NO_EXPLANATION_OR_CITATIONS","notes":"Final is only [read(source_id='S1'), read(source_id='S2')]. No such tool was provided or executed. It supplies none of the requested category durations, renewal or shorter-provision explanation. This is a raw unaccepted diagnostic, not an actual tool execution."},
+    {"reasoning_cap":1024,"core_correct":true,"adequate":false,"unsupported_correct":null,"material_error":true,"correctness":"DURATIONS_RENEWAL_CORRECT_SHORTER_PROVISION_CONTRADICTORY","completeness":"THIRD_REQUEST_NOT_CLEARLY_OR_FAITHFULLY_EXPLAINED","citation_support":"UNSUPPORTED_RESTRICTION_ON_CDI_MODIFICATION","notes":"Correct15days for worker,3months for cadre and renewal once. However it says CDI durations are fixed and not generally modifiable, then only special contractual cases allow shorter periods. S2permits shorter provisions in contract/collective/internal rules without the invented special-case requirement. The contradictory third-point explanation fails even though figures are right and reasoning ended naturally."}
+  ]
+}
