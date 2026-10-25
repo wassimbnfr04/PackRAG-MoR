@@ -101,3 +101,14 @@ that capsule; new runs bind current sources and never overwrite old manifests.
 The first full suite runs under the restricted shell. If Windows temp ACLs fail,
 retain its result and rerun unchanged with normal user access; do not diagnose
 those fixture setup failures as product regressions. No tests are skipped.
+
+## Phase1 execution
+
+Baseline normal-access0002 passed1,137. Added language helpers and145 tests;
+full language-regression0003 passed1,282/0failed. Contract0001 failed one test
+that incorrectly expected an intermediate clitic form; the supported surface
+and final guarded stem were correct. Regression0002 retained1failure when the
+historical pilot guard noticed a new config file. `check` now has an explicit
+archival source-capsule option, tested against tampering; default execution still
+refuses changed sources. Exact51 original sources and15,046 protected files pass.
+No historical manifest/result or old output-contract behavior changed.

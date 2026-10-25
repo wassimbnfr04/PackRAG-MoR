@@ -6,8 +6,16 @@ failed Windows temp fixture access (300 failures/208 errors); unchanged normal-
 access attempt0002 passed all1,137 tests in48.65s. Design/acceptance sequence is
 docs/m5/M5B_DESIGN_NOTE.md and ADR-011. Protection capture preserves historical
 files, M4/Android/default pins and an exact pre-edit pilot source capsule.
-Next: phase1 deterministic Arabic language helpers and shared vectors; then
-small integrated opt-in admission path before full corpus/evaluation expansion.
+Phase1 passed: deterministic Arabic search/reference helpers, separate bounded
+quantity parser, portable JSON vectors, FTS adjacency and archived-source tamper
+contracts. Full regression0003:1,282 passed/0failed in64.40s; all15,046 protected
+files unchanged. Prior0002 correctly detected that historical pilot source
+guards cannot assert identity with a changed runtime; archival tests now verify
+the exact51-file pre-edit capsule while new execution remains strict. No old
+manifest/output was rewritten. First language test expectation failure retained.
+Next: phase2 signed opt-in retrieval/admission and small actual runtime smoke,
+before full corpus/evaluation expansion. Quantity/normalization are bounded
+language helpers, not semantic or complete Arabic-understanding guarantees.
 No Android/device/publication/default promotion or M5c roles work authorized.
 
 25 October 2026: real Arabic Moroccan Labour Code host pilot completed.

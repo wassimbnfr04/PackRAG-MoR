@@ -12,7 +12,7 @@ DATA=ROOT/'artifacts/m5/labour-code-articles-0001'
 
 
 def test_actual_article_pack_is_signed_source_scoped_and_not_synthetic_cc0():
-    data=check(DATA)
+    data=check(DATA, historical_sources=ROOT/'artifacts/m5b/protection-0001/pilot-source-capsule')
     assert len(data['cases'])==16 and len(data['rows'])==11
     assert len({r['article'] for r in data['rows']})==9
     with VerifiedPack(DATA/data['pack_path'],[(DATA/data['public_key']).read_bytes()],developer_mode=True) as pack:

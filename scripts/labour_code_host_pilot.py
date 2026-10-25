@@ -63,9 +63,14 @@ def freeze(directory,source,assets):
     print('Granite input tokens:',[(r['id'],r['granite_input_tokens']) for r in data['locations']],flush=True)
 
 
-def check(directory):
+def check(directory, *, historical_sources=None):
     frozen=json.loads((directory/'FROZEN_INPUTS.json').read_text(encoding='utf8'))
-    if frozen['sources']!=source_hashes() or frozen['dataset_sha256']!=file_sha(directory/'dataset.json'):
+    # New execution still requires the exact current source set. Archival tests
+    # may explicitly verify a byte-exact old source capsule instead; never
+    # relabel a changed runtime as the source that produced the historical run.
+    sources = source_hashes() if historical_sources is None else {
+        name:file_sha(historical_sources/name) for name in frozen['sources']}
+    if frozen['sources']!=sources or frozen['dataset_sha256']!=file_sha(directory/'dataset.json'):
         raise RuntimeError('Frozen legal pilot source/data changed')
     d=json.loads((directory/'dataset.json').read_text(encoding='utf8'))
     if file_sha(directory/d['pack_path'])!=d['pack_sha256'] or file_sha(directory/d['public_key'])!=d['public_key_sha256']:

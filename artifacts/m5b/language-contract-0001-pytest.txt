@@ -1,0 +1,14 @@
+...........................................F............................ [ 50%]
+.......................................................................  [100%]
+================================== FAILURES ===================================
+_______ test_language_dispatch_surface_preservation_and_search_symmetry _______
+product\tests\test_m5b_ar_language.py:46: in test_language_dispatch_surface_preservation_and_search_symmetry
+    assert {'بالعطلة','عطلة'} <= set(ar.search_terms(text))
+E   AssertionError: assert {'بالعطلة', 'عطلة'} <= {'السنوية', '...', 'وبالعطلة'}
+E     
+E     Extra items in the left set:
+E     'بالعطلة'
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5b\language-contract-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_m5b_ar_language.py::test_language_dispatch_surface_preservation_and_search_symmetry
+1 failed, 142 passed in 0.46s
