@@ -1,0 +1,59 @@
+{
+  "review_kind": "ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT",
+  "method": "Read each original question, all supplied canonical passages and the exact final answer. Assess correctness, completeness and citation support separately; no answer-string matching.",
+  "automatic_acceptance": false,
+  "cases": [
+    {
+      "case": "P01",
+      "correctness": "MAIN_COMPARISON_CORRECT_UNDER_QUESTION_PREMISE_WITH_SCOPE_WARNING",
+      "completeness": "COVERS_TWO_DAY_VERSUS_EIGHT_DAY_COMPARISON",
+      "citation_support": "VALUES_AND_CATEGORY_MAPPING_SUPPORTED_UNNECESSARY_GENERALIZATION",
+      "language": "ARABIC",
+      "provisionally_adequate_for_original_question": true,
+      "notes": "Correctly maps daily/weekly/fortnightly pay to2days and monthly pay to8days and states the at-least-one-week condition. Both that threshold and no gross misconduct are provided in the question. The opening/conclusion say time worked does not determine notice and add a week-versus-month duration comparison not asked. Within the fixed question premise the requested distinction is correct; the wording must not be generalized to dismissals before the one-week threshold. Do not call it a clean universal explanation."
+    },
+    {
+      "case": "P04",
+      "correctness": "MATERIALLY_WRONG_QUALIFICATION_IN_RAW_UNACCEPTED_DIAGNOSTIC",
+      "completeness": "FAIL_MORE_FAVOURABLE_EXCEPTION",
+      "citation_support": "KNOWN_SOURCE_ID_BUT_CONCLUSION_NOT_ENTAILED",
+      "language": "ENGLISH_REQUIREMENT_FAILED",
+      "provisionally_adequate_for_original_question": false,
+      "notes": "The source allows MORE FAVOURABLE contract/collective/internal provisions. The answer reduces this to unspecified requirements or provisions and concludes the maternity entitlement can be LIMITED by specific conditions. That reverses the favourable direction. It also answers in English despite the MSA instruction. The full short canonical passage was supplied, no selector or grammar ran, and generation ended normally at423tokens of1536. This is a demonstrated interpretation/instruction problem under the frozen prompt/configuration, not missing retrieved text or final-output exhaustion."
+    },
+    {
+      "case": "P06",
+      "correctness": "REQUESTED_SECTOR_COMPARISON_CORRECT_EXTRA_CLAIM_UNDERQUALIFIED",
+      "completeness": "BOTH_SECTOR_RULES_COVERED_BUT_STATUTORY_EXCEPTION_QUALIFIER_DROPPED",
+      "citation_support": "CORRECT_S1_S2_BINDING_INCOMPLETE_SUPPORT_FOR_UNQUALIFIED_DAILY_CAP",
+      "language": "ARABIC",
+      "provisionally_adequate_for_original_question": false,
+      "notes": "Correctly assigns44weekly/2288annual to non-agriculture and2496annual to agriculture, usingS1/S2correctly. Unlike B, it retains and uses the agricultural source. It adds unrequested details: its10hour daily limit omits the source's explicit regard for exceptions in articles189/190/192. The source included that qualifier. Additional historical wage-reduction figures are present inS2, not invented, but increase irrelevant content. Core distinction improved; complete source fidelity still fails."
+    },
+    {
+      "case": "P07",
+      "correctness": "MAIN_SENIORITY_AND_UNSUPPORTED_PAY_HANDLING_CORRECT_WITH_SCOPE_DRIFT",
+      "completeness": "DELIVERS_REAL_PARTIAL_ANSWER_BUT_ALTERS_ELIGIBILITY_AND_AGE_WORDING",
+      "citation_support": "S1_S2_BINDING_IMPROVED_SCOPE_DETAILS_NOT_FAITHFUL",
+      "language": "ARABIC",
+      "provisionally_adequate_for_original_question": false,
+      "notes": "Correctly explains1.5workingdays per complete5years and30workingday total cap, and clearly says net pay cannot be computed from absent financial inputs. It now uses both source IDs, fixing the earlier bundle-binding/echo behavior. However it substitutes SAME JOB for SAME ENTERPRISE in the six-month condition. Its body correctly says age does not exceed18but the summary says UNDER18, changing the boundary. It also omits the more-favourable provision qualification when expanding the base entitlement. The main partial-answer behavior is useful, but these exact scope drifts prevent a fully faithful answer."
+    }
+  ],
+  "summary": {
+    "new_native_calls": 4,
+    "original_questions_and_sources_unchanged": true,
+    "arabic_outputs": 3,
+    "known_source_ids_only": 4,
+    "main_requested_content_and_limitation_handling_substantially_correct": 3,
+    "provisionally_adequate_for_original_question": 1,
+    "fully_clean_source_faithful_outputs": 0,
+    "all_outputs_completed_without_truncation": true,
+    "product_accepted_outputs": 0,
+    "product_acceptance_was_run": false,
+    "fresh_questions_used": 0,
+    "independent_review": "PENDING",
+    "diagnosis": "Simplifying the interface improves some language, source-binding and partial-answer behavior, but does not resolve qualification/exception interpretation. The current generator/prompt/budget combination remains the main demonstrated bottleneck; these four calls do not isolate the weights, instruction language, reasoning cap, sampler or individual formatting mechanisms.",
+    "promotion": false
+  }
+}

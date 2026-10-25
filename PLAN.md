@@ -1,5 +1,19 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Authorized follow-up: D1freeze4seen questions and identical complete canonical
+source passages; D2plain prompt/free prose using unchanged native settings;
+D3source-based correctness/completeness/citation review and comparisons against
+saved A/Boutputs. Maximum4new calls (16combined including prior12). Acceptance
+for diagnosis: exact input/source identity, unchanged sampling/budgets, final-only
+output preservation, no automatic answer acceptance. This does not promote a
+profile or authorize fresh/Android/corpus work. Relevant harness tests first.
+
+D1–D3complete:4calls, original questions/sources and native settings verified.
+All4EOS, no truncation;3Arabic outputs, main content improved but source-fidelity
+defects persist. No profile promoted; prior quality hold remains. Final1,385tests
+green. Exact per-case findings and open configuration variables are documented
+in PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md. No additional calls authorized here.
+
 Active answer-quality milestones (ADR013): Q1signed exact-span annotations and
 anchored structured contracts, unit/interface/regression acceptance; Q2one/two-call
 integration with immutable phase/source/budget checks and real pilot; Q3review

@@ -1,5 +1,18 @@
 # PackRAG implementation through M4
 
+PLAIN-INTERFACE FOLLOW-UP COMPLETE,25October2026: exactly4authorized new calls,
+16combined with the prior12. Same questions/full canonical passages, same native
+pins/sampling/budgets. No selector/Q/U/B/JSONgrammar. All4completed, no truncation.
+3Arabic outputs; main content/partial-answer handling improved in3cases, but
+P04still reverses the favourable maternity exception and answers in English.
+P06drops a statutory exception; P07changes enterprise/job and≤18/<18wording.
+No fully clean source-faithful output; no automatic product acceptance/promotion.
+Final1,385tests passed. Prior artifacts/product/Android/owner edit unchanged.
+Report: docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md; exact outputs/reviews in
+artifacts/answer-quality/plain-interface-0001. Original pilot hold and10fresh
+questions remain unchanged. No inference running. Next report/discuss these
+remaining generator/prompt/configuration failures before additional calls.
+
 ANSWER-QUALITY PILOT FINISHED/FAILED,25October2026, `codex/answer-quality-small-pack`.
 Q1/Q2implemented and software green: final1,380passed,0failures/errors/skips.
 Q3native pilot:4seen cases for each candidate,12actual completion requests of

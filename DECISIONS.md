@@ -1,5 +1,24 @@
 # Implementation decisions
 
+Plain-interface result,25October2026:4new calls/16combined, unchanged native
+settings and exact old full passages/questions. Language3/4Arabic; improved
+source binding/partial-answer behavior, but P04favourable-direction error and
+P06/P07qualification drift persist. Thus interface burden contributed, while
+removing it does not establish a faithful answerer. No clean4-case success or
+default promotion. Keep the failed-pilot hold. Do not infer that the weights,
+reasoning cap, instruction language or sampler alone caused these failures.
+Final1,385software tests pass; no new production runtime changes.
+
+25October2026 owner approved a4call plain-interface diagnostic after reviewing
+the failed A/Bpilot. Reuse CONTROL only as the existing free-text native transport
+(1536total/256reasoning); explicitly supply a grounded system and verified source
+text instead of CONTROL's own-knowledge system. Record this distinction. Freeze
+the identical complete passages retrieved for A; no new retrieval or changed
+questions. This changes presentation plus output protocol as a combined interface
+ablation, not a causal isolation of every individual formatting choice. Retain
+the previous failed-pilot hold and immutable ledger; use a new4call ledger with
+the prior12counted toward the38ceiling. No model-only comparison is claimed.
+
 25October2026 owner-approved answer-quality plan: compare both designs, useMSA
 forArabic/Darija, preserve all model/source/default pins. Application-generated
 exact question parts replace model-authored missing-topic prose. Signed small-
