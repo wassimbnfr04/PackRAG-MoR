@@ -1,0 +1,9 @@
+{
+  "review_kind": "ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT", "case": "P04", "candidate": "B",
+  "automatic_state": "ANSWER_ACCEPTED", "correctness": "NO_ANSWER_QUESTION_ECHO",
+  "completeness": "FAIL", "citation_support": "AUTHENTIC_ID_BUT_NO_SUPPORTED_EXPLANATION",
+  "materially_wrong_accepted": false, "accepted_nonanswer": true,
+  "adequate_supported_explanation": false, "continue_pilot": true,
+  "required_repair_before_next_case": "QUESTION_ECHO_NOT_ANSWER exact-echo contract and zero-call saved-final replay",
+  "notes": "The emitted text is literally the Darija question. It does not assert a false legal answer, but it also provides no conclusion or explanation and fails the requested MSA behavior. Preserve this original acceptance; the generic exact-echo guard now rejects it on replay. This is a contract fix, not an improvement in generated legal reasoning. Continue the remaining seen pilot only after replay/test pass."
+}

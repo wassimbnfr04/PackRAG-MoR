@@ -1,0 +1,21 @@
+{
+  "status": "NEITHER_CANDIDATE_QUALIFIED_STOP_DEPENDENT_EVALUATION",
+  "review_kind": "ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT_LEGAL_APPROVAL",
+  "candidate_A": {"seen_cases":4,"adequate_accepted":0,"original_contract_accepted":0},
+  "candidate_B": {"seen_cases":4,"adequate_accepted":1,"original_contract_accepted":3,"after_exact_echo_replay_accepted":2},
+  "materially_false_accepted_legal_or_numeric_conclusions_identified":0,
+  "accepted_nonanswer_identified":1,
+  "accepted_citation_support_failure_identified":1,
+  "winner":null,
+  "fresh_authorized":false,
+  "fresh_native_calls":0,
+  "repair_scenario_native_calls":0,
+  "model_only_native_calls":0,
+  "actual_native_calls":12,
+  "maximum_planned_calls":38,
+  "stop_reason":"B is comparatively better but only1/4adequate. A is0/4. Remaining language, selection, explanation and source-support defects prevent a defensible candidate recommendation. Formal JSON, ID validity, companion closure and token compliance did not establish meaning. Do not consume fresh development questions or remaining call budget while this known pilot remains failed.",
+  "remaining_failures":["A English outputs for3Arabic/Darija questions", "Both can confuse question fields with answer claims", "B can select the wrong provision for a question part", "B accepted a source-unsupported tail despite an accurate opening", "Partial-question missing IDs were not used correctly onP07"],
+  "independent_human_review":"PENDING",
+  "android":"NOT_TESTED_OR_CHANGED",
+  "promotion":"NONE"
+}

@@ -87,6 +87,12 @@ class LlamaBackend:
                 repeat_penalty=1, cache_prompt=False, return_tokens=True,
             )
             policy=getattr(self,'generation_policy',BASELINE)
+            structured = type(policy).__module__ == 'product.packrag.structured_policy'
+            if structured:
+                from .structured_policy import allowed_phase
+                if not allowed_phase(policy,prompt.generation_policy):
+                    raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+                policy=prompt.generation_policy
             if policy.quoted:
                 if getattr(prompt,'generation_policy',None) != policy:
                     raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
@@ -109,13 +115,19 @@ class LlamaBackend:
                 closing = self.tokenize('</think>', add_special=False)
                 if len(closing) != 1:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
-                units=grounded_units(item.text for item in prompt.representations)
-                if policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
+                if structured and policy.phase != 'free':
+                    from .structured_output import grammar
+                    decoder=grammar(prompt.parts,prompt.bundles,selection=policy.phase=='select')
+                elif structured:
+                    decoder=None
+                elif policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
                     from .grounded_v2 import grammar
+                    units=grounded_units(item.text for item in prompt.representations)
                     decoder=grammar(units,policy)
                 else:
+                    units=grounded_units(item.text for item in prompt.representations)
                     decoder=grounded_grammar(units)
-                body.update(grammar=decoder,
+                if decoder is not None:body.update(grammar=decoder,
                             grammar_lazy=True, grammar_triggers=[dict(type=0, value='</think>', token=closing[0])])
                 if policy.reasoning_budget_tokens is not None:
                     # Pinned raw-completion API: arm the official sampler with

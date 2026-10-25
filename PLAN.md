@@ -1,5 +1,20 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Active answer-quality milestones (ADR013): Q1signed exact-span annotations and
+anchored structured contracts, unit/interface/regression acceptance; Q2one/two-call
+integration with immutable phase/source/budget checks and real pilot; Q3review
+seenP01/P04/P06/P07, hold any candidate with materially wrong accepted output;
+Q4onlypassingwinner→10frozen new DEVELOPMENT cases+2repair+2scope-matched controls;
+Q5local evidence/audit/results and pending independent/Android gates. Maximum38
+planned native calls, no unbounded retries. Corpus expansion remains stopped.
+
+25October2026 checkpoint: Q1/Q2software implementation complete, final1,380tests
+green. Q3four-case A/Bnative pilot complete but QUALITY FAILED: A0/4adequate,
+B1/4adequate;12calls. Q4HELD: no winning candidate, no fresh/repair/control calls.
+Q5local report, exact outputs, assistant reviews and blank independent sheet are
+complete. Report remaining quality failures before any new architecture/model;
+do not present unfinished Q4or independent/Android acceptance as passed.
+
 Current checkpoint: bounded product evaluation and report COMPLETE; usefulness
 acceptance FAILED, so no dependent corpus scaling or default/Android promotion.
 Final1,343 software tests passed;13actual batch generations on8questions/9articles.

@@ -1,5 +1,11 @@
 # Implementation decisions
 
+25October2026 owner-approved answer-quality plan: compare both designs, useMSA
+forArabic/Darija, preserve all model/source/default pins. Application-generated
+exact question parts replace model-authored missing-topic prose. Signed small-
+fixture data carries generic roles/required companions; shared runtime contains
+no Moroccan rule logic. Baseline1343tests source-identical; ADR013 controls gates.
+
 M5b bounded closure25October2026: freeze8new question wordings on the existing
 familiar9articles;14records/13actual generations. Original state acceptance2/8
 is not accuracy. Preserve exact68-file source capsule before general parser
@@ -1045,3 +1051,25 @@ partial coverage, duplicate references and natural-query admission. It does not
 implement or approve the proposed two-call/role architecture. No runtime/model/
 default/Android changes or public publication occurred. Full regression passed
 1,137 tests; historical results and unrelated owner edits remain unchanged.
+# Answer-quality implementation,25October2026
+
+Final pilot decision: neither candidate qualified. A0/4adequate accepted; B1/4.
+12actual native calls, final1,380software tests pass. Preserve all original raw
+finals and contract states. B/P04literal-question acceptance prompted a generic
+exact-echo guard and zero-call replay; this is not a semantic explanation fix.
+B/P06correct opening plus an unsupported cited tail remains a failed quality
+case. Do not consume frozen fresh questions or downstream repair/model controls
+on the strength of valid JSON/known IDs. Independent review remains pending.
+
+Question parts are application-owned exact spans split only at explicit request
+separators (maximum4, remainder retained); the model emits those IDs, never GAP
+topics. Compiled bundle references include signed required companion closures.
+Source text appears once in a compact catalog; if that representation exceeds
+the unchanged budget, use complete declared source groups with an explicit
+diagnostic. Missing/unadmitted companions or unknown multi-chunk source order
+reject. Neither role tags nor reference validity establish semantic correctness.
+
+Root policy stays immutable while per-prompt SELECT/EXPLAIN policies apply the
+pinned native reasoning controls. Shared per-request audit ceiling38includes
+failed completion requests. Every pilot case waits for source-based assistant
+review before that candidate continues. Independent review remains separate.

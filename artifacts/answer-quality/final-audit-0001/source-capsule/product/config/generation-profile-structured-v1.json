@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "profile_ids": ["structured-one-v1", "structured-two-v1", "structured-select-v1", "structured-explain-v1", "structured-control-v1"],
+  "context_tokens": 3072,
+  "prefill_tokens_cap": 1536,
+  "max_evidence_tokens_cap": 1200,
+  "max_evidence_chunks": 4,
+  "max_question_parts": 4,
+  "max_claims": 8,
+  "total_generated_tokens_cap": 1536,
+  "one": {"generated": 1536, "reasoning": 256},
+  "select": {"generated": 384, "reasoning": 128},
+  "explain": {"generated": 1152, "reasoning": 256},
+  "annotations_path": "sources/evidence-structure-v1.json",
+  "annotations_schema": "evidence-structure-v1",
+  "output_contract": "claims-and-anchored-missing-parts-v1",
+  "Arabic_output": "Modern Standard Arabic",
+  "experimental_host_only": true
+}

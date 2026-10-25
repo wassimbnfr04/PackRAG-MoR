@@ -90,6 +90,15 @@ class PackRAG:
             # The new admission profile supplies only positively admitted rows
             # to selection. Historical profiles retain their exact old pool.
             generation_candidates = candidates if retrieval_policy is None else [c for c in candidates if c.relevant]
+            if type(policy).__module__ == 'product.packrag.structured_policy':
+                if identities!=tuple(p.identity for p in self.registry.snapshot()) or manifests!=tuple(own(p.manifest) for p in packs):
+                    raise RuntimeContractError('ACTIVE_PACK_CHANGED')
+                if own(self.generator.metadata)!=initial_generator or self.generation_policy!=policy:
+                    raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+                if self.retrieval_policy!=retrieval_policy or own(PROFILE)!=initial_baseline:
+                    raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
+                from .structured_runtime import answer
+                return answer(self,query,packs,[c for c in generation_candidates if c.relevant],result)
             prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
                       else prepare(query, identities, generation_candidates, self.generator,policy))
             # Final gate operates on selected evidence and frozen pack identity, not

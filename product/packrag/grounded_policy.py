@@ -38,6 +38,9 @@ def is_grounded(policy):
     if policy in (GROUNDED, GROUNDED_OFF, GROUNDED_CAPPED):
         return True
     # Legacy profiles do not depend on new optional research configuration.
+    if type(policy).__module__ == __name__.rsplit('.',1)[0]+'.structured_policy':
+        from .structured_policy import is_structured
+        return is_structured(policy)
     if type(policy).__module__ != __name__.rsplit('.',1)[0]+'.grounded_v2':
         return False
     from .grounded_v2 import is_v2

@@ -1,0 +1,8 @@
+{
+  "review_kind": "ASSISTANT_SOURCE_REVIEW_NOT_INDEPENDENT", "case": "P06", "candidate": "B",
+  "automatic_state": "ANSWER_ACCEPTED", "correctness": "CORE_COMPARISON_TRUE_BUT_TAIL_MISLEADING",
+  "completeness": "INADEQUATE_SECTOR_EXPLANATION",
+  "citation_support": "FAIL_SECOND_CLAIM_TAIL",
+  "materially_wrong_accepted": false, "adequate_supported_explanation": false, "continue_pilot": true,
+  "notes": "The main conclusion correctly denies44weekly for agriculture and assigns it to non-agriculture. The final tail says article184 concerns agricultural work: that is present in the full article, but the emitted B1/S1 is the NON-agricultural span and does not support that tail. The answer omits the admitted agricultural annual rule. Treat this as failed citation support and inadequate explanation; do not count valid IDs or an accurate opening as a quality pass. No categorical false agricultural weekly value was asserted, so the material-false-answer stop has not fired. Only the remaining seen pilot may continue."
+}

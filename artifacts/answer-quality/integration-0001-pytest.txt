@@ -1,0 +1,65 @@
+........................FFFFFFF.                                         [100%]
+================================== FAILURES ===================================
+______ test_real_integrated_path_bounded_calls[policy0-outputs0-phases0] ______
+product\tests\test_structured_runtime.py:49: in test_real_integrated_path_bounded_calls
+    assert result['state']=='ANSWER_ACCEPTED',result
+E   AssertionError: {'active_packs': [['org.packrag.m5b.test', '0.1.0', '5e1726ec94daacb6c6c8a782d851210b4a133fc6b9abd8a59d80fa7648fdb053']], 'answer': None, 'candidates': [], 'citations': [], ...}
+E   assert 'NO_RELEVANT_EVIDENCE' == 'ANSWER_ACCEPTED'
+E     
+E     - ANSWER_ACCEPTED
+E     + NO_RELEVANT_EVIDENCE
+______ test_real_integrated_path_bounded_calls[policy1-outputs1-phases1] ______
+product\tests\test_structured_runtime.py:49: in test_real_integrated_path_bounded_calls
+    assert result['state']=='ANSWER_ACCEPTED',result
+E   AssertionError: {'active_packs': [['org.packrag.m5b.test', '0.1.0', 'd5ddc81c7278ca692f3445b30891d2b9bcd2497d581f5d631f82abf7e4f90d70']], 'answer': None, 'candidates': [], 'citations': [], ...}
+E   assert 'NO_RELEVANT_EVIDENCE' == 'ANSWER_ACCEPTED'
+E     
+E     - ANSWER_ACCEPTED
+E     + NO_RELEVANT_EVIDENCE
+______ test_real_integrated_path_bounded_calls[policy2-outputs2-phases2] ______
+product\tests\test_structured_runtime.py:49: in test_real_integrated_path_bounded_calls
+    assert result['state']=='ANSWER_ACCEPTED',result
+E   AssertionError: {'active_packs': [['org.packrag.m5b.test', '0.1.0', '448df90c2867f10ca23f03f24febe81af8676cfc5a8338175222c787c8b3297e']], 'answer': None, 'candidates': [], 'citations': [], ...}
+E   assert 'NO_RELEVANT_EVIDENCE' == 'ANSWER_ACCEPTED'
+E     
+E     - ANSWER_ACCEPTED
+E     + NO_RELEVANT_EVIDENCE
+______ test_real_integrated_path_bounded_calls[policy3-outputs3-phases3] ______
+product\tests\test_structured_runtime.py:49: in test_real_integrated_path_bounded_calls
+    assert result['state']=='ANSWER_ACCEPTED',result
+E   AssertionError: {'active_packs': [['org.packrag.m5b.test', '0.1.0', 'bce05357c6bd3ad045b417d10d6c7c7dea9d7c3df4d51dd573f2a4f93f4e71f6']], 'answer': None, 'candidates': [], 'citations': [], ...}
+E   assert 'NO_RELEVANT_EVIDENCE' == 'ANSWER_ACCEPTED'
+E     
+E     - ANSWER_ACCEPTED
+E     + NO_RELEVANT_EVIDENCE
+__________ test_unknown_answer_reference_rejects_without_third_call ___________
+product\tests\test_structured_runtime.py:60: in test_unknown_answer_reference_rejects_without_third_call
+    assert result['state']=='UNKNOWN_OR_INVALID_EVIDENCE_REFERENCE' and len(backend.prompts)==2
+E   AssertionError: assert ('NO_RELEVANT_EVIDENCE' == 'UNKNOWN_OR_I...NCE_REFERENCE'
+E     
+E     - UNKNOWN_OR_INVALID_EVIDENCE_REFERENCE
+E     + NO_RELEVANT_EVIDENCE)
+______________ test_backend_identity_changed_during_call_rejects ______________
+product\tests\test_structured_runtime.py:67: in test_backend_identity_changed_during_call_rejects
+    assert result['state']=='ANSWER_ACCEPTED'
+E   AssertionError: assert 'NO_RELEVANT_EVIDENCE' == 'ANSWER_ACCEPTED'
+E     
+E     - ANSWER_ACCEPTED
+E     + NO_RELEVANT_EVIDENCE
+______ test_signed_cross_chunk_companion_missing_fails_before_generation ______
+product\tests\test_structured_runtime.py:75: in test_signed_cross_chunk_companion_missing_fails_before_generation
+    assert result['state']=='REQUIRED_COMPANION_NOT_ADMITTED_OR_SELECTED'
+E   AssertionError: assert 'NO_RELEVANT_EVIDENCE' == 'REQUIRED_COM...D_OR_SELECTED'
+E     
+E     - REQUIRED_COMPANION_NOT_ADMITTED_OR_SELECTED
+E     + NO_RELEVANT_EVIDENCE
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\answer-quality\integration-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_structured_runtime.py::test_real_integrated_path_bounded_calls[policy0-outputs0-phases0]
+FAILED product/tests/test_structured_runtime.py::test_real_integrated_path_bounded_calls[policy1-outputs1-phases1]
+FAILED product/tests/test_structured_runtime.py::test_real_integrated_path_bounded_calls[policy2-outputs2-phases2]
+FAILED product/tests/test_structured_runtime.py::test_real_integrated_path_bounded_calls[policy3-outputs3-phases3]
+FAILED product/tests/test_structured_runtime.py::test_unknown_answer_reference_rejects_without_third_call
+FAILED product/tests/test_structured_runtime.py::test_backend_identity_changed_during_call_rejects
+FAILED product/tests/test_structured_runtime.py::test_signed_cross_chunk_companion_missing_fails_before_generation
+7 failed, 25 passed in 6.72s

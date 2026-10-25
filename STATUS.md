@@ -1,5 +1,29 @@
 # PackRAG implementation through M4
 
+ANSWER-QUALITY PILOT FINISHED/FAILED,25October2026, `codex/answer-quality-small-pack`.
+Q1/Q2implemented and software green: final1,380passed,0failures/errors/skips.
+Q3native pilot:4seen cases for each candidate,12actual completion requests of
+maximum38. Adequate accepted explanations: A0/4, B1/4, assistant source review.
+Original B3contract accepts included1question echo and1citation-support failure;
+exact-echo contract repair rejected the saved echo on replay with0new calls.
+Both candidates held. Q4ten frozen DEVELOPMENT questions,2repair scenarios and
+2scope-matched model-only controls are intentionally unexecuted. No inference is
+running. No promotion/Android/publication. Signed41-unit fixture `inputs-0003`
+retains exact original DB/dense bytes; all16,440protected files/owner edit match.
+Report: docs/m5/ANSWER_QUALITY_RESULTS.md. Exact answers/source reviews and blank
+8-row independent sheet: artifacts/answer-quality/review-0001. Remaining defects:
+language compliance, question echoes, semantic evidence selection, per-claim
+source support and unsupported-part handling. These are not fixed by valid JSON.
+Stop before dependent testing or another architecture/model proposal; report the
+failed pilot to the owner first. The ledger is native-calls.jsonl in that root.
+Owner authorized structured single-call versus bounded two-call comparison;
+Arabic/Darija→MSA, existing9articles only, no scaling/download/Android/publication.
+ADR013 defines exact budgets and gates. Baseline source still matches1343passed
+tests. Next: signed annotation/JSON contracts and adjacent integrated path, then
+four seen-case pilot; do not run fresh questions after a materially wrong accept.
+Preserve the owner edit and all historical data/profiles. Current task supersedes
+the previous next-action text below, without changing its recorded outcomes.
+
 BOUNDED PRODUCT CHECK FINISHED, 25 October2026: no running model/test process.
 Final full suite:1,343 passed,0failures/errors/skips. Eight DEVELOPMENT questions
 on the existing nine articles:14records/13actual batch generations. All seven
