@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\scripts\m5b_admission_smoke.py", line 88, in <module>
+    main()
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\scripts\m5b_admission_smoke.py", line 72, in main
+    with host_server(a.assets_root,a.out,policy=GROUNDED) as backend,VerifiedPack(path,[key],developer_mode=True) as pack:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Fkagf\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\scripts\m5_host_runtime.py", line 73, in host_server
+    raise RuntimeError(f'Owned server exited with {process.returncode}')
+RuntimeError: Owned server exited with 1

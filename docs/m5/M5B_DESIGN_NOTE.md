@@ -112,3 +112,37 @@ historical pilot guard noticed a new config file. `check` now has an explicit
 archival source-capsule option, tested against tampering; default execution still
 refuses changed sources. Exact51 original sources and15,046 protected files pass.
 No historical manifest/result or old output-contract behavior changed.
+
+## Phase2 execution to date
+
+Explicit schema1.2/core1.2-host-research with pinned m5b-ar-v1 configuration,
+signed development calibration and normalization integrity is implemented.
+Instrument aliases scope source instruments; typed article references resolve
+within that scope or fail ambiguous. Existing conflict/cap handling is shared;
+legacy admission remains its unchanged default. New profile selection receives
+only positively admitted candidates. Candidate diagnostics retain all retrieved
+rows. Development mode is required; release CALIBRATED promotion is refused.
+
+Admission contracts0001 passed153 tests. Regression0001 retained one legacy
+error-message mismatch; restoring its exact original message fixed it.
+Regressions0002 and0003 passed1,292 tests. The small real-Granite six-question
+fixture fit precision/recall1.0, validation precision/recall2/3; this demonstrates
+development overfitting, not a validated operating point. No threshold was
+relaxed after validation. Full-corpus measurement is still required.
+
+Walk0001 failed before inference because relative asset paths were interpreted
+under the server binary directory. Launcher now resolves the asset root.
+Walk0002 reached actual LFM generation and QUOTES_ONLY (numeric_not_in_cited_units)
+with source bindings; its selection included rejected candidates under inherited
+pool behavior. That finding prompted the opt-in admitted-only selection rule.
+The0002 helper retained result/timings but omitted the rejected explanation's
+final-only emission; do not claim that missing emission was preserved. The
+helper now captures final-only output and exact selected evidence. Walk0003 is
+the affected verification of this rule; its originals remain separate.
+
+Phase2 closure: final admission-regression0003 passed1,292 tests. Walk0003
+accepted the natural minimum-age question with only admitted Article143/S1,
+correct fifteen-completed-years fact and source binding. Raw completed final,
+selected evidence and exact source identities are retained; no hidden reasoning.
+This establishes the small integrated path, not full-corpus precision or general
+legal competence. All earlier failed/fallback attempts remain separately named.

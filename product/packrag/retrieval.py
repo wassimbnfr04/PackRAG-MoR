@@ -174,6 +174,11 @@ def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray) 
         candidates, _ = retrieve_pack(pack, query, vector, limit=False)
         all_candidates.extend(candidates)
     all_candidates.sort(key=lambda item: item.key)
+    return merge_candidates(packs, all_candidates, interpretations)
+
+
+def merge_candidates(packs, all_candidates, interpretations, relevance=None):
+    """Shared conflict/cap/identity handling; old default admission unchanged."""
     nodes = [ConflictNode(item.origin_key, item.chunk["sha256_original"], item.chunk["text_sha256"],
         item.pack.manifest["domain"], item.pack.manifest["publisher"]["key_id"], item.chunk["jurisdiction"],
         item.chunk["canonical_uri"], item.chunk["article"], item.chunk["authority_rank"], index)
@@ -224,6 +229,6 @@ def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray) 
         signals.append(RelevanceSignal(item.exact, item.sparse_rank, item.dense_rank, item.dense_cosine,
             calibration.get("status", "CALIBRATED") != "UNCALIBRATED", calibration["min_agreed_dense_cosine"],
             calibration["min_dense_only_cosine"]))
-    flags = mark_relevance(signals)
+    flags = mark_relevance(signals) if relevance is None else relevance(merged)
     return [Candidate(**{**item.__dict__, "relevant": flag, "final_rank": index})
             for index, (item, flag) in enumerate(zip(merged, flags, strict=True), 1)], ambiguous

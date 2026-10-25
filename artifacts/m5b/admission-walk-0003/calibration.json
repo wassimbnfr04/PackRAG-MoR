@@ -1,0 +1,47 @@
+{
+  "status": "DEVELOPMENT_CALIBRATED",
+  "parameters": {
+    "min_dense_cosine": 0.853922963142395,
+    "min_coverage": 0.2,
+    "require_agreement": true,
+    "max_rank": 1,
+    "method": "hybrid"
+  },
+  "target_precision": 0.9,
+  "fit": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 40,
+    "precision": 1.0,
+    "recall": 1.0,
+    "precision_wilson95_candidate_descriptive": [
+      0.5101091635454027,
+      1
+    ],
+    "recall_wilson95_candidate_descriptive": [
+      0.5101091635454027,
+      1
+    ]
+  },
+  "validation": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "tn": 18,
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "precision_wilson95_candidate_descriptive": [
+      0.2076596008020477,
+      0.9385080552796037
+    ],
+    "recall_wilson95_candidate_descriptive": [
+      0.2076596008020477,
+      0.9385080552796037
+    ]
+  },
+  "fit_dataset_sha256": "1be3eccd08ac19afb0d78490d58303253368af9b008abeb09ab7c43cd61cadf6",
+  "validation_dataset_sha256": "b9fb37efb2d2b19fce8fa034122c0b32ac4b713f1a5be9707d4b96a95d1caec2",
+  "independent_validation": false,
+  "judgements": "DEVELOPER_AUTHORED_NOT_LEGAL_GOLD"
+}

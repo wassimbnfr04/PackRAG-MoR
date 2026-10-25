@@ -95,10 +95,10 @@ def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, ge
     grounded=is_grounded(generation_policy)
     query,identities,profile=context.query,context.identities,context.profile
     parent_groups = capture_groups(candidates) if grounded else ()
-    if any(item.pack.manifest['schema_version'] == '1.1' for item in candidates) and not grounded:
+    if any(item.pack.manifest['schema_version'] in ('1.1','1.2') for item in candidates) and not grounded:
         raise RuntimeContractError('UNSUPPORTED_GENERATOR_COMPATIBILITY')
     candidates=[freeze_candidate(item, preferred_language=item.pack.manifest['generator_compatibility']['preferred_generator_language'])
-                if grounded and item.pack.manifest['schema_version'] == '1.1' else freeze_candidate(item) for item in candidates]
+                if grounded and item.pack.manifest['schema_version'] in ('1.1','1.2') else freeze_candidate(item) for item in candidates]
     if any(item.pack.identity not in identities for item in candidates):
         raise RuntimeContractError('ACTIVE_PACK_CHANGED')
     empty = tokenizer.render_tokens(system, user_message(query, identities, [], grounded=grounded))

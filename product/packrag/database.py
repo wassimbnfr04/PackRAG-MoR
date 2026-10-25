@@ -57,6 +57,9 @@ def validate_metadata(db, manifest, payload_root, developer_mode):
         require(row["chunk_id"] not in chunk_ids); chunk_ids.add(row["chunk_id"])
         require(row["source_id"] in source_ids); interval(row); hash_(row["text_sha256"])
         require(sha(row["canonical_text"].encode("utf-8")) == row["text_sha256"])
+        if manifest['schema_version']=='1.2':
+            from .lang.ar import search_text
+            require(row['search_text']==search_text(row['canonical_text'],morphology=manifest['retrieval']['normalizer_id']=='ar-norm-v1'), 'Search text/normalizer mismatch')
         for start,end,minimum in (("page_start","page_end",1),("character_start","character_end",0)):
             for key in (start,end):
                 if row[key] is not None: require(minimum <= row[key] <= 2147483647)

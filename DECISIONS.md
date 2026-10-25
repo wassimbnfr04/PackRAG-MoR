@@ -1,5 +1,13 @@
 # Implementation decisions
 
+M5b phase2: schema1.2/core1.2-host-research is explicitly opt-in and developer-
+only; no independent CALIBRATED promotion is inferred from signed assertions.
+New admission filters rejected rows before selection, while old pool behavior
+remains unchanged. Regression1,292 passed; one real natural-question walk0003
+accepted with correct source-bound fact. The six-case small fit/validation split
+has validation precision2/3, not validated legal admission. Proceed to full-corpus
+measurement without tuning thresholds to the smoke or hiding failed attempts.
+
 25 October 2026 M5b: owner authorized the proposal plus review amendments.
 Use host-only versioned contracts and language modules; preserve old profiles,
 historical outputs and the existing owner edit. Record1,137 baseline tests.

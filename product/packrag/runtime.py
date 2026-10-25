@@ -20,11 +20,16 @@ from .grounded_validation import validate_grounded
 
 
 class PackRAG:
-    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE):
+    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE, *, retrieval_policy=None):
         self.registry, self.encoder, self.generator = registry, encoder, generator
         if generation_policy not in (BASELINE, QUOTES) and not is_grounded(generation_policy):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
         self.generation_policy = generation_policy
+        if retrieval_policy is not None:
+            from .retrieval_m5b import RetrievalPolicy
+            if type(retrieval_policy) is not RetrievalPolicy:
+                raise RuntimeContractError('UNSUPPORTED_RETRIEVAL_PROFILE')
+        self.retrieval_policy = retrieval_policy
 
     def answer(self, query: Query) -> dict:
         started = time.perf_counter()
@@ -33,6 +38,7 @@ class PackRAG:
         identities=tuple(pack.identity for pack in packs)
         manifests=tuple(own(pack.manifest) for pack in packs)
         policy=self.generation_policy
+        retrieval_policy=self.retrieval_policy
         initial_baseline=own(PROFILE)
         initial_profile=own(policy.runtime_profile(PROFILE))
         initial_generator=own(self.generator.metadata)
@@ -47,13 +53,25 @@ class PackRAG:
         if not packs:
             return result
         try:
-            if not is_grounded(policy) and any(pack.manifest['schema_version'] == '1.1' for pack in packs):
+            if not is_grounded(policy) and any(pack.manifest['schema_version'] in ('1.1','1.2') for pack in packs):
                 raise RuntimeContractError('UNSUPPORTED_GENERATOR_COMPATIBILITY')
+            if any(pack.manifest['schema_version']=='1.2' for pack in packs) and retrieval_policy is None:
+                raise RuntimeContractError('UNSUPPORTED_RETRIEVAL_COMPATIBILITY')
+            if retrieval_policy is not None:
+                from .retrieval_m5b import validate_compatibility,dense_text
+                validate_compatibility(packs,retrieval_policy)
             phase = time.perf_counter()
-            vector = self.encoder.encode(query.normalized)
+            vector = self.encoder.encode(query.normalized if retrieval_policy is None else dense_text(query.raw,retrieval_policy))
             result["timings"]["embedding_ms"] = (time.perf_counter() - phase) * 1000
             phase = time.perf_counter()
-            candidates, ambiguous = retrieve(packs, query, vector)
+            if retrieval_policy is None:
+                candidates, ambiguous = retrieve(packs, query, vector)
+            else:
+                from .retrieval_m5b import retrieve as retrieve_research
+                candidates, ambiguous = retrieve_research(packs,query,vector,retrieval_policy)
+                result['retrieval_profile']=dict(profile_id='m5b-ar-v1',normalizer_id=retrieval_policy.normalizer_id,
+                    method=retrieval_policy.method,calibration_statuses=[p.manifest['calibration']['status'] for p in packs],
+                    development_only=True)
             result["timings"]["retrieval_ms"] = (time.perf_counter() - phase) * 1000
             result["candidates"] = [dict(pack_id=item.pack.identity[0], chunk_id=item.chunk["chunk_id"],
                                           exact=item.exact, sparse_rank=item.sparse_rank, dense_rank=item.dense_rank,
@@ -64,13 +82,16 @@ class PackRAG:
                                           validity=validity_provenance(item.chunk),
                                           source_metadata=source_metadata(item.pack,item.chunk),source_attribution=source_attribution(item.chunk)) for item in candidates]
             if ambiguous:
-                result["state"] = "IDENTIFIER_AMBIGUOUS"
+                result["state"] = "IDENTIFIER_AMBIGUOUS" if retrieval_policy is None else 'AMBIGUOUS_REFERENCE'
                 return result
             if not candidates or not any(item.relevant for item in candidates):
                 result["state"] = "NO_RELEVANT_EVIDENCE"
                 return result
-            prompt = (prepare(query, identities, candidates, self.generator) if policy == BASELINE
-                      else prepare(query, identities, candidates, self.generator,policy))
+            # The new admission profile supplies only positively admitted rows
+            # to selection. Historical profiles retain their exact old pool.
+            generation_candidates = candidates if retrieval_policy is None else [c for c in candidates if c.relevant]
+            prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
+                      else prepare(query, identities, generation_candidates, self.generator,policy))
             # Final gate operates on selected evidence and frozen pack identity, not
             # discarded candidate relevance. No semantic sufficiency claim is made.
             if identities != tuple(pack.identity for pack in self.registry.snapshot()):
@@ -80,6 +101,8 @@ class PackRAG:
             if prompt.context.identities!=identities or prompt.context.query!=query:
                 raise RuntimeContractError('ADMISSION_CONTEXT_CHANGED')
             if prompt.context.profile!=initial_profile or own(PROFILE)!=initial_baseline or prompt.generation_policy!=policy or self.generation_policy!=policy:
+                raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
+            if self.retrieval_policy != retrieval_policy:
                 raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
             if prompt.context.generator!=initial_generator or own(self.generator.metadata)!=initial_generator:
                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')

@@ -13,9 +13,16 @@ files unchanged. Prior0002 correctly detected that historical pilot source
 guards cannot assert identity with a changed runtime; archival tests now verify
 the exact51-file pre-edit capsule while new execution remains strict. No old
 manifest/output was rewritten. First language test expectation failure retained.
-Next: phase2 signed opt-in retrieval/admission and small actual runtime smoke,
-before full corpus/evaluation expansion. Quantity/normalization are bounded
-language helpers, not semantic or complete Arabic-understanding guarantees.
+Phase2 passed: schema1.2 opt-in signed Arabic retrieval/development calibration,
+instrument scopes and ambiguity, actual normalization integrity, shared old
+conflict/cap behavior and new admitted-only generation pool. Final regression
+admission-regression0003:1,292 passed/0failed. Actual admission-walk0003 accepted
+the natural minimum-age question with the correct fifteen-completed-years fact
+and onlyS1. Raw final/evidence/token/source identities are retained. Small fit
+precision1.0 but validation2/3 is development evidence, not release calibration.
+Failed startup0001 and numeric-fallback/overbroad-pool0002 remain retained.
+Next: phase3 full-source extraction/discrepancy and visual verification before
+pack expansion. Language helpers and admission checks are not legal correctness.
 No Android/device/publication/default promotion or M5c roles work authorized.
 
 25 October 2026: real Arabic Moroccan Labour Code host pilot completed.

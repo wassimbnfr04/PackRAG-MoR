@@ -1,0 +1,49 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+.....F.................................................................. [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+..................................................................       [100%]
+================================== FAILURES ===================================
+_ test_production_admission_authentication_before_interpretation[known-publisher-uncalibrated] _
+product\tests\test_release_trust.py:34: in test_production_admission_authentication_before_interpretation
+    with pytest.raises(PackError,match=case['error_contains']): VerifiedPack(path,keys,developer_mode=False)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+product\packrag\packs.py:36: in __init__
+    self.audit = validate_product(snapshot, pinned, developer_mode=developer_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+product\packrag\validation.py:53: in validate_product
+    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+product\packrag\validation.py:43: in authenticate_manifest
+    validate_manifest(manifest, embedding_profile(), developer_mode)
+product\packrag\manifest.py:86: in validate_manifest
+    require(developer_mode or status not in ("UNCALIBRATED", "DEVELOPMENT_CALIBRATED"), "Uncalibrated/development pack requires developer mode")
+product\packrag\errors.py:5: in require
+    if not condition: raise PackError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   kpack_builder.core.PackError: Uncalibrated/development pack requires developer mode
+
+During handling of the above exception, another exception occurred:
+product\tests\test_release_trust.py:34: in test_production_admission_authentication_before_interpretation
+    with pytest.raises(PackError,match=case['error_contains']): VerifiedPack(path,keys,developer_mode=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'Uncalibrated pack requires developer mode'
+E    Input: 'Uncalibrated/development pack requires developer mode'
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5b\admission-regression-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_release_trust.py::test_production_admission_authentication_before_interpretation[known-publisher-uncalibrated]
+1 failed, 1289 passed in 37.33s
