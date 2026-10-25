@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_EDITION_HOST_PILOT_COMPLETE_HUMAN_LEGAL_REVIEW_PENDING",
+  "records": 39,
+  "states": {
+    "QUOTES": {
+      "ANSWER_ACCEPTED": 7,
+      "OUTPUT_REJECTED": 1,
+      "NO_RELEVANT_EVIDENCE": 6,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "GROUNDED": {
+      "QUOTES_ONLY": 3,
+      "ANSWER_ACCEPTED": 5,
+      "NO_RELEVANT_EVIDENCE": 6,
+      "INSUFFICIENT_EVIDENCE": 2
+    }
+  },
+  "model_only": {
+    "MODEL_ONLY_COMPLETED_UNVERIFIED": 4
+  },
+  "integrated": {
+    "ANSWER_ACCEPTED": 1,
+    "NO_RELEVANT_EVIDENCE": 2
+  },
+  "frozen_source_guard": "UNCHANGED_BEFORE_AND_AFTER",
+  "current_law_or_human_approval": false,
+  "note": "No new two-stage/role implementation; unchanged current profiles; no target answer string matching; model-only completion is not semantic correctness"
+}

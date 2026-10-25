@@ -1,5 +1,20 @@
 # PackRAG-MoR v1.3 implementation plan
 
+25 October 2026 target-domain extension: completed actual Moroccan Labour Code
+host pilot, nine official 2021-edition Arabic articles / 16 frozen questions /
+35 actual model generations. Fixture/provenance contracts and 1,137-test full
+regression passed; exact outputs and assistant review are retained in
+docs/m5/LABOUR_CODE_PILOT_RESULTS.md. This is limited development evidence,
+not completion of the legal builder, final owner pack or legal accuracy gate.
+Do not promote the current profile: Arabic quantity-word contradictions,
+rule scope, incomplete answers, numeric/reference false rejections and
+uncalibrated natural-query admission remain unresolved. Any next revision must
+preserve these original results, test the affected contracts and integrated
+runtime, then use fresh cases and independent human/legal review. Supplied-
+reference diagnostic success cannot replace retrieval/admission acceptance.
+The proposed two-call selection/explanation and role schema are not implemented.
+No Android/default/publication change is authorized by this pilot.
+
 Current development: M5a host-first execution finished on 24 October 2026.
 H1/H2 immutable profile/contracts and actual English walking path passed;
 H3 signed canonical Arabic/parent evidence passed; H4 frozen 40-case paired

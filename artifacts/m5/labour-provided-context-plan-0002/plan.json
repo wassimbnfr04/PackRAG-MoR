@@ -1,0 +1,16 @@
+{
+  "purpose": "DIAGNOSTIC_PLAN_FROZEN_BEFORE_ADDITIONAL_INFERENCE",
+  "selection_rule": "ALL main GROUNDED NO_RELEVANT_EVIDENCE cases having nonempty pre-frozen required_units; never select by generated answer quality. Supply exactly those existing official article chunks to both current profiles.",
+  "reason": "Uncalibrated packs admit exact aliases only. Arabic clitic forms and questions without article IDs can have correct top1 sparse+dense retrieval but no admitted evidence. This is not a generator failure.",
+  "main_pilot_mutation": "NONE",
+  "runtime_policy_or_calibration_mutation": "NONE",
+  "claims_excluded": [
+    "No production relevance-gate pass",
+    "No calibrated release pack",
+    "No current-law or independent human approval",
+    "No new two-stage/roles implementation"
+  ],
+  "source_dataset_sha256": "e56d49f490dfde00442f16acbeb83eafc7ff120e1eaf2bed72a76dbe37bbbd1e",
+  "human_review": "PENDING",
+  "clarification": "Before any diagnostic inference: cases without any pre-frozen supporting article cannot receive a supplied-support diagnostic. Keep them unchanged and report them separately; do not fabricate reference context."
+}

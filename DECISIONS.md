@@ -986,3 +986,28 @@ Owner requested all feasible host checks before Android. ADR-010 defines a separ
 M5a compatibility detail: schema1.1/core1.1 accepts declared canonical generator language only under GROUNDED; old profiles explicitly reject new compatibility. Archive/SQLite layouts and the old builder remain unchanged. A separately named synthetic v1.1 writer uses existing canonical signatures/KDX then full product validation. Parent completion is restricted to the admitted pool and signed character offsets; missing/over-budget members remain partial. Official raw llama.cpp budget controls require start/end tags, actual generation suffix and an explicit empty reasoning_budget_message to initialize forced end tokens. Actual emitted IDs enforce control application. No Android/JNI or product-default change.
 
 M5a host closure: preserve the complete94-generation frozen comparison, including all failures and a906.9s timing outlier. Post-run audit fixes only numeric marker identity, absent parent IDs and export of source bindings already emitted in quote references.54saved finals revalidated without regeneration or state changes;4binding records extended. One actual unchanged-evidence smoke and1133Python tests passed. Default promotion is blocked by observed semantic/procedural errors and pending human review. Android and fullM5–M8 acceptance are not claimed. No new public push/release authorized or performed.
+
+### 25 October 2026: actual Labour Code article pilot
+
+Use a separately versioned development pack containing nine authentic Arabic
+articles from the official Adala 9 February 2021 consolidation. This tests the
+target domain without building the owner's final pack or asserting current law.
+Retain the official PDF hash, visually checked page locators, transcription
+normalization, ephemeral development-signature provenance, 16 pre-frozen
+questions and source-based expectations. Never represent a development signer
+as the Ministry or the uncalibrated pack as calibrated.
+
+Keep the six original admission blocks unchanged. Run a separately planned
+provided-reference diagnostic for all five source-supported blocked cases,
+with no relevance override or production-runtime pass claim. Four genuine
+model-only controls use the same weights but a different answering contract;
+their comparison is qualitative, not a pure causal ablation. The 49 retained
+records contain 35 actual model generations. Assistant semantic review is
+distinct from automatic contract acceptance and blank independent human review.
+No exact expected-answer matching is used for acceptance.
+
+The evidence supports investigating Arabic quantity provenance, rule scope,
+partial coverage, duplicate references and natural-query admission. It does not
+implement or approve the proposed two-call/role architecture. No runtime/model/
+default/Android changes or public publication occurred. Full regression passed
+1,137 tests; historical results and unrelated owner edits remain unchanged.

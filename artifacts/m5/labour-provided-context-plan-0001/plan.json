@@ -1,0 +1,15 @@
+{
+  "purpose": "DIAGNOSTIC_PLAN_FROZEN_BEFORE_ADDITIONAL_INFERENCE",
+  "selection_rule": "After the original legal pilot completes unchanged, take ALL its GROUNDED cases with NO_RELEVANT_EVIDENCE; do not select by answer quality. Supply only their pre-frozen required article chunks to the same model under QUOTES and GROUNDED.",
+  "reason": "Uncalibrated packs admit exact aliases only. Arabic clitic forms and questions without article IDs can have correct top1 sparse+dense retrieval but no admitted evidence. This is not a generator failure.",
+  "main_pilot_mutation": "NONE",
+  "runtime_policy_or_calibration_mutation": "NONE",
+  "claims_excluded": [
+    "No production relevance-gate pass",
+    "No calibrated release pack",
+    "No current-law or independent human approval",
+    "No new two-stage/roles implementation"
+  ],
+  "source_dataset_sha256": "e56d49f490dfde00442f16acbeb83eafc7ff120e1eaf2bed72a76dbe37bbbd1e",
+  "human_review": "PENDING"
+}

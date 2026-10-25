@@ -1,5 +1,24 @@
 # PackRAG implementation through M4
 
+25 October 2026: real Arabic Moroccan Labour Code host pilot completed.
+Nine official articles from the 9 February 2021 Adala consolidation, 11 chunks,
+16 frozen fresh questions: 39 primary records / 25 actual generations plus
+10 separately planned supplied-reference diagnostic generations. Full Python
+regression: 1,137 passed, zero failures/errors/skips. No runtime/profile/model
+change, Android work, default promotion or public push occurred. Six questions
+were blocked before generation; five had supporting source articles but failed
+the uncalibrated exact-alias admission policy. Supplied-reference answers are
+diagnostics, not successful production admission. Accepted outputs still contain
+an incorrect Arabic-word quantity/contradiction and incomplete legal coverage;
+correct facts can also be rejected by numeric/reference contracts. This is not
+legal readiness, current-2026-law verification or independent human approval.
+Report: docs/m5/LABOUR_CODE_PILOT_RESULTS.md; final audit:
+artifacts/m5/labour-article-review-0001/FINAL_AUDIT.json. Historical evidence and
+the owner's existing M5A_RESULTS.md edit are preserved. Next action: agree the
+next runtime revision using both repair and legal evidence; select-then-explain
+and unit roles remain proposals, not implemented. Final owner packs remain
+excluded and Android remains deferred.
+
 Current development branch: `m5a-grounded-answer`, host-first at owner request.
 New profile/validator, explicit schema 1.1 canonical Arabic compatibility,
 conservative admitted-parent evidence and supported host reasoning controls are
