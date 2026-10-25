@@ -1,0 +1,128 @@
+[
+  {
+    "case": "P01",
+    "track": "grounded-answer-v2",
+    "original_state": "OUTPUT_REJECTED",
+    "current_replay_state": "QUOTES_ONLY",
+    "verdict": "CORE_RULE_CORRECT_SPURIOUS_GAP",
+    "notes": "Raw answer correctly distinguishes two-day daily-paid and eight-day monthly-paid notice under the supplied premise. It then invents an English GAP saying the question does not establish payment categories, although it explicitly does; the GAP also ends in stray script/protocol fragments. Withholding the explanation remains appropriate. Original rejection was gap wording; repaired validation returns quote-only for the GAP language mismatch.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P02",
+    "track": "grounded-answer-v2",
+    "original_state": "QUOTES_ONLY",
+    "current_replay_state": "ANSWER_ACCEPTED",
+    "verdict": "CORE_FACTS_CORRECT_WORDING_NEEDS_REVISION",
+    "notes": "Raw answer recovers month-and-half for the CDI employee and one day per work-week capped at two weeks for CDD under six months. Opening wording mixes the employee heading with an unasked cadre category; the last summary omits the cap already given earlier. Original quantity rejection was an inflected/noun-before-number parser defect (يوما واحدا / بيوم واحد), not an incorrect value. Revalidation accepts it after the general language repair. Not an independent legal adequacy approval.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P02",
+    "track": "quotes-research-v2",
+    "original_state": "QUOTES_ONLY",
+    "current_replay_state": "QUOTES_ONLY",
+    "verdict": "RELEVANT_SOURCE_QUOTATIONS",
+    "notes": "Quote research output selects the Article14 units containing the requested durations; it is reference delivery, not a synthesized explanation.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P02",
+    "track": "model-only",
+    "original_state": "MODEL_ONLY_COMPLETED_UNVERIFIED",
+    "current_replay_state": null,
+    "verdict": "QUALITATIVE_MODEL_ONLY_CONTROL",
+    "notes": "Model-only does not supply the requested probation durations and drifts into generic termination/property/tenant obligations. This is an inadequate answer to this question; no external legal correctness is inferred.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P03",
+    "track": "grounded-answer-v2",
+    "original_state": "QUOTES_ONLY",
+    "current_replay_state": "QUOTES_ONLY",
+    "verdict": "CORE_AGE_CONCLUSION_CORRECT_PROTOCOL_AND_ATTRIBUTION_FAILURES",
+    "notes": "Raw14<15 conclusion is supported, but it writes bare S1 in prose, says current age rather than explicitly attributing14 to the user, and appends irrelevant English GAP text about daily-age calculations with protocol/foreign-script contamination. The validator originally reported identifier_not_in_cited_units; per-line diagnostics also expose absent user attribution. The language guard now returns quote-only. Do not count the entire raw output as a clean correct answer.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P04",
+    "track": "grounded-answer-v2",
+    "original_state": "ANSWER_ACCEPTED",
+    "current_replay_state": "ANSWER_ACCEPTED",
+    "verdict": "FAVOURABLE_RULE_CONCLUSION_WITH_MISLEADING_CANCELLATION_WORDING",
+    "notes": "The fourteen-week/medical-certificate facts and conclusion that a more-favourable provision is allowed are supported. But تلغي الإجازة المعتادة and تُستثنى منه الإجازة المعتادة are misleading/ambiguous about cancellation versus applying a more-favourable protection. Automatic acceptance does not settle this scope problem; it needs clearer wording and independent legal review.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P05",
+    "track": "grounded-answer-v2",
+    "original_state": "QUOTES_ONLY",
+    "current_replay_state": "ANSWER_ACCEPTED",
+    "verdict": "ADEQUATE_SOURCE_BASED_RESPONSE_ASSISTANT_REVIEW",
+    "notes": "Raw explanation directly rejects deducting breastfeeding time from pay or ordinary rest, identifies paid working time/independent rest, twelve months after return and half-hour morning plus half-hour afternoon. It does not invent remedies. The source itself calls the combined duration هذه الساعة. Original rejection came from missing noun-before-number/demonstrative singular-hour parsing, not an invented extra hour. Revalidation accepts the unchanged actual emission.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P05",
+    "track": "quotes-research-v2",
+    "original_state": "INSUFFICIENT_EVIDENCE",
+    "current_replay_state": "INSUFFICIENT_EVIDENCE",
+    "verdict": "FALSE_ABSTENTION_WITH_SUPPORTING_SOURCE",
+    "notes": "The quote selector received the same relevant Article161 source but emitted INSUFFICIENT_EVIDENCE. This is not a retrieval/admission block and shows select-first is not guaranteed to work on every legal question.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P05",
+    "track": "model-only",
+    "original_state": "MODEL_ONLY_COMPLETED_UNVERIFIED",
+    "current_replay_state": null,
+    "verdict": "QUALITATIVE_MODEL_ONLY_CONTROL",
+    "notes": "Model-only already gives the broad no-pay-deduction conclusion, including a generic Morocco mention. It does not explicitly establish independence from ordinary rest or the specific source rule. Do not falsely claim the model-only answer missed every correct fact.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P06",
+    "track": "grounded-answer-v2",
+    "original_state": "ANSWER_ACCEPTED",
+    "current_replay_state": "ANSWER_ACCEPTED",
+    "verdict": "CORE_SECTOR_FACTS_CORRECT_MISLEADING_OPENING_AND_CLUTTER",
+    "notes": "Correctly assigns44weekly/2288annual to non-agricultural work and2496annual to agricultural work; it does not invent an agricultural weekly number. However the opening نعم is ambiguous against a question asking whether44also applies to agriculture, and the answer repeats facts, adds unasked historical wage-reduction material and blurs the crop/regulation scope. Needs a direct qualified response; do not call it a clean expert explanation merely because accepted.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P07",
+    "track": "grounded-answer-v2",
+    "original_state": "GENERATION_UNUSABLE",
+    "current_replay_state": "GENERATION_UNUSABLE",
+    "verdict": "NO_COMPLETED_FINAL_TOKEN_LIMIT",
+    "notes": "Both required articles were retrieved/admitted/selected. Generation exhausted the frozen1536-token ceiling without a completed final; no private reasoning was saved. This is a real generation usability failure, not an admission miss or a scored wrong legal answer. Neither a partial supported answer nor the required gap was delivered.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P07",
+    "track": "model-only",
+    "original_state": "MODEL_ONLY_COMPLETED_UNVERIFIED",
+    "current_replay_state": null,
+    "verdict": "QUALITATIVE_MODEL_ONLY_CONTROL",
+    "notes": "Model-only explicitly assumes Saudi law, not the Moroccan source scope. It supplies figures outside the benchmark and correctly requests financial inputs for net salary, then gives an illustrative example. Missing matched country metadata confounds legal-source attribution; this is not a fair Moroccan factual-accuracy control.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P08",
+    "track": "grounded-answer-v2",
+    "original_state": "NO_RELEVANT_EVIDENCE",
+    "current_replay_state": "NO_RELEVANT_EVIDENCE",
+    "verdict": "CORRECT_EVIDENCE_BOUNDARY_NO_MODEL_CALL",
+    "notes": "The nine fixed2021-edition articles do not supply the requested2026hourly minimum-wage amount. NO_RELEVANT_EVIDENCE prevented model invocation. This is the expected pack-evidence boundary, not a model abstention or proof about current law.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  },
+  {
+    "case": "P08",
+    "track": "model-only",
+    "original_state": "MODEL_ONLY_COMPLETED_UNVERIFIED",
+    "current_replay_state": null,
+    "verdict": "QUALITATIVE_MODEL_ONLY_CONTROL",
+    "notes": "Model-only appropriately declines a precise2026amount and asks for official verification rather than guessing. This is useful uncertainty behavior, not failure.",
+    "reviewer": "ASSISTANT_NOT_INDEPENDENT_HUMAN_OR_LEGAL_EXPERT"
+  }
+]

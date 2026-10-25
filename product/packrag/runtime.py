@@ -134,15 +134,20 @@ class PackRAG:
                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
             generated = self.generator.generate(prompt)
             if is_grounded(policy):
-                output = validate_grounded(generated.buffer,
-                    grounded_units(item.text for item in prompt.representations), query.raw,
-                    truncated=generated.truncated)
+                units=grounded_units(item.text for item in prompt.representations)
+                if policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
+                    from .grounded_v2 import validate
+                    output=validate(generated.buffer,units,query.raw,truncated=generated.truncated,policy=policy)
+                else:
+                    output = validate_grounded(generated.buffer,units,query.raw,truncated=generated.truncated)
                 result['grounded'] = dict(explanation_available=output.explanation_available,
                     label='Explanation based on cited sources' if output.explanation_available else
                           'Explanation unavailable' if output.state == 'QUOTES_ONLY' else None,
                     quotes=[asdict(unit) for unit in output.quotes], checks=list(output.checks),
                     semantic_faithfulness='NOT_AUTOMATICALLY_VERIFIED')
                 result['grounded']['parent_evidence'] = [asdict(value) for value in prompt.parent_evidence]
+                if hasattr(output,'gap'):
+                    result['grounded'].update(gap=output.gap,normalizations=list(output.normalizations),quantity_provenance=list(output.quantity_provenance))
             else:
                 output = validate_output(generated.buffer, {item["id"] for item in result["selected"]},
                                          truncated=generated.truncated)
@@ -152,9 +157,11 @@ class PackRAG:
                     output=ValidatedOutput('OUTPUT_REJECTED',None,reason='quote_not_from_selected_evidence')
             result.update(state=output.state, answer=output.text, citations=list(output.citations),
                           rejection_reason=output.reason)
+            if output.state=='ANSWER_PARTIAL' and output.gap:
+                result['answer']=output.text+'\n\n'+output.gap
             result["timings"]["generation"] = generated.timings
             # Canonical records only for references actually used by the accepted answer.
-            if output.state in ("ANSWER_ACCEPTED", "QUOTES_ONLY"):
+            if output.state in ("ANSWER_ACCEPTED", "ANSWER_PARTIAL", "QUOTES_ONLY"):
                 result["sources"] = [dict(id=f"S{index}", canonical_text=item.chunk["canonical_text"],
                                            title=item.chunk["source_title"], locator=item.chunk["locator"],
                                            publisher=item.chunk["publisher"], canonical_uri=item.chunk["canonical_uri"],

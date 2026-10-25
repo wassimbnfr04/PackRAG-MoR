@@ -1,10 +1,13 @@
 # PackRAG-MoR
 
-**This branch: experimental M5a host work.** A separate `grounded-answer-v1`
-profile adds cited explanations, authenticated source-unit references, explicit
-quote-only fallback and host-only canonical Arabic compatibility. The M4 app and
-QUOTES default are unchanged. Deterministic validation checks structure/identity/
-numeric tokens; it does not prove the explanation is faithful or complete.
+**This branch: experimental M5b host work, limited to product testing.** Arabic
+reference/admission contracts and separate grounded-answer-v2 output checks were
+tested on the existing nine-article fixture. The owner stopped full-corpus
+expansion. The small product check still exposes misleading explanations and
+generation failures; **the new profile is not promoted**. See the
+[results and exact evidence](docs/m5/M5B_RESULTS.md). The M4 app and QUOTES default
+are unchanged. Deterministic validation does not prove faithful or complete
+explanations. Earlier grounded-answer-v1 work remains reproducible.
 See [host reproduction](docs/m5/HOST_REPRODUCTION.md),
 [design and implementation log](docs/m5/M5A_DESIGN_NOTE.md), and
 [deferred Android gates](docs/m5/ANDROID_DEFERRED_RUNBOOK.md).

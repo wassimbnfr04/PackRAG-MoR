@@ -43,8 +43,8 @@ class LlamaBackend:
             self.metadata.update(generation_profile_id=generation_policy.profile_id,
                                  decoding_contract='literal-selected-lines-numbered-v1')
         if is_grounded(generation_policy):
-            self.metadata.update(generation_profile_id=GROUNDED.profile_id,
-                                 decoding_contract='cited-sentence-lines-unit-references-v1',
+            self.metadata.update(generation_profile_id=generation_policy.profile_id,
+                                 decoding_contract=generation_policy.runtime_profile({})['decoding_contract'],
                                  reasoning_budget_tokens=generation_policy.reasoning_budget_tokens)
 
     def request(self, endpoint: str, body: dict | None = None) -> dict:
@@ -109,7 +109,13 @@ class LlamaBackend:
                 closing = self.tokenize('</think>', add_special=False)
                 if len(closing) != 1:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
-                body.update(grammar=grounded_grammar(grounded_units(item.text for item in prompt.representations)),
+                units=grounded_units(item.text for item in prompt.representations)
+                if policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
+                    from .grounded_v2 import grammar
+                    decoder=grammar(units,policy)
+                else:
+                    decoder=grounded_grammar(units)
+                body.update(grammar=decoder,
                             grammar_lazy=True, grammar_triggers=[dict(type=0, value='</think>', token=closing[0])])
                 if policy.reasoning_budget_tokens is not None:
                     # Pinned raw-completion API: arm the official sampler with

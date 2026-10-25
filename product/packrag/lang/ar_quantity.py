@@ -31,10 +31,13 @@ _WORDS = {
     'السابع':7, 'السابعة':7, 'الثامن':8, 'الثامنة':8, 'التاسع':9, 'التاسعة':9,
     'العاشر':10, 'العاشرة':10,
 }
+# Accusative one is common in the actual source (يوما واحدا / شهرا واحدا).
+# This restores the declared case-variant contract; it is not a legal rule.
+_WORDS.update({'واحدا':1,'احدا':1})
 _UNITS = {
     'يوم':'day', 'يوما':'day', 'ايام':'day', 'نهار':'day', 'نهارات':'day',
     'شهر':'month', 'شهرا':'month', 'اشهر':'month', 'شهور':'month',
-    'سنة':'year', 'سنوات':'year', 'عام':'year', 'اعوام':'year',
+    'سنة':'year', 'سنوات':'year', 'عام':'year', 'عاما':'year', 'اعوام':'year',
     'ساعة':'hour', 'ساعات':'hour', 'اسبوع':'week', 'اسبوعا':'week', 'اسابيع':'week',
     'دقيقة':'minute', 'دقائق':'minute', 'درهم':'MAD', 'دراهم':'MAD', 'درهما':'MAD',
     'بالمائة':'percent', 'بالمئة':'percent', 'المائة':'percent', 'المئة':'percent',
@@ -79,7 +82,15 @@ def _number(token):
 
 
 def _unit(token):
-    return _UNITS.get(token.removeprefix('ال'))
+    return _UNITS.get(_measure(token))
+
+
+def _measure(token):
+    value=token
+    if value.removeprefix('ال') not in _UNITS:
+        if value[:1] in 'وفبلك' and value[1:].removeprefix('ال') in _UNITS:
+            value=value[1:]
+    return value.removeprefix('ال')
 
 
 def quantities(text):
@@ -90,14 +101,20 @@ def quantities(text):
         token = tokens[i]
         word = token[0]
         dual = word.removeprefix('ال') in _DUALS
-        implicit = _unit(word) is not None and word.removeprefix('ال') in ('يوم','شهر','سنة','عام','ساعة','اسبوع','نهار')
+        implicit = _unit(word) is not None and _measure(word) in ('يوم','يوما','شهر','شهرا','سنة','عام','عاما','ساعة','اسبوع','اسبوعا','نهار')
         amount = Fraction(2) if dual else _number(word)
         unit, dialect, ambiguous = None, word in ('نهار','نص','مية'), False
         end, j = token.end(), i+1
         if dual:
             unit = _DUALS[word.removeprefix('ال')]
-        elif amount is None and implicit and j < len(tokens) and tokens[j][0] in ('ونصف','ونص'):
-            amount, unit = Fraction(1), _unit(word)
+        elif amount is None and implicit:
+            following_one=j<len(tokens) and tokens[j][0] in _WORDS and _WORDS[tokens[j][0]]==1
+            fraction=j<len(tokens) and tokens[j][0] in ('ونصف','ونص','وربع')
+            demonstrative=i>0 and tokens[i-1][0] in ('هذا','هذه')
+            if following_one or fraction or demonstrative:
+                amount,unit=Fraction(1),_unit(word)
+                if following_one:
+                    end,j=tokens[j].end(),j+1
         if amount is None:
             i += 1
             continue

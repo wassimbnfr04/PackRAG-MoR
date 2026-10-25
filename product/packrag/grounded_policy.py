@@ -35,7 +35,13 @@ GROUNDED_CAPPED = replace(GROUNDED, reasoning_budget_tokens=256)
 
 
 def is_grounded(policy):
-    return policy in (GROUNDED, GROUNDED_OFF, GROUNDED_CAPPED)
+    if policy in (GROUNDED, GROUNDED_OFF, GROUNDED_CAPPED):
+        return True
+    # Legacy profiles do not depend on new optional research configuration.
+    if type(policy).__module__ != __name__.rsplit('.',1)[0]+'.grounded_v2':
+        return False
+    from .grounded_v2 import is_v2
+    return is_v2(policy)
 
 
 def system_for_evidence(policy, baseline, evidence):

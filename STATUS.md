@@ -1,5 +1,35 @@
 # PackRAG implementation through M4
 
+BOUNDED PRODUCT CHECK FINISHED, 25 October2026: no running model/test process.
+Final full suite:1,343 passed,0failures/errors/skips. Eight DEVELOPMENT questions
+on the existing nine articles:14records/13actual batch generations. All seven
+supported questions selected required article IDs; unsupportedP08never invoked
+the model. Original grounded states:2accepted/3quotes-only/1rejected/1unusable/
+1no-relevant. After exact68-file source preservation, bounded Arabic accusative/
+noun-measure and GAP-language repairs revalidated8saved finals with ZERO new
+generations:4accepted/2quotes-only/1unusable/1no-relevant. These are contract
+states, not accuracy. P04scope/cancellation wording andP06opening/clutter still
+need revision; P01/P03spurious gaps andP07cap exhaustion prevent reliable expert
+delivery. Product usefulness gate NOT ACCEPTED; do not advance/promote on tests.
+All15,046 protected files and the owner edit are unchanged;14human-review rows
+remain blank. Report: docs/m5/M5B_RESULTS.md; final audit:
+artifacts/m5b/small-product-review-0001/FINAL_AUDIT.json. Model-only comparisons
+are qualitative and confounded by unmatched country/context metadata.
+Next: owner/source review of these actual answers and an answer-quality revision
+before any corpus expansion. M5croles/two-call design and ADR009chat remain
+unimplemented; Android/default/publication unchanged. Original phases below
+are retained history, subordinate to the owner scope correction.
+
+OWNER SCOPE CORRECTION,25October2026: stop scaling/collecting articles; prove
+the product on the existing nine-article test pack. Corpus extraction/rendering
+already completed589articles/156pages after two retained discrepancy failures;
+visual acceptance, variant builds and indexing have NOT occurred. No collection
+process was still running at that scope correction. Variant/workbench scripts are unexecuted
+WIP and must not be launched under the corrected scope. Current known-good gate:
+phase2 natural-question signed-pack/Granite/admission/LFM answer passed;1,292
+software tests passed. Next: bounded versioned output-contract repairs and a
+small fresh real-answer evaluation with semantic review before any expansion.
+
 M5b active, 25 October 2026, branch `m5b-labour-retrieval`. Owner authorized
 the reviewed mission and amendments. Phase0 baseline: restricted attempt0001
 failed Windows temp fixture access (300 failures/208 errors); unchanged normal-

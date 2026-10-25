@@ -1,5 +1,41 @@
 # M5b: Arabic admission and full-source retrieval, host only
 
+## Owner scope correction (25 October2026)
+
+The owner stopped corpus scaling/collection: test whether the product works
+first. Full-corpus packs, large retrieval benchmark and broad source review are
+deferred. The already-completed589article extraction/156rendered pages remains
+an unaccepted collection artifact. No full-corpus pack/index was built; variant
+and visual-workbench helpers were written but never executed. Do not continue
+them under this instruction. Preserve prior failed extraction versions.
+
+Proceed on the existing nine authentic articles only: new output contracts,
+small fresh actual-model questions and transparent semantic review. Correctness,
+question coverage and source support must be reported independently of machine
+acceptance. The approved original phases below remain history/possible later
+work, not authorization to resume scale work now.
+
+Final bounded checkpoint: docs/m5/M5B_RESULTS.md. Original14records/13actual
+generations on8questions,9articles. Required source IDs selected for all7supported
+questions, but only2original machine accepts. General parser/GAP-language repair
+replays8saved finals to4accepts with no generation and no rewritten claim. Exact
+68-file old source capsule and original14blank human rows retained. Final full
+suite1,343passes;15,046protected files unchanged. Observed scope/spurious-gap/
+cap failures block usefulness acceptance and all dependent promotion/scale work.
+The four no-pack controls are qualitative; country/context mismatch prevents a
+clean Moroccan-law causal accuracy comparison. No new model/phone/publication.
+
+Bounded answer-contract execution: ADR-012, separately pinned grounded-answer-v2
+and quotes-research-v2, portable Arabic/English vectors, quantity provenance,
+checked arithmetic, duplicate-reference diagnostics and explicit partial gaps.
+Old profiles remain unchanged. First full regression1,329 passed; added Unicode
+span and partial-source-export tests, then1,331 passed. SeenLC03 actual walk0001
+accepted the correct eight-day source rule without the prior twelve/eight
+contradiction. This does not isolate the prompt's causal effect from the new
+validator and is not heldout accuracy. Eight new wordings on familiar articles
+were frozen for the bounded product batch; fourteen requested tracks, actual
+generation count may be lower due to admission. No full-corpus pack is used.
+
 Owner authorization: 25 October 2026. Branch `m5b-labour-retrieval`.
 This implements the supplied mission with the amendments agreed before work.
 No Android port, default promotion, public push/release, owner final pack,

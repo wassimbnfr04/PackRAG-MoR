@@ -1,0 +1,52 @@
+..................FFFF...F.............................................. [ 37%]
+........................................................................ [ 75%]
+.....................................F........                           [100%]
+================================== FAILURES ===================================
+______________ test_quantity_spans_units_words_and_dialect[row0] ______________
+product\tests\test_m5b_ar_language.py:36: in test_quantity_spans_units_words_and_dialect
+    assert [[q.numerator,q.denominator,q.unit] for q in result] == row['values']
+E   AssertionError: assert [[1, 1, None]] == [[1, 1, 'day']]
+E     
+E     At index 0 diff: [1, 1, None] != [1, 1, 'day']
+E     Use -v to get more diff
+______________ test_quantity_spans_units_words_and_dialect[row1] ______________
+product\tests\test_m5b_ar_language.py:36: in test_quantity_spans_units_words_and_dialect
+    assert [[q.numerator,q.denominator,q.unit] for q in result] == row['values']
+E   AssertionError: assert [[1, 1, None]] == [[1, 1, 'day']]
+E     
+E     At index 0 diff: [1, 1, None] != [1, 1, 'day']
+E     Use -v to get more diff
+______________ test_quantity_spans_units_words_and_dialect[row2] ______________
+product\tests\test_m5b_ar_language.py:36: in test_quantity_spans_units_words_and_dialect
+    assert [[q.numerator,q.denominator,q.unit] for q in result] == row['values']
+E   AssertionError: assert [[1, 1, None]] == [[1, 1, 'month']]
+E     
+E     At index 0 diff: [1, 1, None] != [1, 1, 'month']
+E     Use -v to get more diff
+______________ test_quantity_spans_units_words_and_dialect[row3] ______________
+product\tests\test_m5b_ar_language.py:36: in test_quantity_spans_units_words_and_dialect
+    assert [[q.numerator,q.denominator,q.unit] for q in result] == row['values']
+E   AssertionError: assert [[1, 1, None]] == [[1, 1, 'hour']]
+E     
+E     At index 0 diff: [1, 1, None] != [1, 1, 'hour']
+E     Use -v to get more diff
+______________ test_quantity_spans_units_words_and_dialect[row7] ______________
+product\tests\test_m5b_ar_language.py:36: in test_quantity_spans_units_words_and_dialect
+    assert [[q.numerator,q.denominator,q.unit] for q in result] == row['values']
+E   AssertionError: assert [[1, 1, None]] == [[1, 1, 'year']]
+E     
+E     At index 0 diff: [1, 1, None] != [1, 1, 'year']
+E     Use -v to get more diff
+_________ test_inflected_one_and_noun_adjective_order_preserve_units __________
+product\tests\test_m5b_grounded_v2.py:57: in test_inflected_one_and_noun_adjective_order_preserve_units
+    assert validate_quantities('المدة ساعة واحدة','وتكون هذه الساعة مستقلة','ما المدة؟')[0] is None
+E   AssertionError: assert 'quantity_not_supported_with_unit_or_user_attribution' is None
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-M4-GitHub\artifacts\m5b\quantity-repair-contract-0001\junit.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_m5b_ar_language.py::test_quantity_spans_units_words_and_dialect[row0]
+FAILED product/tests/test_m5b_ar_language.py::test_quantity_spans_units_words_and_dialect[row1]
+FAILED product/tests/test_m5b_ar_language.py::test_quantity_spans_units_words_and_dialect[row2]
+FAILED product/tests/test_m5b_ar_language.py::test_quantity_spans_units_words_and_dialect[row3]
+FAILED product/tests/test_m5b_ar_language.py::test_quantity_spans_units_words_and_dialect[row7]
+FAILED product/tests/test_m5b_grounded_v2.py::test_inflected_one_and_noun_adjective_order_preserve_units
+6 failed, 184 passed in 6.60s

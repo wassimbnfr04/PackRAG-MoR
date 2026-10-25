@@ -1,5 +1,23 @@
 # Implementation decisions
 
+M5b bounded closure25October2026: freeze8new question wordings on the existing
+familiar9articles;14records/13actual generations. Original state acceptance2/8
+is not accuracy. Preserve exact68-file source capsule before general parser
+repairs; revalidate8saved finals, no regeneration. Current validator accepts4,
+but scope/wording/spurious-gap/cap failures block product usefulness acceptance.
+Final1,343tests pass;15,046protected files/owner edit unchanged. Independent
+human/legal review remains blank/pending; model-only controls lack matched
+country/context metadata and support no causal accuracy claim. Do not scale,
+promote, port Android or publish. See M5B_RESULTS.md/ADR012 for evidence and limits.
+
+Owner correction25October2026 supersedes the M5b full-corpus execution order:
+stop collection/scale work and establish product usefulness first on the nine
+existing articles. Retain but do not accept/index the589article collection.
+Do not run unexecuted variant/workbench scripts. Continue only bounded output
+contract fixes and a small actual-answer evaluation; assess meaning, coverage
+and source support separately from structural acceptance. No further content
+acquisition, Android/default promotion or public publication is implied.
+
 M5b phase2: schema1.2/core1.2-host-research is explicitly opt-in and developer-
 only; no independent CALIBRATED promotion is inferred from signed assertions.
 New admission filters rejected rows before selection, while old pool behavior

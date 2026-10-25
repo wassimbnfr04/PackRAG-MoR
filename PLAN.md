@@ -1,5 +1,26 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Current checkpoint: bounded product evaluation and report COMPLETE; usefulness
+acceptance FAILED, so no dependent corpus scaling or default/Android promotion.
+Final1,343 software tests passed;13actual batch generations on8questions/9articles.
+Parser-only revalidation of8saved finals adds no new model results. Inspect
+docs/m5/M5B_RESULTS.md and exact outputs before choosing the next generation/
+source-faithfulness revision. Retain all failing cases as SEEN regressions, never
+heldout results. Resolve misleading scope, spurious gaps and generation exhaustion
+before broad content work. Independent review and all Android gates remain pending.
+
+OWNER STEERING, 25 October2026: STOP corpus expansion/collection. Prove the
+product on the existing nine-article pack first. Full-corpus packs,120-question
+retrieval scaling and broad corpus review are DEFERRED by owner instruction.
+The collection attempt already extracted/rendered the fixed589-article source;
+it is retained as an unaccepted collection artifact, not indexed or promoted.
+Do not execute corpus variants/workbench tooling or acquire further content.
+Current bounded dependencies: passed Arabic/admission walking path → versioned
+answer-contract repairs → small fresh actual-model product evaluation against
+existing source text → case-by-case correctness/completeness/support review.
+Preserve the old16seen cases for regression. Acceptance states are not accuracy.
+Continue host-only; no Android/default promotion/publication or M5c roles.
+
 Current M5b milestone sequence and explicit acceptance are recorded in
 docs/m5/M5B_DESIGN_NOTE.md. Baseline1,137 passed. Dependencies: language contracts
 → small signed opt-in admission/runtime smoke → full-source verified corpus
