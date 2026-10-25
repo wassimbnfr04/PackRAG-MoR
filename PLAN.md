@@ -1,5 +1,14 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Current M5b milestone sequence and explicit acceptance are recorded in
+docs/m5/M5B_DESIGN_NOTE.md. Baseline1,137 passed. Dependencies: language contracts
+→ small signed opt-in admission/runtime smoke → full-source verified corpus
+and three representations → frozen split retrieval/calibration measurements
+→ versioned output contracts → seen/fresh integrated model comparisons → final
+audit/report. Relevant tests/regression must pass at every boundary; preserve
+the working end-to-end path and all failed attempts. Independent held-out/legal/
+currency review and Android are pending external/later acceptance, never invented.
+
 25 October 2026 target-domain extension: completed actual Moroccan Labour Code
 host pilot, nine official 2021-edition Arabic articles / 16 frozen questions /
 35 actual model generations. Fixture/provenance contracts and 1,137-test full

@@ -1,5 +1,15 @@
 # PackRAG implementation through M4
 
+M5b active, 25 October 2026, branch `m5b-labour-retrieval`. Owner authorized
+the reviewed mission and amendments. Phase0 baseline: restricted attempt0001
+failed Windows temp fixture access (300 failures/208 errors); unchanged normal-
+access attempt0002 passed all1,137 tests in48.65s. Design/acceptance sequence is
+docs/m5/M5B_DESIGN_NOTE.md and ADR-011. Protection capture preserves historical
+files, M4/Android/default pins and an exact pre-edit pilot source capsule.
+Next: phase1 deterministic Arabic language helpers and shared vectors; then
+small integrated opt-in admission path before full corpus/evaluation expansion.
+No Android/device/publication/default promotion or M5c roles work authorized.
+
 25 October 2026: real Arabic Moroccan Labour Code host pilot completed.
 Nine official articles from the 9 February 2021 Adala consolidation, 11 chunks,
 16 frozen fresh questions: 39 primary records / 25 actual generations plus
