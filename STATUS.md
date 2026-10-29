@@ -1,5 +1,16 @@
 # PackRAG implementation through M4
 
+Labour development-pack mission0–12delivered locally. Final1645tests pass,
+1056actual retrieval/context records,0generatedanswers;French-source evidenceonly.
+App/UI/question/answer-language policy unchanged. Handoff:
+docs/handoff/LABOUR_PACK_HANDOFF.html;FILES_CHANGED.csv;WORKLOG.md.
+5enriched+5compatible testpacks;largest7.12MB. French Recall4L3=90.23%,
+completecontext46/58. L4candidate expansion NOTpromoted(41/58);9known586
+namespace conflicts flagged. Owner/independent semantic review remains pending;
+no legal currency/expertise,answer quality orAndroidreadiness claim. No push.
+Next:owner source/annotation review anddiscussion before anynewpolicy/model/
+budget/Android change. Generalchat/history andoldprojectmilestonesremainheld.
+
 Phase11complete:1056actual contexts(132frozen probes×8ablations),0answers.
 French Recall@4L0=86.21%,L3=90.23%;complete required context43/58to46/58.
 L4combined regresses to41/58;DO NOT PROMOTE candidate expansion. Unsupported

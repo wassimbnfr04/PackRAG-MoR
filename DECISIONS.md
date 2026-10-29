@@ -1,5 +1,12 @@
 # Implementation decisions
 
+Phase12self-contained offlineguide embedsall1056actual records,real152/184/278
+rows/vectors,field explanations,commands,source ledger,risks andexercises.
+Largefile/schema tablescollapsible;8exactprofile filters passbrowserchecks.
+9Article586references to1946dahir41–49are wronglyproposed inlocalnamespace;
+flagged inreviewfindingCSV,not silentlyeditedaftermeasurement. Donotpromote
+candidategraph. Sourcecanonical/hashintegrity isnotsemantic/legalverification.
+
 Phase11L4candidate promotions hurt complete context despite related references;
 leaveunpromoted. French L3Recall@4=90.23%,completecontext46/58(not answeraccuracy).
 5/124supported complete sets intrinsically exceed1024prefill;other failuresinclude

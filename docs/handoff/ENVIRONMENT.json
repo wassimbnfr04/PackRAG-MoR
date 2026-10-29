@@ -1,0 +1,42 @@
+{
+  "inference_packages": {
+    "PyNaCl": "1.6.0",
+    "jinja2": "3.1.6",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.30.0",
+    "pytest": "8.4.2",
+    "rfc8785": "0.1.4",
+    "tokenizers": "0.23.2",
+    "transformers": "5.17.0"
+  },
+  "models_downloaded": false,
+  "models_included": false,
+  "native_metadata": {
+    "backend": "llama.cpp-windows-cpu-research",
+    "generation_profile_id": "plain-grounded-fr-v2",
+    "llama_cpp_commit": "19e28a27702117d8f2eb16b825b9a308111f67d9",
+    "model_sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03",
+    "quantization": "QAD-Q4_0",
+    "reasoning_budget_tokens": 1024,
+    "research_only": true,
+    "runtime_binary_sha256": "85f3a187114b08f8c97e6718cc5e166f43cd5ebb04c754f6e818605e62a225bd",
+    "template_sha256": "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"
+  },
+  "pdf_runtime": {
+    "packages": {
+      "Pillow": "11.3.0",
+      "pdfplumber": "0.11.9",
+      "pypdf": "6.10.0"
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "required_existing_paths": [
+    "../models/v1.3/granite",
+    "../LFM2.5-2.6B-QAD-Q4_0.gguf",
+    "../04_LFM25_26B_Candidate_Evidence/model/chat_template.jinja",
+    "../artifacts/evaluations/host-native-runtime-2026-10-18-0002/bin/llama-server.exe"
+  ],
+  "source": "Owner-collected French only;archival Arabic comparison optional andnot required foractivebuild."
+}

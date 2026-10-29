@@ -11,6 +11,11 @@ def test_prose_spacing_cannot_rewrite_code_json_or_canonical_quotes():
     assert '{"text":"600units"}' in result and '<code>L2b</code>' in result
 
 
+def test_readable_profile_labels_preserve_exact_filter_values():
+    result=readable_prose('<select><option value="L4combined">L4combined</option></select>')
+    assert 'value="L4combined"' in result and '>L4 combined<' in result
+
+
 def test_public_sql_fields_have_concrete_learning_descriptions():
     import sqlite3
     from kpack_builder.labour.enriched import schema_sql

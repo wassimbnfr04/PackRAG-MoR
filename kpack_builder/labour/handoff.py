@@ -4,10 +4,12 @@ import csv
 import difflib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
 import subprocess
+from urllib.parse import quote
 from .common import read_json,read_jsonl,sha_file,write_json
 from .enriched import ROOT,EXTRA
 
@@ -65,7 +67,11 @@ def readable_prose(page):
         def handle_data(self,text):
             if not set(self.stack)&{'pre','code','script','style','svg'}:
                 text=re.sub(r'(?<=\d)(?=[a-z]{3,}\b)',' ',text)
-                text=re.sub(r'(?<=[A-Za-z])(?=\d{3,})',' ',text)
+                text=re.sub(r'(?<=[a-z])(?=\d)',' ',text)
+                text=re.sub(r'\b([a-z]+)([A-Z][A-Za-z]*)\b',r'\1 \2',text)
+                text=re.sub(r'([,;:])(?=[^\s\d])',r'\1 ',text)
+                text=re.sub(r'\band(?=[a-z])','and ',text)
+                for old,new in [('afterbudget','after budget'),('currentlaw','current law'),('notowner','not owner'),('notexpert','not expert'),('notindependent','not independent')]:text=text.replace(old,new)
             self.parts.append(text)
         def handle_entityref(self,name):self.parts.append('&'+name+';')
         def handle_charref(self,name):self.parts.append('&#'+name+';')
@@ -105,7 +111,9 @@ def purpose(path):
           'units':'S1,S16;ADR-030','baseline':'S1,S15,S16','freeze_eval':'S5,S6,S11','relations':'S1,S7,S13','lexicon':'S5,S16',
           'cards':'S2,S3,S4,S9','search_vectors':'S4,S16','topics':'S7,S12','rules':'S13','enriched':'ADR-030;S16','archive_v13':'ADR-030transport addendum',
           'evaluation':'S5,S6,S9,S11,S15','results':'S8,S11;metric integrity','handoff':'Mission12;source ledger'}
-        return 'Offline '+name+' implementation;source-preserving build/validation/measurement.',refs.get(path.stem,'ADR-030'),'python -m kpack_builder.labour.'+path.stem+' --help' if path.suffix=='.py' else 'Read schema with enriched.py'
+        helper_tests={'common':'test_labour_pack_ingest.py','archive_v13':'test_labour_pack_enriched.py','__init__':'test_labour_pack_ingest.py'}
+        run='python -m pytest product/tests/'+helper_tests[path.stem]+' -q' if path.stem in helper_tests else 'python -m kpack_builder.labour.'+path.stem+' --help' if path.suffix=='.py' else 'Read schema with enriched.py'
+        return 'Offline '+name+' implementation;source-preserving build/validation/measurement.',refs.get(path.stem,'ADR-030'),run
     if '/product/tests/' in part:return 'Regression/interface/adjacent-component contract;not a model-quality score.','ADR-030','python -m pytest '+str(path.relative_to(ROOT)).replace('\\','/')+' -q'
     if name in ('STATUS.md','PLAN.md','DECISIONS.md','WORKLOG.md'):return 'Durable state and append-only explanation of work,failures,repairs and next actions.','Mission state requirement','Read in order with WORKLOG.md'
     if '/evaluation/' in part:return 'Frozen developer source labels or EMPTY independent-owner worksheet;never card-author inputs.','S5,S6,S11','freeze_eval.py;do not edit frozen sets'
@@ -113,6 +121,7 @@ def purpose(path):
     if '/reports/' in part:return 'Measured outcome/review queue;does not itself establish legal correctness.','S8–S11','Inspect alongside actual run records'
     if '/compiled/' in part:return 'Generated local signed pack/index/build receipt;not checked into Git.','ADR-030','enriched.py / existing strict reader'
     if '/raw/' in part:return 'Immutable copied input/provenance;archive comparison is not an active Arabic source.','Owner collection','Hash-check;never rewrite'
+    if '/artifacts/labour-pack/' in part:return 'Immutable run,test,failure,source-capsule or preservation evidence;interpret with WORKLOG.','Per-phase acceptance','Read matching WORKLOG command andversioned run manifest'
     return 'Design,source ledger or offline learning/documentation artifact.','Mission;ADR-030','Read linked design/worklog'
 
 
@@ -125,6 +134,20 @@ def inventory(workspace):
         files.update(p for p in (ROOT/folder).glob(pattern) if p.is_file())
     for folder in ('extracted','reports','evaluation','raw','compiled'):
         files.update(p for p in (workspace/folder).rglob('*') if p.is_file() and 'runtime-temp' not in p.parts)
+    # Stable evidence is listed individually. Generated pytest/browser temporary
+    # files get a separate exhaustive name/size inventory without bloating HTML.
+    ephemeral=[]
+    for folder,dirs,names in os.walk(ROOT/'artifacts/labour-pack/2026-10-29-0001'):
+        relative=Path(folder).relative_to(ROOT).parts
+        temporary=any('temp' in part or 'runtime' in part or 'browser-profile' in part for part in relative[3:])
+        for name in names:
+            path=Path(folder)/name
+            if temporary:ephemeral.append(dict(path=path.relative_to(ROOT).as_posix(),bytes=path.stat().st_size,reason='Generated disposable test/browser fixture;not source ormodel evidence.'))
+            else:files.add(path)
+    ephemeral_path=ROOT/'docs/handoff/EPHEMERAL_TEST_FILES.csv'
+    with ephemeral_path.open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=['path','bytes','reason']);w.writeheader();w.writerows(ephemeral)
+    files.add(ephemeral_path)
     files.update([ROOT/'docs/handoff/FILES_CHANGED.csv',ROOT/'docs/handoff/LABOUR_PACK_HANDOFF.html'])
     records=[]
     for p in sorted(files,key=lambda p:p.as_posix()):
@@ -154,6 +177,12 @@ def render(workspace,run):
     articles={r['article']:r for r in read_jsonl(p/'extracted/articles_fr.jsonl')};units=read_jsonl(p/'extracted/units.jsonl');cards=read_jsonl(p/'extracted/search_cards.jsonl')
     relations=read_jsonl(p/'extracted/relations_candidates.jsonl');topics=read_jsonl(p/'extracted/topics.jsonl');rules=read_jsonl(p/'extracted/rule_cards.jsonl');mapping=read_jsonl(p/'extracted/search_vector_rows.jsonl')
     files=inventory(p);fields=list(files[0])
+    def reference_links(text):
+        rendered=esc(text)
+        for match in sorted(set(re.findall(r'\bS(?:1[0-6]|[1-9])(?:[ab])?\b',text)),key=len,reverse=True):
+            target=next((s['id'] for s in sources if s['id']==match),next((s['id'] for s in sources if s['id'].startswith(match)),None))
+            if target:rendered=re.sub(r'\b'+re.escape(match)+r'\b','<a href="#source-'+target+'">'+match+'</a>',rendered)
+        return rendered.replace('ADR-030','<a href="../adr/ADR-030-layered-labour-pack-schema.md">ADR-030</a>')
     with (out/'FILES_CHANGED.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(files)
     sections=[]
     def section(id,title,body):sections.append('<section id="'+id+'"><h2>'+esc(title)+'</h2>'+body+'</section>')
@@ -168,11 +197,11 @@ def render(workspace,run):
       'Build5signed development layers plus5old-reader-compatible projections.',
       'Measure132frozen questions with8ablations and actual existing token budgets.',
       'No answers,legal certification,independent approval,Android changes or publication are claimed.'])+'</ol>'+'''
-      <svg role="img" aria-label="Source-preserving knowledge-pack pipeline" viewBox="0 0 1000 160">
+      <div class="diagram"><svg role="img" aria-label="Source-preserving knowledge-pack pipeline" viewBox="0 0 1000 160">
       <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
       <g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="25" width="165" height="90" rx="12"/><rect x="210" y="25" width="165" height="90" rx="12"/><rect x="415" y="25" width="165" height="90" rx="12"/><rect x="620" y="25" width="165" height="90" rx="12"/><rect x="825" y="25" width="165" height="90" rx="12"/>
       <path marker-end="url(#arrow)" d="M172 70H205M377 70H410M582 70H615M787 70H820"/></g>
-      <g fill="currentColor" text-anchor="middle" font-size="19"><text x="88" y="62">Raw French</text><text x="88" y="90">hashes + provenance</text><text x="293" y="62">Extracted</text><text x="293" y="90">units + hierarchy</text><text x="498" y="62">Review queues</text><text x="498" y="90">candidates ≠ approval</text><text x="703" y="62">Signed dev pack</text><text x="703" y="90">canonical + search aids</text><text x="908" y="62">Host retrieval</text><text x="908" y="90">budgeted context</text></g></svg>
+      <g fill="currentColor" text-anchor="middle" font-size="15"><text x="88" y="62">Raw French</text><text x="88" y="90">hashes + provenance</text><text x="293" y="62">Extracted</text><text x="293" y="90">units + hierarchy</text><text x="498" y="62">Review queues</text><text x="498" y="90">candidates ≠ approval</text><text x="703" y="62">Signed dev pack</text><text x="703" y="90">canonical + search aids</text><text x="908" y="62">Host retrieval</text><text x="908" y="90">budgeted context</text></g></svg></div>
       <p class="note">Generation is downstream and was deliberately NOT called in this mission.</p>''')
     section('glossary','2. Glossary',table(['Term','Plain explanation'],[(esc(k),esc(v)) for k,v in GLOSSARY.items()]))
     examples=[]
@@ -195,11 +224,11 @@ def render(workspace,run):
             for kind in ('unit','question') for r in [next(r for r in mapping if r['article']==n and r['kind']==kind)]]))
     actual_vectors._mmap.close()
     section('walkthrough','3. Trace three real articles through the system','<p>Nothing below is a fabricated example answer. These are the actual source records,SQLite rows and vector mappings.152covers maternity;184duration;278sanctions. Search aids are deliberately labelled separately.</p>'+''.join(examples))
-    section('files','4. Every authored file and durable output','<p>Full project root:'+code(ROOT)+'. Source implementation remains in '+code('product/packrag')+' and '+code('product/android')+'. This mission adds '+code('kpack_builder/labour')+';it does not replace the mobile app. The CSV lists stable inputs/outputs individually;ephemeral pytest directories are not source deliverables.</p>'+table(['Path / change','Purpose and WHY','Source / run or test'],[(code(r['path'])+'<br>'+esc(r['status'])+f" +{r['lines_added']}/−{r['lines_removed']}",esc(r['reason']),esc(r['source_refs'])+'<br>'+code(r['how_to_run_or_test'])) for r in files]))
+    section('files','4. Every authored file and durable output','<p>Full project root:'+code(ROOT)+'. Source implementation remains in '+code('product/packrag')+' and '+code('product/android')+'. This mission adds '+code('kpack_builder/labour')+';it does not replace the mobile app. FILES_CHANGED.csv lists authored files anddurable outputs individually. EPHEMERAL_TEST_FILES.csv exhaustively names generated temporary fixtures separately;they are not source deliverables. Self-generated HTML/CSVhashes are intentionally blank to avoid a self-reference cycle.</p>'+'<details><summary>Expand the complete file-by-file table</summary>'+table(['Path / change','Purpose and WHY','Source / run or test'],[('<a href="../../'+quote(r['path'])+'">'+code(r['path'])+'</a><br>'+esc(r['status'])+f" +{r['lines_added']}/−{r['lines_removed']}",esc(r['reason']),reference_links(r['source_refs'])+'<br>'+code(r['how_to_run_or_test'])) for r in files])+'</details>')
     schemas=[]
     for t in ('sources','chunks','chunks_fts','relations','aliases','derived_texts')+EXTRA:
         columns=[dict(r) for r in db.execute('PRAGMA table_info('+t+')')];sample=db.execute('SELECT * FROM '+t+' LIMIT 1').fetchone()
-        schemas.append('<h3>'+esc(t)+'</h3>'+table(['Field','SQLite type','Required','Why'],[(code(c['name']),esc(c['type']),str(bool(c['notnull'])),esc(FIELD_WHY.get(c['name'],'Exact source/record identity;see actual row andschema constraint.'))) for c in columns])+details('Actual example row (empty tables honestly show null)',dict(sample) if sample else None))
+        schemas.append('<details><summary>'+esc(t)+'</summary>'+table(['Field','SQLite type','Required','Why'],[(code(c['name']),esc(c['type']),str(bool(c['notnull'])),esc(FIELD_WHY.get(c['name'],'Exact source/record identity;see actual row andschema constraint.'))) for c in columns])+details('Actual example row (empty tables honestly show null)',dict(sample) if sample else None)+'</details>')
     db.close()
     section('schema','5. Data model and every field','<p>Schema1.3adds typed metadata alongside the exact old tables. Payload is canonical JSON with the full source/annotation record;explicit key columns must match it. Database objects,types,foreign keys,source spans,FTS integrity and vector mappings are validated. The old reader stays strict;its separate1.1projection omits the extra tables/index. SQLite creates internal FTSshadow tables;the validator checks their exact shape too,butthey are index machinery rather than additional legal data tables.</p>'+''.join(schemas))
     section('decisions','6. Decisions and rejected alternatives',table(['Choice','Reason and boundary'],[
@@ -216,10 +245,10 @@ def render(workspace,run):
         m=a['overall']['mean'];ci=a['overall']['paired_cluster_bootstrap95']['recall4']
         rows.append((esc(v),f"{m['recall1']:.1%}",f"{m['recall4']:.1%} [{ci[0]:.1%},{ci[1]:.1%}]",f"{m['recall8']:.1%}",f"{m['complete4']:.1%}",f"{m['complete_selected']:.1%}",f"{a['overall']['unsupported_context_proposal_rate']:.1%}"))
     fr0=profiles['L0']['language']['fr']['mean'];fr3=profiles['L3']['language']['fr']['mean'];fr4=profiles['L4combined']['language']['fr']['mean']
-    interpretation=f'<p class="note">For the58supported French questions,Recall@4moves from{fr0["recall4"]:.1%}(raw)to{fr3["recall4"]:.1%}(L3). Complete required evidence afterbudget moves from{fr0["complete_selected"]:.1%}to{fr3["complete_selected"]:.1%}(46/58). Combined candidate relation/topic promotions lower that to{fr4["complete_selected"]:.1%}(41/58):do not promote that expansion. These are development observations,not independent validation.</p>'
-    section('results','7. Measured results and how to read them','<p>1,056contexts =132frozen developer queries ×8ablations;124supported and8unsupported probes per variant. Paired languages overlap. <strong>0generated answers;these are not answer-accuracy scores.</strong></p>'+interpretation+table(['Profile','Recall1','Recall4 [95% paired CI]','Recall8','All required@4','All required after budget','Unsupported context proposals'],rows)+
+    interpretation=f'<p class="note">For the 58 supported French questions, Recall@4 moves from {fr0["recall4"]:.1%} (raw) to {fr3["recall4"]:.1%} (L3). Complete required evidence after budgeting moves from {fr0["complete_selected"]:.1%} to {fr3["complete_selected"]:.1%} (46/58). Combined candidate relation/topic promotions lower that to {fr4["complete_selected"]:.1%} (41/58): do not promote that expansion. These are development observations, not independent validation.</p>'
+    section('results','7. Measured results and how to read them','<p>1,056contexts =132frozen developer queries ×8ablations;124supported and8unsupported probes per variant. Paired languages overlap. <strong>0generated answers;these are not answer-accuracy scores.</strong></p>'+interpretation+'<p>The table below pools all query languages against the same French source corpus. It is separate from the French-question figures in the callout above.</p>'+table(['Profile','Recall1','Recall4 [95% paired CI]','Recall8','All required@4','All required after budget','Unsupported context proposals'],rows)+
       '<p>L0raw;L1breadcrumbs;L2asummary/keyword aids;L2bextra template-question vectors;L3sparse lexicon;L4candidate reference/topic promotions. Read both recall and final completeness:retrieving a source is not enough if the input budget discards it. Precision is required-label precision,not independent relevance judgment.</p>'+details('Full per-language,per-category,cost andCI data',summary)+
-      '<h3>Inspect an actual question and its retrieved evidence</h3><p>Search by case ID or question text. These records contain the actual canonical context and decision log,not an invented answer.</p><label>Case/question <input id="case-search" value="DEV-042-fr"></label><label>Profile <select id="variant-filter"><option value="">All</option>'+''.join('<option>'+esc(v)+'</option>' for v in profiles)+'</select></label><button id="show-cases">Show records</button><p id="case-count"></p><div id="case-output"></div>')
+      '<h3>Inspect an actual question and its retrieved evidence</h3><p>Search by case ID or question text. These records contain the actual canonical context and decision log,not an invented answer.</p><label>Case/question <input id="case-search" value="DEV-042-fr"></label><label>Profile <select id="variant-filter"><option value="">All</option>'+''.join('<option value="'+esc(v)+'">'+esc(v)+'</option>' for v in profiles)+'</select></label><button id="show-cases">Show records</button><p id="case-count"></p><div id="case-output"></div>')
     pdfpy=Path('C:/Users/Fkagf/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe');renderer=Path('C:/Users/Fkagf/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe')
     commands=f'''Set-Location -LiteralPath '{ROOT}'
 $PackPy = '..\\.venv-pack\\Scripts\\python.exe'
@@ -253,6 +282,7 @@ $PackCorpus = 'corpus/labour-code-rebuild-0001' # NEW directory;do not overwrite
       ('Hierarchy','589range mappings validated;97images available. Only listed samples visually inspected;not every boundary independently approved.'),
       ('Search cards','60assistant reviews;extract omissions,weak keywords and generic/duplicate templates logged. Arabic field is navigation metadata,not legal translation. Search-only.'),
       ('Relations/topics','Candidates,0mandatory,0owner_verified. Semantic applicability/closure andtopic core sufficiency remain review work;L4can add distractors.'),
+      ('Known namespace defect','Article586repeals an older1946dahir;its41–49reference candidates are incorrectly proposed in the current-law namespace. Nine rows are explicitly flagged in relation-scope-findings.csv. Article3in the same source names the presentlaw,so a blanket external classification would also be wrong. No frozen result was rewritten;review instrument-scope annotations before any graph promotion.'),
       ('Rule review cards','Subject leads unparsed;quantity values literal/unnormalized.100cards are not100verified executable legal rules.'),
       ('Benchmark','Assistant-written source-selected probes,seen corpus,paired languages andoverlapping topics. Independent owner worksheet empty;CIcannot repair label bias.'),
       ('Admission','Experimental context permission is not calibrated sufficiency. Unsupported contexts are proposed;old uncalibrated gate remains separate. No answer judgments exist.'),
@@ -268,12 +298,13 @@ $PackCorpus = 'corpus/labour-code-rebuild-0001' # NEW directory;do not overwrite
     section('risks','10. Technical debt and honest limits',table(['Area','Evidence / remedy'],[(esc(a),esc(b)) for a,b in risks]))
     section('owner','11. Owner action list','<p>Start with the actual French source andknown divergences,thenreview the queues below. Only you may supply owner verification. Do not overwrite the measured development baseline.</p>'+table(['File','What to decide'],[
       (code('corpus/labour-code/reports/relations_review.csv'),'Direction,applicability,necessary vs related links;decrees andexternal codes remain missing content.'),
+      (code('corpus/labour-code/reports/relation-scope-findings.csv'),'Start with the9known Article586namespace conflicts. Do not approve those proposed targets as current-instrument dependencies.'),
       (code('corpus/labour-code/reports/topics_review.csv'),'Core/related membership;split broad topics where needed.'),
       (code('corpus/labour-code/reports/card-owner-review.csv'),'Whether search extracts/questions represent useful intents without misleading indexing.'),
       (code('corpus/labour-code/reports/rule_cards_review.csv'),'Actor,conditions,exceptions,quantity normalization andscope from exact spans.'),
       (code('corpus/labour-code/evaluation/dev-0002/owner-independent.csv'),'Write independent user questions andALLrequired source spans without tuning on model outputs.'),
       (code('corpus/labour-code/reports/retrieval-failures.csv'),'Inspect actual question,required source,ranked evidence andfinal context before proposing a fix.')])+'<p>Any next generator/default/budget/Android or architecture promotion is a separate decision;do not treat these development metrics as approval.</p>')
-    section('reading','12. Reading guide and provenance','<p>Read DESIGN_NOTE andADR-030,thencommon/ingest→hierarchy/units→baseline→relations/lexicon→cards/search_vectors→topics/rules→enriched→evaluation/results. WORKLOG preserves the failures andrepairs. Source access scope is recorded honestly;abstract access is not full-study replication.</p>'+table(['Source','Read scope / application'],[(f'<a href="{esc(s["url"])}">{esc(s["id"])}</a>',esc(s.get('read_scope',s.get('access_status','')))+'<br>'+esc(s.get('application',''))) for s in sources])+details('Answers to the exercises',[
+    section('reading','12. Reading guide and provenance','<p>Read DESIGN_NOTE andADR-030,thencommon/ingest→hierarchy/units→baseline→relations/lexicon→cards/search_vectors→topics/rules→enriched→evaluation/results. WORKLOG preserves the failures andrepairs. Source access scope is recorded honestly;abstract access is not full-study replication.</p>'+table(['Source','Read scope / application'],[(f'<a id="source-{esc(s["id"])}" href="{esc(s["url"])}">{esc(s["id"])}</a>',esc(s.get('read_scope',s.get('access_status','')))+'<br>'+esc(s.get('application',''))) for s in sources])+details('Answers to the exercises',[
       'Article/unit hashes identify exacttext;ZIP/PDF hashes identify different byte objects. Never normalize canonicaltext just to match a hash.',
       'Only sparse expansion should change. Check word boundaries/order andsource anchor;new alias remains candidate,not exact article admission.',
       'A narrow normal-hours question need not request every exception detail. Applicability andsufficiency require review;lexical references alone do not decide it.',
@@ -282,7 +313,7 @@ $PackCorpus = 'corpus/labour-code-rebuild-0001' # NEW directory;do not overwrite
       'Require independently reviewed coverage/completeness improvement afterbudget,acceptable negative handling,storage/latency andactual answer quality. Same-assistant development scores alone do not authorize promotion.']))
     data=json.dumps(records,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     nav='<nav>'+''.join('<a href="#'+id+'">'+label+'</a>' for id,label in [('picture','Overview'),('walkthrough','Real examples'),('results','Results'),('files','Files'),('schema','Schema'),('reproduce','Rebuild'),('risks','Limits'),('owner','Owner review')])+'</nav>'
-    style='''body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f5f7fb;color:#17243b}header,main{max-width:1140px;margin:auto;padding:24px}header{padding-top:46px}h1{font-size:2.3rem;line-height:1.15}h2{margin-top:0}section{background:white;border:1px solid #dce3ef;border-radius:18px;padding:26px;margin:22px 0;scroll-margin-top:20px}nav{display:flex;flex-wrap:wrap;gap:10px}nav a,button{padding:8px 12px;border:1px solid #9badc7;border-radius:8px;background:transparent;color:inherit;text-decoration:none}a{color:#2456a6}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid #dce3ef;padding:12px;text-align:left;vertical-align:top}th{background:#edf2fa}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2fa;border-radius:8px;padding:16px;max-height:520px;overflow:auto;font-size:.85rem}code{overflow-wrap:anywhere;font-size:.9em}summary{cursor:pointer;font-weight:600;padding:9px}details{margin:9px 0;border:1px solid #dce3ef;border-radius:8px;padding:5px 10px}.note{border-left:4px solid #3568bc;padding-left:16px}label{display:inline-block;margin:8px}input,select{font:inherit;max-width:100%;padding:7px}svg{width:100%;height:auto}li{margin:7px 0}footer{padding:25px;color:#53647c}@media(max-width:600px){header,main{padding:12px}section{padding:16px}h1{font-size:1.8rem}}@media(prefers-color-scheme:dark){body{background:#111827;color:#e7edf8}section{background:#182234;border-color:#35445e}th,pre{background:#202f47}td,th,details{border-color:#35445e}a{color:#9cc0ff}input,select{background:#202f47;color:#e7edf8}}'''
+    style='''body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f5f7fb;color:#17243b}header,main{max-width:1140px;margin:auto;padding:24px}header{padding-top:46px}h1{font-size:2.3rem;line-height:1.15}h2{margin-top:0}section{background:white;border:1px solid #dce3ef;border-radius:18px;padding:26px;margin:22px 0;scroll-margin-top:20px}nav{display:flex;flex-wrap:wrap;gap:10px}nav a,button{padding:8px 12px;border:1px solid #9badc7;border-radius:8px;background:transparent;color:inherit;text-decoration:none}a{color:#2456a6}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid #dce3ef;padding:12px;text-align:left;vertical-align:top}th{background:#edf2fa}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2fa;border-radius:8px;padding:16px;max-height:520px;overflow:auto;font-size:.85rem}code{overflow-wrap:anywhere;font-size:.9em}summary{cursor:pointer;font-weight:600;padding:9px}details{margin:9px 0;border:1px solid #dce3ef;border-radius:8px;padding:5px 10px}.note{border-left:4px solid #3568bc;padding-left:16px}label{display:inline-block;margin:8px}input,select{font:inherit;max-width:100%;padding:7px}svg{width:100%;height:auto}.diagram{overflow-x:auto}.diagram svg{min-width:900px}li{margin:7px 0}footer{padding:25px;color:#53647c}@media(max-width:600px){header,main{padding:12px}section{padding:16px}h1{font-size:1.8rem}}@media(prefers-color-scheme:dark){body{background:#111827;color:#e7edf8}section{background:#182234;border-color:#35445e}th,pre{background:#202f47}td,th,details{border-color:#35445e}a{color:#9cc0ff}input,select{background:#202f47;color:#e7edf8}}'''
     script='''const rows=JSON.parse(document.getElementById('actual-records').textContent);function show(){const q=document.getElementById('case-search').value.toLowerCase(),v=document.getElementById('variant-filter').value;const hits=rows.filter(r=>(!v||r.variant===v)&&(r.id.toLowerCase().includes(q)||r.question.toLowerCase().includes(q)));document.getElementById('case-count').textContent=hits.length+' matching records;showing at most8. No answers were generated.';const out=document.getElementById('case-output');out.replaceChildren();for(const r of hits.slice(0,8)){const p=document.createElement('pre');p.dir='auto';p.textContent=JSON.stringify(r,null,2);out.appendChild(p)}}document.getElementById('show-cases').addEventListener('click',show);show();'''
     page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PackRAG Labour Pack — Full Learning Handoff</title><style>'+style+'</style></head><body><header><p>LOCAL DEVELOPMENT • FRENCH SOURCE CORPUS • NO GENERATION</p><h1>Understand and rebuild the Labour Code knowledge pack</h1><p>Source-preserving data,measured retrieval andan honest record of what remains unverified.</p>'+nav+'</header><main>'+''.join(sections)+'</main><footer>Local branch labour-pack-v1. Read WORKLOG.md for per-phase commits,commands,failed artifacts andrepair history. No publication.</footer><script type="application/json" id="actual-records">'+data+'</script><script>'+script+'</script></body></html>'
     page=readable_prose(page)

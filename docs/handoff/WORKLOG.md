@@ -296,3 +296,37 @@
 - Command:python -m kpack_builder.labour.evaluation --workspace corpus/labour-code
   --run artifacts/labour-pack/2026-10-29-0001/phase11-full-0001;thenresults module.
 - Next phase12:final self-contained offline handoff/CSV,visual/data checks.
+
+## Phase12 — 2026-10-29
+
+- Built one offlineHTMLlearninghandoff fromactual corpus/SQLite/KDX/runrecords.
+ 12sections,glossary,SVGpipeline,152/184/278fulltraces,actual384componentvectors,
+ everypublicSQLfield/example,source/decision links,commands,exercises/answers,
+ risks,owneractions. All1056actualrecords embedded forsearch/profile review.
+- FILES_CHANGED.csv lists authoredfiles/durableoutputs/lines/reasons;separate
+ EPHEMERAL_TEST_FILES.csv names disposable test/browserfixtures. Rawinputs,
+ failedartifacts/sourcecapsules included ininventory;no weights orprivatecustody.
+ ENVIRONMENT.json recordsactual Python/PDF/package/nativepins andassetpaths.
+- VisualQA found crampedprose/diagramlabels;fixeddisplaytextonly,protecting
+ code/JSON/canonicalquotes. Preservedbefore-images/HTML. Largefile/schema tables
+ collapsedfornavigation. CLIfragment screenshots wereblank;real browserDOM
+ scrolling/screenshot verifiedresults sectionvisible,nohorizontaloverflow.
+- Browserhelper found potentialprofilevalue mismatch when displaylabels became
+ readable;explicitoptionvalues preserveexactIDs. Regressionadded. Actual8profile
+ filters eachreturnthecorrect savedcase;0JavaScripterrors. Desktop/dark/light
+ and390pxnarrow examples inspected. No app/phonefontsize orUIsettingchanged.
+- Finalsourceaudit flagged9Article586references41–49:theybelongtothe1946dahir
+ citedinrepeallist,butparserdefaultscopeproposeslocalarticles. NewfindingCSV/JSON
+ preservesexactsourcequote/offset/hash. No experiment/canonicaltext rewritten.
+ Proposednextfix:source-span instrument/scope annotations before graphpromotion;
+ notablanket586externalrule,becauseitsarticle3referenceexplicitlymeanspresentlaw.
+ Alllinks stillcandidate/nonmandatory;L4unpromoted. Consultownerbeforesemanticschange.
+- Final1645full regressions pass76.49s,0failures/errors/skips. JUnit:phase12-final.xml.
+ Structural/browser/data checks confirm12sections,1056unalteredrecords,0external
+ assets,working8filters,realFrenchsourceexamples.0nativeanswercalls inmission.
+- Finalacceptance:corpus/labour-code/reports/final-acceptance.json. User/oldruntime
+ and605ownerpayloadhashes preserved;no model/default/pin/Android/publish changes.
+- Developerpackmissiondelivered;NOTindependentlegalapproval,productiondependency
+ graph,answerqualityqualification orAndroid1.3readiness. Ownerworksheetsblank.
+- Finalhandoffcommand:python -m kpack_builder.labour.handoff --workspace
+ corpus/labour-code --run artifacts/labour-pack/2026-10-29-0001/phase11-full-0001.
