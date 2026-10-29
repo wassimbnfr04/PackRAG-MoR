@@ -1,5 +1,10 @@
 # Implementation decisions
 
+Phase3historical snapshot usesCRLFfile bytes butLF-normalized offset/hash
+coordinates. Check both pinned hashes; never replace one silently. Full589Arabic
+texts reconstruct from source ranges. Numeric word signals are uncomposed
+components and incomplete;all comparison statuses remain unverified candidates.
+
 Phase2:structural labels must end at ordinal or use colon,so inline legal
 references cannot reset hierarchy. PDF whitespace runs survive font transitions.
 Body-font article labels need expected sequence+independent provenance page;

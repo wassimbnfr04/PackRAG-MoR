@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase3accepted:589aligned with separate editions,side-by-side review CSV,1604
+regressions. Phase4next:token-safe units+early full-corpus retrieval baseline.
+
 Phase2accepted:135nodes/589assignments/97renders,1598tests pass.
 Next phase3Arabic edition alignment; phase4token units and early L0/L1baseline.
 

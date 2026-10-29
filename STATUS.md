@@ -1,5 +1,10 @@
 # PackRAG implementation through M4
 
+Phase3complete:589Arabic records hash/range-bound to historical snapshot;483
+divergent candidates,105no-signal-difference candidates,1French body missing(256).
+1604tests pass. Counts are heuristic review flags,not legal differences. Next
+phase4structural units,actual token lengths,frozen dev queries and early L0/L1.
+
 Phase2complete:135PDF hierarchy nodes,589exact leaf assignments,97boundary PNGs.
 1598regressions pass. Two false inline headings caught before acceptance; failed
 outputs preserved. Visual samples documented in hierarchy-review.json; no owner

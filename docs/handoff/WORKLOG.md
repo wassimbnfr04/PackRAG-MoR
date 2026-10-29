@@ -63,3 +63,24 @@
   --workspace corpus/labour-code --renderer <pinned local pdftoppm.exe>.
   Metadata/Arabic structural crosscheck is not equivalence certification.
 - Next phase3Arabic source/snapshot hash verification and comparison signals.
+
+## Phase3 — 2026-10-29
+
+- Reused existing589Arabic article extraction only after checking official PDF,
+  raw snapshot bytes,LF-normalized snapshot text,article hashes and every range.
+- Initial integrity gate failed:old report hashes LF-memory text,Windows saved
+  CRLF. Recorded actual hashes/failure before any outputs; now bind BOTH forms.
+  Regression verifies both hashes and rejects conflation. No historical rewrite.
+- All589texts reconstruct exactly from recorded spans. RawPDF/snapshot copied
+  locally; canonical Arabic and original extraction metadata in articles_ar.jsonl.
+- Side-by-side CSV has blank owner decisions;edition-signals.jsonl retains all
+  raw numeric spans,word components,paragraph/item/reference/marker candidates.
+  483divergent_candidate,105equivalent_candidate,1fr_missing(256editorial repeal).
+  These are NOT translation equivalence,legal change or currency conclusions.
+- Arabic PDF50visually inspected for152maternity context;this sample does NOT
+  close whole-extraction visual acceptance. Old internal spacing defects remain.
+- Command:inference Python -m kpack_builder.labour.alignment --workspace
+  corpus/labour-code --previous-ar artifacts/m5b/labour-code-corpus-0003.
+- Final1604regressions passed50.37s;6new alignment contracts passed.
+  Initial and final XML/failure evidence retained in mission artifact folder.
+- Next phase4units and actual token/baseline measurement. No completions.
