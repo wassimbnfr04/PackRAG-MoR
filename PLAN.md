@@ -1,5 +1,221 @@
 # PackRAG-MoR v1.3 implementation plan
 
+## Active authorized mission: layered Labour Code pack (labour-pack-v1)
+
+Phase0design complete with baseline1573passes. Execute phases1-12in
+docs/labour-pack/DESIGN_NOTE.md with per-phase commits/tests and WORKLOG updates.
+Immediate next:hash-verified French ingest -> rendered PDF hierarchy -> Arabic
+comparison -> exact-token units + early compatible L0/L1retrieval baseline. Then
+relations/lexicon/cards/topics/rule cards -> strict enriched schema + compatibility
+projection -> frozen>=120question layered evaluation -> offline learning handoff.
+Full corpus now authorized; no LFM answer calls,Android,model changes or push.
+Keep source text,old profiles/artifacts,owner verification boundary and fixed
+budgets. Stop dependent work on failures; consult before outside-scope changes.
+
+## Current result: ADR-029 experiment complete, context gate FAILED
+
+1573software tests pass;141native-tokenizer contexts complete,0native answers.
+V2improves some repair cases but regresses French coverage:14/19vs v1=17/19;
+repair15/16vs14/16.78historical contexts/budgets unchanged. Raw Recall@4=100%on
+the35supported development cases does not overcome six post-selection omissions.
+Report: docs/COVERAGE_V2_RESULTS_2026-10-29.md. STOP generation/promotion and further
+unapproved policy changes. Discuss the documented cheaper compound-group ablation
+before implementing it; do not auto-tune context concatenation or raise budgets.
+
+## Approved ADR-029 scope (completed measurement)
+
+Implement separate coverage-v2 within the approved three repairs. Gate on relevant
+unit/interface/integration tests and host regressions, then47actual French/repair
+questions (39seen+8frozen new developer cases), native tokenizer only. Compare
+focus/v1/v2 at unchanged budgets; measure Recall@4, precision, MRR/nDCG, complete
+post-budget coverage, negatives, extra context and cost. Preserve v1 unchanged.
+No native answers or Android even on success; report before any further policy fix.
+
+## Current outcome: ADR-028 context gate FAILED, 2026-10-29
+
+Code/contracts/1559regressions passed;117actual native-tokenizer context runs
+completed without generation. All fit budgets but FX04/RX04required sources are
+still lost; RX02over-splits a single procedure. Report and unimplemented proposed
+repair: docs/COVERAGE_CONTEXT_GATE_2026-10-29.md. STOP dependent real inference,
+Android/default promotion and blind tuning. Consult owner on preserving original
+question scope and bounded compound fallback before applying the next revision.
+
+## Approved bounded scope and acceptance: ADR-028
+
+1. Version bounded question-part coverage and verified dependency fetch; preserve
+   old profiles. Acceptance: <=2 extra embeddings, existing pool only for semantic
+   roots, bounded declared closure, no fabricated ranks, unchanged token limits.
+2. Relevant parser/format/dependency/adjacent runtime and historical regressions.
+3. Actual retrieval + native-tokenizer context gate, no native completions. Report
+   Recall@4/Precision@4/MRR/all-required coverage, pre/post-budget context metrics,
+   negative context admission, encoder calls/tokens/host timings.57 earlier cases
+   are seen regression data, not fresh independent accuracy.
+4. Only if context gate passes, freeze a small real LFM2.5 stage and manually read
+   each actual final/source set before the next experimental outcome judgment.
+   Runtime rejection is not semantic rejection; contract acceptance is not truth.
+On hallucination or coverage failure: stop dependent progression, trace the stage,
+report the proposed fix to owner BEFORE applying it. Consult before further major
+architecture/model/default/budget decisions. No automatic tuning/model sweep.
+
+## Latest scoped outcome: retrieval assessment complete, 2026-10-28
+
+57 actual retrieval queries and22 relevant contract tests completed with0generator
+calls and no product edits. Compound French required-source coverage drops from
+4/4 at raw top3 to1/4 after focused admission; compound repair3/3 to2/3. Do not
+promote the fixed0.025 focus margin as a general solution. Full method/limits:
+docs/RETRIEVAL_SCOPE_ASSESSMENT_2026-10-28.md. Preserve prior model-quality findings.
+
+Proposed next implementation, pending owner direction and an ADR: generic
+question-part evidence coverage, verified dependency fetching beyond the retrieved
+pool, budget-aware complete bundles and measured admission/negative handling.
+Acceptance must cover compound law AND fragmented repair, required-evidence recall
+and all-required coverage before/after final token selection, precision, negatives,
+token/latency cost, then a bounded LFM2.5 end-to-end quality gate. No fixed topK or
+threshold is accepted from these nine new developer probes. General chat/history,
+final packs, Android and publication are outside this assessment and remain held.
+
+## Completed scoped outcome: ADR-027 complete, semantic gate FAILED
+
+4096quality batch complete:12cases/10newcalls/2reused, actual retrieval/context
+identity verified; paired completion4/11to9/11. Four of10supported questions have
+clear correct complete rules;3meet strict whole-answer semantic review. FR01is
+materially wrong despite passing format/quantity contracts. More budget alone is
+not sufficient for promotion.1540host regressions pass. All native jobs finished.
+Final report: docs/LFM3_HIGH_BUDGET_QUALITY_RESULTS_2026-10-28.md.
+
+Next: owner discussion of published actual answers/sources and remaining defects.
+No automatic further inference, app model switch, architecture/history resume or
+final pack development. Existing broader implementation remains held as requested.
+
+## Historical plan:4096answer-quality reassessment (ADR-027)
+
+12seen cases,2exact-profile results reused,10new host calls. First reverify actual
+retrieval/selection and all frozen source/message identities. Then one fixed
+thinkingON/model/sampler/4096profile; no promotion or recursive retries. Acceptance
+for experiment completion: every actual final or unfinished outcome published with
+questions/sources/costs; separate semantic correctness, coverage, qualification and
+citation-format judgments;11paired2048baselines plus unpairedFR01 disclosed; reuse
+and all failures explicit; no private reasoning persisted; independent review blank.
+No further phone/architecture/general-chat work is implied.
+
+## Current scoped experiment outcome (2026-10-28)
+
+ADRs024–026 experiments COMPLETE, quality/promotion gate FAILED. All native tests
+finished. Final report: docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md.
+Evidence includes21initial requests,4higher-budget,5hardware probes and2separately
+approved untouched confirmations. The long Arabic phone run was contended by user
+activity; other short comparisons were untouched per owner. No raw result changed.
+CPU4 is fastest observed decode; Vulkan is available and25/25layer placement works
+but slower measured decode. Larger budgets fit RAM yet do not establish correct,
+complete Arabic answers or interactive comfort. Experimental profile saved; app
+defaults/pins unchanged.1532host regressions and2window contracts pass.
+
+Next action is OWNER DISCUSSION of results, not another automatic model sweep.
+All previously held no-pack/history/architecture implementation remains held;
+final pack authoring remains the owner's. Below plans are historical/deferred.
+
+## Latest owner-authorized experiment extension (2026-10-28)
+
+Original LFM3/official-thinking-off diagnostic completed21attempts; material source
+errors block promotion and the three remaining baseline calls were not spent.
+ADR-025 higher-budget host2calls and phone2calls completed; all reachedEOS but source
+errors remain. Phone2048/4096 caps both emitted1323tokens,~90s,~2.1GiB peakRSS;
+Android thermal status3 after both. No6144 tier was needed for host exhaustion.
+ADR-026 now measures CPU/GPU native capability at owner request: shared Vulkan
+plugin loads and detects Xclipse920; CPU4 reference complete, CPU8/GPU comparisons
+in progress with cooldown gates. Acceptance: actual offload proof, finite/valid
+native emissions, measured throughput/memory/thermal, no unsupported GPU% claims,
+all failed attempts retained, reports and relevant host regressions complete.
+This is native research, not app integration or a model/default switch. Preserve
+all held architecture/general-chat work and final owner-pack ownership.
+
+## Immediate owner-requested diagnostic — 2026-10-28
+
+ADR-024 takes precedence over held no-pack/history implementation. Test LFM3 on
+host for French completeness and MSA capability; keep product defaults unchanged.
+Acceptance for completing the experiment (not promoting a model): verified model
+and isolated runtime identities; official-template parity; frozen questions and
+actual retrieval/atomic selection without gold context; bounded native calls with
+verified budgets; all actual finals and sources published for review; separate
+correctness/completeness/citation judgments; costs, failures and limitations reported.
+Relevant harness/adjacent tests must pass before inference. No recursive prompt
+tuning, Android work, corpus expansion or publication. A model failing quality
+can still yield a completed, honestly failed experiment.
+
+## Active improvement plan — 2026-10-27
+
+2026-10-28 checkpoint: French focused development path and versioned plain V2
+validation pass all1,512 host regressions. The five-call native allocation completed
+through the actual retriever: one broad material failure, four focused answers with
+4/4correct requested core and3/4strict whole-answer adequacy. FR12's extra qualifier
+omission remains; FR14's layout rejection is fixed by saved-final revalidation only.
+Do not repeat the exhausted pilot, inject gold context or claim a full quality pass.
+
+Next independent product work: ADR-009 host no-pack/general conversation and real
+bounded history, preserving the verified grounded path. This is also necessary for
+genuine model-only controls rather than forcing the baseline to abstain. Keep the
+French completeness issue open and require the frozen new-question/unsupported
+development gate plus repair scenarios before any quality/default promotion.
+French Android contract/runtime/UI port, retrieval/companion coverage, actual phone
+latency/memory/throughput and final integration acceptance all remain. ADB transport
+currently fails before app inference; continue host work without pretending that
+hardware performance or the full app is verified. Final owner packs remain excluded.
+
+**Owner scope update:** French becomes the primary question/answer language using
+the collected French Labour Code. Stop new MSA-focused inference, tuning and
+calibration. Located `../Code_du_travail_Maroc_FR/articles`; source capture, complete
+nine-article development fixture and French ranking/admission measurement are done.
+Owner requires the real retriever to supply evidence: no evaluator-provided/gold
+context bypass. Next ADR-022: unit/contract/integration/regression gates for opt-in
+development admission and plain French grounded output; a natural-question smoke
+must enter PackRAG.answer. Then source-review the bounded failure-category pilot;
+only a passing profile continues to fresh quality evaluation. Compare grounded answers
+with matched model-only controls. Reuse previous French diagnosis as context, not
+as a French-corpus retrieval or independent quality result. Final owner pack
+authoring/full-corpus expansion, model downloads, publication and Android promotion
+are not implied. Preserve source/general-chat/domain-neutral goals.
+
+I1 (completed with the bounded acceptance below): explicit unsigned developer import and easy preparation/validation
+commands. Acceptance: unsigned import reaches retrieval and accepted cited output
+with test doubles; unsigned release import/bad signatures/corrupt payloads/unsafe
+archives/incompatible profiles reject; existing adjacent regressions pass; Kotlin
+tests and APK build pass; device import/reopen either measured or honestly pending.
+Document all security changes and keep a separate application ID and original copy.
+
+I2 (current; ADR-017) depends on I1: correct admission and isolate unrelated packs,
+preserving required companions. Gate: shared Python/Kotlin candidate-wise relevance
+and closure vectors, actual-format reproduction of both contamination failures,
+required-conflict rejection, regression checks, actual Granite/LFM host smoke,
+Android build and short retrieval/prompt parity. Record prompt/evidence cost and
+actual latency. Do not infer measured calibration or phone speed from software tests.
+Remaining within I2: measure natural-query recall/admission precision with actual
+embeddings; mixed schema capability handling and missing-companion recovery require
+separate implementation/acceptance rather than an unsupported completion claim.
+
+I2A software/native host gates passed (1,428 regressions, 103 Kotlin tests, two real
+LFM calls); the prepared Android parity test awaits a stable USB connection. I2B
+must address uncalibrated natural questions and mixed schema/language capability.
+Independent generator diagnostics ADRs 018–020 are complete: four new LFM sampling
+calls and twelve Qwen comparison calls, all preserved. Neither tested model/profile
+passes the required source-fidelity gate. Fresh inference and model promotion stay
+held; do not repeat these calls as a substitute for a demonstrated general repair.
+The 18-question natural MSA ranking/admission measurement has completed without
+generation. Raw root/group Recall@3 is complete on this tiny fixture, but admission
+and projected refitting fail validation. No threshold/profile promotion. This is
+now historical diagnostic context; next language-specific measurement is French.
+I3 depends on those contracts: optional-pack assistant, provenance and bounded chat
+history with separate retrieval/generation budgets (ADR-009).
+I4: fresh, source-reviewed French/repair quality and matched controls; no promotion from
+formatting checks. I5: minimal necessary Android parity, usability and lifecycle
+acceptance of the validated path. Final owner pack content is excluded.
+
+Overall success requires source-faithful useful answers, measured retrieval quality
+and useful actual-device latency/memory. No current narrow milestone proves that
+whole objective. Stop progression on a failing current gate. Detailed evidence:
+`docs/IMPROVEMENT_WORK.md`. No catalog feature or publication is authorized here.
+
+## Preserved pre-fork plan/history
+
 L1–L4complete:20English/French calls,56cumulative, full1,400tests green. English
 5/8fully adequate supported; French6/8with8/8requested core content correct and
 two citation-binding failures. Both unsupported facts refused but F09fakeS1

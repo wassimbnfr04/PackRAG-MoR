@@ -1,5 +1,449 @@
 # PackRAG implementation through M4
 
+## Active mission: full layered Labour Code pack, 2026-10-29
+
+Owner approved starting from ../Code_du_travail_Maroc_FR/. Local branch
+labour-pack-v1created; no push. Phase0design/ADR-030/source ledger/worklog ready.
+Fresh baseline1573tests passed50.22s,0failures/errors. Initial dirty working state
+and user edits preserved in artifacts/labour-pack/2026-10-29-0001/.
+Mission:docs/labour-pack/MISSION.md; design:docs/labour-pack/DESIGN_NOTE.md.
+Next phase1: verify every supplied checksum and589entries before extracting.
+No native generation,Android,model/pin/default changes or publication. Full corpus
+is authorized for this mission; old nine-article restriction is superseded here.
+Previous coverage experiments remain failed/not promoted. Owner manual-review
+and consultation requirements remain binding. Handoff/worklog maintained each phase.
+
+## Current checkpoint: coverage-v2 test COMPLETE, context gate FAILED (2026-10-29)
+
+ADR-029approved repair implemented separately.1573host regressions pass;141actual
+tokenizer/context runs over47questions(39seen+8new development) completed with0
+native answers.78old focus/v1contexts and budgets reproduced exactly. Raw Recall@4
+100%on35supported tiny-fixture questions; v2complete selected coverage14/19French
+vs v1=17/19, and15/16repair vs v1=14/16. V2misses FX01/02/03/04,SFR01,SR03;
+both scoped inputs repeatedly select the same source. All prompts fit budgets.
+Repair action handling/fallback help selected cases but v2is NOT promoted.
+
+Report: docs/COVERAGE_V2_RESULTS_2026-10-29.md. Evidence:
+artifacts/improvements/coverage-context-v2-2026-10-29-0001/. No phone/model/default
+changes. Stop here: no generation or further policy repair. Proposed cheaper
+explicit-compound group allocation without part embeddings is documented but NOT
+APPLIED; discuss with owner first. Every future actual answer requires manual
+source review, with runtime contract outcome distinct from semantic judgment.
+
+## Approved v2 experiment scope (completed)
+
+Owner approved after clarification: preserve full question scope in part inputs,
+avoid shared-action splitting and test bounded explicit-compound two-group fallback.
+ADR-029 versions the change; v1 and old evidence remain reproducible. Freeze8new
+developer questions before scores and use39earlier French/repair questions as
+regressions. Fixed budgets, <=2extra embeddings,0native completions, no Android,
+new models or publication. First contracts/regressions, then actual tokenizer gate.
+Manual answer review and consultation before further policy repairs remain binding.
+
+## Current checkpoint: bounded coverage context gate FAILED, 2026-10-29
+
+ADR-028 experimental host code implemented;1559host tests pass. Actual117context
+runs over39seen French/repair questions used pinned native tokenizer and ZERO
+native completions; all117fit existing budgets. Recall@4 is100% on the small
+supported fixtures; complete post-budget coverage remains incomplete: French
+compound3/4(new) vs1/4(focus); repair2/3both, with a regression swap. FX04loses
+the annual-leave subject during part scoring and selects143instead of232; RX04
+misses the second procedure. RX02also over-splits a shared-object action although
+source coverage happens to pass. These are selection/parser defects, not observed
+generator hallucinations. No answer exists to accept/refuse or review in this run.
+
+Report: docs/COVERAGE_CONTEXT_GATE_2026-10-29.md. Evidence:
+artifacts/improvements/coverage-context-2026-10-29-0001/. Gate failed: STOP real
+generation and phone/default promotion. Proposed context-preserving part inputs,
+safer action splitting and a bounded explicit-multi-request fallback are described
+but NOT APPLIED. Next: owner consultation on that repair before further changes.
+
+## Approved milestone requirements, 2026-10-29
+
+Implement ADR-028 in the existing improvement copy, preserving historical profiles
+and evidence. Owner requires manual source review of EVERY generated answer before
+experimental acceptance/rejection, Recall@4 plus other retrieval metrics, causal
+diagnosis and discussion of any hallucination fix BEFORE applying it, and prior
+consultation for further major architecture/default/model/budget changes.
+Start with unit/contracts/integration and retrieval plus actual prompt budgeting;
+zero native completions until the context gate passes. Existing generation policy
+and limits stay frozen. No Android changes or current phone request. Broader
+general-chat/history and final knowledge packs remain held. No new answer exists
+yet to review; previous raw outputs and manual judgments remain immutable.
+
+## Latest scoped assessment: retrieval/selection, 2026-10-28
+
+Owner requested assessing retrieval beyond one-evidence law questions, including
+repair. Completed57 actual host retrieval queries, ZERO generator/phone calls.
+36 historical law rankings/scores reproduced. New compound French queries:
+complete raw top3 coverage4/4, focused admission1/4; compound repair3/3 vs2/3.
+The fixed0.025 UNCALI focus rule discards requested subtopics after retrieval
+finds them. Earlier single-article/whole-guide successes do not qualify it as a
+general retrieval fix.22 relevant existing contracts pass; product code unchanged.
+Report: docs/RETRIEVAL_SCOPE_ASSESSMENT_2026-10-28.md.
+Evidence: artifacts/improvements/retrieval-scope-2026-10-28-0002/.
+First attempt0001 failed on sandbox temp permissions before querying; retained.
+LFM2.5 remains provisional French baseline; no model/default promotion. Assessment
+ends before final prompt token selection. Broader architecture/no-pack/history
+work remains held. Next: discuss the documented coverage-preserving selection
+and dependency-recovery proposal; no unrequested architecture implementation.
+
+## Completed generation checkpoint:4096quality reassessment (2026-10-28)
+
+ADR-027 completed12seen questions (French5supported+1negative,MSA5+1):10newhost
+completions and2immutable exact-profile4096records reused. Actual retriever/selection
+rerun for all12; source/message hashes exactly matched before inference. No live
+owned native generation/test remains.1540host regressions pass;22focused contracts
+passed before inference. Phone was not used by this reassessment and remains free.
+
+Matched completion4/11->9/11; full4096cohort10/12finished. Clear correct complete
+requested rules4/10supported(2French,2Arabic); strict whole-answer semantic adequacy
+3/10(1French,2Arabic).3material errors,1ambiguous/conflicting,2unfinished among
+supported. Both negatives identify missing limitation-period information; Arabic
+negative adds a poor unasked factual summary. Four already-completed2048answers
+remain byte-identical, including wrongNR02. FR01passes BOTH reference/quantity
+contracts yet is materially wrong. This is a FAILEDpromotion gate, not a fix.
+
+Report: `docs/LFM3_HIGH_BUDGET_QUALITY_RESULTS_2026-10-28.md`.
+All exact Q/A/sources and machine records:
+`artifacts/improvements/lfm3-quality-4096-2026-10-28-0001/`.
+See ACTUAL_ANSWERS_AND_SOURCES.md,summary.json,assistant-source-review.json and
+independent-review.csv. Source review is assistant-only, not independent legal gold.
+
+No app/model/pin/sampling/corpus changes or further phone calls. Earlier phone-use
+clarification remains: ONLY longNR14contended; original micros/confirmation untouched.
+Next: report findings to owner; do not start another model/budget sweep, Android
+promotion, final-pack work or held no-pack/history/architecture implementation.
+All following subsections are historical checkpoints, not live-job instructions.
+
+## Historical checkpoint: owner-requested4096quality reassessment
+
+Owner now explicitly requested testing answer quality again with the larger budget.
+ADR-027: host-only,12existing French/MSA questions (5supported+1negative each).
+Reuse immutable exact-profile4096FR12/NR14records;10new completions maximum. Rerun
+actual Granite/retrieval/admission/atomic selection for all12 and require exact
+source/message identity BEFORE generation. Same model/runtime/sampler, natural
+thinkingON,4096total/context6144, unchanged input/evidence limits. No Android,
+download, corpus expansion, app change or automatic further budget/sampling sweep.
+Artifacts: `artifacts/improvements/lfm3-quality-4096-2026-10-28-0001/`.
+Next: validate harness, execute frozen diagnostic batch, review every final against
+actual sources and compare completion/correctness/completeness/citations separately.
+All prior experiments remain complete/immutable; phone released. Other architecture
+and general-chat/history work remains held. This supersedes the prior stop-on-discussion
+only for this explicitly authorized quality diagnostic.
+
+## Historical checkpoint: initial LFM3/phone experiments complete
+
+All requested scoped experiments finished; NO owned native generation/device test
+remains running. Phone was released after the approved confirmation. All older
+subsections below are retained historical checkpoints, NOT instructions to relaunch.
+
+Final report: `docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md`.
+Final manifest/profile: `artifacts/improvements/lfm3-gpu-phone-2026-10-28-0001/`
+`FINAL_EXPERIMENT_SUMMARY.json` and `experimental-native-phone-profile.json`.
+32LLM requests across4ledgers (including1lost/unscorable initial final and1failed
+native budget probe); all retained. No LFM2controls or conditional6144host calls.
+
+CPU4decode15.959and16.467tok/s; CPU8=8.164; fullGPU=13.990and10.548; partial12=7.995.
+Vulkan plugin works: Xclipse920 and25/25layer placement confirmed. GPU improves
+prefill; CPU4 is the observed long-decode candidate, not a global optimum. Warm
+untouched confirmation2calls both completed within180s, thermal2before/after.
+No utilization% or isolated hardware bottleneck claim. User confirmed ONLY the
+long Arabic test had other phone use; initial short comparisons were untouched.
+
+4096configured/actual output fits observed RAM (~2.15GiB processpeak). Final phone
+NR14used4096tokens without reasoning close/final; wall387.19s is CONTENDED and must
+not be used as an idle-phone benchmark or single-cause thermal claim. Host4096
+finishes the two cases but Arabic source fidelity still fails. Official thinking
+OFF reduces exhaustion yet introduces/retains material source errors. NO LFM3
+promotion, no APK/default/pin change. Final native profile is research-only and
+explicitly quality-gate-failed. Actual answers/source reviews and failure logs exist.
+
+Validation:1532host regressions pass;2additional bounded-window contracts pass.
+Next: discuss findings with owner. General-chat/history, broader architecture work,
+final owner packs and publication remain held. Do not continue inference/tuning
+from an earlier plan or treat experimental hardware access as product acceptance.
+
+## Historical checkpoint: higher budgets and CPU/GPU phone performance
+
+2026-10-28: original LFM3 experiment finished21attempts (19scorable, one lost final,
+one failed budget probe). Default thinking exhausted7/11; official thinking-off
+reached EOS8/8 but French2/2 still emitted reasoning closers and material source
+errors remain. All actual finals/recovered finals/sources and source-based assistant
+review are in `artifacts/improvements/lfm3-2026-10-28-0001/ACTUAL_ANSWERS_FOR_REVIEW.md`.
+Three planned LFM2 controls were NOT RUN after quality failure; no promotion.
+
+Owner then authorized higher thinking budgets and physical phone (ADR-025), then
+effective CPU/GPU utilization (ADR-026). New budget outputs:
+`artifacts/improvements/lfm3-budget-phone-2026-10-28-0001/`.
+Host4096total output/context6144 finishes FR12(2538tokens,81.31s) and NR14(3136,85.89s).
+FR12 requested core/consultation correct; NR14 still materially wrong (18years
+misread as over20, incorrect1.5day rate). No6144-output tier needed: neither hit4096.
+
+Samsung R3CT908DHHR online. Official LFM3 weights/runtime hashes verified on device.
+Native CPU4threads FR12 finishes at2048cap in92.58s and4096cap in89.94s, both1323
+emitted/1122reasoning. Same final contains unsupported weekly administrative/
+negotiation claim: higher capacity did not fix it. Native only, not APK/full RAG.
+Peak RSS about2.11/2.15GiB, minimum MemAvailable2.70/3.05GiB respectively.
+Both ended Android thermal status3(severe); cooldown observed status1. No root,
+driver, RAM Plus, governor, USB configuration or mobile-data changes.
+
+Official CPU archive exposes no GPU backend. Isolated same-commit Vulkan plugin
+initially failed dlopen on bad_function_call vtable. Shared-C++ repair compiled with
+no-undefined linking, after a retained transient shader-compile failure and lower-
+parallelism build retry. Device plugin/runtime hashes verified; plugin now detects
+Vulkan0 Samsung Xclipse920 (reported8256MiB unified budget; not extra discrete RAM).
+GPU artifacts: `artifacts/improvements/lfm3-gpu-phone-2026-10-28-0001/`.
+Four short probes finished: CPU4=15.959tok/s, CPU8=8.164, GPUfull+CPU4=13.990,
+GPUpartial12+CPU4=7.995. All256tokens, same real-retrieved FR12 prompt, context6144.
+GPUfull improves prefill(103.14vs60.55tokens/s) but loses decode throughput; CPU4
+is the measured long-answer candidate. These are single warm-phone probes, not a
+claim of global optimality or100%utilization. Cooldown gates prevented two launches
+before inference; those are not native-call retries. Main host regressions1532pass.
+GPU loader-only verbose proof completed with ZEROquestions/completions: Vulkan0,
+25/25layers assigned GPU, actual993.13MiB model buffer. No GPU utilization% measured.
+The final CPU4 Arabic NR14/4096 phone validation is RUNNING; process/log in
+`cpu4-full-NR14-0001`, exec session56914. Do not launch a duplicate or another
+microbenchmark. This is the final allocated native generation in this experiment.
+Owner clarified phone USE DURING THIS LONG NR14run: its latency/slowdown/thermal
+attribution are CONFOUNDED. Earlier short CPU/GPU comparisons were untouched per
+owner. Thermal3 is an observation, not an isolated inference cause. Owner explicitly
+authorized a NEW announced~3minute untouched CPU4/GPU4 confirmation after the current
+run finishes/cools. Exactly2short calls in separate confirmation-0001 ledger; no
+long repeat, no reset of the original four-probe allocation. Do not announce/start
+the window until prepared. Full report draft:
+`docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md`.
+Next: wait for final answer, review; cool, announce authorized window, confirm two
+short configurations; finalize evidence/decision/state and report back.
+Finish reports and preserve every failure/output. No phone driver/power changes.
+App/product defaults unchanged;
+general-chat/history and all other architecture implementation remain held.
+
+## Historical checkpoint: initial LFM3 diagnostic — 2026-10-28
+
+Official ~1.05GB LFM3 QAD-Q4_0 hash is verified; isolated b11960 loads it and
+matches official-template rendering. Initial61 focused/1522 full regressions pass.
+First FR01 completion was lost by an overly strict recorder echo guard: UNSCORABLE,
+not a model failure. The subsequent zero-budget control FAILED; raw API ignores
+generation_prompt needed to arm the old reasoning-cap mechanism. Preserve both
+attempts and every log. Repaired recorder retains final-only captures before guards;
+63 focused checks pass. Final protocol is in UNCAPPED_PROTOCOL.md, freeze-0003.
+
+Natural thinking (no separate reasoning cap), total2048, input1024/context3072;
+same runtime/sampler/messages and real retriever-selected evidence for both models.
+FR01 excluded from BOTH scorable batches:11paired cases, French4supported/1negative,
+MSA5supported/1negative. Total allocation24 includes lost attempt and failed probe.
+LFM3 scorable batch is running before matched LFM2; do not launch duplicate native
+jobs from this note. Check owned process/session and ledger. General-chat/history
+and other architecture work remain held; app/product defaults unchanged.
+Artifacts: `artifacts/improvements/lfm3-2026-10-28-0001/`.
+Next: finish bounded LFM3 then controls, source-review all actual answers and report.
+
+## Current improvement fork — 2026-10-27
+
+**Latest verified checkpoint, 2026-10-28:** all **1,512 host regressions pass**
+(`regression-0005.xml`). Five questions-only integrated French native calls finished:
+one broad-context material failure, then four focused cases. Focused requested core
+is correct4/4; strict whole-answer adequacy3/4. FR12's extra daily-authority clause
+omits the consultation qualification; keep that defect open. FR14's correct partial
+answer was rejected solely for a non-claim heading. Versioned plain French V2 fixes
+that layout check and strengthens per-paragraph number/citation binding. Saved-final
+replay accepts the unchanged FR14 text; it is not a new model result or a repair of
+FR12's content. Older profiles and all original outcomes remain preserved.
+
+Full report: `docs/FRENCH_INTEGRATED_RESULTS_2026-10-28.md`. Actual questions,
+answers, selected canonical sources and independent review worksheet:
+`artifacts/improvements/french-integrated-2026-10-27-0001/ACTUAL_ANSWERS_FOR_REVIEW.md`.
+Model-only controls, fresh-answer quality, real conversation history/no-pack chat,
+French Android capability and physical performance remain incomplete. No milestone
+or product promotion from4seen cases; assistant review is not independent approval.
+No native evaluation call or test from this milestone remains live. The five-call
+native allocation is exhausted; do not repeat it from a stale log. No Qwen switch.
+
+Current ADB backend is native LIBADBUSB, forced with ADB_LIBUSB=0 for that daemon.
+Windows sees the Samsung/WinUSB interface; ADB reports `(no serial number) offline`.
+A daemon-only comparison replaced the previous forced LIBUSB/empty list. No ADB
+clients or phone tests were live; no driver/USB/mobile-data settings changed. This
+blocks device acceptance, not independent host work. Transport observations are in
+`artifacts/improvements/phone-transport-2026-10-28-0001/`.
+
+**Latest owner steering:** French Moroccan Labour Code material has been collected;
+stop forcing MSA. Primary next evaluation is French questions and French answers
+against the owner's French source. MSA/Darija are not release requirements now.
+Owner source supplied: `../Code_du_travail_Maroc_FR/articles`. Use only a small
+development subset; the owner retains final-pack authoring. Do not guess an edition,
+translate Arabic evidence and call it the owner's French corpus, or expand it all.
+Historical MSA/French results remain immutable.
+Earlier French LFM diagnostics found 6/8 fully adequate supported answers (8/8
+requested core points), but used assistant translations and did not measure French
+retrieval. They are development evidence, not a product quality pass.
+
+F1 French fixture passed five preservation/transport tests. Nine original articles
+are checksum/body-verified, with complete canonical bytes retained (including CRLF).
+A first capture correctly rejected the LF/CRLF comparison mismatch; compare only
+line endings against JSON while keeping original evidence bytes. Real Granite
+maximum input 262 tokens, no clipping; local fixture 35,827 bytes, no native calls.
+French retrieval on 18 frozen natural questions ranks every required article first
+for all 12 supported questions. Current UNCALI admission rejects all twelve.
+Evidence: `french-source-2026-10-27-0001/local-0002`,
+`french-retrieval-2026-10-27-0001`. These tiny development results do not prove scale.
+
+Owner explicitly rejected supplying context manually. Next (ADR-022): repair the
+integrated development path, then submit questions only to PackRAG.answer. No direct
+generator context-injection comparison was run. Implement/validate opt-in ranked
+development admission and plain French grounded output before native testing.
+
+ADR-022 implementation now passes the whole host regression gate: **1,498 tests**.
+New development admission uses real retrieval order (up to three roots), keeps
+declared parent/requires/annotation/conflict companions atomic, and rejects missing
+required evidence. It needs explicit constructor opt-in; release/legacy defaults
+are unchanged. Plain French profile removes generated output protocol/grammar,
+retains citations/quantity/truncation checks, and opts into French word/unit parsing
+without changing historical parser defaults. Numeric contracts still do not prove
+that, for example, a leave cap is a deadline.
+
+The first full regression had 1,497 passes and one new failure: an oversized generic
+required group was reported as a legal conflict. Repaired only the new development
+classification to INPUT_TOO_LONG, preserving atomic rejection; rerun passed all
+1,498. Earlier focused sandbox run had 48 passes and nine temp-permission setup
+errors; full unrestricted rerun covers those contracts. All failed logs retained.
+Questions-only real LFM smoke launched in
+`artifacts/improvements/french-integrated-2026-10-27-0001/smoke-0001`.
+Do not launch a retry from a stale log or claim the semantic gate until its exact
+result is inspected. ADB inventory is currently empty; no Android code/default was
+changed by this host milestone.
+
+**Historical checkpoint before the focused repeat:** broad ranked smoke finished and FAILED source
+review despite `ANSWER_ACCEPTED`. It mixed annual leave into the maternity benefit.
+Actual retrieval's first hit was correct. All three dependent pilot questions were
+stopped; the owned native server closed. Record: `smoke-review-0001.json` plus exact
+final, source text, selection, original gate flags, token partitions and timings.
+Do not treat source-ID/quantity acceptance as semantic truth.
+
+Versioned repair `development-focused-context-v2` filters uncalibrated roots by a
+fixed 0.025 dense-score window, preserving already admitted/exact roots and all
+required companions. No gold evidence or expected IDs enter runtime. Replay on the
+same eighteen seen queries retains all twelve supported source requirements while
+reducing positive scopes from36 articles to15. Out-of-topic admission remains four
+of four; this is a focus repair, not absolute relevance calibration. Sixty-one
+focused contracts passed. Whole regression rerun is in progress (`regression-0003`);
+only after it passes is one integrated FR02 repair smoke allowed. The three other
+cases then require individual source-review gates. No native job is currently live.
+
+**Current goal:** improve answer quality, retrieval performance and actual phone
+performance. I1 import is complete; I2/French integrated host improvements are
+implemented and under native validation. General-chat/history, broader quality and
+actual Android performance still remain; no overall completion is claimed.
+
+**I2 in progress (ADR-017):** candidate-wise relevance and focused prompt scope are
+implemented in the host and Kotlin development paths. Only relevant roots and
+their declared conflict companions reach representation selection. Baseline
+callables remain reproducible; the improved development app explicitly selects
+`candidate-admission-v2`. New shared vectors and actual-format integrations are
+under validation; no quality/performance promotion is claimed yet. Evidence:
+`artifacts/improvements/i2-2026-10-27-0001/`.
+
+I2 host gates now pass: 156 focused tests, 21 expanded admission/conflict cases,
+then all 1,428 regression cases. Kotlin/JVM 103/103; offline APKs built. Actual
+Granite/LFM host comparison used two calls: legacy English 459 prompt tokens/two
+selected chunks; adding the unrelated Arabic pack caused the recorded rendering
+failure with no generation; focused mixed-pack path selected only the relevant
+chunk, 426 prompt tokens and a correct cited inspection instruction. Single-run
+host walls about 12.002s versus 8.700s; these are not controlled speed estimates.
+
+Two natural-question probes ranked the correct passage first but admitted nothing
+because the synthetic packs are UNCALIBRATED. That is the next admission/authoring
+bottleneck, not missing dense recall on these tiny probes. No threshold was silently
+relaxed. Mixed-schema capability handling remains pending.
+
+Phone parity is prepared but **not run**: connection dropped during APK installation.
+Two retry observations reported device not found/empty device list, including after
+the owner's reconnect reply. No current test is assumed running from a stale log.
+Continue independent host quality work; actual-device speed remains unverified.
+
+Independent LFM sampling pilot (ADR-018) completed four seen MSA calls. It did not
+pass source-fidelity review; only the sector comparison was substantively adequate.
+Exact outputs and limitations: `docs/SAMPLING_QUALITY_REVIEW_2026-10-27.md`.
+
+The owner-approved Qwen3.5-2B Q4_K_M download is complete: 1,280,835,840 bytes with
+the upstream SHA-256 verified. Twelve host comparisons (vendor direct four,
+greedy direct four, bounded thinking two, complete-unit layout two) completed.
+Greedy improves fluency, but repeated scope/quantity errors and invented missing
+facts fail the gate. Thinking exhausted both total budgets; spacing alone failed.
+Do not switch the app model or run the fresh evaluation. Twenty-one focused
+layout/comparison contracts passed; these are not semantic acceptance. Full record:
+`docs/GENERATOR_COMPARISON_REVIEW_2026-10-27.md` (ADRs 019/020).
+
+No native model job remains running. Windows observes Samsung USB interfaces but
+the unrestricted ADB inventory is still empty after native/libusb observations;
+do not claim a stable device connection or launch instrumentation against a stale
+handle. No driver reset, network isolation or mobile-data change was performed.
+
+Completed before the French steering: 18 natural MSA retrieval-only probes on the
+existing 9-article/11-chunk pack, no generation. All supported root/companion groups
+occur within the first three fused hits. Existing validation admission precision
+is 6/10 (60%), with one unsupported question admitted. A fit-only projected refit
+reaches 5/6 (83.3%) validation precision, below the declared 90% target; do not
+install it. This separates strong tiny-pack recall from weak admission/completeness.
+Six metric contracts pass. French work must remeasure this on French data rather
+than transfer Arabic thresholds. Evidence: `i2-natural-2026-10-27-0001/run-0001`.
+The preceding product-only regression suite passed 1,388 cases; this count is a
+different test selection from the earlier 1,428 whole-repository I2 gate.
+
+Next gate: repair any contract failure, run actual host contamination/isolation
+smokes and short Android parity, then measure natural-query retrieval and tackle
+the generator's condition/qualifier failures. Import work alone is not the goal.
+
+Working directory: `PackRAG-Improved-2026-10-27`; branch
+`codex/developer-import-improvements`. Original `PackRAG-M4-GitHub` is preserved.
+Copy verification compared 20,806 files with zero mismatches; a separate 598-file
+source/document check also matched. Regenerable build/cache directories were omitted.
+
+Completed milestone I1: easier developer import (ADR-016). Host unsigned opt-in,
+preparation CLI, Android unsigned-manifest policy, persistent trust label and a
+separate development application ID are implemented and I1 acceptance passed.
+Signed-only defaults remain on the host API and release/demo Android policy.
+Invalid present signatures do not fall back to unsigned mode. Archive, payload,
+SQLite/index and compatibility validation remain required.
+
+Host attempt 1: 16 passed, 12 setup errors from sandbox temporary-directory access.
+Attempt 2: 27 passed, one test-helper failure: it tried to read importer audit
+metadata from the deliberately reduced immutable evidence snapshot. Repair that
+assertion at the importer boundary; do not weaken the evidence snapshot.
+Attempt 3: all 28 focused host tests passed. Full host suite: 1,406 passed and one
+sandbox hard-link permission failure; the affected distribution module passed all
+17 tests outside the sandbox (including that failed case). Kotlin/JVM: 101 passed,
+zero failures/errors/skips. Offline debug and instrumentation APK build passed.
+The first Gradle attempt could not connect to its daemon inside the sandbox; the
+same build succeeded outside it. Failed logs remain preserved.
+
+Samsung `SM_S908B`: isolated `UnsignedDeveloperImportDeviceTest` passed in about
+2.023 seconds. Actual Android import, database/index validation, overview, registry
+reopen, deactivate/reactivate, unsigned trust persistence, signed-only rejection and
+unknown-signer rejection passed. The original app was not replaced. No model calls,
+UI picker navigation or new generator-quality claim. CLI example prepare/validate
+also passed after setting a workspace TEMP path (initial sandbox attempt failed).
+
+Final I1 smoke: one actual Granite + pinned LFM Windows-host call on a freshly
+built unsigned synthetic pack passed. Question: "What must I do before inspecting
+Cobalt-Q?" Answer: "1. Disconnect Cobalt-Q from power before inspection. [S1]".
+EOS, no truncation; 152 generated tokens (135 reasoning, 17 final/terminal), about
+11.532 seconds end-to-end after model setup. Exact question/evidence/settings/final
+are in `native-smoke-0001/`; private reasoning is not saved. This verifies the
+import-to-answer path, not general repair competence, MSA quality or phone latency.
+Final summary: `artifacts/improvement-fork/2026-10-27-0001/validation-summary-final.json`.
+The final packaged APK hashes match the APKs tested on the Samsung. Original
+preservation check: 20,806 files, zero mismatches; original Git changes remain the
+two pre-existing user document edits and the earlier architecture-audit artifacts.
+
+Following I1: I2 admission/pack isolation; see the current entry above.
+Architecture findings, limits and repair order: `docs/ARCHITECTURE_REVIEW_2026-10-27.md`.
+
+Details: `docs/IMPROVEMENT_WORK.md`, ADR-016 and
+`artifacts/improvement-fork/2026-10-27-0001/`.
+
+## Preserved pre-fork history (not current execution instructions)
+
 ENGLISH/FRENCH MEASUREMENT COMPLETE,25October2026:20new calls/56cumulative in
 this answer-quality series,10per language. Same questions/source identities,
 matched nonofficial development translations and native1024/2048settings.
