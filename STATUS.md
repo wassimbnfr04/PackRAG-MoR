@@ -2,6 +2,12 @@
 
 ## Active mission: full layered Labour Code pack, 2026-10-29
 
+Phase1complete:605payload checksums and full ZIP equivalence verified;589records,
+588canonical statutory texts+256editorial notice;declared32note and278supplement
+preserved.43910words,median61.5,p90=130,9oversized articles.1590tests pass.
+Outputs:corpus/labour-code/extracted/articles_fr.jsonl,reports/ingest.json.
+Next phase2PDF hierarchy,all article mappings and rendered boundary images.
+
 Owner approved starting from ../Code_du_travail_Maroc_FR/. Local branch
 labour-pack-v1created; no push. Phase0design/ADR-030/source ledger/worklog ready.
 Fresh baseline1573tests passed50.22s,0failures/errors. Initial dirty working state

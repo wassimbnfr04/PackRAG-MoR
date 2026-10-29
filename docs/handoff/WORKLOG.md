@@ -22,3 +22,26 @@
   cross-edition comparisons and developer-vs-independent evaluation.
 - No corpus mutation,card generation,embeddings or LFM completions in phase0.
 - Next: French hash-verified ingest; stop on discrepancy before hierarchy/build.
+
+## Phase1 — 2026-10-29
+
+- Added pure offline checksum/archive/article verification and exclusive-output
+  ingest in kpack_builder/labour; no owner input modification or inferred corrections.
+- Initial unit run:2failures from the misspelled UTF-8-BOM codec alias; corrected
+  to utf-8-sig and preserved the failed JUnit.16unit checks then passed.
+- First real ingest stopped at32because the TXT includes its declared editorial
+  note after the statutory body. Inspected the exact JSON/TXT difference, added
+  explicit declared-note verification (not arbitrary stripping) and a regression.
+  Final17unit tests pass. Failed ingest diagnosis is preserved in phase1-first-ingest-failure.json.
+- Actual ingest verified605payload hashes,exact ZIP/directory byte equivalence,
+  pinned French PDF hash,589numbered records,588statutory bodies+256editorial repeal
+  notice,278supplement and documented deviations. Canonical strings/hashes preserved.
+- Output:corpus/labour-code/extracted/articles_fr.jsonl and reports/ingest.json;
+  local rawZIP/PDF copies support offline rebuild. Binary raw/compiled/images are
+  excluded from Git; provenance/text outputs are tracked. No distribution attestation.
+- Independently counted43910words,median61.5,p90=130,9articles>250words,maximum586
+  at997words;173articles/303reference leads,47penalty,32regulatory,55collective,
+  11favourable and15definition markers. These match the supplied preliminary facts.
+- Full phase1regression1590passed,0failures/errors,50.25s. JUnit:
+  artifacts/labour-pack/2026-10-29-0001/phase1-full.xml. No generation/Android change.
+- Next: PDF-derived hierarchy with exact article coverage and boundary review images.

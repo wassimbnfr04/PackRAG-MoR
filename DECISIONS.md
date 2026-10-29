@@ -2,6 +2,12 @@
 
 ## Full-corpus mission authorization — 2026-10-29
 
+- Phase1verified605hashes/589records and1590tests. Article32TXT includes the exact
+  separately declared editorial_note; validate that suffix explicitly and preserve
+  it in provenance,not in canonical law text. Article256canonical_text remainsnull
+  with a separate editorial_notice; no active wording is invented. Full corpus
+  stats reproduce the supplied counts. Raw binary inputs remain local and rebuildable.
+
 - Owner approved the collected project-directory corpus and layered pack mission.
   Branch labour-pack-v1; no push; initial dirty state and user edits preserved.
 - ADR-030adopts the discussed adjustments:early L0/L1baseline,strict enriched1.3

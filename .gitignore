@@ -51,3 +51,9 @@ artifacts/local-runs/
 # The checked-in Gradle wrapper is required build tooling.
 !product/android/gradle/wrapper/gradle-wrapper.jar
 .packrag.local.json
+
+# Rebuildable labour-pack binary inputs/outputs stay local; text provenance is tracked.
+/corpus/labour-code/raw/
+/corpus/labour-code/compiled/
+/corpus/labour-code/reports/heading-pages/
+/corpus/labour-code/reports/pdf-pages/

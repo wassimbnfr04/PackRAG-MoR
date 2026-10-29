@@ -2,6 +2,10 @@
 
 ## Active authorized mission: layered Labour Code pack (labour-pack-v1)
 
+Phase1accepted:589records/605payload hashes,archive equivalence and canonical
+integrity;1590regressions green. Next:phase2PDF hierarchy with exact coverage,
+then Arabic comparison. Keep the early full-corpus L0/L1gate before card work.
+
 Phase0design complete with baseline1573passes. Execute phases1-12in
 docs/labour-pack/DESIGN_NOTE.md with per-phase commits/tests and WORKLOG updates.
 Immediate next:hash-verified French ingest -> rendered PDF hierarchy -> Arabic
