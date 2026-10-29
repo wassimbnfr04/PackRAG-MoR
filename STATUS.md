@@ -1,5 +1,10 @@
 # PackRAG implementation through M4
 
+Phase2complete:135PDF hierarchy nodes,589exact leaf assignments,97boundary PNGs.
+1598regressions pass. Two false inline headings caught before acceptance; failed
+outputs preserved. Visual samples documented in hierarchy-review.json; no owner
+verification. Next phase3:hash-verified Arabic reuse and edition comparison.
+
 ## Active mission: full layered Labour Code pack, 2026-10-29
 
 Phase1complete:605payload checksums and full ZIP equivalence verified;589records,

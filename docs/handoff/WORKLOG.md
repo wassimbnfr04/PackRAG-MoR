@@ -45,3 +45,21 @@
 - Full phase1regression1590passed,0failures/errors,50.25s. JUnit:
   artifacts/labour-pack/2026-10-29-0001/phase1-full.xml. No generation/Android change.
 - Next: PDF-derived hierarchy with exact article coverage and boundary review images.
+
+## Phase2 — 2026-10-29
+
+- Implemented PDF font/page-backed hierarchy and589exact article assignments.
+- Stopped/repaired missing156body-font label and Article444withoutspace using
+  observed source typography/page provenance; regressions added.
+- Text audit caught2body cross-references falsely accepted as headings(137nodes);
+  preserved attempt under artifacts/labour-pack/2026-10-29-0001/phase2-failed-0003.
+  Tightened generic heading delimiter rule and retained inter-font whitespace.
+- Final135nodes,589leaf assignments,97rendered boundary pages; no gaps/overlaps.
+  Actual image samples11,17,64,65,73,88,100,144,152,197visually inspected.
+  Full set awaits owner review; nodes remain extracted_candidate.
+- Unit/contracts25passed; full1598passed50.09s,0failures/errors/skips.
+  JUnit:phase2-unit-0004.xml and phase2-full-0002.xml in mission artifact folder.
+- Exact command: bundled Python -B -X utf8 -m kpack_builder.labour.hierarchy
+  --workspace corpus/labour-code --renderer <pinned local pdftoppm.exe>.
+  Metadata/Arabic structural crosscheck is not equivalence certification.
+- Next phase3Arabic source/snapshot hash verification and comparison signals.

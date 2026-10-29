@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase2accepted:135nodes/589assignments/97renders,1598tests pass.
+Next phase3Arabic edition alignment; phase4token units and early L0/L1baseline.
+
 ## Active authorized mission: layered Labour Code pack (labour-pack-v1)
 
 Phase1accepted:589records/605payload hashes,archive equivalence and canonical

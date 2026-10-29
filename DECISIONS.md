@@ -1,5 +1,10 @@
 # Implementation decisions
 
+Phase2:structural labels must end at ordinal or use colon,so inline legal
+references cannot reset hierarchy. PDF whitespace runs survive font transitions.
+Body-font article labels need expected sequence+independent provenance page;
+every fallback is flagged. Failed outputs retained; no canonical modification.
+
 ## Full-corpus mission authorization — 2026-10-29
 
 - Phase1verified605hashes/589records and1590tests. Article32TXT includes the exact
