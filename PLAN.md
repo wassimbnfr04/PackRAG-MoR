@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase8accepted:58candidate topic groups,blank review worksheet,1629tests.
+Next9source-span rule cards ->10strict enriched build ->11retrieval layers ->12handoff.
+
 Phase7accepted:600cards/4800vectors,60manual source reviews,1627tests.
 Remaining:phase8topics,9rule cards,10strict enriched build,11layered metrics,
 12offline learning handoff. Canonical evidence stays owner-collectedFrench.

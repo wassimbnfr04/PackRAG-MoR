@@ -1,5 +1,10 @@
 # Implementation decisions
 
+Phase8topics use inspected French hierarchy ranges and documented developer
+core seeds. All58remain candidates,not sufficient evidence sets;0mandatory.
+Related articles and linked sanctions/definitions/delegations are reviewdata.
+Broad topics require owner refinement;runtime expansion must remainbounded.
+
 Phase7manual review caught dangling word prefixes and orphan list numerals.
 Both failed600card versions preserved;boundary-based extracts repaired.60source
 reviews recorded,not independent approval. Arabic summary field is navigation

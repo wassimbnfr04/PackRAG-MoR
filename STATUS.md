@@ -1,5 +1,9 @@
 # PackRAG implementation through M4
 
+Phase8complete:58French-source topic candidates cover588canonical bodies;
+core/related/source-hierarchy/linked candidate roles separate.0mandatoryorowner
+verified.1629regressions pass. Next phase9source-span rule cards.
+
 Phase7complete:600French-source search cards,3600template questions,4800actual
 search vectors;60assistant source reviews,limitations/errors logged.0native
 completions.1627regressions pass;pre-existing product/user filesunchanged.

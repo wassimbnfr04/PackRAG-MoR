@@ -200,3 +200,17 @@
 -4new contracts,1627full regressions pass49.52s. All pre-existing tracked source
   hashes unchanged except STATUS/PLAN/DECISIONS;user edits intact.
 - Next phase8topic candidates;layer quality comparisons remain phase11.
+
+## Phase8 — 2026-10-29
+
+-58French-source topic candidates cover all588statutory bodies. Names/ranges
+  follow inspected PDF hierarchy;explicit developer core seeds separate from
+  related range membership and linked definition/penalty/delegation candidates.
+- No Arabic source membership,owner approval,mandatory or automatic sufficiency.
+  Broad collective-conflict/syndicate groups are known review/refinement work.
+- Topic review CSV owner fields blank;candidate expansion remains harness-only
+  and bounded,never inject entire topic or use gold query requirements.
+- Command:python -m kpack_builder.labour.topics --workspace corpus/labour-code.
+-2new membership/review-boundary contracts,1629full regressions pass48.20s.
+  JUnit:phase8-full.xml. Existing L0/L1canonical runtime path unchanged.
+- Next phase9source-span rule cards;no native completions.
