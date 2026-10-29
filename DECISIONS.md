@@ -1,5 +1,12 @@
 # Implementation decisions
 
+Phase7manual review caught dangling word prefixes and orphan list numerals.
+Both failed600card versions preserved;boundary-based extracts repaired.60source
+reviews recorded,not independent approval. Arabic summary field is navigation
+metadata only,no Arabic legal source/translation. Generic template quality is
+limited;4800vectors are an ablation,not an assumed improvement. No eval input
+to pure card author. Exact duplicate encoder inputs cached after verification.
+
 Phase6use boundary-aware ordered alias matching,not sorted FTS term sets;
 sorting broke Mon solde final and heures en plus with surrounding words.
 Reproduced via failed regression,then repaired.98aliases anchorONLYtoFrench

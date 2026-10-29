@@ -1,5 +1,9 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase7accepted:600cards/4800vectors,60manual source reviews,1627tests.
+Remaining:phase8topics,9rule cards,10strict enriched build,11layered metrics,
+12offline learning handoff. Canonical evidence stays owner-collectedFrench.
+
 Phase6accepted:98French-source-anchored mappings,FTS-only expansion,1623tests.
 Next phase7cards/questions fromFrenchunits only;132query dev-0002freeze unchanged.
 Completed Arabic comparison remains archival,not active source content.

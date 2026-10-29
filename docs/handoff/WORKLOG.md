@@ -174,3 +174,29 @@
 - Owner clarification/source-vs-language interpretation and its restoration are
   fully recorded above;no Android/UI/language default changed.
 - Next phase7deterministic search-only cards fromFrenchsource only;no completions.
+
+## Phase7 — 2026-10-29
+
+-600cards exclusively fromFrenchunits:literal extract+navigation disclaimer,
+  keywords,6template questions each;machine_generated,model=null,method/date.
+  Arabic field is navigation metadata,NOT substantive legal translation. No
+  Arabic corpus input. Preserve multilingual query support without changing app.
+- Freeze132questions checked byhash before authoring. Pure make_card accepts
+  ONLYunit+lexicon;no eval text/labels/scores enter authoring.
+- First20source reviews found dangling90word prefixes;preserved600card attempt.
+  Structural-boundary repair then60source reviews found an orphan3.marker before
+  Toutefois;preserved second600card attempt. Excluded numeric/letter marker ends;
+  reread changed sample extracts150and533. Source/questions unchanged.
+-60assistant source reviews complete in card-assistant-review.csv/card-review.json.
+  Important omissions32/184/278/533and generic/duplicate/weak template vocabulary
+  remain recorded limitations. Never cite generated summaries as law. Owner blank.
+- Actual pinned Granite produced4800mapped rows:600canonical,reused byte-for-byte
+  from authenticated L1index;600summary+3600question rows.2238new encoder calls,
+  exact-input reuse1962rows. KDX profile,norm,count,mapping verified. No native
+  completions. Report:search-vectors.json. Storage/latency measured,not zero-cost.
+- Commands:python -m kpack_builder.labour.cards --workspace corpus/labour-code;
+  python -m kpack_builder.labour.search_vectors --workspace corpus/labour-code
+  --run artifacts/labour-pack/2026-10-29-0001/phase7-vectors.
+-4new contracts,1627full regressions pass49.52s. All pre-existing tracked source
+  hashes unchanged except STATUS/PLAN/DECISIONS;user edits intact.
+- Next phase8topic candidates;layer quality comparisons remain phase11.

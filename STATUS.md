@@ -1,5 +1,10 @@
 # PackRAG implementation through M4
 
+Phase7complete:600French-source search cards,3600template questions,4800actual
+search vectors;60assistant source reviews,limitations/errors logged.0native
+completions.1627regressions pass;pre-existing product/user filesunchanged.
+Next phase8topic candidates. Cards are search aids,not legal summaries/evidence.
+
 Phase6complete:98search-only aliases/24concepts,ALLanchored to French articles.
 Multilingual query aliases do not change canonical evidence,app language or model.
 French phrase-order bug found in smoke,repaired,preserved.1623regressionspass.

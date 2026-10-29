@@ -1,0 +1,20 @@
+{
+  "initial_defects": [
+    "Word-prefix summaries ended mid-sentence",
+    "Numbered3.Toutefois marker misread as sentence end"
+  ],
+  "method": "Assistant read all60canonical sources/extracts/questions;first20source/questions reviewed before boundary fix,all20updated extracts reread;remaining40read in full. After marker repair,rechecked2changed sample extracts;source/questions identical.",
+  "native_completions": 0,
+  "owner_verified": 0,
+  "remaining_risks": [
+    "Truncated extracts omit important qualifications,notably32/184/278/533",
+    "Duplicate generic templates and weak frequency keywords can dilute retrieval",
+    "Partial units require parent/sibling context",
+    "Arabic summary is navigation,not legal translation",
+    "No independent expert/owner review;no answer quality claim"
+  ],
+  "repairs": "Boundary-based extracts;exclude orphan list markers. Both failed600card outputs preserved.",
+  "reviewed": 60,
+  "source_language": "fr",
+  "status": "60_ASSISTANT_SOURCE_REVIEWS_COMPLETE_NOT_OWNER_APPROVAL"
+}
