@@ -214,3 +214,20 @@
 -2new membership/review-boundary contracts,1629full regressions pass48.20s.
   JUnit:phase8-full.xml. Existing L0/L1canonical runtime path unchanged.
 - Next phase9source-span rule cards;no native completions.
+
+## Phase9 — 2026-10-29
+
+-100French-source REVIEWcards selected by58topic first seeds,152/184/278and
+  explicit procedural/quantity priority list,then core seeds;no eval inputs.
+- Rule,subject lead,conditions,exceptions,delegations,quantity value/unit/scope
+  all exact canonical source spans+hashes.142quantity candidates. Source span
+  tests reject edits;owner_verified remainsfalse and review CSV blank.
+- Subject field intentionally UNPARSEDsource lead,not fabricated actor parsing.
+  Quantity normalized_values remainnull;fractions,compound numbers andlegal
+  applicability require review.100cards does NOT mean100verified semantic rules.
+- Inspection152quatorze semaines;184duration ranges;278300à500and20000dirhams.
+  Exact edition/canonical wording preserved;linked sanctions still candidates.
+- Percent/range/boundary regression prevents missing5%or matching un insideaucun.
+- Command:python -m kpack_builder.labour.rules --workspace corpus/labour-code.
+-3new contracts,1632full regressions pass48.33s. JUnit:phase9-full.xml.
+- Next phase10strict new-schema dev packs+unchanged legacy-compatible projections.

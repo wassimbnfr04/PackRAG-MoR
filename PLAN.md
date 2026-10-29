@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase9accepted:100source-span review cards,142quantity candidates,1632tests.
+Remaining10strict schema/builder,11layeredretrieval,12offlinehandoff.
+
 Phase8accepted:58candidate topic groups,blank review worksheet,1629tests.
 Next9source-span rule cards ->10strict enriched build ->11retrieval layers ->12handoff.
 

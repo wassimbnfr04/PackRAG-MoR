@@ -1,5 +1,10 @@
 # PackRAG implementation through M4
 
+Phase9complete:100French-source rule REVIEWcards,142literal quantitycandidates;
+all substantive fields link exact spans. Subject leads explicitlyUNPARSED,
+no semantic applicability/owner approval claimed.1632regressions pass.
+Next phase10strict enriched1.3builder+legacy projections.
+
 Phase8complete:58French-source topic candidates cover588canonical bodies;
 core/related/source-hierarchy/linked candidate roles separate.0mandatoryorowner
 verified.1629regressions pass. Next phase9source-span rule cards.

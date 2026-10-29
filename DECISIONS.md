@@ -1,5 +1,10 @@
 # Implementation decisions
 
+Phase9select100by58topic first seeds+documented priority,not eval scores.
+Subject fields retain unparsed source lead instead of inventing actor labels;
+quantity values/units literal,normalized valuesnull. Source binding is a format
+contract,not proof of correct semantic rule decomposition or applicability.
+
 Phase8topics use inspected French hierarchy ranges and documented developer
 core seeds. All58remain candidates,not sufficient evidence sets;0mandatory.
 Related articles and linked sanctions/definitions/delegations are reviewdata.
