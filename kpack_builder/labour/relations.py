@@ -79,6 +79,10 @@ def extract_article(row):
 def validate_relations(relations,articles):
     by_id={r['id']:r for r in articles};seen=set()
     for r in relations:
+        if (r['type'] not in {'references','penalty_for','defines','delegates_to','exception_of','condition_of'} or
+            r['target_kind'] not in {'same_instrument_article','external_unresolved','external_authority','unresolved_semantic_relation','instrument_or_structural_scope_unresolved'} or
+            type(r['mandatory']) is not bool):raise CorpusError('RELATION_TYPE_OR_SCOPE')
+        if r['target_kind']=='same_instrument_article' and (type(r['to_article']) is not int or not 1<=r['to_article']<=589):raise CorpusError('RELATION_TARGET')
         if r['id'] in seen or r['from_id'] not in by_id:raise CorpusError('RELATION_ID_OR_SOURCE')
         seen.add(r['id']);a=by_id[r['from_id']];s,e=r['source_start'],r['source_end']
         if a['text_sha256']!=r['source_sha256'] or not 0<=s<e<=len(a['canonical_text']) or a['canonical_text'][s:e]!=r['source_text']:

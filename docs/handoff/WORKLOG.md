@@ -231,3 +231,30 @@
 - Command:python -m kpack_builder.labour.rules --workspace corpus/labour-code.
 -3new contracts,1632full regressions pass48.33s. JUnit:phase9-full.xml.
 - Next phase10strict new-schema dev packs+unchanged legacy-compatible projections.
+
+## Phase10 — 2026-10-29
+
+- Added isolated strict1.3enriched SQL,manifest,signature/ZIP/DB/KDXreader and
+  separate1.1legacy projection. Original product reader/source files unchanged.
+- First realL0build failed old sources/KDXsuffix allow-list;preserved layers-0001
+  and failure report.1.3now has explicit root search.kdx,exact3payloads,strict
+  metadata/hash/profile/count/row checks. Old path/manifest policy unchanged.
+- Isolated archive_v13static record-parser copy body must equal old audit code
+  under paritytest;onlyfixedpathvalidator adds search.kdx. Duplication is documented
+  debt. No suffix disguise or runtime monkeypatch. ADR-030addendum records it.
+- Strict SQLobjects/columns/storage/FKs,canonicalJSON,source spans,card/question
+  mapping,topic membership,rule fields,primary/searchvector parity checked.
+  Independent legacy projection passes existing full validator.
+-9phase10contracts incl existingrelation checks pass. Tests deliberately use
+  synthetic constant vectors forformatfixtures;neverreported as model results.
+  Authentic re-signed altered spans,unknown views and vector sources rejected.
+- Real pinned vectors built5layers,each enriched+compatible signedtestpack.
+  Sizesbytes:L0=2703815,L1=2734102,L2=6871880,L3=6882162,L4=7120667.
+  All600canonical chunks identical between enriched and compatible perlayer;
+  15actual-reader retrievalsmokes pass. Full report:reports/layered-builds.json.
+- Command:python -m kpack_builder.labour.enriched --workspace corpus/labour-code
+  --out corpus/labour-code/compiled/layers-0002. Full1637tests pass66.03s.
+- Activepack hasFrench source edition only. Historical Arabic comparison remains
+  archival;multilingual queries/search aids remain possible. No Android/default
+  change or answergeneration. New1.3host reader NOTAndroid compatibility claim.
+- Next phase11frozen development retrieval and actual prompt-token measurements.

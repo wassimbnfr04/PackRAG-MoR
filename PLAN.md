@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase10accepted:strict schema/transport,5enriched+5legacybuilds,15actual search
+smokes,1637tests. Next11layered132query metrics+nativebudget(noanswers),then12handoff.
+
 Phase9accepted:100source-span review cards,142quantity candidates,1632tests.
 Remaining10strict schema/builder,11layeredretrieval,12offlinehandoff.
 

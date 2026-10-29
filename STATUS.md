@@ -1,5 +1,11 @@
 # PackRAG implementation through M4
 
+Phase10complete:5signed enriched1.3packs+5strict legacy1.1projections built;
+all600canonical chunks equal perlayer. Largest enriched pack7120667bytes.
+1637regressions pass;authentic tampering/unknownobjects/references rejected.
+Old reader/defaults unchanged. Next phase11frozen132query layered evaluation,
+actual native prompt budgeting,0answer completions. Active sources French only.
+
 Phase9complete:100French-source rule REVIEWcards,142literal quantitycandidates;
 all substantive fields link exact spans. Subject leads explicitlyUNPARSED,
 no semantic applicability/owner approval claimed.1632regressions pass.

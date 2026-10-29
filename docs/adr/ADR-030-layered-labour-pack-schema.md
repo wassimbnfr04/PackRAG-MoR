@@ -46,3 +46,12 @@ contracts/adjacent checks,regressions and actual retrieval smoke once a pack exi
 Freeze dev queries before cards,keep independent-owner worksheet empty,record
 all failures and every new artifact hash. Finish with self-contained offline HTML
 handoff,actual per-layer results,full file/change table and append-only worklog.
+
+Phase10transport correction:old sources/allow-list has no KDXsuffix;first build
+failed before acceptance. New1.3declares ONE additional root data path search.kdx,
+strict media/hash/count/mapping checks,using an isolated copy of the unchanged
+bounded ZIPrecord parser with its own fixed-path validator. A parity contract
+requires the parser body stay identical to the product parser. No monkeypatch,
+old allow-list change or misleading .json/.txt disguise. Duplication is explicit
+maintenance debt;future parser fixes must update both under the parity test.
+Old readers still reject1.3;legacy1.1projection has onlyold payloads/tables.

@@ -1,5 +1,11 @@
 # Implementation decisions
 
+Phase10secondindex needs explicit1.3root search.kdx;old source-suffix policy
+correctly rejected initial proposal. Isolated static ZIPparser copy,body-parity
+contract and exactnewpayloadset preserveold productrules. No disguised suffix,
+monkeypatch or default change. Real5layers/legacy projections validated;typed
+relations includeFrench rows only.0Arabic source editions in active packs.
+
 Phase9select100by58topic first seeds+documented priority,not eval scores.
 Subject fields retain unparsed source lead instead of inventing actor labels;
 quantity values/units literal,normalized valuesnull. Source binding is a format

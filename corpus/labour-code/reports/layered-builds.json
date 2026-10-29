@@ -1,0 +1,1089 @@
+{
+  "builds": [
+    {
+      "bytes": 2703815,
+      "compat_bytes": 1251243,
+      "compat_sha256": "0f5f662c9b19374857fa5906aca618efe3da4a5bdef70deec66c9d49d333b62d",
+      "layer": "L0",
+      "manifest": {
+        "build": {
+          "builder_version": "labour-enriched-and-projection-1",
+          "chunker_version": "article-spans-1",
+          "normalizer_version": "1.0.0",
+          "source_manifest_sha256": "79188f43e73ae92ebfdbad9e41660d892b7ce92b7f5aa08225cae7d1cee10f85"
+        },
+        "calibration": {
+          "dataset_sha256": null,
+          "method": "candidate-relevance-v1.3",
+          "min_agreed_dense_cosine": null,
+          "min_dense_only_cosine": null,
+          "precision": null,
+          "recall": null,
+          "status": "UNCALIBRATED"
+        },
+        "compatible_retrieval_profile": "mobile-v1",
+        "counts": {
+          "chunks": 600,
+          "relations": 0,
+          "sources": 588
+        },
+        "domain": "labour-law-development",
+        "embedding_profile": {
+          "dimension": 384,
+          "dtype": "float32",
+          "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+          "max_input_length": 512,
+          "metric": "cosine",
+          "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+          "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+          "normalized": true,
+          "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+          "pooling": {
+            "include_prompt": false,
+            "pooling_mode_cls_token": true,
+            "pooling_mode_lasttoken": false,
+            "pooling_mode_max_tokens": false,
+            "pooling_mode_mean_sqrt_len_tokens": false,
+            "pooling_mode_mean_tokens": false,
+            "pooling_mode_weightedmean_tokens": false,
+            "word_embedding_dimension": 384
+          },
+          "profile_id": "granite97m-multi-r2-384-v1",
+          "runtime": "onnxruntime-mobile-cpu",
+          "tokenizer_hashes": {
+            "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+            "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+          }
+        },
+        "files": [
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "dense.kdx",
+            "required": true,
+            "sha256": "93273830db6dc32f8612b165d48657264932d2a9a66a55a20b30e1b18f09f27a"
+          },
+          {
+            "bytes": 5287936,
+            "media_type": "application/vnd.sqlite3",
+            "path": "knowledge.sqlite",
+            "required": true,
+            "sha256": "56aa13646943fe86e7327ce9693f4cef7fca581c0d511f4a58d8b070aa4507e7"
+          },
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "search.kdx",
+            "required": true,
+            "sha256": "05d874c723486d7728a2028d5a5a9a87adf1ec07fb1445a6be0b9616a9045926"
+          }
+        ],
+        "freshness": {
+          "stale_behavior": "warn-and-continue",
+          "update_check_after": "2026-10-30"
+        },
+        "generator_compatibility": {
+          "core_api": "1.1",
+          "neural_cache_required": false,
+          "preferred_generator_language": "fr"
+        },
+        "jurisdictions": [],
+        "languages": [
+          "fr"
+        ],
+        "layered": {
+          "counts": {
+            "editions": 1,
+            "hierarchy_nodes": 135,
+            "instruments": 1,
+            "lexicon": 0,
+            "rule_cards": 0,
+            "search_cards": 0,
+            "search_vectors": 600,
+            "topic_members": 0,
+            "topics": 0,
+            "typed_relations": 0,
+            "unit_versions": 589,
+            "units": 600
+          },
+          "development_only": true,
+          "layer": "L0",
+          "owner_verified": false,
+          "schema_sha256": "5bcc284c76ad644a7ef2b38c837ad0700bf7f2a496016706c77d9016a1f85159",
+          "search_index": "search.kdx",
+          "source_language": "fr"
+        },
+        "name": "DEVELOPMENT French-source Labour L0",
+        "pack_id": "org.packrag.dev.labour.l0",
+        "publisher": {
+          "key_id": "ed25519:67744919eb4747a5d16407c10e90287307a375fd6d5df28e4accbe2c7ee0b3e1",
+          "name": "PUBLIC TEST KEY — NOT RELEASE"
+        },
+        "release_timestamp": "2026-10-29T00:00:00Z",
+        "schema_version": "1.3",
+        "version": "0.1.0"
+      },
+      "sha256": "be02ad5b9e574eff9ca180944a31a9b1f3bb7d350ded5b1c589eb6c0f0caa82d",
+      "status": "PASS"
+    },
+    {
+      "bytes": 2734102,
+      "compat_bytes": 1272614,
+      "compat_sha256": "76cc59a7e13f5193ef1a1b5814547bcab06ec863ef93b3c329ddf1aaae33bc63",
+      "layer": "L1",
+      "manifest": {
+        "build": {
+          "builder_version": "labour-enriched-and-projection-1",
+          "chunker_version": "article-spans-1",
+          "normalizer_version": "1.0.0",
+          "source_manifest_sha256": "79188f43e73ae92ebfdbad9e41660d892b7ce92b7f5aa08225cae7d1cee10f85"
+        },
+        "calibration": {
+          "dataset_sha256": null,
+          "method": "candidate-relevance-v1.3",
+          "min_agreed_dense_cosine": null,
+          "min_dense_only_cosine": null,
+          "precision": null,
+          "recall": null,
+          "status": "UNCALIBRATED"
+        },
+        "compatible_retrieval_profile": "mobile-v1",
+        "counts": {
+          "chunks": 600,
+          "relations": 0,
+          "sources": 588
+        },
+        "domain": "labour-law-development",
+        "embedding_profile": {
+          "dimension": 384,
+          "dtype": "float32",
+          "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+          "max_input_length": 512,
+          "metric": "cosine",
+          "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+          "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+          "normalized": true,
+          "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+          "pooling": {
+            "include_prompt": false,
+            "pooling_mode_cls_token": true,
+            "pooling_mode_lasttoken": false,
+            "pooling_mode_max_tokens": false,
+            "pooling_mode_mean_sqrt_len_tokens": false,
+            "pooling_mode_mean_tokens": false,
+            "pooling_mode_weightedmean_tokens": false,
+            "word_embedding_dimension": 384
+          },
+          "profile_id": "granite97m-multi-r2-384-v1",
+          "runtime": "onnxruntime-mobile-cpu",
+          "tokenizer_hashes": {
+            "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+            "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+          }
+        },
+        "files": [
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "dense.kdx",
+            "required": true,
+            "sha256": "963bea065440baa9b8e8fc59d76abbe4a979753a3d4c3cf8199ea7182b3c0f85"
+          },
+          {
+            "bytes": 5681152,
+            "media_type": "application/vnd.sqlite3",
+            "path": "knowledge.sqlite",
+            "required": true,
+            "sha256": "c206ded8942d6d8d72f68450f50804e42d81dac385fe02aa6bd0b9a6083a3d73"
+          },
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "search.kdx",
+            "required": true,
+            "sha256": "46e44fd1b7ddab37c5409952b5997b0c25159c0813477a293765697051683150"
+          }
+        ],
+        "freshness": {
+          "stale_behavior": "warn-and-continue",
+          "update_check_after": "2026-10-30"
+        },
+        "generator_compatibility": {
+          "core_api": "1.1",
+          "neural_cache_required": false,
+          "preferred_generator_language": "fr"
+        },
+        "jurisdictions": [],
+        "languages": [
+          "fr"
+        ],
+        "layered": {
+          "counts": {
+            "editions": 1,
+            "hierarchy_nodes": 135,
+            "instruments": 1,
+            "lexicon": 0,
+            "rule_cards": 0,
+            "search_cards": 0,
+            "search_vectors": 600,
+            "topic_members": 0,
+            "topics": 0,
+            "typed_relations": 0,
+            "unit_versions": 589,
+            "units": 600
+          },
+          "development_only": true,
+          "layer": "L1",
+          "owner_verified": false,
+          "schema_sha256": "5bcc284c76ad644a7ef2b38c837ad0700bf7f2a496016706c77d9016a1f85159",
+          "search_index": "search.kdx",
+          "source_language": "fr"
+        },
+        "name": "DEVELOPMENT French-source Labour L1",
+        "pack_id": "org.packrag.dev.labour.l1",
+        "publisher": {
+          "key_id": "ed25519:67744919eb4747a5d16407c10e90287307a375fd6d5df28e4accbe2c7ee0b3e1",
+          "name": "PUBLIC TEST KEY — NOT RELEASE"
+        },
+        "release_timestamp": "2026-10-29T00:00:00Z",
+        "schema_version": "1.3",
+        "version": "0.1.0"
+      },
+      "sha256": "fa47b32cf80f3aa4b12ff05a8fc36cef1076b2021459cd8548e05b6336ec0a32",
+      "status": "PASS"
+    },
+    {
+      "bytes": 6871880,
+      "compat_bytes": 1384832,
+      "compat_sha256": "66d1022141d39a65086627a8df03bcde053a84e2b040c12df6000248631216b5",
+      "layer": "L2",
+      "manifest": {
+        "build": {
+          "builder_version": "labour-enriched-and-projection-1",
+          "chunker_version": "article-spans-1",
+          "normalizer_version": "1.0.0",
+          "source_manifest_sha256": "79188f43e73ae92ebfdbad9e41660d892b7ce92b7f5aa08225cae7d1cee10f85"
+        },
+        "calibration": {
+          "dataset_sha256": null,
+          "method": "candidate-relevance-v1.3",
+          "min_agreed_dense_cosine": null,
+          "min_dense_only_cosine": null,
+          "precision": null,
+          "recall": null,
+          "status": "UNCALIBRATED"
+        },
+        "compatible_retrieval_profile": "mobile-v1",
+        "counts": {
+          "chunks": 600,
+          "relations": 0,
+          "sources": 588
+        },
+        "domain": "labour-law-development",
+        "embedding_profile": {
+          "dimension": 384,
+          "dtype": "float32",
+          "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+          "max_input_length": 512,
+          "metric": "cosine",
+          "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+          "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+          "normalized": true,
+          "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+          "pooling": {
+            "include_prompt": false,
+            "pooling_mode_cls_token": true,
+            "pooling_mode_lasttoken": false,
+            "pooling_mode_max_tokens": false,
+            "pooling_mode_mean_sqrt_len_tokens": false,
+            "pooling_mode_mean_tokens": false,
+            "pooling_mode_weightedmean_tokens": false,
+            "word_embedding_dimension": 384
+          },
+          "profile_id": "granite97m-multi-r2-384-v1",
+          "runtime": "onnxruntime-mobile-cpu",
+          "tokenizer_hashes": {
+            "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+            "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+          }
+        },
+        "files": [
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "dense.kdx",
+            "required": true,
+            "sha256": "963bea065440baa9b8e8fc59d76abbe4a979753a3d4c3cf8199ea7182b3c0f85"
+          },
+          {
+            "bytes": 13512704,
+            "media_type": "application/vnd.sqlite3",
+            "path": "knowledge.sqlite",
+            "required": true,
+            "sha256": "5d54ca56838bbdd397e7cdc3cae9f6165de0d7436eed8b0a4964e8d77bd31ab3"
+          },
+          {
+            "bytes": 7372884,
+            "media_type": "application/octet-stream",
+            "path": "search.kdx",
+            "required": true,
+            "sha256": "4cdf9f8320bf3c853559f025dccf0ad13ad42e5a07a55fc50c6f9a99d6f3ae04"
+          }
+        ],
+        "freshness": {
+          "stale_behavior": "warn-and-continue",
+          "update_check_after": "2026-10-30"
+        },
+        "generator_compatibility": {
+          "core_api": "1.1",
+          "neural_cache_required": false,
+          "preferred_generator_language": "fr"
+        },
+        "jurisdictions": [],
+        "languages": [
+          "fr"
+        ],
+        "layered": {
+          "counts": {
+            "editions": 1,
+            "hierarchy_nodes": 135,
+            "instruments": 1,
+            "lexicon": 0,
+            "rule_cards": 0,
+            "search_cards": 600,
+            "search_vectors": 4800,
+            "topic_members": 0,
+            "topics": 0,
+            "typed_relations": 0,
+            "unit_versions": 589,
+            "units": 600
+          },
+          "development_only": true,
+          "layer": "L2",
+          "owner_verified": false,
+          "schema_sha256": "5bcc284c76ad644a7ef2b38c837ad0700bf7f2a496016706c77d9016a1f85159",
+          "search_index": "search.kdx",
+          "source_language": "fr"
+        },
+        "name": "DEVELOPMENT French-source Labour L2",
+        "pack_id": "org.packrag.dev.labour.l2",
+        "publisher": {
+          "key_id": "ed25519:67744919eb4747a5d16407c10e90287307a375fd6d5df28e4accbe2c7ee0b3e1",
+          "name": "PUBLIC TEST KEY — NOT RELEASE"
+        },
+        "release_timestamp": "2026-10-29T00:00:00Z",
+        "schema_version": "1.3",
+        "version": "0.1.0"
+      },
+      "sha256": "48b184a9ad4395266173d090edbcd4795a4c26a9fe5b4e27eb2ff06b2b8ecbea",
+      "status": "PASS"
+    },
+    {
+      "bytes": 6882162,
+      "compat_bytes": 1384831,
+      "compat_sha256": "2a23f5636812d185267578fca00864ff7415171958ad40af751dd4e38ebfc1a0",
+      "layer": "L3",
+      "manifest": {
+        "build": {
+          "builder_version": "labour-enriched-and-projection-1",
+          "chunker_version": "article-spans-1",
+          "normalizer_version": "1.0.0",
+          "source_manifest_sha256": "79188f43e73ae92ebfdbad9e41660d892b7ce92b7f5aa08225cae7d1cee10f85"
+        },
+        "calibration": {
+          "dataset_sha256": null,
+          "method": "candidate-relevance-v1.3",
+          "min_agreed_dense_cosine": null,
+          "min_dense_only_cosine": null,
+          "precision": null,
+          "recall": null,
+          "status": "UNCALIBRATED"
+        },
+        "compatible_retrieval_profile": "mobile-v1",
+        "counts": {
+          "chunks": 600,
+          "relations": 0,
+          "sources": 588
+        },
+        "domain": "labour-law-development",
+        "embedding_profile": {
+          "dimension": 384,
+          "dtype": "float32",
+          "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+          "max_input_length": 512,
+          "metric": "cosine",
+          "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+          "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+          "normalized": true,
+          "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+          "pooling": {
+            "include_prompt": false,
+            "pooling_mode_cls_token": true,
+            "pooling_mode_lasttoken": false,
+            "pooling_mode_max_tokens": false,
+            "pooling_mode_mean_sqrt_len_tokens": false,
+            "pooling_mode_mean_tokens": false,
+            "pooling_mode_weightedmean_tokens": false,
+            "word_embedding_dimension": 384
+          },
+          "profile_id": "granite97m-multi-r2-384-v1",
+          "runtime": "onnxruntime-mobile-cpu",
+          "tokenizer_hashes": {
+            "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+            "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+          }
+        },
+        "files": [
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "dense.kdx",
+            "required": true,
+            "sha256": "963bea065440baa9b8e8fc59d76abbe4a979753a3d4c3cf8199ea7182b3c0f85"
+          },
+          {
+            "bytes": 13615104,
+            "media_type": "application/vnd.sqlite3",
+            "path": "knowledge.sqlite",
+            "required": true,
+            "sha256": "594dddb62474f395af27eed54942a7dfb7c60bb88f750e874b03d3cf040ac48f"
+          },
+          {
+            "bytes": 7372884,
+            "media_type": "application/octet-stream",
+            "path": "search.kdx",
+            "required": true,
+            "sha256": "4cdf9f8320bf3c853559f025dccf0ad13ad42e5a07a55fc50c6f9a99d6f3ae04"
+          }
+        ],
+        "freshness": {
+          "stale_behavior": "warn-and-continue",
+          "update_check_after": "2026-10-30"
+        },
+        "generator_compatibility": {
+          "core_api": "1.1",
+          "neural_cache_required": false,
+          "preferred_generator_language": "fr"
+        },
+        "jurisdictions": [],
+        "languages": [
+          "fr"
+        ],
+        "layered": {
+          "counts": {
+            "editions": 1,
+            "hierarchy_nodes": 135,
+            "instruments": 1,
+            "lexicon": 98,
+            "rule_cards": 0,
+            "search_cards": 600,
+            "search_vectors": 4800,
+            "topic_members": 0,
+            "topics": 0,
+            "typed_relations": 0,
+            "unit_versions": 589,
+            "units": 600
+          },
+          "development_only": true,
+          "layer": "L3",
+          "owner_verified": false,
+          "schema_sha256": "5bcc284c76ad644a7ef2b38c837ad0700bf7f2a496016706c77d9016a1f85159",
+          "search_index": "search.kdx",
+          "source_language": "fr"
+        },
+        "name": "DEVELOPMENT French-source Labour L3",
+        "pack_id": "org.packrag.dev.labour.l3",
+        "publisher": {
+          "key_id": "ed25519:67744919eb4747a5d16407c10e90287307a375fd6d5df28e4accbe2c7ee0b3e1",
+          "name": "PUBLIC TEST KEY — NOT RELEASE"
+        },
+        "release_timestamp": "2026-10-29T00:00:00Z",
+        "schema_version": "1.3",
+        "version": "0.1.0"
+      },
+      "sha256": "6477e7c9335ba524da480e9237bea72db2e97886afbc54359b1b7b4e915e23c7",
+      "status": "PASS"
+    },
+    {
+      "bytes": 7120667,
+      "compat_bytes": 1384832,
+      "compat_sha256": "8b9a242f65ab3e847e1fe80a83f8ae6a5b04b935ccd7d20634cdedbd10ca33ff",
+      "layer": "L4",
+      "manifest": {
+        "build": {
+          "builder_version": "labour-enriched-and-projection-1",
+          "chunker_version": "article-spans-1",
+          "normalizer_version": "1.0.0",
+          "source_manifest_sha256": "79188f43e73ae92ebfdbad9e41660d892b7ce92b7f5aa08225cae7d1cee10f85"
+        },
+        "calibration": {
+          "dataset_sha256": null,
+          "method": "candidate-relevance-v1.3",
+          "min_agreed_dense_cosine": null,
+          "min_dense_only_cosine": null,
+          "precision": null,
+          "recall": null,
+          "status": "UNCALIBRATED"
+        },
+        "compatible_retrieval_profile": "mobile-v1",
+        "counts": {
+          "chunks": 600,
+          "relations": 0,
+          "sources": 588
+        },
+        "domain": "labour-law-development",
+        "embedding_profile": {
+          "dimension": 384,
+          "dtype": "float32",
+          "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+          "max_input_length": 512,
+          "metric": "cosine",
+          "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+          "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+          "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+          "normalized": true,
+          "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+          "pooling": {
+            "include_prompt": false,
+            "pooling_mode_cls_token": true,
+            "pooling_mode_lasttoken": false,
+            "pooling_mode_max_tokens": false,
+            "pooling_mode_mean_sqrt_len_tokens": false,
+            "pooling_mode_mean_tokens": false,
+            "pooling_mode_weightedmean_tokens": false,
+            "word_embedding_dimension": 384
+          },
+          "profile_id": "granite97m-multi-r2-384-v1",
+          "runtime": "onnxruntime-mobile-cpu",
+          "tokenizer_hashes": {
+            "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+            "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+          }
+        },
+        "files": [
+          {
+            "bytes": 921684,
+            "media_type": "application/octet-stream",
+            "path": "dense.kdx",
+            "required": true,
+            "sha256": "963bea065440baa9b8e8fc59d76abbe4a979753a3d4c3cf8199ea7182b3c0f85"
+          },
+          {
+            "bytes": 15708160,
+            "media_type": "application/vnd.sqlite3",
+            "path": "knowledge.sqlite",
+            "required": true,
+            "sha256": "b93ca4301ae51de86e46a7304a9becedb0ae71015e44ab27986886b7e2b1e6c8"
+          },
+          {
+            "bytes": 7372884,
+            "media_type": "application/octet-stream",
+            "path": "search.kdx",
+            "required": true,
+            "sha256": "4cdf9f8320bf3c853559f025dccf0ad13ad42e5a07a55fc50c6f9a99d6f3ae04"
+          }
+        ],
+        "freshness": {
+          "stale_behavior": "warn-and-continue",
+          "update_check_after": "2026-10-30"
+        },
+        "generator_compatibility": {
+          "core_api": "1.1",
+          "neural_cache_required": false,
+          "preferred_generator_language": "fr"
+        },
+        "jurisdictions": [],
+        "languages": [
+          "fr"
+        ],
+        "layered": {
+          "counts": {
+            "editions": 1,
+            "hierarchy_nodes": 135,
+            "instruments": 1,
+            "lexicon": 98,
+            "rule_cards": 100,
+            "search_cards": 600,
+            "search_vectors": 4800,
+            "topic_members": 592,
+            "topics": 58,
+            "typed_relations": 1112,
+            "unit_versions": 589,
+            "units": 600
+          },
+          "development_only": true,
+          "layer": "L4",
+          "owner_verified": false,
+          "schema_sha256": "5bcc284c76ad644a7ef2b38c837ad0700bf7f2a496016706c77d9016a1f85159",
+          "search_index": "search.kdx",
+          "source_language": "fr"
+        },
+        "name": "DEVELOPMENT French-source Labour L4",
+        "pack_id": "org.packrag.dev.labour.l4",
+        "publisher": {
+          "key_id": "ed25519:67744919eb4747a5d16407c10e90287307a375fd6d5df28e4accbe2c7ee0b3e1",
+          "name": "PUBLIC TEST KEY — NOT RELEASE"
+        },
+        "release_timestamp": "2026-10-29T00:00:00Z",
+        "schema_version": "1.3",
+        "version": "0.1.0"
+      },
+      "sha256": "c33e422da4993b70201532bc51c0e071f133db5f4bd784db9582b14bb44ed0b8",
+      "status": "PASS"
+    }
+  ],
+  "full_regression": {
+    "failures": 0,
+    "passed": 1637,
+    "seconds": 66.03
+  },
+  "limits": [
+    "New1.3reader is experimental host-only;Android unchanged",
+    "Public test signatures are not legal endorsement",
+    "No answers generated",
+    "French corpus is sole active canonical source"
+  ],
+  "old_product_source_unchanged": true,
+  "smoke": [
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "maternity",
+      "layer": "L0",
+      "legacy_article_top8": [
+        152,
+        154,
+        156,
+        269,
+        232,
+        235,
+        240,
+        239
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "search_dense_top8": [
+        152,
+        269,
+        161,
+        156,
+        154,
+        153,
+        54,
+        274
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "duration",
+      "layer": "L0",
+      "legacy_article_top8": [
+        184,
+        17,
+        190,
+        349,
+        238,
+        192,
+        77,
+        203
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "search_dense_top8": [
+        184,
+        238,
+        367,
+        349,
+        347,
+        358,
+        172,
+        190
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "penalty",
+      "layer": "L0",
+      "legacy_article_top8": [
+        278,
+        462,
+        296,
+        380,
+        225,
+        297,
+        164,
+        132
+      ],
+      "native_completions": 0,
+      "question": "article 278",
+      "required": 278,
+      "search_dense_top8": [
+        462,
+        296,
+        297,
+        164,
+        267,
+        589,
+        292,
+        280
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "maternity",
+      "layer": "L1",
+      "legacy_article_top8": [
+        152,
+        156,
+        154,
+        238,
+        235,
+        234,
+        239,
+        240
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "search_dense_top8": [
+        152,
+        161,
+        156,
+        269,
+        154,
+        270,
+        153,
+        238
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "duration",
+      "layer": "L1",
+      "legacy_article_top8": [
+        184,
+        17,
+        201,
+        190,
+        187,
+        193,
+        185,
+        192
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "search_dense_top8": [
+        184,
+        238,
+        367,
+        347,
+        349,
+        172,
+        358,
+        190
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "penalty",
+      "layer": "L1",
+      "legacy_article_top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        587,
+        589,
+        588
+      ],
+      "native_completions": 0,
+      "question": "article 278",
+      "required": 278,
+      "search_dense_top8": [
+        589,
+        588,
+        554,
+        296,
+        292,
+        462,
+        164,
+        562
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "maternity",
+      "layer": "L2",
+      "legacy_article_top8": [
+        152,
+        156,
+        154,
+        238,
+        239,
+        235,
+        240,
+        234
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "search_dense_top8": [
+        156,
+        152,
+        161,
+        269,
+        154,
+        165,
+        270,
+        153
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "duration",
+      "layer": "L2",
+      "legacy_article_top8": [
+        184,
+        17,
+        201,
+        190,
+        193,
+        185,
+        187,
+        192
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "search_dense_top8": [
+        184,
+        238,
+        367,
+        347,
+        349,
+        358,
+        172,
+        201
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "penalty",
+      "layer": "L2",
+      "legacy_article_top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        589,
+        588,
+        203
+      ],
+      "native_completions": 0,
+      "question": "article 278",
+      "required": 278,
+      "search_dense_top8": [
+        278,
+        142,
+        279,
+        141,
+        138,
+        280,
+        124,
+        8
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "maternity",
+      "layer": "L3",
+      "legacy_article_top8": [
+        152,
+        156,
+        154,
+        238,
+        239,
+        235,
+        240,
+        234
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "search_dense_top8": [
+        156,
+        152,
+        161,
+        269,
+        154,
+        165,
+        270,
+        153
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "duration",
+      "layer": "L3",
+      "legacy_article_top8": [
+        184,
+        17,
+        201,
+        190,
+        193,
+        185,
+        187,
+        192
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "search_dense_top8": [
+        184,
+        238,
+        367,
+        347,
+        349,
+        358,
+        172,
+        201
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "penalty",
+      "layer": "L3",
+      "legacy_article_top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        589,
+        588,
+        203
+      ],
+      "native_completions": 0,
+      "question": "article 278",
+      "required": 278,
+      "search_dense_top8": [
+        278,
+        142,
+        279,
+        141,
+        138,
+        280,
+        124,
+        8
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "maternity",
+      "layer": "L4",
+      "legacy_article_top8": [
+        152,
+        156,
+        154,
+        238,
+        239,
+        235,
+        240,
+        234
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "search_dense_top8": [
+        156,
+        152,
+        161,
+        269,
+        154,
+        165,
+        270,
+        153
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "duration",
+      "layer": "L4",
+      "legacy_article_top8": [
+        184,
+        17,
+        201,
+        190,
+        193,
+        185,
+        187,
+        192
+      ],
+      "native_completions": 0,
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "search_dense_top8": [
+        184,
+        238,
+        367,
+        347,
+        349,
+        358,
+        172,
+        201
+      ],
+      "source_language": "fr"
+    },
+    {
+      "all600canonical_chunks_equal": true,
+      "case": "penalty",
+      "layer": "L4",
+      "legacy_article_top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        589,
+        588,
+        203
+      ],
+      "native_completions": 0,
+      "question": "article 278",
+      "required": 278,
+      "search_dense_top8": [
+        278,
+        142,
+        279,
+        141,
+        138,
+        280,
+        124,
+        8
+      ],
+      "source_language": "fr"
+    }
+  ],
+  "status": "PASS5SIGNED_ENRICHED_AND5LEGACY_PROJECTIONS"
+}
