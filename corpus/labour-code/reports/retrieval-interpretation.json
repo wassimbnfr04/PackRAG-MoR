@@ -1,0 +1,121 @@
+{
+  "L0": {
+    "complete1": 0.5689655172413793,
+    "complete4": 0.8448275862068966,
+    "complete8": 0.896551724137931,
+    "complete_selected": 0.7413793103448276,
+    "mrr": 0.7722648829646801,
+    "precision4": 0.25,
+    "recall1": 0.6120689655172413,
+    "recall4": 0.8620689655172413,
+    "recall8": 0.9080459770114944,
+    "selected_precision": 0.3060344827586206,
+    "selected_recall": 0.7729885057471264
+  },
+  "L3": {
+    "complete1": 0.603448275862069,
+    "complete4": 0.896551724137931,
+    "complete8": 0.9137931034482759,
+    "complete_selected": 0.7931034482758621,
+    "mrr": 0.797729695929493,
+    "precision4": 0.2629310344827586,
+    "recall1": 0.6494252873563218,
+    "recall4": 0.9022988505747126,
+    "recall8": 0.9195402298850573,
+    "selected_precision": 0.3433908045977011,
+    "selected_recall": 0.8304597701149427
+  },
+  "L4combined": {
+    "complete1": 0.603448275862069,
+    "complete4": 0.8275862068965517,
+    "complete8": 0.9137931034482759,
+    "complete_selected": 0.7068965517241379,
+    "mrr": 0.7688549955791335,
+    "precision4": 0.25,
+    "recall1": 0.6494252873563218,
+    "recall4": 0.8419540229885056,
+    "recall8": 0.9224137931034483,
+    "selected_precision": 0.30890804597701144,
+    "selected_recall": 0.7270114942528736
+  },
+  "decision": "DO_NOT_PROMOTE_CANDIDATE_RELATION_TOPIC_EXPANSION_OR_CLAIM_INDEPENDENT_VALIDATION",
+  "french_supported": 58,
+  "intrinsically_over_cap_cases": [
+    {
+      "demand": {
+        "evidence_tokens": 679,
+        "fits_existing_caps": false,
+        "physical_chunks": 1,
+        "prefill_tokens": 1026,
+        "used_for_selection": false
+      },
+      "id": "DEV-021-fr",
+      "required": [
+        39
+      ],
+      "variant": "L0"
+    },
+    {
+      "demand": {
+        "evidence_tokens": 679,
+        "fits_existing_caps": false,
+        "physical_chunks": 1,
+        "prefill_tokens": 1030,
+        "used_for_selection": false
+      },
+      "id": "DEV-021-ar",
+      "required": [
+        39
+      ],
+      "variant": "L0"
+    },
+    {
+      "demand": {
+        "evidence_tokens": 676,
+        "fits_existing_caps": false,
+        "physical_chunks": 2,
+        "prefill_tokens": 1028,
+        "used_for_selection": false
+      },
+      "id": "DEV-039-ar",
+      "required": [
+        105
+      ],
+      "variant": "L0"
+    },
+    {
+      "demand": {
+        "evidence_tokens": 798,
+        "fits_existing_caps": false,
+        "physical_chunks": 3,
+        "prefill_tokens": 1155,
+        "used_for_selection": false
+      },
+      "id": "DEV-056-fr",
+      "required": [
+        269,
+        270,
+        278
+      ],
+      "variant": "L0"
+    },
+    {
+      "demand": {
+        "evidence_tokens": 798,
+        "fits_existing_caps": false,
+        "physical_chunks": 3,
+        "prefill_tokens": 1148,
+        "used_for_selection": false
+      },
+      "id": "DEV-056-ar",
+      "required": [
+        269,
+        270,
+        278
+      ],
+      "variant": "L0"
+    }
+  ],
+  "native_completions": 0,
+  "source_language": "fr"
+}

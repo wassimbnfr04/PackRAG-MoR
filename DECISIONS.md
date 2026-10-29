@@ -1,5 +1,12 @@
 # Implementation decisions
 
+Phase11L4candidate promotions hurt complete context despite related references;
+leaveunpromoted. French L3Recall@4=90.23%,completecontext46/58(not answeraccuracy).
+5/124supported complete sets intrinsically exceed1024prefill;other failuresinclude
+ranking/contextcompetition.0native completions;negative context≠acceptedanswer.
+Post-run authoring defaults nowuseFrench sources only;optionalarchivalARflags
+preserve historicalcomparison.1112activeFRrelations byte-identical,no rankingchange.
+
 Phase10secondindex needs explicit1.3root search.kdx;old source-suffix policy
 correctly rejected initial proposal. Isolated static ZIPparser copy,body-parity
 contract and exactnewpayloadset preserveold productrules. No disguised suffix,

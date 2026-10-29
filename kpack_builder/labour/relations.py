@@ -92,8 +92,9 @@ def validate_relations(relations,articles):
         if r['verification_status']=='owner_verified' and not r.get('owner_review_record'):raise CorpusError('FABRICATED_OWNER_REVIEW')
 
 
-def build(workspace):
-    p=Path(workspace);articles=read_jsonl(p/'extracted/articles_fr.jsonl')+read_jsonl(p/'extracted/articles_ar.jsonl')
+def build(workspace,*,archival_ar=False):
+    p=Path(workspace);articles=read_jsonl(p/'extracted/articles_fr.jsonl')
+    if archival_ar:articles+=read_jsonl(p/'extracted/articles_ar.jsonl')
     rows=[v for a in articles for v in extract_article(a)]
     validate_relations(rows,articles)
     write_jsonl(p/'extracted/relations_candidates.jsonl',rows)
@@ -110,7 +111,8 @@ def build(workspace):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);a=p.parse_args();print('Candidate relations:',len(build(a.workspace)))
+    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--archival-ar',action='store_true',help='Optional historical edition comparison only.')
+    a=p.parse_args();print('Candidate relations:',len(build(a.workspace,archival_ar=a.archival_ar)))
 
 
 if __name__=='__main__':main()

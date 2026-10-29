@@ -1,5 +1,13 @@
 # PackRAG implementation through M4
 
+Phase11complete:1056actual contexts(132frozen probes×8ablations),0answers.
+French Recall@4L0=86.21%,L3=90.23%;complete required context43/58to46/58.
+L4combined regresses to41/58;DO NOT PROMOTE candidate expansion. Unsupported
+experimental context8/8,old exact gate0/8;no sufficiency/answer quality claim.
+1644regressionspass. French-only source rebuild1112relation rows matchesactive
+data exactly;Arabic archival input nowopt-in,not mandatory. Next phase12final
+offline handoff assembly/visual verification;draft renderer contracts pass.
+
 Phase10complete:5signed enriched1.3packs+5strict legacy1.1projections built;
 all600canonical chunks equal perlayer. Largest enriched pack7120667bytes.
 1637regressions pass;authentic tampering/unknownobjects/references rejected.

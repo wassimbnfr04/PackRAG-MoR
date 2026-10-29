@@ -1,6 +1,6 @@
 import pytest
 from kpack_builder.labour.common import CorpusError,sha_bytes
-from kpack_builder.labour.relations import reference_spans,extract_article,validate_relations
+from kpack_builder.labour.relations import reference_spans,extract_article,validate_relations,build
 
 
 def row(text,language='fr'):
@@ -35,3 +35,12 @@ def test_penalty_and_qualification_candidates_never_imply_mandatory():
 def test_reversed_or_excessive_ranges_fail_closed():
     with pytest.raises(CorpusError,match='REFERENCE_RANGE'):reference_spans('articles 8 à 3','fr')
     with pytest.raises(CorpusError,match='REFERENCE_RANGE'):reference_spans('articles 1 à 9999','fr')
+
+
+def test_french_only_source_rebuild_needs_no_arabic_corpus(tmp_path):
+    from kpack_builder.labour.common import write_jsonl
+    (tmp_path/'reports').mkdir()
+    write_jsonl(tmp_path/'extracted/articles_fr.jsonl',[row('Voir article 2.')])
+    rows=build(tmp_path)
+    assert rows and all(r['language']=='fr' for r in rows)
+    assert not (tmp_path/'extracted/articles_ar.jsonl').exists()

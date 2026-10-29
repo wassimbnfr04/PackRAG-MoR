@@ -102,7 +102,11 @@ def derive_hierarchy(lines,*,article_count=589,article_pages=None):
     return nodes,assignments
 
 
-def extract(workspace,renderer):
+def load_ar_crosscheck(path,enabled=False):
+    return read_json(path) if enabled else []
+
+
+def extract(workspace,renderer,*,archival_ar=False):
     workspace=Path(workspace).resolve();pdf=workspace/'raw/adala-fr-2011.pdf'
     if sha_file(pdf)!=FR_PDF_SHA:raise CorpusError('FRENCH_REFERENCE_PIN_MISMATCH')
     for name in ('extracted/hierarchy.jsonl','extracted/article_hierarchy_fr.jsonl','reports/hierarchy.json'):
@@ -126,7 +130,7 @@ def extract(workspace,renderer):
     # or equivalence decision. Do not alter French labels to match another edition.
     root=Path(__file__).resolve().parents[2]
     previous=root/'artifacts/m5b/labour-code-corpus-0003/extracted/articles.json'
-    ar=read_json(previous) if previous.exists() else []
+    ar=load_ar_crosscheck(previous,archival_ar)
     cross=[dict(article=r['article'],fr_page=r['pdf_article_page'],fr_leaf=r['leaf_node_id'],
         arabic_hierarchy_candidate=next((a.get('hierarchy',{}) for a in ar if a['id']==str(r['article'])),{}),
         status='UNVERIFIED_CROSS_EDITION_STRUCTURE_ONLY') for r in assignments]
@@ -142,7 +146,8 @@ def extract(workspace,renderer):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--renderer',type=Path,required=True)
-    args=p.parse_args();nodes,rows=extract(args.workspace,args.renderer)
+    p.add_argument('--archival-ar',action='store_true',help='Optional historical cross-edition audit;not an active source.')
+    args=p.parse_args();nodes,rows=extract(args.workspace,args.renderer,archival_ar=args.archival_ar)
     print('PDF hierarchy:',len(nodes),'nodes;',len(rows),'articles;boundary images rendered',flush=True)
 
 

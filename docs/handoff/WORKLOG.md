@@ -258,3 +258,41 @@
   archival;multilingual queries/search aids remain possible. No Android/default
   change or answergeneration. New1.3host reader NOTAndroid compatibility claim.
 - Next phase11frozen development retrieval and actual prompt-token measurements.
+
+## Phase11 — 2026-10-29
+
+- Frozen132probes ×8predeclared variants=L0/L1/L2a/L2b/L3/L4rel/L4topic/L4combined.
+  Actual1056rankings,contexts,canonical source strings,decision logs andtoken costs.
+  ZEROanswers/native completions. Gold requirements enter scoring AFTERselection;
+  separate required-set token diagnostic never supplies context to an answerer.
+- Existing prepare()/officialtemplate used with complete sibling groups.
+  4physicalchunks,1200evidence,1024prefill,3072context unchanged. Graph/topic
+  promotions max2,candidate-only;canonical-article dedup before fusion/metrics.
+- Software pilot8contexts passed;post-selection token-demand2probe pilot passed.
+  Adding aggregate fields exposed an outdated minimal test fixture(missingarticles);
+  failed XMLpreserved,fixture made realistic;3metric/expansion contracts thenpass.
+- Completedrun:artifacts/labour-pack/2026-10-29-0001/phase11-full-0001. Sourcecapsule
+  and frozen-input hashes unchanged at completion. Actual native12584apply-template
+  +35611tokenize calls;exact-requestcache recorded separately;0completions.
+- French58supported:Recall@4L0=86.21%,L1=87.93%,L2b=88.51%,L3=90.23%.
+  Complete context43/58(L0),45/58(L1),46/58(L2a/L2b/L3). L4combined41/58;
+  candidate graph/topic expansion NOTpromoted. No tuning/retry/architecturechange.
+- Five/124supported language probes have required sets intrinsically overcaps.
+  Other failures include ranking andcontext competition. All8negatives receive
+  experimental context;old uncalibrated exact-alias permission0/8. Notansweraccuracy
+  or calibrated sufficiency. Paired-cluster CIs/per-category/language tables saved.
+- Reports:RETRIEVAL_RESULTS.md/retrieval-results.json/retrieval-failures.csv and
+  separate RETRIEVAL_INTERPRETATION.md/json. All actual context/source records saved.
+- Ownerclarification audit:French-only fresh rebuild needed no Arabic source.
+  Hierarchy/relations archivalARreads nowexplicitopt-in;real1112FRrelation rebuild
+  equals active filtered rows exactly. Completed2092historicalcandidate artifact
+  unchanged. Newdefaults affectauthoring source selection,not app/querylanguage.
+- Offline handoff helper/2contracts drafted whiledata batchran;no frozen runtime
+  source changed during it. Actual HTMLassembly/acceptance remainsphase12.
+- Final1644full regressions pass79.79s,0failures/errors/skips. Preservation audit
+  rechecked320preexisting source hashes and605ownerpayload hashes;onlystate docs
+  changed. Direct audit caller first used relative root andfailedclosed;resolved
+  root as CLIrequires,thenallhashes match. No corpus mutation/escape.
+- Command:python -m kpack_builder.labour.evaluation --workspace corpus/labour-code
+  --run artifacts/labour-pack/2026-10-29-0001/phase11-full-0001;thenresults module.
+- Next phase12:final self-contained offline handoff/CSV,visual/data checks.

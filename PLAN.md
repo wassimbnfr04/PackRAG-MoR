@@ -1,5 +1,9 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase11accepted:all1056records,actual token costs/CIs/negative handling,1644tests.
+No new policy repair,promotion or default changes. Remaining phase12offlineguide,
+complete file/change map,examples/commands/risks andfinal artifact verification.
+
 Phase10accepted:strict schema/transport,5enriched+5legacybuilds,15actual search
 smokes,1637tests. Next11layered132query metrics+nativebudget(noanswers),then12handoff.
 

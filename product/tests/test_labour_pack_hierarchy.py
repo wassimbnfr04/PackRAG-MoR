@@ -1,6 +1,6 @@
 import pytest
 from kpack_builder.labour.common import CorpusError
-from kpack_builder.labour.hierarchy import append_fragment,derive_hierarchy
+from kpack_builder.labour.hierarchy import append_fragment,derive_hierarchy,load_ar_crosscheck
 
 
 def lines(*texts):
@@ -68,3 +68,9 @@ def test_pdf_whitespace_runs_are_kept_without_footnote_content():
     for text,size in [('Des',16),(' ',12),('garanties',16),('footnote',10)]:
         append_fragment(pieces,sizes,ys,text,size,700)
     assert ''.join(pieces)=='Des garanties' and sizes==[16,16]
+
+
+def test_french_build_does_not_read_archival_arabic_without_explicit_flag(tmp_path):
+    missing=tmp_path/'no-arabic-corpus.json'
+    assert load_ar_crosscheck(missing)==[]
+    with pytest.raises(FileNotFoundError):load_ar_crosscheck(missing,True)
