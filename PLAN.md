@@ -1,5 +1,18 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase6accepted:98French-source-anchored mappings,FTS-only expansion,1623tests.
+Next phase7cards/questions fromFrenchunits only;132query dev-0002freeze unchanged.
+Completed Arabic comparison remains archival,not active source content.
+
+Owner clarified SOURCE language only. Use French canonical articles throughout
+active pack layers;retain multilingual query/search support and132question freeze.
+Do NOT rebuild PackRAG as French-only or change UI/generation language policy.
+No new French-only freeze is needed;earlier interpretation is superseded.
+
+Owner narrowed remaining mission to FRENCH ONLY. Keep historical bilingual
+outputs immutable;omit them from active pack/search layers. Replace upcoming
+benchmark with a newly frozen>=120French question set before any card authorship.
+
 Phase5accepted:2092candidates validated,owner review guide+worksheet,1618tests.
 Next phase6lexicon,then phase7deterministic cards with>=60source spot-checks.
 

@@ -132,3 +132,45 @@
 - Existing signed L0/L1path/data unchanged;no runtime/default/generation edits.
 - Next phase6search-only lexicon. Semantic dependency approval remains review
   work,not silently claimed complete by the extraction milestone.
+
+## Owner scope correction during phase6 — 2026-10-29
+
+- Owner:FOCUS ON FRENCH;collected French articles,not Darija/Arabic.
+- Stop new bilingual authoring/evaluation. Runtime canonical evidence was already
+  French;completed Arabic edition work remains immutable archival comparison.
+- Phase6multilingual draft had only run3contracts,not built anylexicon. Preserved
+  draft source/test under phase6-pre-french-scope-draft;reduced active table and
+  new tests toFrench. Existing historical regression tests are not removed.
+- Primary dev-0002multilingual freeze is now historical;prepare a NEW French-only
+  >=120question freeze before card generation. No silent edits to old frozen sets.
+- This owner instruction overrides earlier pasted bilingual deliverables.
+
+## Immediate clarification of scope interpretation — 2026-10-29
+
+- Owner clarified:French ARTICLES,not an entirely French PackRAG. Assistant had
+  overinterpreted the source-language correction as a query/product restriction.
+- Preserved that unbuilt French-only lexicon draft,then restored multilingual
+  search aliases grounded in French source spans. No app/UI/default was changed.
+-132probe dev-0002remains primary;no replacement French-only freeze was created.
+- Active canonical evidence stays exclusively French. Historical Arabic edition
+  comparison is archival provenance,not an additional active source or translation.
+- Questions/answers/UI are not forced toFrench;no generation is performed here.
+
+## Phase6 — 2026-10-29
+
+-98candidate lexical mappings/24concepts,all anchored to exact French canonical
+  spans;FR/Arabic/Darija terms are optional search aliases,not corpus substitutions.
+- Sparse-only expansion bounded at8terms;original question,dense input and
+  generator input unchanged. No exact-ID admission inferred from lay terms.
+- Initial4contracts/full1622green but adjacent smoke revealed French phrase
+  misses:word_terms sorts/deduplicates tokens,so cannot test ordered phrases.
+  Added regression:1failed/4passed,preserved. Switched to existing boundary-aware
+  contains_alias(normalized text,normalized alias);5contracts now green.
+- New immutable lexicon-sparse-smoke-0002.json confirms4actual sparse smoke
+  expansions including Mon solde final and Les heures en plus. Original smoke
+  retained;its PASS meant channel isolation,not complete phrase coverage.
+- Command:python -m kpack_builder.labour.lexicon --workspace corpus/labour-code.
+  Full1623regressions pass47.83s,0failures/errors/skips. JUnit:phase6-full-0002.xml.
+- Owner clarification/source-vs-language interpretation and its restoration are
+  fully recorded above;no Android/UI/language default changed.
+- Next phase7deterministic search-only cards fromFrenchsource only;no completions.

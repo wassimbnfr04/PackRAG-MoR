@@ -6,6 +6,15 @@ The full user mission is preserved in MISSION.md; source checks and the exact
 scope actually read are in SOURCES.json. Research results motivate experiments,
 not promises about this model/corpus. Read WORKLOG and STATUS for current progress.
 
+Owner source clarification during phase6:active evidence and pack source content
+must come from the collected FRENCH articles. Arabic2021comparison remains archived
+as completed comparison work;it must not populate active canonical evidence or
+search summaries as if it were a translation of French2011. Multilingual questions,
+lay aliases and search-only metadata are allowed;do not force PackRAG/UI/answers to
+French. No app language/default changes are part of this task. dev-0002remains the
+primary132probe French-source evaluation. This clarifies source selection rather
+than changing the domain-neutral schema or generator.
+
 ## Objective and boundary
 
 Build an inspectable full589-entry French corpus and Arabic edition comparison,

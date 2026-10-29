@@ -1,5 +1,21 @@
 # PackRAG implementation through M4
 
+Phase6complete:98search-only aliases/24concepts,ALLanchored to French articles.
+Multilingual query aliases do not change canonical evidence,app language or model.
+French phrase-order bug found in smoke,repaired,preserved.1623regressionspass.
+Next phase7offline search cards;French corpus is sole active source.
+
+OWNER CLARIFICATION:French SOURCE ARTICLES,not French-only PackRAG. The active
+pack evidence remains the owner-collected French corpus. Do not restrict app/UI,
+question or answer language.132multilingual French-source probes remain primary.
+Earlier Arabic corpus comparison is archival only,not active canonical evidence.
+Undo the unnecessary French-only lexical restriction;no app code was changed.
+
+OWNER SCOPE UPDATE:French only from this point. Use owner-collected French
+canonical articles,questions,cards,lexicon and layer evaluation. Earlier Arabic
+comparison and132multilingual freeze remain archived,not the active benchmark.
+No further Arabic/Darija development or inference. Preparing French-only freeze.
+
 Phase5complete:2092FR/ARsource-bound reference/penalty/definition/delegation/
 qualification candidates;blank owner review CSV;0mandatorylinks. Arabicprefix
 parser failure repaired/preserved.1618regressions pass. Next phase6FTS-onlylexicon.

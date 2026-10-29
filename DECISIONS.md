@@ -1,5 +1,21 @@
 # Implementation decisions
 
+Phase6use boundary-aware ordered alias matching,not sorted FTS term sets;
+sorting broke Mon solde final and heures en plus with surrounding words.
+Reproduced via failed regression,then repaired.98aliases anchorONLYtoFrench
+canonical spans;question-language metadata never replaces source language.
+
+Correction to immediately preceding scope interpretation:owner means French
+ARTICLES,not forcing PackRAG/questions/answers/UI toFrench. Restore multilingual
+search aliases grounded inFrench spans;dev-0002remains primary. French corpus is
+the sole active canonical source. Arabic edition comparison remains archival;
+never silently substitute its wording or rules into French-source search evidence.
+
+Owner explicitly requested French only after phase5. This supersedes bilingual
+card/lexicon/evaluation requirements of the pasted mission. Canonical runtime
+evidence was already French;Arabic comparison stays archived and never rewrites
+it. Remaining development/build/evaluation usesFrench only,noDarija objectives.
+
 Phase5all2092links remain extracted_candidate andnonmandatory. Parsed lists/
 ranges preserve spans;external codes remain unresolved. No semantics invented
 from marker detection. Arabic preposition/article forms handled;failed first
