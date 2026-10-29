@@ -1,5 +1,8 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase5accepted:2092candidates validated,owner review guide+worksheet,1618tests.
+Next phase6lexicon,then phase7deterministic cards with>=60source spot-checks.
+
 Phase4accepted with600units,actual token lengths and signed full-corpus L0/L1
 walking baseline;1614tests.132question dev-0002freeze is primary;120question
 dev-0001preserved. Next phases5relations,6lexicon,7search-only cards.

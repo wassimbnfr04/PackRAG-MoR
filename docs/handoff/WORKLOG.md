@@ -112,3 +112,23 @@
   and1614full regressions pass;full48.90s. Earlier success XMLdoes not qualify
   superseded input-contract run. Final report:reports/early-baseline.json.
 - Next phase5relations;full frozen-set layer comparisons remain phase11.
+
+## Phase5 — 2026-10-29
+
+- Parsed explicit FR/ARlists/ranges,scope refs,penalty references,definition,
+  delegation and qualification markers into2092source-span-bound candidates.
+- First4unit checks:1failed because Arabic preposition contraction للمواد was
+  not detected. Initial2052rows/output preserved under phase5-failed-0001.
+  Added explicit prefixed forms;4contracts now pass;actual2092rows revalidated.
+- Arabic article header excluded from its own body references. Source offsets
+  still point into untouched original canonical Arabic strings.
+- Cross-check184references189/190/192and278penalty links269/270/274/276. External
+  code references remain unresolved;no invented decree contents or semantic links.
+- ALL0mandatory/0owner_verified;candidate detection alone cannot approve need.
+  Worksheet owner columns empty;docs/labour-pack/RELATION_REVIEW_GUIDE.md explains
+  direction,applicability,justification and when a dependency may be mandatory.
+- Command:python -m kpack_builder.labour.relations --workspace corpus/labour-code.
+  Full1618tests pass48.15s,0failures/errors/skips. JUnit:phase5-full.xml.
+- Existing signed L0/L1path/data unchanged;no runtime/default/generation edits.
+- Next phase6search-only lexicon. Semantic dependency approval remains review
+  work,not silently claimed complete by the extraction milestone.

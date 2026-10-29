@@ -1,5 +1,9 @@
 # PackRAG implementation through M4
 
+Phase5complete:2092FR/ARsource-bound reference/penalty/definition/delegation/
+qualification candidates;blank owner review CSV;0mandatorylinks. Arabicprefix
+parser failure repaired/preserved.1618regressions pass. Next phase6FTS-onlylexicon.
+
 Phase4complete:600source-bound units from588bodies;max exact-profile input439
 Granite tokens.9oversized articles split;256notice separate. Signed L0/L1packs
 build,strict legacy load/retrieval smoke passes;1614regressions pass.132developer

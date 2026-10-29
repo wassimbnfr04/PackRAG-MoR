@@ -1,5 +1,10 @@
 # Implementation decisions
 
+Phase5all2092links remain extracted_candidate andnonmandatory. Parsed lists/
+ranges preserve spans;external codes remain unresolved. No semantics invented
+from marker detection. Arabic preposition/article forms handled;failed first
+output retained. Complete mandatory dependency approval remains owner work.
+
 Phase4input-contract audit caught simpler strings under the pinned document
 profile. Preserved initial run and rebuilt with document_input(title,section,
 context,canonical). Physical spans unchanged;max439Granite/428LFMtokens.
