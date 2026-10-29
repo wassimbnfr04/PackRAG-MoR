@@ -1,5 +1,11 @@
 # Implementation decisions
 
+Phase4input-contract audit caught simpler strings under the pinned document
+profile. Preserved initial run and rebuilt with document_input(title,section,
+context,canonical). Physical spans unchanged;max439Granite/428LFMtokens.
+Harness collapses sibling hits to articles before RRF;legacy product path remains
+unchanged and is separately smoke-tested.132developer probes freeze beforecards.
+
 Phase3historical snapshot usesCRLFfile bytes butLF-normalized offset/hash
 coordinates. Check both pinned hashes; never replace one silently. Full589Arabic
 texts reconstruct from source ranges. Numeric word signals are uncomposed

@@ -1,5 +1,9 @@
 # PackRAG-MoR v1.3 implementation plan
 
+Phase4accepted with600units,actual token lengths and signed full-corpus L0/L1
+walking baseline;1614tests.132question dev-0002freeze is primary;120question
+dev-0001preserved. Next phases5relations,6lexicon,7search-only cards.
+
 Phase3accepted:589aligned with separate editions,side-by-side review CSV,1604
 regressions. Phase4next:token-safe units+early full-corpus retrieval baseline.
 

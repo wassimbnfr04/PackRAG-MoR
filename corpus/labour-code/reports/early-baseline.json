@@ -1,0 +1,275 @@
+{
+  "builds": [
+    {
+      "canonical_inputs_unchanged": true,
+      "development_test_key": true,
+      "layer": "L0",
+      "model_profile": {
+        "dimension": 384,
+        "dtype": "float32",
+        "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+        "max_input_length": 512,
+        "metric": "cosine",
+        "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+        "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+        "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+        "normalized": true,
+        "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+        "pooling": {
+          "include_prompt": false,
+          "pooling_mode_cls_token": true,
+          "pooling_mode_lasttoken": false,
+          "pooling_mode_max_tokens": false,
+          "pooling_mode_mean_sqrt_len_tokens": false,
+          "pooling_mode_mean_tokens": false,
+          "pooling_mode_weightedmean_tokens": false,
+          "word_embedding_dimension": 384
+        },
+        "profile_id": "granite97m-multi-r2-384-v1",
+        "runtime": "onnxruntime-mobile-cpu",
+        "tokenizer_hashes": {
+          "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+          "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+        }
+      },
+      "pack_bytes": 1251231,
+      "pack_sha256": "ffc0bb896b35af3dac21b0d75f60005491fcb117a7397dd3b9aa42430ac325ab",
+      "release_ready": false,
+      "sources": 588,
+      "units": 600
+    },
+    {
+      "canonical_inputs_unchanged": true,
+      "development_test_key": true,
+      "layer": "L1",
+      "model_profile": {
+        "dimension": 384,
+        "dtype": "float32",
+        "input_construction": "title + newline + section_or_article + newline + search_safe_context_prefix + newline + canonical_or_verified_english_text",
+        "max_input_length": 512,
+        "metric": "cosine",
+        "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+        "model_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+        "model_sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be",
+        "normalized": true,
+        "onnx_sha256": "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70",
+        "pooling": {
+          "include_prompt": false,
+          "pooling_mode_cls_token": true,
+          "pooling_mode_lasttoken": false,
+          "pooling_mode_max_tokens": false,
+          "pooling_mode_mean_sqrt_len_tokens": false,
+          "pooling_mode_mean_tokens": false,
+          "pooling_mode_weightedmean_tokens": false,
+          "word_embedding_dimension": 384
+        },
+        "profile_id": "granite97m-multi-r2-384-v1",
+        "runtime": "onnxruntime-mobile-cpu",
+        "tokenizer_hashes": {
+          "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+          "tokenizer_config.json": "6ed69389e30a8ecabfce2f9ebcdf0c908b34056f24d994340f2f216521c057d5"
+        }
+      },
+      "pack_bytes": 1272603,
+      "pack_sha256": "a60eeb36c5fce9a7946aa0b8b29d68329887c0fa5dab2467081b38d53ef9707f",
+      "release_ready": false,
+      "sources": 588,
+      "units": 600
+    }
+  ],
+  "earlier_input_contract_run": "NOT_ACCEPTED;compiled/early-0001 and phase4-input-contract-failed preserved",
+  "full_regression": {
+    "failures": 0,
+    "passed": 1614,
+    "seconds": 48.9
+  },
+  "limitation": "Smoke proves load/vector/source contracts,not adequate recall,admission or answer quality. Harness ranks article-deduplicated channels;product retains its original physical-unit RRF.",
+  "native_completion_count": 0,
+  "results": [
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "maternity",
+      "layer": "L0",
+      "native_completions": 0,
+      "product_top8": [
+        152,
+        154,
+        156,
+        269,
+        232,
+        235,
+        240,
+        239
+      ],
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "top8": [
+        152,
+        154,
+        156,
+        269,
+        232,
+        235,
+        240,
+        239
+      ]
+    },
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "duration",
+      "layer": "L0",
+      "native_completions": 0,
+      "product_top8": [
+        184,
+        17,
+        190,
+        349,
+        238,
+        192,
+        77,
+        367
+      ],
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "top8": [
+        184,
+        17,
+        190,
+        349,
+        238,
+        192,
+        77,
+        203
+      ]
+    },
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "penalty",
+      "layer": "L0",
+      "native_completions": 0,
+      "product_top8": [
+        278,
+        462,
+        296,
+        380,
+        297,
+        225,
+        164,
+        267
+      ],
+      "question": "article 278",
+      "required": 278,
+      "top8": [
+        278,
+        462,
+        296,
+        380,
+        225,
+        297,
+        164,
+        132
+      ]
+    },
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "maternity",
+      "layer": "L1",
+      "native_completions": 0,
+      "product_top8": [
+        152,
+        156,
+        154,
+        238,
+        235,
+        234,
+        239,
+        240
+      ],
+      "question": "Quelle est la durée du congé de maternité ?",
+      "required": 152,
+      "top8": [
+        152,
+        156,
+        154,
+        238,
+        235,
+        234,
+        239,
+        240
+      ]
+    },
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "duration",
+      "layer": "L1",
+      "native_completions": 0,
+      "product_top8": [
+        184,
+        17,
+        201,
+        190,
+        187,
+        193,
+        185,
+        192
+      ],
+      "question": "Quelle est la durée normale du travail non agricole ?",
+      "required": 184,
+      "top8": [
+        184,
+        17,
+        201,
+        190,
+        187,
+        193,
+        185,
+        192
+      ]
+    },
+    {
+      "article_rank": 1,
+      "canonical_source_bound": true,
+      "case": "penalty",
+      "layer": "L1",
+      "native_completions": 0,
+      "product_top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        587,
+        589,
+        588
+      ],
+      "question": "article 278",
+      "required": 278,
+      "top8": [
+        278,
+        462,
+        296,
+        380,
+        107,
+        587,
+        589,
+        588
+      ]
+    }
+  ],
+  "source_sha256": {
+    "kpack_builder\\labour\\__init__.py": "ca3c9c65b570f987720dc8fc71a70fdcfe816f11e9011326f8e4f9e8f5275551",
+    "kpack_builder\\labour\\alignment.py": "52fa04647a22adb3a087dc90e16c6ab12d8122cb493ae1753cd43a4e386be0c9",
+    "kpack_builder\\labour\\baseline.py": "950a2756977b882b86f971e63aedd00025d23e934712c24d22ac6d2c055a493b",
+    "kpack_builder\\labour\\common.py": "f5d3bdf48bcece7a02377fd08e060b5a951a020f02a4ea79f8fe69b666d9e5ac",
+    "kpack_builder\\labour\\freeze_eval.py": "c5c9d9394cdc437fd637172b01722b6c2753982b9e9f0201a9e7e8b1f74aaeee",
+    "kpack_builder\\labour\\hierarchy.py": "a001dd9d9ba5ee1114997ba5b95aee41272013cbe81145c1f87f0a7519ada150",
+    "kpack_builder\\labour\\ingest.py": "1f2728718c023912ea8db136ecdc010630fe5951d1ecfaa6caaf044cc988aee6",
+    "kpack_builder\\labour\\units.py": "58266ef7f41d6ca71f64f7a34d7c4e9c88d98f728da8b9ee469082dc479dd3f3"
+  },
+  "status": "PASS_SIGNED_LEGACY_LOAD_AND_RETRIEVAL_NOT_QUALITY_GATE"
+}

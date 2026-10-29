@@ -84,3 +84,31 @@
 - Final1604regressions passed50.37s;6new alignment contracts passed.
   Initial and final XML/failure evidence retained in mission artifact folder.
 - Next phase4units and actual token/baseline measurement. No completions.
+
+## Phase4 — 2026-10-29
+
+-600contiguous source-bound physical units;588statutory bodies reconstruct exactly.
+  Only105,335,361,375,450,462,522,533,586split;256notice not retrievable law.
+- Actual pinned Granite+nativeLFMtokenization;1200tokenize calls,0completions.
+  First restricted server startup timed out;preserved logs;identical pinned
+  server succeeded under local execution permissions. No model change.
+- Input audit caught initial raw/breadcrumb-only embeddings violating declared
+  document_input contract. Preserved initial units/counts/builds;recomputed exact
+  title/section/context/canonical inputs. Spans identical;max439Granite/428LFM.
+- Frozen120paired FR/ARdeveloper probes then a new immutable132probe version
+  adding8Darija and4article-IDchecks before cards/full-set scores. Primary:
+  corpus/labour-code/evaluation/dev-0002;no predicted answers;owner sheetempty.
+- Signed development L0/L1compatible1.1packs with public test vector key;no release
+  or redistribution attestation.600chunks/588sources each;old strict reader
+  authenticates,loads and retrieves actual vectors/canonical text.3smokes/layer
+  maternity,duration,278all rank1. Harness article-dedup RRF separate from product.
+- Commands:python -m kpack_builder.labour.units --workspace corpus/labour-code
+  --run artifacts/labour-pack/2026-10-29-0001/phase4-tokenizers-0003;
+  python -m kpack_builder.labour.freeze_eval --workspace corpus/labour-code
+  --out corpus/labour-code/evaluation/dev-0002; python -m
+  kpack_builder.labour.baseline --workspace corpus/labour-code --run
+  artifacts/labour-pack/2026-10-29-0001/phase4-early-baseline-0002 --build-id early-0002.
+- Final10phase4contracts(including tamper rejection+strict-reader integration)
+  and1614full regressions pass;full48.90s. Earlier success XMLdoes not qualify
+  superseded input-contract run. Final report:reports/early-baseline.json.
+- Next phase5relations;full frozen-set layer comparisons remain phase11.

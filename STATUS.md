@@ -1,5 +1,11 @@
 # PackRAG implementation through M4
 
+Phase4complete:600source-bound units from588bodies;max exact-profile input439
+Granite tokens.9oversized articles split;256notice separate. Signed L0/L1packs
+build,strict legacy load/retrieval smoke passes;1614regressions pass.132developer
+questions frozen before cards(120paired+8Darija+4article-ID);independent sheetempty.
+Next phase5typed relation candidates and review queues. No answers generated.
+
 Phase3complete:589Arabic records hash/range-bound to historical snapshot;483
 divergent candidates,105no-signal-difference candidates,1French body missing(256).
 1604tests pass. Counts are heuristic review flags,not legal differences. Next
