@@ -164,6 +164,7 @@ class MainActivity : ComponentActivity() {
                             if(state.installed.isEmpty()) Text("No installed versions.")
                             state.installed.forEach { pack ->
                                 Text(pack.tag, style = MaterialTheme.typography.titleMedium)
+                                if(pack.trust=="DEVELOPMENT_UNSIGNED") Text("Unsigned developer pack · publisher NOT authenticated")
                                 InstalledPackOverview(pack,LocalDate.now().toString())
                                 if(authenticatedOverview(pack)==null)Text("Requested manifest SHA256: ${pack.hash}")
                                 Text("Newest previously installed: ${pack.newest}")

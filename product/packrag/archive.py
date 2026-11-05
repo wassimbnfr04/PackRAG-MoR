@@ -60,7 +60,7 @@ def _extras(data, name):
     return fields
 
 
-def audit_archive(path: Path):
+def audit_archive(path: Path, *, allow_unsigned=False):
     with path.open("rb") as stream:
         length = path.stat().st_size
         require(22 <= length <= MAX_TRANSPORT, "Invalid ZIP transport size")
@@ -95,8 +95,11 @@ def audit_archive(path: Path):
             records.append(dict(name=decoded, raw=name, flags=flags, method=method, crc=crc, compressed=compressed, size=size, local=local, version=version))
             offset += 46 + nl + el + cl; require(offset <= end, "Central record overflow")
         require(offset == end, "Trailing central records")
-        names = {r["name"] for r in records}; require(CONTROL <= names, "Missing controls")
-        require(next(r["size"] for r in records if r["name"] == "manifest.json") <= 1024*1024 and next(r["size"] for r in records if r["name"] == "manifest.sig") == 64, "Invalid control sizes")
+        names = {r["name"] for r in records}
+        require(({"manifest.json"} if allow_unsigned else CONTROL) <= names, "Missing controls")
+        require(next(r["size"] for r in records if r["name"] == "manifest.json") <= 1024*1024, "Invalid control sizes")
+        if "manifest.sig" in names:
+            require(next(r["size"] for r in records if r["name"] == "manifest.sig") == 64, "Invalid control sizes")
         cursor = 0
         for r in sorted(records, key=lambda r: r["local"]):
             require(r["local"] == cursor, "Overlapping/hidden ZIP local records")

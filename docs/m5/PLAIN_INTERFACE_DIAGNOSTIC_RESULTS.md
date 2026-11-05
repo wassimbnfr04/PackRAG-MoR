@@ -61,7 +61,7 @@ All4use only known source IDs, but known IDs do not establish claim support.
 Under the original question premise P01is provisionally adequate with a scope
 warning. None is a fully clean source-faithful output across every added claim.
 These are raw diagnostic judgments, not product acceptance counts. Do not
-compare a diagnostic completion flag with A/B's contract acceptance as if they
+compare a diagnostic completion flag with A/B's contract acceptance as if theyC
 were the same measure.
 
 P04is the clearest localization result: the full favourable-provision passage

@@ -1,0 +1,114 @@
+{
+  "status": "MEASURED_NOT_PROMOTED",
+  "actual_generator_calls": 0,
+  "encoder_setup_ms": 2542.2943000003215,
+  "current": {
+    "fit": {
+      "questions": 9,
+      "supported_questions": 6,
+      "unsupported_questions": 3,
+      "macro_root_recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "complete_required_queries_at_k": {
+        "1": 5,
+        "3": 6,
+        "5": 6,
+        "10": 6
+      },
+      "admission_tp": 4,
+      "admission_fp": 0,
+      "admission_fn": 3,
+      "candidate_admission_precision": 1.0,
+      "candidate_admission_recall": 0.5714285714285714,
+      "complete_required_queries_admitted": 3,
+      "unsupported_false_admission_queries": 0
+    },
+    "validation": {
+      "questions": 9,
+      "supported_questions": 6,
+      "unsupported_questions": 3,
+      "macro_root_recall_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "complete_required_queries_at_k": {
+        "1": 3,
+        "3": 6,
+        "5": 6,
+        "10": 6
+      },
+      "admission_tp": 6,
+      "admission_fp": 4,
+      "admission_fn": 1,
+      "candidate_admission_precision": 0.6,
+      "candidate_admission_recall": 0.8571428571428571,
+      "complete_required_queries_admitted": 5,
+      "unsupported_false_admission_queries": 1
+    }
+  },
+  "projected": {
+    "fit": {
+      "questions": 9,
+      "supported_questions": 6,
+      "unsupported_questions": 3,
+      "macro_root_recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "complete_required_queries_at_k": {
+        "1": 5,
+        "3": 6,
+        "5": 6,
+        "10": 6
+      },
+      "admission_tp": 6,
+      "admission_fp": 0,
+      "admission_fn": 1,
+      "candidate_admission_precision": 1.0,
+      "candidate_admission_recall": 0.8571428571428571,
+      "complete_required_queries_admitted": 5,
+      "unsupported_false_admission_queries": 0
+    },
+    "validation": {
+      "questions": 9,
+      "supported_questions": 6,
+      "unsupported_questions": 3,
+      "macro_root_recall_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "complete_required_queries_at_k": {
+        "1": 3,
+        "3": 6,
+        "5": 6,
+        "10": 6
+      },
+      "admission_tp": 5,
+      "admission_fp": 1,
+      "admission_fn": 2,
+      "candidate_admission_precision": 0.8333333333333334,
+      "candidate_admission_recall": 0.7142857142857143,
+      "complete_required_queries_admitted": 4,
+      "unsupported_false_admission_queries": 0
+    }
+  },
+  "source_pack_sha256": "a4606fc59f79c86393e250f3b87d3c64b29478a61ce14f0ca7b92c1be803f386",
+  "actual_pack_calibration_unchanged": true,
+  "projected_not_installed": true,
+  "limitations": [
+    "Small assistant-labelled development questions, familiar articles",
+    "No independent legal review or held-out corpus",
+    "No generator, Android, phone performance or semantic answer evaluation",
+    "Companion closure is measured, not automatically admitted/recovered"
+  ]
+}

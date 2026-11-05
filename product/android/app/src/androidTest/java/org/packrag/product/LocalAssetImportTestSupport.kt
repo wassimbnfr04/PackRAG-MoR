@@ -43,7 +43,7 @@ internal object LocalAssetImportTestSupport {
         val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.$action")
         return ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}.also{assertTrue(it.contains("result=1"))}
     }
-    fun provider():JSONObject=context.contentResolver.query(Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid"),null,null,null,null)!!.use { cursor ->
+    fun provider():JSONObject=context.contentResolver.query(Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid"),null,null,null,null)!!.use { cursor ->
         assertTrue(cursor.moveToFirst());JSONObject().apply{for(name in listOf("opens","closes","close_errors","provider_uid","opening_attempts","opening_cancelled","pipe_opens","pipe_writers_closed"))put(name,cursor.getInt(cursor.getColumnIndexOrThrow(name)))}
     }
     fun documentPickerPackage():String {

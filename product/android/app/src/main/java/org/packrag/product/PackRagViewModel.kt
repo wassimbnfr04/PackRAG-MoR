@@ -67,7 +67,8 @@ class PackRagViewModel(application: Application, private val registryRoot: File 
             val app = getApplication<Application>()
             val policy=GenerationPolicy.quotes(app.assets.open("generation-profile-quotes-v1.json").use{it.readBytes()})
             session = ProductSession(app, registryRoot, ProductConfiguration.keys(app), developerMode = BuildConfig.ALLOW_DEVELOPMENT_PACKS,
-                generationPolicy=policy)
+                generationPolicy=policy,allowUnsignedDevelopment=BuildConfig.ALLOW_DEVELOPMENT_PACKS,
+                admissionProfile=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) org.packrag.model.AdmissionProfile.FOCUSED else org.packrag.model.AdmissionProfile.LEGACY)
         }
         return session!!
     }
@@ -211,7 +212,7 @@ class PackRagViewModel(application: Application, private val registryRoot: File 
         mutable.update { current -> if(ticket!=epoch || !current.busy) current
             else current.copy(packImportEvents=ownedList(current.packImportEvents.filterNot { it.stage==event.stage }+event)) }
     }
-    fun importPack(uri: Uri) { launchAction("Verifying signed KPack…",packImport=true) { ticket ->
+    fun importPack(uri: Uri) { launchAction("Checking knowledge pack…",packImport=true) { ticket ->
         clearPending()
         val app = getApplication<Application>()
         val transport = File(app.cacheDir, "import-${UUID.randomUUID()}.kpack")

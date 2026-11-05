@@ -1,0 +1,96 @@
+{
+  "pack": "0c72c6850af1dde73eb796c2454bf6292742d02f0e382abad14d5e5b5844b987",
+  "frozen_dataset": "10eee5a8df401391e27682b8b1f7416281047f4dbfb83f4173260cc314985262",
+  "cases": [
+    {
+      "category": "compound",
+      "id": "DEV-051-fr",
+      "independent_review": false,
+      "label_justification": "Assistant read named canonical articles;question requests only their stated subject. Whole article spans retained for independent review.",
+      "language": "fr",
+      "owner_verified": false,
+      "pair_id": "DEV-051",
+      "question": "Quelles sont la condition d'ancienneté et les tranches du barème de l'indemnité de licenciement en CDI ?",
+      "required_articles": [
+        52,
+        53
+      ],
+      "source_labels": [
+        {
+          "article": 52,
+          "end": 242,
+          "source_id": "MA-65-99:fr:2011-10-26:art52",
+          "start": 0,
+          "text_sha256": "b77c213365e308e9b02c2484548581f17561596a221a788938120cb9f817e79b"
+        },
+        {
+          "article": 53,
+          "end": 766,
+          "source_id": "MA-65-99:fr:2011-10-26:art53",
+          "start": 0,
+          "text_sha256": "33422120b9c73978d2504e4c0fc9d9d3e687bf5f89fc0a40814a2214f2a4c4c9"
+        }
+      ],
+      "verification_status": "dev_reviewed"
+    },
+    {
+      "category": "compound",
+      "id": "DEV-054-fr",
+      "independent_review": false,
+      "label_justification": "Assistant read named canonical articles;question requests only their stated subject. Whole article spans retained for independent review.",
+      "language": "fr",
+      "owner_verified": false,
+      "pair_id": "DEV-054",
+      "question": "Comparez la durée normale agricole et non agricole puis les majorations des heures supplémentaires.",
+      "required_articles": [
+        184,
+        201
+      ],
+      "source_labels": [
+        {
+          "article": 184,
+          "end": 1202,
+          "source_id": "MA-65-99:fr:2011-10-26:art184",
+          "start": 0,
+          "text_sha256": "febff3b397ab82cbf1b72a74305a9ce35526e46b451036c04131577bab7d4f76"
+        },
+        {
+          "article": 201,
+          "end": 623,
+          "source_id": "MA-65-99:fr:2011-10-26:art201",
+          "start": 0,
+          "text_sha256": "3650fda09f666e918e697a84c1773ef02e1e52ea080b56aed1b864e42cdac025"
+        }
+      ],
+      "verification_status": "dev_reviewed"
+    },
+    {
+      "id": "LANG-01-en",
+      "question": "According to Article 52, what service requirement applies to a permanent employee seeking dismissal indemnity?",
+      "required_articles": [
+        52
+      ]
+    },
+    {
+      "id": "PART-03-fr",
+      "question": "Selon l'article 65, quel est le délai de recours contre le licenciement et à quelle date précise expire-t-il si je ne vous donne pas la date de réception de la décision ?",
+      "required_articles": [
+        65
+      ]
+    },
+    {
+      "id": "FRESH-01-fr",
+      "question": "En CDI, je travaille depuis huit jours et suis payé à la quinzaine. Mon employeur veut mettre fin à mon essai sans faute grave. Quel préavis ressort de l'article 13 ?",
+      "required_articles": [
+        13
+      ]
+    },
+    {
+      "id": "FRESH-02-fr",
+      "question": "Selon l'article 161, comment répartir la pause d'allaitement après la reprise du travail, et peut-on prendre l'heure à un autre moment ?",
+      "required_articles": [
+        161
+      ]
+    }
+  ]
+}

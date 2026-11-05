@@ -20,7 +20,8 @@ fun candidateDiagnostic(value:Candidate)=CandidateDiagnostic(value.originKey,val
 
 /** Null pool means retrieval did not return; an empty returned pool remains empty. */
 class QueryDiagnostics(val context:GenerationContext,candidates:List<CandidateDiagnostic>?,val embeddingMs:Double?,
-    val retrievalMs:Double?,val admissionMs:Double?,val generationCalled:Boolean) {
+    val retrievalMs:Double?,val admissionMs:Double?,val generationCalled:Boolean,
+    val admissionProfileId:String="candidate-admission-v1") {
     val candidates=candidates?.let(::ownedList)
 }
 

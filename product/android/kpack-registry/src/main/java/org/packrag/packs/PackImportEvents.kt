@@ -2,7 +2,7 @@ package org.packrag.packs
 
 /** Observed operations, in separate byte domains; never an estimated overall percentage. */
 enum class PackImportStage {
-    SELECTED_DOCUMENT_COPY, SNAPSHOT_COPY, ARCHIVE_AUDIT, SIGNATURE_AUTHENTICATION,
+    SELECTED_DOCUMENT_COPY, SNAPSHOT_COPY, ARCHIVE_AUDIT, SIGNATURE_AUTHENTICATION, UNSIGNED_DEVELOPMENT_MANIFEST,
     MANIFEST_PROFILE_POLICY, PAYLOAD_INTEGRITY, DATABASE_INDEX, REGISTRY_COMMIT
 }
 enum class PackImportState { STARTED, PROGRESS, PASSED, REJECTED, AWAITING_CONSENT, COMMITTED, RECOVERY_REQUIRED }
@@ -46,6 +46,7 @@ class PackImportObservation(private val observer:(PackImportEvent)->Unit={}) {
                 PackImportStage.SNAPSHOT_COPY->PackImportFailure.SNAPSHOT_COPY_FAILED
                 PackImportStage.ARCHIVE_AUDIT->PackImportFailure.ARCHIVE_REJECTED
                 PackImportStage.SIGNATURE_AUTHENTICATION->PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED
+                PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST->PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED
                 PackImportStage.MANIFEST_PROFILE_POLICY->PackImportFailure.MANIFEST_PROFILE_REJECTED
                 PackImportStage.PAYLOAD_INTEGRITY->PackImportFailure.PAYLOAD_REJECTED
                 PackImportStage.DATABASE_INDEX->PackImportFailure.DATABASE_INDEX_REJECTED

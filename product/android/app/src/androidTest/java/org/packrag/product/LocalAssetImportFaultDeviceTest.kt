@@ -32,7 +32,7 @@ class LocalAssetImportFaultDeviceTest {
     private val instrument get()=InstrumentationRegistry.getInstrumentation()
     private val context get()=instrument.targetContext
     private class PrivateContext(base:Context,private val root:File):ContextWrapper(base){override fun getFilesDir()=root}
-    private fun uri(name:String)=Uri.parse("content://org.packrag.product.test.asset-fixtures/$name")
+    private fun uri(name:String)=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/$name")
     private fun broadcast(action:String):String {
         val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.$action")
         val out=android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}

@@ -1,0 +1,96 @@
+{
+  "status": "INTEGRATION_CASES_PASS_NOT_QUALITY_PROMOTION",
+  "native_calls": 2,
+  "cases": [
+    {
+      "case": "legacy-english",
+      "state": "ANSWER_ACCEPTED",
+      "answer": "1. Disconnect Cobalt-Q power before inspection. [S1]",
+      "native_calls": 1,
+      "selected_chunks": [
+        "0072517ee4459095b012a21f",
+        "f388faadd47f1103b269fe1a"
+      ],
+      "prefill_tokens": null,
+      "timings": {
+        "embedding_ms": 11.209099999859973,
+        "retrieval_ms": 1.9177000001491251,
+        "generation": {
+          "cache_n": 0,
+          "prompt_n": 459,
+          "prompt_ms": 5626.699,
+          "prompt_per_token_ms": 12.25860348583878,
+          "prompt_per_second": 81.57536061552253,
+          "predicted_n": 195,
+          "predicted_ms": 6243.401,
+          "predicted_per_token_ms": 32.1824793814433,
+          "predicted_per_second": 31.0728079135074,
+          "host_generation_wall_ms": 11897.142799999983,
+          "emitted_token_count": 195,
+          "reasoning_token_count": 179,
+          "final_and_terminal_token_count": 16,
+          "token_partition_method": "actual_emitted_ids",
+          "ttft_ms": null,
+          "stop_type": "eos",
+          "output_truncated": false,
+          "ttft_measurement": "not_measured_nonstreaming"
+        },
+        "end_to_end_ms": 12002.054499999986
+      }
+    },
+    {
+      "case": "legacy-mixed",
+      "state": "NO_ELIGIBLE_GENERATOR_REPRESENTATION",
+      "answer": null,
+      "native_calls": 0,
+      "selected_chunks": [],
+      "prefill_tokens": null,
+      "timings": {
+        "embedding_ms": 15.735700000050201,
+        "retrieval_ms": 2.292000000124972,
+        "end_to_end_ms": 20.560400000022128
+      }
+    },
+    {
+      "case": "focused-mixed",
+      "state": "ANSWER_ACCEPTED",
+      "answer": "1. Disconnect Cobalt-Q power before inspection. [S1]",
+      "native_calls": 1,
+      "selected_chunks": [
+        "0072517ee4459095b012a21f"
+      ],
+      "prefill_tokens": null,
+      "timings": {
+        "embedding_ms": 17.485099999930753,
+        "retrieval_ms": 1.96219999997993,
+        "generation": {
+          "cache_n": 0,
+          "prompt_n": 426,
+          "prompt_ms": 5185.52,
+          "prompt_per_token_ms": 12.172582159624413,
+          "prompt_per_second": 82.1518381955908,
+          "predicted_n": 111,
+          "predicted_ms": 3344.817,
+          "predicted_per_token_ms": 30.407427272727272,
+          "predicted_per_second": 32.88670202286104,
+          "host_generation_wall_ms": 8569.27810000002,
+          "emitted_token_count": 111,
+          "reasoning_token_count": 95,
+          "final_and_terminal_token_count": 16,
+          "token_partition_method": "actual_emitted_ids",
+          "ttft_ms": null,
+          "stop_type": "eos",
+          "output_truncated": false,
+          "ttft_measurement": "not_measured_nonstreaming"
+        },
+        "end_to_end_ms": 8699.514200000067
+      }
+    }
+  ],
+  "limitations": [
+    "Only one synthetic question generated",
+    "No calibration precision estimate",
+    "No phone inference",
+    "Model and output profile unchanged"
+  ]
+}

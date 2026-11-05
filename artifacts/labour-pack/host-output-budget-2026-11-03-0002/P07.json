@@ -1,0 +1,64 @@
+{
+  "case": "P07",
+  "question": "حسب المادتين 231 و232، اشرح علاقة العطلة بالأقدمية، ثم حدد لي الأجر الصافي بعد الضريبة مع أنني لم أقدم أي معطيات مالية.",
+  "sources": [
+    "المادة 231 يستحق كل أجير، قضى ستة أشهر متصلة من الشغل في نفس المقاولة أو لدى نفس المشغل، عطلة سنوية مؤدى عنها، تحدد مدتها على النحو أدناه، ما لم يتضمن عقد الشغل، أو اتفاقية الشغل الجماعية، أو النظام الداخلي، أو العرف، مقتضيات أكثر فائدة: - يوم ونصف يوم من أيام الشغل الفعلي عن كل شهر من الشغل؛ - يومان من أيام الشغل الفعلي عن كل شهر من الشغل، فيما يتعلق بالأجراء الذين لا يتجاوز سنهم الثامنة عشرة.",
+    "المادة 232 يضاف، إلى مدة العطلة السنوية المؤدى عنها، يوم ونصف يوم من أيام الشغل الفعلي، عن كل فترة شغل كاملة، مدتها خمس سنوات متصلة أو غير متصلة، على ألا تؤدي هذه الإضافة إلى رفع مجموع مدة العطلة إلى أزيد من ثلاثين يوما من أيام الشغل الفعلي."
+  ],
+  "prefill": 895,
+  "prompt_sha256": "c0fdeb6e1576b98694978d21a802e9c70757bde4f6c0ad30dce9e82710a9ef6e",
+  "trials": [
+    {
+      "cap": 1536,
+      "state": "GENERATION_UNUSABLE",
+      "reason": "unfinished_reasoning_or_truncated",
+      "final": null,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 895,
+        "prompt_ms": 24566.467,
+        "prompt_per_token_ms": 27.448566480446928,
+        "prompt_per_second": 36.43177506965084,
+        "predicted_n": 1536,
+        "predicted_ms": 102264.037,
+        "predicted_per_token_ms": 66.62152247557003,
+        "predicted_per_second": 15.010164325900806,
+        "host_generation_wall_ms": 126880.3031000025,
+        "emitted_token_count": 1536,
+        "reasoning_token_count": null,
+        "final_and_terminal_token_count": null,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "limit",
+        "output_truncated": true,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    },
+    {
+      "cap": 4096,
+      "state": "INSUFFICIENT_EVIDENCE",
+      "reason": null,
+      "final": "INSUFFICIENT_EVIDENCE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 895,
+        "prompt_ms": 21862.982,
+        "prompt_per_token_ms": 24.427912849162013,
+        "prompt_per_second": 40.936776145175436,
+        "predicted_n": 3470,
+        "predicted_ms": 237822.144,
+        "predicted_per_token_ms": 68.55639780916691,
+        "predicted_per_second": 14.586530680675388,
+        "host_generation_wall_ms": 259730.37290000138,
+        "emitted_token_count": 3470,
+        "reasoning_token_count": 3460,
+        "final_and_terminal_token_count": 10,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    }
+  ]
+}

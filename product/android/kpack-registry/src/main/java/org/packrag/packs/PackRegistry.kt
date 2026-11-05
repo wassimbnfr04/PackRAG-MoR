@@ -76,14 +76,14 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
                         verifier.stage(File(original,"transport.kpack"),stage)
                         DurableFiles.tree(stage); target.parentFile!!.mkdirs(); DurableFiles.directory(packs); DurableFiles.rename(stage,target); fault("migration_after_rename")
                         transaction {
-                            putVersion(id,version,hash,relative(target),"VERIFIED")
+                            putVersion(id,version,hash,relative(target),trustBasis(target))
                             putActive(id,version,hash,relative(target)); rememberNewest(id,version)
                         }
                         deleteOwned(original)
                     } else transaction {
                         val existing = versionRecord(id,version)
                         require(existing == null || (existing.manifestHash == hash && existing.path == relative(target))) { "Registry version identity mismatch" }
-                        putVersion(id,version,hash,relative(target),"VERIFIED"); rememberNewest(id,version)
+                        putVersion(id,version,hash,relative(target),trustBasis(target)); rememberNewest(id,version)
                         statement("INSERT OR REPLACE INTO last_active VALUES(?,?)",id,version)
                     }
                     active[id] = ActivePack(target,manifest)
@@ -115,7 +115,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
             DurableFiles.rename(stage,destination); target = destination; fault("after_rename")
             accepted = ActivePack(destination,manifest)
             transaction {
-                putVersion(id,version,hash,relative(destination),"VERIFIED"); fault("after_version_insert")
+                putVersion(id,version,hash,relative(destination),trustBasis(destination)); fault("after_version_insert")
                 rememberPrevious(id,version)
                 putActive(id,version,hash,relative(destination)); rememberNewest(id,version); fault("after_active_write")
                 fault("before_commit")
@@ -192,7 +192,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
         try {
             transaction {
                 rememberPrevious(id,version)
-                putVersion(id,version,record.manifestHash,record.path,"VERIFIED"); putActive(id,version,record.manifestHash,record.path)
+                putVersion(id,version,record.manifestHash,record.path,trustBasis(original)); putActive(id,version,record.manifestHash,record.path)
                 fault("reactivate_before_commit")
             }
             committed = true; fault("reactivate_after_commit"); active.remove(id)?.close(); active[id] = accepted
@@ -237,14 +237,16 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
                 require(manifest.getString("pack_id") == id && manifest.getString("version") == version && Crypto.fileHash(File(checked,"manifest.json")) == hash) { "Installed identity mismatch" }
             }
             PackImportObservation().checked(PackImportStage.PAYLOAD_INTEGRITY) {
-            val expected = mutableSetOf("transport.kpack","manifest.json","manifest.sig")
+            val controls = mutableSetOf("transport.kpack","manifest.json")
+            if(File(checked,"manifest.sig").exists()) controls.add("manifest.sig")
+            val expected = controls.toMutableSet()
             val declared = manifest.getJSONArray("files")
             for(index in 0 until declared.length()) {
                 val file = declared.getJSONObject(index); val name = file.getString("path"); expected.add(name)
                 val payload = File(original,name)
                 require(!Files.isSymbolicLink(payload.toPath()) && payload.isFile && payload.length() == file.getLong("bytes") && Crypto.fileHash(payload) == file.getString("sha256")) { "Installed payload hash/length mismatch: $name" }
             }
-            for(name in listOf("manifest.json","manifest.sig","transport.kpack")) require(Crypto.fileHash(File(original,name)) == Crypto.fileHash(File(checked,name))) { "Installed control/transport mismatch: $name" }
+            for(name in controls) require(Crypto.fileHash(File(original,name)) == Crypto.fileHash(File(checked,name))) { "Installed control/transport mismatch: $name" }
             Files.walk(original.toPath()).use { paths ->
                 val files = paths.iterator().asSequence().toList()
                 require(files.none { Files.isSymbolicLink(it) })
@@ -254,6 +256,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
             return block(checked,manifest)
         } finally { if(checked.exists()) deleteOwned(checked) }
     }
+    private fun trustBasis(directory: File) = if(File(directory,"manifest.sig").isFile) "VERIFIED" else "DEVELOPMENT_UNSIGNED"
     private fun location(id: String,version: String): File {
         require(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)+").matches(id) && id.toByteArray().size <= 255)
         PackVersion.parse(version); require(version.toByteArray().size <= 255)

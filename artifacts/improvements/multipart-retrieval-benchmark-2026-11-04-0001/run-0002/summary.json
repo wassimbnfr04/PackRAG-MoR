@@ -1,0 +1,229 @@
+{
+  "cohorts": {
+    "labour": {
+      "questions": 80,
+      "supported": 73,
+      "unsupported": 7,
+      "recall_at_4": 0.8493150684931506,
+      "complete": {
+        "branch": 68,
+        "shortlist": 63,
+        "top4": 58,
+        "admitted": 2,
+        "actual_prompt": 2,
+        "rank_prompt": 58,
+        "coverage_prompt": 57
+      },
+      "multiple": {
+        "branch": 14,
+        "shortlist": 11,
+        "top4": 8,
+        "admitted": 0,
+        "actual_prompt": 0,
+        "rank_prompt": 8,
+        "coverage_prompt": 7
+      },
+      "multiple_total": 17,
+      "actual_states": {
+        "NO_RELEVANT_EVIDENCE": 78,
+        "PROMPT_READY": 2
+      },
+      "unsupported_prompt_ready": [],
+      "selection_gains": [],
+      "selection_losses": [
+        "GPU-NEW-02-fr"
+      ],
+      "oracle": {
+        "REQUIRED_SET_FITS": 5
+      },
+      "changed_order": 2,
+      "timings_ms": {
+        "embedding_ms": {
+          "p50": 12.211300001581549,
+          "p95": 21.19469999888679
+        },
+        "retrieval_ms": {
+          "p50": 89.62665000035486,
+          "p95": 96.29080000013346
+        },
+        "selector_ms": {
+          "p50": 0.02094999945256859,
+          "p95": 0.42180000309599563
+        }
+      },
+      "chunks": 600,
+      "calibration": "UNCALIBRATED",
+      "pack_sha256": "0c72c6850af1dde73eb796c2454bf6292742d02f0e382abad14d5e5b5844b987",
+      "baseline_replays_matched": 80
+    },
+    "repair": {
+      "questions": 21,
+      "supported": 16,
+      "unsupported": 5,
+      "recall_at_4": 1.0,
+      "complete": {
+        "branch": 16,
+        "shortlist": 16,
+        "top4": 16,
+        "admitted": 9,
+        "actual_prompt": 9,
+        "rank_prompt": 16,
+        "coverage_prompt": 16
+      },
+      "multiple": {
+        "branch": 5,
+        "shortlist": 5,
+        "top4": 5,
+        "admitted": 1,
+        "actual_prompt": 1,
+        "rank_prompt": 5,
+        "coverage_prompt": 5
+      },
+      "multiple_total": 5,
+      "actual_states": {
+        "PROMPT_READY": 11,
+        "NO_RELEVANT_EVIDENCE": 10
+      },
+      "unsupported_prompt_ready": [
+        "FAN_UNDOCUMENTED_TORQUE",
+        "TUBE_UNDOCUMENTED_PRESSURE"
+      ],
+      "selection_gains": [],
+      "selection_losses": [],
+      "oracle": {},
+      "changed_order": 1,
+      "timings_ms": {
+        "embedding_ms": {
+          "p50": 13.712399999349145,
+          "p95": 16.824300000735093
+        },
+        "retrieval_ms": {
+          "p50": 1.5267000017047394,
+          "p95": 2.246000000013737
+        },
+        "selector_ms": {
+          "p50": 0.02390000008745119,
+          "p95": 0.323799999023322
+        }
+      },
+      "chunks": 2,
+      "calibration": "UNCALIBRATED",
+      "pack_sha256": "c202956eb0554fecc439944ebf4d69b831ad4fa262ea1693d4ec7f00e0952359",
+      "baseline_replays_matched": 21
+    },
+    "software": {
+      "questions": 16,
+      "supported": 14,
+      "unsupported": 2,
+      "recall_at_4": 0.9285714285714286,
+      "complete": {
+        "branch": 14,
+        "shortlist": 14,
+        "top4": 13,
+        "admitted": 0,
+        "actual_prompt": 0,
+        "rank_prompt": 11,
+        "coverage_prompt": 11
+      },
+      "multiple": {
+        "branch": 6,
+        "shortlist": 6,
+        "top4": 6,
+        "admitted": 0,
+        "actual_prompt": 0,
+        "rank_prompt": 5,
+        "coverage_prompt": 5
+      },
+      "multiple_total": 6,
+      "actual_states": {
+        "NO_RELEVANT_EVIDENCE": 16
+      },
+      "unsupported_prompt_ready": [],
+      "selection_gains": [],
+      "selection_losses": [],
+      "oracle": {
+        "REQUIRED_SET_FITS": 3
+      },
+      "changed_order": 2,
+      "timings_ms": {
+        "embedding_ms": {
+          "p50": 12.134300000980147,
+          "p95": 16.84240000031423
+        },
+        "retrieval_ms": {
+          "p50": 4.717350000646547,
+          "p95": 5.575299997872207
+        },
+        "selector_ms": {
+          "p50": 0.022899999748915434,
+          "p95": 0.5954999978712294
+        }
+      },
+      "chunks": 166,
+      "calibration": "UNCALIBRATED",
+      "pack_sha256": "7103ee77d921be6a5fdae24472f090507e29d4c274ff7353cb865382699f2ecc",
+      "baseline_replays_matched": 16
+    },
+    "repair_stress": {
+      "questions": 25,
+      "supported": 21,
+      "unsupported": 4,
+      "recall_at_4": 0.8650793650793651,
+      "complete": {
+        "branch": 21,
+        "shortlist": 21,
+        "top4": 15,
+        "admitted": 0,
+        "actual_prompt": 0,
+        "rank_prompt": 15,
+        "coverage_prompt": 17
+      },
+      "multiple": {
+        "branch": 13,
+        "shortlist": 13,
+        "top4": 7,
+        "admitted": 0,
+        "actual_prompt": 0,
+        "rank_prompt": 7,
+        "coverage_prompt": 9
+      },
+      "multiple_total": 13,
+      "actual_states": {
+        "NO_RELEVANT_EVIDENCE": 25
+      },
+      "unsupported_prompt_ready": [],
+      "selection_gains": [
+        "REP-12",
+        "REP-14"
+      ],
+      "selection_losses": [],
+      "oracle": {
+        "REQUIRED_SET_FITS": 6
+      },
+      "changed_order": 3,
+      "timings_ms": {
+        "embedding_ms": {
+          "p50": 11.851400002342416,
+          "p95": 15.845599999011029
+        },
+        "retrieval_ms": {
+          "p50": 2.9296000029717106,
+          "p95": 3.334999997605337
+        },
+        "selector_ms": {
+          "p50": 0.021899999410379678,
+          "p95": 0.43929999810643494
+        }
+      },
+      "chunks": 48,
+      "calibration": "UNCALIBRATED",
+      "pack_sha256": "d9919b6ea2d7eabf1c153b3272c77723e2f058789cecbe50b6c7204219e43073",
+      "baseline_replays_matched": 0
+    }
+  },
+  "endpoints": {
+    "/apply-template": 1455,
+    "/tokenize": 4365
+  },
+  "completions": 0
+}

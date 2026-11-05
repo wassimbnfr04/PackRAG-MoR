@@ -5,6 +5,8 @@ data class RelevanceSignal(val exact:Boolean,val sparseRank:Int?,val denseRank:I
     val calibrated:Boolean,val agreedThreshold:Double?,val denseOnlyThreshold:Double?)
 
 object RelevanceGate {
+    /** Same thresholds for each candidate; legacy order-sensitive gate remains reproducible. */
+    fun markAll(signals:List<RelevanceSignal>):List<Boolean> = signals.map { mark(listOf(it)).single() }
     fun mark(signals:List<RelevanceSignal>):List<Boolean> {
         val marked=signals.map { it.exact }.toMutableList()
         val top=signals.indexOfFirst { !it.exact }

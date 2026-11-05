@@ -9,7 +9,7 @@ fun safeOperationFailure(error:Throwable):String = when(error) {
         PackImportFailure.DOCUMENT_READ_FAILED -> "DOCUMENT_READ_FAILED: The selected file could not be copied. Choose it again."
         PackImportFailure.SNAPSHOT_COPY_FAILED -> "SNAPSHOT_COPY_FAILED: The private verification copy could not be saved."
         PackImportFailure.ARCHIVE_REJECTED -> "ARCHIVE_REJECTED: The archive failed safety or format checks."
-        PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED -> "SIGNATURE_OR_MANIFEST_REJECTED: Signature or signed-manifest checks failed."
+        PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED -> "SIGNATURE_OR_MANIFEST_REJECTED: Signature or manifest checks failed."
         PackImportFailure.MANIFEST_PROFILE_REJECTED -> "MANIFEST_PROFILE_REJECTED: The signed manifest, profile or compatibility is invalid."
         PackImportFailure.POLICY_REJECTED -> "POLICY_REJECTED: Uncalibrated pack requires developer mode."
         PackImportFailure.PAYLOAD_REJECTED -> "PAYLOAD_REJECTED: Declared payload sizes, hashes or archive membership failed verification."

@@ -1,0 +1,287 @@
+{
+  "ranking": {
+    "baseline": [
+      24,
+      24,
+      60
+    ],
+    "wide": [
+      64,
+      64,
+      60
+    ],
+    "steep": [
+      24,
+      24,
+      10
+    ],
+    "wide-steep": [
+      64,
+      64,
+      10
+    ]
+  },
+  "chunk_limit": 6,
+  "source_hashes": {
+    "artifacts/labour-pack/host-gpu-model-comparison-2026-11-04-prep-0001/questions.jsonl": "c6fcb5bc47a10a24930cb4a20fe2fb08925a548ee54649588fbd8b58ec4be631",
+    "artifacts/labour-pack/host-gpu-model-comparison-2026-11-04-0001/retrieval.jsonl": "a57d6a7628427dafb6e4cb8590bb1ce96ae0fe825aca94ec026a2b9732ff4eee",
+    "export/labour-code-L3-android-dev-0001.kpack": "0c72c6850af1dde73eb796c2454bf6292742d02f0e382abad14d5e5b5844b987",
+    "artifacts/v1.3/m4/repair-skills-prepared-0001/repair-skills.kpack": "c202956eb0554fecc439944ebf4d69b831ad4fa262ea1693d4ec7f00e0952359",
+    "artifacts/improvements/retrieval-scope-2026-10-28-0002/records.json": "9798e02b34b4eaad4aee716e5d155cc8fbc707c106e503fe53cebf901a67edcc",
+    "product/tests/fixtures/coverage-revision-development-2026-10-29.json": "08d0b2fed3627373389cf160bb566a3f3a65ec115c55966d5d4e4c7709ac9591",
+    "artifacts/improvements/cross-domain-retrieval-2026-11-04-0001/replay.py": "fd28314196b7f36185561e03e742bb020a15b845970300b851ee64492fd2bb34",
+    "product/packrag/retrieval.py": "09b37ec12ed550443f99f7abb94daf7c3e600731623f51ab701445478baaa7cd",
+    "product/config/runtime-profile.json": "2e8fdf29ae3dcca7b6e85aa9bcc0196d182d98c341949d1a46bd779d9e39dc2d",
+    "artifacts/v1.3/m4/repair-skills-prepared-0001/public-key.raw": "97e6f35dd5d63b1f8dfe88273283e283a24fec351f4a0f59ff3da3443d5ad950",
+    "vendor/llama.cpp/docs/android.md": "283b6602477f2a9f9eba620ecf63899fd3e25f23f0619a5508e302ad112da33a",
+    "vendor/llama.cpp/docs/build.md": "ead3f77953ad43b847229f6c6d84aa7dfb15343d0c4b7671de756612cde18f1e",
+    "vendor/llama.cpp/docs/build-profiling.md": "d72858ead10b9e55adf953f50b9fd8a97557d261595ef27a7aa5fa1f2c445bd8",
+    "vendor/llama.cpp/docs/docker.md": "c0f963f83f85b1292c05e1e1c436b9ba05d74980255689781c3b36938d1d63f2",
+    "vendor/llama.cpp/docs/install.md": "07a51b04f52ee05f4ca3dbf5ad910f0167b33821f32c0f26fcbab1f9bf5b7654",
+    "vendor/llama.cpp/docs/models.md": "484c3ca3cc183e93cd07908cb26d67b4e152f4ca3f06de0dfc6fd9b2ae8043b4",
+    "vendor/llama.cpp/docs/multi-gpu.md": "ca117174de1bc4d94f1535f6497e0b9f49b0967a6abb24be17a8e0ff4f480bbb",
+    "vendor/llama.cpp/docs/preset.md": "dbf6ca51f7dd41ec7b10b560d60a67545e24d7c66630b056527d0e473eedc7d0",
+    "vendor/llama.cpp/docs/release.md": "4822e231f7520f3f4c72cf31b8a665ff33b796f83f3810128ff7ad275b0b21cd",
+    "vendor/llama.cpp/docs/speculative.md": "7f981750cd04c493627d44046147a48f2a16bc07fdf26ea9cc8fcd70f83b36b2"
+  },
+  "software_cases": [
+    {
+      "id": "SW-01",
+      "question": "How can I install a prebuilt llama.cpp with the standard Windows package manager?",
+      "targets": [
+        {
+          "alternatives": [
+            "install-101"
+          ],
+          "anchor": "winget install llama.cpp"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-02",
+      "question": "What command installs llama.cpp through Homebrew?",
+      "targets": [
+        {
+          "alternatives": [
+            "install-102"
+          ],
+          "anchor": "brew install llama.cpp"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-03",
+      "question": "What is the CUDA configuration flag for a local OpenBLAS build on a CPU-only machine?",
+      "targets": [],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-04",
+      "question": "How can I configure a CPU-only build to use OpenBLAS?",
+      "targets": [
+        {
+          "alternatives": [
+            "build-011"
+          ],
+          "anchor": "-DGGML_BLAS_VENDOR=OpenBLAS"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-05",
+      "question": "How can I target two different NVIDIA compute capabilities in one CMake build?",
+      "targets": [
+        {
+          "alternatives": [
+            "build-024"
+          ],
+          "anchor": "CMAKE_CUDA_ARCHITECTURES=\"86;89\""
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-06",
+      "question": "In pipeline parallel mode, which card owns each layer’s cache?",
+      "targets": [
+        {
+          "alternatives": [
+            "multi-gpu-110"
+          ],
+          "anchor": "lives on the GPU that owns layer"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-07",
+      "question": "Which single-GPU selection flag should I use, and how do I hide the first CUDA device from llama.cpp?",
+      "targets": [
+        {
+          "alternatives": [
+            "multi-gpu-110"
+          ],
+          "anchor": "Pick which one with `--main-gpu`"
+        },
+        {
+          "alternatives": [
+            "build-027"
+          ],
+          "anchor": "# Use `CUDA_VISIBLE_DEVICES` to hide the first compute device."
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-08",
+      "question": "How do I remove the development suffix when building a release, and which script installs official prebuilt release binaries?",
+      "targets": [
+        {
+          "alternatives": [
+            "release-132"
+          ],
+          "anchor": "-DLLAMA_BUILD_IS_DEV=OFF"
+        },
+        {
+          "alternatives": [
+            "release-133"
+          ],
+          "anchor": "downloads pre-built binaries built from the release tag"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-09",
+      "question": "For speculative decoding without a draft model, how do I require an n-gram to have been seen repeatedly before using it?",
+      "targets": [
+        {
+          "alternatives": [
+            "speculative-145"
+          ],
+          "anchor": "minimum number of occurrences"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-10",
+      "question": "Can the n-gram cache load statistics from another file?",
+      "targets": [
+        {
+          "alternatives": [
+            "speculative-142"
+          ],
+          "anchor": "External statistics can also be loaded"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-11",
+      "question": "Where can I put a system-wide Windows INI configuration, and does a command-line option override it?",
+      "targets": [
+        {
+          "alternatives": [
+            "preset-127"
+          ],
+          "anchor": "%PROGRAMDATA%\\llama.cpp\\config.ini"
+        },
+        {
+          "alternatives": [
+            "preset-127"
+          ],
+          "anchor": "overridden by ENV variables"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-12",
+      "question": "How can I select a named Hugging Face preset for llama-server, and where is the user-level configuration on Windows?",
+      "targets": [
+        {
+          "alternatives": [
+            "preset-126"
+          ],
+          "anchor": "-hf user/repo:gpt-oss-120b-hf"
+        },
+        {
+          "alternatives": [
+            "preset-127"
+          ],
+          "anchor": "%APPDATA%\\llama.cpp\\config.ini"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-13",
+      "question": "Which flag turns off Metal at compile time and which CMake flag builds the Vulkan backend?",
+      "targets": [
+        {
+          "alternatives": [
+            "build-015"
+          ],
+          "anchor": "To disable the Metal build at compile time"
+        },
+        {
+          "alternatives": [
+            "build-045",
+            "build-046",
+            "build-050",
+            "build-054",
+            "build-076"
+          ],
+          "anchor": "-DGGML_VULKAN="
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-14",
+      "question": "How can I use the published Docker server image and expose port 8080 on the host?",
+      "targets": [
+        {
+          "alternatives": [
+            "docker-090"
+          ],
+          "anchor": "llama.cpp:server -m /models/7B/ggml-model-q4_0.gguf --port 8080"
+        }
+      ],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-15",
+      "question": "What is the documented CUDA tensor split ratio for an RTX 5090 paired with a 12 GB card?",
+      "targets": [],
+      "as_of": "2026-11-04"
+    },
+    {
+      "id": "SW-16",
+      "question": "What specific Android SDK tools and arm64 ABI do I pass when cross-compiling the CLI from a host machine?",
+      "targets": [
+        {
+          "alternatives": [
+            "android-003"
+          ],
+          "anchor": "set `ANDROID_NDK` to the NDK root"
+        },
+        {
+          "alternatives": [
+            "android-003"
+          ],
+          "anchor": "-DANDROID_ABI=arm64-v8a"
+        }
+      ],
+      "as_of": "2026-11-04"
+    }
+  ],
+  "software_chunks": 166,
+  "law_questions": 80,
+  "repair_questions": 21,
+  "score": "Physical top four and six before prompt packing, with zero native completions."
+}

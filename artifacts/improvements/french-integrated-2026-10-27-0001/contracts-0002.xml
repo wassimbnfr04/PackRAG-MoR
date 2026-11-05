@@ -1,0 +1,1354 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="9" failures="0" skipped="0" tests="57" time="13.809" timestamp="2026-10-27T23:48:09.437384+00:00" hostname="razer"><testcase classname="product.tests.test_development_context" name="test_development_context_requires_explicit_opt_in" time="1.481" /><testcase classname="product.tests.test_development_context" name="test_natural_question_uses_real_retriever_and_preserves_legacy_gate" time="0.151" /><testcase classname="product.tests.test_development_context" name="test_declared_parent_is_atomic_even_when_not_a_ranked_root" time="0.130" /><testcase classname="product.tests.test_development_context" name="test_explicit_requires_relation_is_retained_without_inferring_domain_roles" time="0.129" /><testcase classname="product.tests.test_development_context" name="test_mutated_development_opt_in_cannot_reach_generation" time="0.127" /><testcase classname="product.tests.test_development_context" name="test_incomplete_emission_does_not_become_an_answer" time="0.128" /><testcase classname="product.tests.test_development_context" name="test_cyclic_declared_requirements_terminate" time="0.127" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[quatorze semaines-14-week]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[14 semaines-14-week]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[un jour et demi-value2-day]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[1,5 jour-value3-day]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[une demi-heure-value4-hour]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[vingt-quatre heures-24-hour]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[trente jours-30-day]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[2 496 heures-2496-hour]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[dix-huit ans-18-year]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[une seule fois-1-count]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[three days-3-day]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_opt_in_french_quantity_words_digits_units_and_fractions[\u20ac14-14-currency:\u20ac]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_french_opt_in_does_not_change_historical_default_parser" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_faithful_digit_rendering_of_french_word_quantity_is_not_falsely_rejected" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_unsupported_quantities_and_changed_units_fail_closed[quinze semaines]" time="0.002" /><testcase classname="product.tests.test_plain_french" name="test_unsupported_quantities_and_changed_units_fail_closed[14 jours]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_unsupported_quantities_and_changed_units_fail_closed[\u20ac14]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_citation_control_and_truncation_guards_are_retained[Texte sans r\xe9f\xe9rence-False]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_citation_control_and_truncation_guards_are_retained[Texte. [S2]-False]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_citation_control_and_truncation_guards_are_retained[&lt;think&gt;reopened-False]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_citation_control_and_truncation_guards_are_retained[Texte. [S1]-True]" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_numeric_contract_does_not_claim_a_duration_cap_is_a_claim_deadline" time="0.001" /><testcase classname="product.tests.test_plain_french" name="test_user_age_is_allowed_only_with_attribution_and_not_a_fabricated_source_quote" time="0.002" /><testcase classname="product.tests.test_plain_french" name="test_native_plain_profile_keeps_actual_budget_without_a_protocol_grammar" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[LOWER_QUALIFYING]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[REVERSED]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[BOTH_QUALIFY]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[UNCALIBRATED_NO_GUESS]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[DENSE_ONLY_BOUNDARY]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_candidate_wise_gate[EMPTY]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[IRRELEVANT_REMOVED]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[TRANSITIVE_CYCLE]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[MISSING_REQUIRED]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[UNUSED_BAD_BUNDLE]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[NO_ADMITTED_ROOT]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_fixed_companion_closure[PRESERVE_POOL_ORDER]" time="0.001" /><testcase classname="product.tests.test_admission_v2" name="test_irrelevant_text_and_unrelated_pack_cannot_poison_prompt[False]" time="0.125"><error message="failed on setup with &quot;kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'&quot;">path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel0/ar/synthetic.kpack')
+pinned = [b'\x8dn\x12\xc3\x04\x0e^V\x08\xcdy\xbc\x8b\xa4k\xe0\x8b\xb1\xf4,\xb39\x95#\xf5$\xb4@\x06B\xfc\x8e']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+&gt;                       target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1036: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-validation-jzb7rqih/dense.kdx')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih\\dense.kdx'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408FF6C4A0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel0/ar/synthetic.kpack')
+pinned = [b'\x8dn\x12\xc3\x04\x0e^V\x08\xcdy\xbc\x8b\xa4k\xe0\x8b\xb1\xf4,\xb39\x95#\xf5$\xb4@\x06B\xfc\x8e']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+&gt;               with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:950: in __exit__
+    self.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel0')
+
+    @pytest.fixture
+    def pack_inputs(tmp_path):
+        english,public,_=build_pack(tmp_path/'en',[
+            dict(id='pump',title='Cobalt-Q',text='Disconnect Cobalt-Q power before inspection.',aliases=['Cobalt-Q']),
+            dict(id='garden',title='Garden',text='Garden seedlings need moist soil.',aliases=[]),
+        ],UnitEncoder(),schema='1.0',name='admission-english')
+&gt;       ar,_,_=build_pack(tmp_path/'ar',[dict(id='garden-ar',title='حديقة',text='تحتاج الشتلات إلى تربة رطبة.',aliases=[])],
+            UnitEncoder(),language='ar',schema='1.1',name='admission-arabic')
+
+product\tests\test_admission_v2.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\m5_synthetic_pack.py:84: in build_pack
+    writer(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+scripts\m5_synthetic_pack.py:36: in write_v11_fixture
+    validate_product(path, [bytes(signer.verify_key)], developer_mode=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel0/ar/synthetic.kpack')
+pinned = [b'\x8dn\x12\xc3\x04\x0e^V\x08\xcdy\xbc\x8b\xa4k\xe0\x8b\xb1\xf4,\xb39\x95#\xf5$\xb4@\x06B\xfc\x8e']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+                        target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                    mapping_hash=inspect_kdx(stage/'dense.kdx',manifest['embedding_profile'],manifest['counts']['chunks'])
+                    ids = validate_database(stage / "knowledge.sqlite", manifest, developer_mode=developer_mode)
+                    verify_mapping(mapping_hash,ids)
+                return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path),
+                            publisher_authenticated=signed,
+                            trust_basis="PINNED_SIGNATURE" if signed else "DEVELOPMENT_UNSIGNED")
+        except (sqlite3.DatabaseError, zipfile.BadZipFile, KeyError, OSError, struct.error) as error:
+&gt;           raise PackError(str(error)) from error
+E           kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-jzb7rqih'
+
+product\packrag\validation.py:93: PackError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_irrelevant_text_and_unrelated_pack_cannot_poison_prompt[True]" time="0.127"><error message="failed on setup with &quot;kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'&quot;">path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel1/ar/synthetic.kpack')
+pinned = [b'X~\xe2\x17-\xe9\xc6UBk\xe3\x0e\x91\xa1\xf7\x0b\x0f)\x1f1\xd5\xf6\xf1W\xc8\x02\xe1\xe8\n\xc0u[']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+&gt;                       target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1036: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-validation-79c7r36_/dense.kdx')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_\\dense.kdx'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x0000014090049300&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel1/ar/synthetic.kpack')
+pinned = [b'X~\xe2\x17-\xe9\xc6UBk\xe3\x0e\x91\xa1\xf7\x0b\x0f)\x1f1\xd5\xf6\xf1W\xc8\x02\xe1\xe8\n\xc0u[']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+&gt;               with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:950: in __exit__
+    self.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel1')
+
+    @pytest.fixture
+    def pack_inputs(tmp_path):
+        english,public,_=build_pack(tmp_path/'en',[
+            dict(id='pump',title='Cobalt-Q',text='Disconnect Cobalt-Q power before inspection.',aliases=['Cobalt-Q']),
+            dict(id='garden',title='Garden',text='Garden seedlings need moist soil.',aliases=[]),
+        ],UnitEncoder(),schema='1.0',name='admission-english')
+&gt;       ar,_,_=build_pack(tmp_path/'ar',[dict(id='garden-ar',title='حديقة',text='تحتاج الشتلات إلى تربة رطبة.',aliases=[])],
+            UnitEncoder(),language='ar',schema='1.1',name='admission-arabic')
+
+product\tests\test_admission_v2.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\m5_synthetic_pack.py:84: in build_pack
+    writer(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+scripts\m5_synthetic_pack.py:36: in write_v11_fixture
+    validate_product(path, [bytes(signer.verify_key)], developer_mode=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_irrelevant_text_and_unrel1/ar/synthetic.kpack')
+pinned = [b'X~\xe2\x17-\xe9\xc6UBk\xe3\x0e\x91\xa1\xf7\x0b\x0f)\x1f1\xd5\xf6\xf1W\xc8\x02\xe1\xe8\n\xc0u[']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+                        target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                    mapping_hash=inspect_kdx(stage/'dense.kdx',manifest['embedding_profile'],manifest['counts']['chunks'])
+                    ids = validate_database(stage / "knowledge.sqlite", manifest, developer_mode=developer_mode)
+                    verify_mapping(mapping_hash,ids)
+                return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path),
+                            publisher_authenticated=signed,
+                            trust_basis="PINNED_SIGNATURE" if signed else "DEVELOPMENT_UNSIGNED")
+        except (sqlite3.DatabaseError, zipfile.BadZipFile, KeyError, OSError, struct.error) as error:
+&gt;           raise PackError(str(error)) from error
+E           kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-79c7r36_'
+
+product\packrag\validation.py:93: PackError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_profile_change_during_query_does_not_reach_generator" time="0.125"><error message="failed on setup with &quot;kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'&quot;">path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_profile_change_during_que0/ar/synthetic.kpack')
+pinned = [b'\xde\xa8\xd8\xbc\xc8V\x8c\x8b\x93\xf5c\xd6N\x97\x1f;\xad+\xfb\xe3\x04}\x8a\x88I\xed\xb2\xce\x07\xbe\x7f\x91']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+&gt;                       target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1036: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-validation-ddx1_chw/dense.kdx')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw\\dense.kdx'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408FF65580&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_profile_change_during_que0/ar/synthetic.kpack')
+pinned = [b'\xde\xa8\xd8\xbc\xc8V\x8c\x8b\x93\xf5c\xd6N\x97\x1f;\xad+\xfb\xe3\x04}\x8a\x88I\xed\xb2\xce\x07\xbe\x7f\x91']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+&gt;               with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:950: in __exit__
+    self.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_profile_change_during_que0')
+
+    @pytest.fixture
+    def pack_inputs(tmp_path):
+        english,public,_=build_pack(tmp_path/'en',[
+            dict(id='pump',title='Cobalt-Q',text='Disconnect Cobalt-Q power before inspection.',aliases=['Cobalt-Q']),
+            dict(id='garden',title='Garden',text='Garden seedlings need moist soil.',aliases=[]),
+        ],UnitEncoder(),schema='1.0',name='admission-english')
+&gt;       ar,_,_=build_pack(tmp_path/'ar',[dict(id='garden-ar',title='حديقة',text='تحتاج الشتلات إلى تربة رطبة.',aliases=[])],
+            UnitEncoder(),language='ar',schema='1.1',name='admission-arabic')
+
+product\tests\test_admission_v2.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\m5_synthetic_pack.py:84: in build_pack
+    writer(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+scripts\m5_synthetic_pack.py:36: in write_v11_fixture
+    validate_product(path, [bytes(signer.verify_key)], developer_mode=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_profile_change_during_que0/ar/synthetic.kpack')
+pinned = [b'\xde\xa8\xd8\xbc\xc8V\x8c\x8b\x93\xf5c\xd6N\x97\x1f;\xad+\xfb\xe3\x04}\x8a\x88I\xed\xb2\xce\x07\xbe\x7f\x91']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+                        target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                    mapping_hash=inspect_kdx(stage/'dense.kdx',manifest['embedding_profile'],manifest['counts']['chunks'])
+                    ids = validate_database(stage / "knowledge.sqlite", manifest, developer_mode=developer_mode)
+                    verify_mapping(mapping_hash,ids)
+                return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path),
+                            publisher_authenticated=signed,
+                            trust_basis="PINNED_SIGNATURE" if signed else "DEVELOPMENT_UNSIGNED")
+        except (sqlite3.DatabaseError, zipfile.BadZipFile, KeyError, OSError, struct.error) as error:
+&gt;           raise PackError(str(error)) from error
+E           kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-ddx1_chw'
+
+product\packrag\validation.py:93: PackError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_uncalibrated_natural_question_still_requires_measurement" time="0.126"><error message="failed on setup with &quot;kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'&quot;">path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_uncalibrated_natural_ques0/ar/synthetic.kpack')
+pinned = [b'n{\xa5\x91X\xa0\x9d,\xde\xb8\xa5\x8eX\x1ab\xeb\xa1Af\x05\xac(Pc\xf3\x9f\xdcK\xd3v\x05P']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+&gt;                       target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1036: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-validation-_t9o4q4i/dense.kdx')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i\\dense.kdx'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F705A80&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_uncalibrated_natural_ques0/ar/synthetic.kpack')
+pinned = [b'n{\xa5\x91X\xa0\x9d,\xde\xb8\xa5\x8eX\x1ab\xeb\xa1Af\x05\xac(Pc\xf3\x9f\xdcK\xd3v\x05P']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+&gt;               with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\packrag\validation.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:950: in __exit__
+    self.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_uncalibrated_natural_ques0')
+
+    @pytest.fixture
+    def pack_inputs(tmp_path):
+        english,public,_=build_pack(tmp_path/'en',[
+            dict(id='pump',title='Cobalt-Q',text='Disconnect Cobalt-Q power before inspection.',aliases=['Cobalt-Q']),
+            dict(id='garden',title='Garden',text='Garden seedlings need moist soil.',aliases=[]),
+        ],UnitEncoder(),schema='1.0',name='admission-english')
+&gt;       ar,_,_=build_pack(tmp_path/'ar',[dict(id='garden-ar',title='حديقة',text='تحتاج الشتلات إلى تربة رطبة.',aliases=[])],
+            UnitEncoder(),language='ar',schema='1.1',name='admission-arabic')
+
+product\tests\test_admission_v2.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\m5_synthetic_pack.py:84: in build_pack
+    writer(path, manifest, {'knowledge.sqlite': db_path.read_bytes(),
+scripts\m5_synthetic_pack.py:36: in write_v11_fixture
+    validate_product(path, [bytes(signer.verify_key)], developer_mode=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/tests-0002/test_uncalibrated_natural_ques0/ar/synthetic.kpack')
+pinned = [b'n{\xa5\x91X\xa0\x9d,\xde\xb8\xa5\x8eX\x1ab\xeb\xa1Af\x05\xac(Pc\xf3\x9f\xdcK\xd3v\x05P']
+
+    def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
+                         allow_unsigned_development=False):
+        require(not allow_unsigned_development or developer_mode,
+                "Unsigned import requires explicit developer mode")
+        try:
+            records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+            with zipfile.ZipFile(path) as archive:
+                require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+                raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+                signed = "manifest.sig" in archive.namelist()
+                if signed:
+                    manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+                else:
+                    require(allow_unsigned_development, "Unsigned developer import is disabled")
+                    manifest = parse_unsigned_manifest(raw)
+                    validate_manifest(manifest, embedding_profile(), developer_mode)
+                controls = CONTROL if signed else {"manifest.json"}
+                require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+                with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                    stage = Path(temporary)
+                    for file in manifest["files"]:
+                        entry = archive.getinfo(file["path"])
+                        require(entry.file_size == file["bytes"], "Payload declared length mismatch")
+                        data = bounded_read(archive, file["path"], file["bytes"])
+                        require(len(data) == file["bytes"] and sha(data) == file["sha256"], "Payload hash/length mismatch: " + file["path"])
+                        target = stage / file["path"]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+                    mapping_hash=inspect_kdx(stage/'dense.kdx',manifest['embedding_profile'],manifest['counts']['chunks'])
+                    ids = validate_database(stage / "knowledge.sqlite", manifest, developer_mode=developer_mode)
+                    verify_mapping(mapping_hash,ids)
+                return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path),
+                            publisher_authenticated=signed,
+                            trust_basis="PINNED_SIGNATURE" if signed else "DEVELOPMENT_UNSIGNED")
+        except (sqlite3.DatabaseError, zipfile.BadZipFile, KeyError, OSError, struct.error) as error:
+&gt;           raise PackError(str(error)) from error
+E           kpack_builder.core.PackError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-validation-_t9o4q4i'
+
+product\packrag\validation.py:93: PackError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_focused_scope_preserves_admitted_conflict_contracts[UNKNOWN]" time="0.003"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'&quot;">self = &lt;product.packrag.packs.VerifiedPack object at 0x00000140FFBBEBD0&gt;
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/v1.3/m4/conflict-fixtures-0001/authority.kpack')
+pinned = [b'dbQ\xe5\x9dJ\xa4\x92\xf7;\xa4\x00\x9b\x15\xd2\xfe\xc5\t[D\xb2\x8b\xcd\xc3\xc1\xf4%\x8e4\xdeBQ', b'\xe8\xeb\xc8\xcf\x89\x07\x19\xd6i/^\xb1t\x07\xdfsr\xa8\xa8\xb0\xf0\xaaM\xa2\x92\xa4\x9b\xe8\x03p+\x19']
+
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
+        self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+        self.root = Path(self._directory.name)
+        try:
+            # Validate and extract the same private snapshot, preventing path replacement races.
+            snapshot = self.root / "transport.kpack"
+&gt;           with path.open("rb") as source, snapshot.open("xb") as target:
+                                            ^^^^^^^^^^^^^^^^^^^
+
+product\packrag\packs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-verified-vemhd2in/transport.kpack')
+mode = 'xb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in\\transport.kpack'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F2305E0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.fixture(scope="module")
+    def packs():
+        with ExitStack() as stack:
+            public=[]
+            for record in REFERENCE["public_keys"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"];public.append(path.read_bytes())
+            values={}
+            for record in REFERENCE["packs"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"]
+&gt;               values[record["id"]]=stack.enter_context(VerifiedPack(path,public,developer_mode=True))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\tests\test_conflict_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+product\packrag\packs.py:78: in __init__
+    self.close()
+product\packrag\packs.py:90: in close
+    self._directory.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_focused_scope_preserves_admitted_conflict_contracts[FIVE_COMPANIONS]" time="0.000"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'&quot;">self = &lt;product.packrag.packs.VerifiedPack object at 0x00000140FFBBEBD0&gt;
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/v1.3/m4/conflict-fixtures-0001/authority.kpack')
+pinned = [b'dbQ\xe5\x9dJ\xa4\x92\xf7;\xa4\x00\x9b\x15\xd2\xfe\xc5\t[D\xb2\x8b\xcd\xc3\xc1\xf4%\x8e4\xdeBQ', b'\xe8\xeb\xc8\xcf\x89\x07\x19\xd6i/^\xb1t\x07\xdfsr\xa8\xa8\xb0\xf0\xaaM\xa2\x92\xa4\x9b\xe8\x03p+\x19']
+
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
+        self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+        self.root = Path(self._directory.name)
+        try:
+            # Validate and extract the same private snapshot, preventing path replacement races.
+            snapshot = self.root / "transport.kpack"
+&gt;           with path.open("rb") as source, snapshot.open("xb") as target:
+                                            ^^^^^^^^^^^^^^^^^^^
+
+product\packrag\packs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-verified-vemhd2in/transport.kpack')
+mode = 'xb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in\\transport.kpack'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F2305E0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.fixture(scope="module")
+    def packs():
+        with ExitStack() as stack:
+            public=[]
+            for record in REFERENCE["public_keys"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"];public.append(path.read_bytes())
+            values={}
+            for record in REFERENCE["packs"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"]
+&gt;               values[record["id"]]=stack.enter_context(VerifiedPack(path,public,developer_mode=True))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\tests\test_conflict_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+product\packrag\packs.py:78: in __init__
+    self.close()
+product\packrag\packs.py:90: in close
+    self._directory.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_focused_scope_preserves_admitted_conflict_contracts[AUTHORITY]" time="0.000"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'&quot;">self = &lt;product.packrag.packs.VerifiedPack object at 0x00000140FFBBEBD0&gt;
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/v1.3/m4/conflict-fixtures-0001/authority.kpack')
+pinned = [b'dbQ\xe5\x9dJ\xa4\x92\xf7;\xa4\x00\x9b\x15\xd2\xfe\xc5\t[D\xb2\x8b\xcd\xc3\xc1\xf4%\x8e4\xdeBQ', b'\xe8\xeb\xc8\xcf\x89\x07\x19\xd6i/^\xb1t\x07\xdfsr\xa8\xa8\xb0\xf0\xaaM\xa2\x92\xa4\x9b\xe8\x03p+\x19']
+
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
+        self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+        self.root = Path(self._directory.name)
+        try:
+            # Validate and extract the same private snapshot, preventing path replacement races.
+            snapshot = self.root / "transport.kpack"
+&gt;           with path.open("rb") as source, snapshot.open("xb") as target:
+                                            ^^^^^^^^^^^^^^^^^^^
+
+product\packrag\packs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-verified-vemhd2in/transport.kpack')
+mode = 'xb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in\\transport.kpack'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F2305E0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.fixture(scope="module")
+    def packs():
+        with ExitStack() as stack:
+            public=[]
+            for record in REFERENCE["public_keys"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"];public.append(path.read_bytes())
+            values={}
+            for record in REFERENCE["packs"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"]
+&gt;               values[record["id"]]=stack.enter_context(VerifiedPack(path,public,developer_mode=True))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\tests\test_conflict_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+product\packrag\packs.py:78: in __init__
+    self.close()
+product\packrag\packs.py:90: in close
+    self._directory.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_focused_scope_preserves_admitted_conflict_contracts[AMENDS]" time="0.000"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'&quot;">self = &lt;product.packrag.packs.VerifiedPack object at 0x00000140FFBBEBD0&gt;
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/v1.3/m4/conflict-fixtures-0001/authority.kpack')
+pinned = [b'dbQ\xe5\x9dJ\xa4\x92\xf7;\xa4\x00\x9b\x15\xd2\xfe\xc5\t[D\xb2\x8b\xcd\xc3\xc1\xf4%\x8e4\xdeBQ', b'\xe8\xeb\xc8\xcf\x89\x07\x19\xd6i/^\xb1t\x07\xdfsr\xa8\xa8\xb0\xf0\xaaM\xa2\x92\xa4\x9b\xe8\x03p+\x19']
+
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
+        self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+        self.root = Path(self._directory.name)
+        try:
+            # Validate and extract the same private snapshot, preventing path replacement races.
+            snapshot = self.root / "transport.kpack"
+&gt;           with path.open("rb") as source, snapshot.open("xb") as target:
+                                            ^^^^^^^^^^^^^^^^^^^
+
+product\packrag\packs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-verified-vemhd2in/transport.kpack')
+mode = 'xb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in\\transport.kpack'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F2305E0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.fixture(scope="module")
+    def packs():
+        with ExitStack() as stack:
+            public=[]
+            for record in REFERENCE["public_keys"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"];public.append(path.read_bytes())
+            values={}
+            for record in REFERENCE["packs"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"]
+&gt;               values[record["id"]]=stack.enter_context(VerifiedPack(path,public,developer_mode=True))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\tests\test_conflict_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+product\packrag\packs.py:78: in __init__
+    self.close()
+product\packrag\packs.py:90: in close
+    self._directory.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError</error></testcase><testcase classname="product.tests.test_admission_v2" name="test_focused_scope_preserves_admitted_conflict_contracts[EXCEPTION]" time="0.001"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'&quot;">self = &lt;product.packrag.packs.VerifiedPack object at 0x00000140FFBBEBD0&gt;
+path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/v1.3/m4/conflict-fixtures-0001/authority.kpack')
+pinned = [b'dbQ\xe5\x9dJ\xa4\x92\xf7;\xa4\x00\x9b\x15\xd2\xfe\xc5\t[D\xb2\x8b\xcd\xc3\xc1\xf4%\x8e4\xdeBQ', b'\xe8\xeb\xc8\xcf\x89\x07\x19\xd6i/^\xb1t\x07\xdfsr\xa8\xa8\xb0\xf0\xaaM\xa2\x92\xa4\x9b\xe8\x03p+\x19']
+
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
+        self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+        self.root = Path(self._directory.name)
+        try:
+            # Validate and extract the same private snapshot, preventing path replacement races.
+            snapshot = self.root / "transport.kpack"
+&gt;           with path.open("rb") as source, snapshot.open("xb") as target:
+                                            ^^^^^^^^^^^^^^^^^^^
+
+product\packrag\packs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Fkagf/AppData/Local/Packages/sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}/AC/Temp/packrag-verified-vemhd2in/transport.kpack')
+mode = 'xb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in\\transport.kpack'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+onexc = &lt;function TemporaryDirectory._rmtree.&lt;locals&gt;.onexc at 0x000001408F2305E0&gt;
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+&gt;           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.fixture(scope="module")
+    def packs():
+        with ExitStack() as stack:
+            public=[]
+            for record in REFERENCE["public_keys"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"];public.append(path.read_bytes())
+            values={}
+            for record in REFERENCE["packs"]:
+                path=CORPUS/record["filename"];assert file_sha(path)==record["sha256"]
+&gt;               values[record["id"]]=stack.enter_context(VerifiedPack(path,public,developer_mode=True))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+product\tests\test_conflict_integration.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+product\packrag\packs.py:78: in __init__
+    self.close()
+product\packrag\packs.py:90: in close
+    self._directory.cleanup()
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:954: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:934: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\shutil.py:639: in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:906: in onexc
+    _resetperms(path)
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:286: in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = &lt;built-in function chmod&gt;
+path = 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+args = (448,)
+
+    def _dont_follow_symlinks(func, path, *args):
+        # Pass follow_symlinks=False, unless not supported on this platform.
+        if func in _os.supports_follow_symlinks:
+            func(path, *args, follow_symlinks=False)
+        elif _os.name == 'nt' or not _os.path.islink(path):
+&gt;           func(path, *args)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\AppData\\Local\\Packages\\sandbox.{734f3a76-f60e-4600-a74c-102b7067a509}\\AC\\Temp\\packrag-verified-vemhd2in'
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\tempfile.py:277: PermissionError</error></testcase><testcase classname="product.tests.test_french_development" name="test_capture_preserves_original_files_and_qualifications[False]" time="0.077" /><testcase classname="product.tests.test_french_development" name="test_capture_preserves_original_files_and_qualifications[True]" time="0.077" /><testcase classname="product.tests.test_french_development" name="test_changed_owner_file_is_rejected_before_capture" time="0.023" /><testcase classname="product.tests.test_french_development" name="test_matching_file_checksum_does_not_hide_different_metadata_body" time="0.027" /><testcase classname="product.tests.test_french_development" name="test_french_pack_retains_source_identity_and_complete_canonical_rendering" time="0.371" /></testsuite></testsuites>

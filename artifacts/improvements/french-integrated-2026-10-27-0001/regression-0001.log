@@ -1,0 +1,49 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+...................F.................................................... [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+..........................................................               [100%]
+================================== FAILURES ===================================
+________ test_required_group_over_four_chunks_stops_before_generation _________
+
+tmp_path = WindowsPath('C:/Users/Fkagf/Downloads/MOR CAPTSONE/PackRAG-Improved-2026-10-27/artifacts/improvements/french-integrated-2026-10-27-0001/regression-temp-0001/test_required_group_over_four_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FD1094CE90>
+
+    def test_required_group_over_four_chunks_stops_before_generation(tmp_path,monkeypatch):
+        monkeypatch.setattr(tempfile,'tempdir',str(tmp_path))
+        rows=[];offset=0
+        for i in range(5):
+            text='Congé de maternité, condition '+str(i)
+            rows.append(dict(id=str(i),source='manual',title='Maternité',article='152',text=text,start=offset,end=offset+len(text)))
+            offset+=len(text)+1
+        path,key,_=build_pack(tmp_path/'oversized',rows,UnitEncoder(),language='fr',name='oversized-required-parent')
+        with VerifiedPack(path,[key],developer_mode=True) as pack:
+            generator=PlainGenerator()
+            result=runtime(pack,generator,admission_profile=AdmissionProfile.DEVELOPMENT_RANKED,allow_development_context=True).answer(Query('congé maternité','2026-10-27'))
+>           assert result['state']=='INPUT_TOO_LONG' and generator.calls==0
+E           AssertionError: assert ('INCOMPLETE_L...LICT_EVIDENCE' == 'INPUT_TOO_LONG'
+E             
+E             - INPUT_TOO_LONG
+E             + INCOMPLETE_LEGAL_CONFLICT_EVIDENCE)
+
+product\tests\test_development_context.py:133: AssertionError
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\artifacts\improvements\french-integrated-2026-10-27-0001\regression-0001.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_development_context.py::test_required_group_over_four_chunks_stops_before_generation
+1 failed, 1497 passed in 46.50s

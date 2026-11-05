@@ -27,7 +27,7 @@ import org.packrag.runtime.RuntimeTrace
 class LocalAssetImportWalkingDeviceTest {
     private val instrumentation get()=InstrumentationRegistry.getInstrumentation()
     private val context get()=instrumentation.targetContext
-    private val uri=Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid")
+    private val uri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid")
     private val query=Query("What is the maximum continuous operating temperature of the Aster-9?","2027-01-01",null,true)
     private class PrivateContext(base:Context,private val root:File):ContextWrapper(base){override fun getFilesDir()=root}
     private fun guards():Map<String,String> {

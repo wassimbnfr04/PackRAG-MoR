@@ -1,0 +1,390 @@
+{
+  "inputs": {
+    "artifacts\\improvements\\query-rewrite-2026-11-04-0001\\cases.json": "da8a57099025ab8b5fe2eab499dd31c01c0c8ff704fdf6f269e240d193e2c4af",
+    "artifacts\\improvements\\query-rewrite-2026-11-04-0001\\run.py": "178cf3308f49e48df607f056c946243bbe9a424f93dc3d177f791fa63f3f89da",
+    "export\\labour-code-L3-android-dev-0001.kpack": "0c72c6850af1dde73eb796c2454bf6292742d02f0e382abad14d5e5b5844b987",
+    "artifacts\\v1.3\\m4\\chat-and-repair-0001\\repair-documents-frozen-0001.json": "9af185e58fd2ce1cdc8418ef0790bca31cb3d08432ee1f5673a0933eddd23508",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\software-reference.kpack": "7103ee77d921be6a5fdae24472f090507e29d4c274ff7353cb865382699f2ecc",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\software-reference-public-key.raw": "2876de9af4f15ac8dfc8cab1707c87fb05f7028ba37d7f573b15b1cbee0ffa4f",
+    "artifacts\\improvements\\query-rewrite-2026-11-04-0001\\run-0003\\repair-sections.kpack": "77fe88a9c9d84238b9736acf5d2c46b3e924673979e7884e5e3bdf58af2d3352",
+    "artifacts\\labour-pack\\host-gpu-model-comparison-2026-11-04-0001\\gpu_run.py": "25fb18316c5319a683b8ad2d8944f52a2f9bb25874f572403cd23bdd2e345dc7",
+    "product\\packrag\\retrieval.py": "09b37ec12ed550443f99f7abb94daf7c3e600731623f51ab701445478baaa7cd",
+    "product\\packrag\\admission.py": "cb1bad06259cd5f3fb7b1c531168ae997d897141d0d327f816c3e0ee217fa303",
+    "product\\packrag\\prompt.py": "e942264586df7cbf0f16c148f558de959e5279cd16b1a351592fff24ca235542",
+    "product\\config\\runtime-profile.json": "2e8fdf29ae3dcca7b6e85aa9bcc0196d182d98c341949d1a46bd779d9e39dc2d"
+  },
+  "cases": {
+    "labour": [
+      {
+        "id": "L01",
+        "question": "What advance warning is required to end the trial period for a monthly paid employee who has worked more than a week, without serious misconduct?",
+        "targets": [
+          [
+            "f573672608215106b26048b5"
+          ]
+        ],
+        "labels": [
+          "13"
+        ]
+      },
+      {
+        "id": "L02",
+        "question": "Sans rien avoir signé, comment montrer qu'il y a bien une relation de travail avec l'entreprise ?",
+        "targets": [
+          [
+            "cc239d48658e89f31053a251"
+          ]
+        ],
+        "labels": [
+          "18"
+        ]
+      },
+      {
+        "id": "L03",
+        "question": "À mon arrivée dans l'entreprise, quelles informations mon patron doit-il me transmettre par écrit ?",
+        "targets": [
+          [
+            "9d409542e035123f2fdb08fb"
+          ]
+        ],
+        "labels": [
+          "24"
+        ]
+      },
+      {
+        "id": "L04",
+        "question": "Dans un CDI, de combien de temps dispose-t-on pour essayer un poste de cadre, et peut-on prolonger cet essai ?",
+        "targets": [
+          [
+            "f07d95e38cfbf328f207da62"
+          ]
+        ],
+        "labels": [
+          "14"
+        ]
+      },
+      {
+        "id": "L05",
+        "question": "What is the basic paid annual leave entitlement, and how does seniority increase it?",
+        "targets": [
+          [
+            "51433a90996265ac3ea54c9f"
+          ],
+          [
+            "ba7e3e04eea58c355a5053b7"
+          ]
+        ],
+        "labels": [
+          "231",
+          "232"
+        ]
+      },
+      {
+        "id": "L06",
+        "question": "Avant le renvoi, comment le salarié peut-il présenter sa défense, puis comment doit-on lui remettre la décision ?",
+        "targets": [
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ],
+          [
+            "601d56f4bf1e40994e56d5f0"
+          ]
+        ],
+        "labels": [
+          "62",
+          "63"
+        ]
+      },
+      {
+        "id": "L07",
+        "question": "Pour un salarié payé au mois, quel préavis pendant l'essai est prévu par l'article 13, sans faute grave et après au moins une semaine de travail ?",
+        "targets": [
+          [
+            "f573672608215106b26048b5"
+          ]
+        ],
+        "labels": [
+          "13"
+        ]
+      },
+      {
+        "id": "L08",
+        "question": "What fixed statutory amount does the pack give for an employee's monthly home internet allowance?",
+        "targets": [],
+        "labels": []
+      },
+      {
+        "id": "L09",
+        "question": "Quel taux de TVA s'applique à un ordinateur portable acheté par un salarié ?",
+        "targets": [],
+        "labels": []
+      }
+    ],
+    "repair": [
+      {
+        "id": "R01",
+        "question": "Before I open the Framework Laptop 12 to clean its fan, how do I check it is fully powered off rather than asleep?",
+        "targets": [
+          [
+            "833e70022afaca329df3d645"
+          ]
+        ],
+        "labels": [
+          "Framework|edge LEDs are off"
+        ]
+      },
+      {
+        "id": "R02",
+        "question": "On the Framework Laptop 12, how do I unplug the fan wire without yanking it, and how do I clean dust off the fins?",
+        "targets": [
+          [
+            "015c051ffcf48f9ff2f5e77f"
+          ],
+          [
+            "490099ed838cf4882b471e69"
+          ]
+        ],
+        "labels": [
+          "Framework|fan connector edges loose",
+          "Framework|soft-bristled brush"
+        ]
+      },
+      {
+        "id": "R03",
+        "question": "How do I get the Framework Laptop 12 keyboard deck back on so all four corners sit flat?",
+        "targets": [
+          [
+            "5d3d06ebc176a787e6105d7b"
+          ]
+        ],
+        "labels": [
+          "Framework|base tabs"
+        ]
+      },
+      {
+        "id": "R04",
+        "question": "My bicycle wheel has a quick release and a caliper brake. How do I free the wheel from the frame before working on the flat?",
+        "targets": [
+          [
+            "ecf98987a709328d41e02bab"
+          ]
+        ],
+        "labels": [
+          "Bicycle|unhook the brake cable"
+        ]
+      },
+      {
+        "id": "R05",
+        "question": "Comment enlever la chambre à air du vélo et vérifier que le pneu ne contient plus ce qui l'a percée ?",
+        "targets": [
+          [
+            "99e18b06656c4ee242bf6c60"
+          ],
+          [
+            "bf37ace005a01996feb1b82f"
+          ]
+        ],
+        "labels": [
+          "Bicycle|Push the valve through",
+          "Bicycle|remove debris"
+        ]
+      },
+      {
+        "id": "R06",
+        "question": "How can I tell the bicycle tire edge is seated correctly while I pump it up?",
+        "targets": [
+          [
+            "893eaf1af15fff1f2bd3050b"
+          ]
+        ],
+        "labels": [
+          "Bicycle|Inflate slowly"
+        ]
+      },
+      {
+        "id": "R07",
+        "question": "What's the exact PSI to inflate this bicycle inner tube to?",
+        "targets": [],
+        "labels": []
+      },
+      {
+        "id": "R08",
+        "question": "What torque is specified for the fan mounting screws on a Framework Laptop 16?",
+        "targets": [],
+        "labels": []
+      },
+      {
+        "id": "R09",
+        "question": "With the Framework Laptop 12 already off, what tool do I need for the bottom screws and what do I check if the keyboard cover won't lift?",
+        "targets": [
+          [
+            "833e70022afaca329df3d645"
+          ],
+          [
+            "329abbb2658943e632d7ed46"
+          ]
+        ],
+        "labels": [
+          "Framework|T5 Torx bit",
+          "Framework|If excessive force"
+        ]
+      }
+    ],
+    "software": [
+      {
+        "id": "S01",
+        "question": "How do I limit llama.cpp to one GPU even when the machine can see several?",
+        "targets": [
+          [
+            "22c940786f921db031768f09"
+          ]
+        ],
+        "labels": [
+          "multi-gpu|Pick which one with `--main-gpu`"
+        ]
+      },
+      {
+        "id": "S02",
+        "question": "How do I build a normal release version string instead of getting a nightly suffix?",
+        "targets": [
+          [
+            "4f3bde942d89910974788405"
+          ]
+        ],
+        "labels": [
+          "release|-DLLAMA_BUILD_IS_DEV=OFF"
+        ]
+      },
+      {
+        "id": "S03",
+        "question": "Avec llama.cpp sur Windows, où puis-je enregistrer un fichier INI pour mon compte uniquement ?",
+        "targets": [
+          [
+            "b8450113a85c9510ba364d29"
+          ]
+        ],
+        "labels": [
+          "preset|%APPDATA%\\llama.cpp\\config.ini"
+        ]
+      },
+      {
+        "id": "S04",
+        "question": "Can I give one GPU three times the share of the other, and which flag sets the proportions?",
+        "targets": [
+          [
+            "c3aeb85ebaf805a8ad1ecaaf"
+          ]
+        ],
+        "labels": [
+          "multi-gpu|--tensor-split"
+        ]
+      },
+      {
+        "id": "S05",
+        "question": "Which n-gram approach can run without a second model, and which setting makes its key recur before drafting?",
+        "targets": [
+          [
+            "ad8c7a567112f78529716c23",
+            "eee1e4beeae004163be5ce94",
+            "3903226652e24e07da6230b1"
+          ]
+        ],
+        "labels": [
+          "speculative|--spec-ngram-map-k-min-hits"
+        ]
+      },
+      {
+        "id": "S06",
+        "question": "What should point to the Android NDK installation, and which ABI do I set for a 64-bit Arm CLI build?",
+        "targets": [
+          [
+            "36197ca9aef23da5a65734ae"
+          ],
+          [
+            "36197ca9aef23da5a65734ae"
+          ]
+        ],
+        "labels": [
+          "android|set `ANDROID_NDK` to the NDK root",
+          "android|-DANDROID_ABI=arm64-v8a"
+        ]
+      },
+      {
+        "id": "S07",
+        "question": "What do I type to install the packaged CLI using Windows Package Manager?",
+        "targets": [
+          [
+            "27e38933d9cc3c487c977081"
+          ]
+        ],
+        "labels": [
+          "install|winget install llama.cpp"
+        ]
+      },
+      {
+        "id": "S08",
+        "question": "Which command installs the llama.cpp prebuilt package with apt on FreeBSD?",
+        "targets": [],
+        "labels": []
+      },
+      {
+        "id": "S09",
+        "question": "What is the measured token generation speed on an RTX 5090 with 12 GB VRAM using the Docker server image?",
+        "targets": [],
+        "labels": []
+      }
+    ]
+  },
+  "chunks": {
+    "labour": 600,
+    "repair": 14,
+    "software": 166
+  },
+  "rewrite_system": "You paraphrase queries for a local document index. Rewrite the user question as one concise search query in {language}. Preserve every requested part, all stated conditions, negations, numbers, identifiers and uncertainty. Use terminology likely to occur in reference documents. Do not use any tools, web search, JSON or API calls. Never answer the question, guess a cause or add facts. Output only the paraphrased query on one line.",
+  "sampler": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "seed": 0,
+    "cache_prompt": false
+  },
+  "max_rewrite_tokens": 96,
+  "rewriter_reasoning": "closing tag prefilled",
+  "rewrite_grammar": "root ::= [^\\x00-\\x1f<>{}\\[\\]]{6,350}",
+  "admission_roots": 4,
+  "prompt_profile": {
+    "architecture_version": "1.3",
+    "core_api": "1.0",
+    "profile_id": "grounded-answer-v1",
+    "sparse_candidate_k": 24,
+    "dense_candidate_k": 24,
+    "rrf_k": 60,
+    "per_pack_fused_cap": 16,
+    "cross_pack_pool_limit": 32,
+    "graph_enabled": false,
+    "graph_benchmark": {
+      "profile_id": "mobile-v1-graph",
+      "seed_k": 6,
+      "max_extra": 12,
+      "max_hops": 1
+    },
+    "max_evidence_chunks": 4,
+    "max_evidence_tokens_cap": 1200,
+    "context_tokens": 3072,
+    "prefill_tokens_cap": 1536,
+    "generated_tokens_cap": 1536,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "batch_size": 1,
+    "product_language": "en",
+    "query_rewrite": false,
+    "neural_reranker": false,
+    "compatible_retrieval_profile": "mobile-v1",
+    "generation_profile_sha256": "c3cb5abad44e95c52f351fe32c6b8cf66a5f41d21089d29c7c86d2aeeba3895c",
+    "decoding_contract": "cited-sentence-lines-unit-references-v1",
+    "reasoning_budget_tokens": null
+  },
+  "answer_completions": 0
+}

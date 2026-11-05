@@ -1,0 +1,2032 @@
+{
+  "as_of": "2026-11-04",
+  "policy": {
+    "architecture_version": "1.3",
+    "core_api": "1.0",
+    "profile_id": "grounded-answer-v1",
+    "sparse_candidate_k": 24,
+    "dense_candidate_k": 24,
+    "rrf_k": 60,
+    "per_pack_fused_cap": 16,
+    "cross_pack_pool_limit": 32,
+    "graph_enabled": false,
+    "graph_benchmark": {
+      "profile_id": "mobile-v1-graph",
+      "seed_k": 6,
+      "max_extra": 12,
+      "max_hops": 1
+    },
+    "max_evidence_chunks": 4,
+    "max_evidence_tokens_cap": 1200,
+    "context_tokens": 3072,
+    "prefill_tokens_cap": 1536,
+    "generated_tokens_cap": 1536,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "batch_size": 1,
+    "product_language": "en",
+    "query_rewrite": false,
+    "neural_reranker": false,
+    "compatible_retrieval_profile": "mobile-v1",
+    "generation_profile_sha256": "c3cb5abad44e95c52f351fe32c6b8cf66a5f41d21089d29c7c86d2aeeba3895c",
+    "decoding_contract": "cited-sentence-lines-unit-references-v1",
+    "reasoning_budget_tokens": null
+  },
+  "inputs_sha256": {
+    "export\\labour-code-L3-android-dev-0001.kpack": "0c72c6850af1dde73eb796c2454bf6292742d02f0e382abad14d5e5b5844b987",
+    "artifacts\\v1.3\\m4\\repair-skills-prepared-0001\\repair-skills.kpack": "c202956eb0554fecc439944ebf4d69b831ad4fa262ea1693d4ec7f00e0952359",
+    "artifacts\\v1.3\\m4\\repair-skills-prepared-0001\\public-key.raw": "97e6f35dd5d63b1f8dfe88273283e283a24fec351f4a0f59ff3da3443d5ad950",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\software-reference.kpack": "7103ee77d921be6a5fdae24472f090507e29d4c274ff7353cb865382699f2ecc",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\software-reference-public-key.raw": "2876de9af4f15ac8dfc8cab1707c87fb05f7028ba37d7f573b15b1cbee0ffa4f",
+    "artifacts\\improvements\\multipart-retrieval-benchmark-2026-11-04-0001\\benchmark.py": "1b818aa1602f3475b81a9e30fbd5fecd3002320e215e7bc62be4cca310bab280",
+    "artifacts\\improvements\\multipart-retrieval-benchmark-2026-11-04-0001\\repair_fixture.py": "33323181503516eab55b9b6c9608699e828ee6d25f0ea300f64a06b49a99565f",
+    "product\\packrag\\admission.py": "cb1bad06259cd5f3fb7b1c531168ae997d897141d0d327f816c3e0ee217fa303",
+    "product\\packrag\\archive.py": "b05e101e4b7bcf93d1a8c2e123145f8cc19e96d86de8e3eb957a1d9192984ec5",
+    "product\\packrag\\calibration.py": "8a758eb4580bd27de21b4eaa8a826b7632c7982f735c7d4a80fe0ac488391e53",
+    "product\\packrag\\config.py": "4cb83f9cf0ea8b3933db5ccac5da47e086da46fc2c6df8b970d501878a687c86",
+    "product\\packrag\\conflicts.py": "687dd085bca1d48e891cb65bf1c76c3ddce53ddc93a809ebf8c01cc3fe7adffd",
+    "product\\packrag\\coverage_context.py": "c2ed70633140f9d1bc66c8c5fe937c506ab9c5f9de6a825ea55805ca71f7c6e7",
+    "product\\packrag\\database.py": "108ce1d70ee36d8e34de3bee0b94c49eea00f38f7208c571c48fa39fdbe58164",
+    "product\\packrag\\developer_pack.py": "870cda197a9bd835eaa0750e34412e6d6211004cfc7d0fb10765603a7748f257",
+    "product\\packrag\\embedding.py": "008abd7797d25c716fad53ac1ae66b7a918d94f2d4b9c3d08709cb9155082c6a",
+    "product\\packrag\\errors.py": "5f36ae5b6d1df072e9e5ceb812516491014449ff358a20699dd61d09fbecba5c",
+    "product\\packrag\\evidence.py": "b0c027e5894d9ce60c980acbabc94be2ab5ff7f36ce7346229fe9fb1a9381264",
+    "product\\packrag\\evidence_layout.py": "a44689794f8a9a62426f7fbee07fa536eb356fddf7ff2205d4f7901fab610b26",
+    "product\\packrag\\evidence_structure.py": "5e30ffcb1e5713bc9e169fc52530174154cd56d17a76aa464e5785dc9207ff6b",
+    "product\\packrag\\generation_policy.py": "b7373900d73214aff9ae55b131f1ff3da9a891c5910099f83e661a9566e9a399",
+    "product\\packrag\\generator.py": "367efc70c9edd8b0748c6867be923b62d7f15a81faf1d555584496f0f28fed16",
+    "product\\packrag\\generator_api.py": "b46b0f22b702a16dee908ce8d14e0b2749caa68eb1dd1f88e553a84d4850b797",
+    "product\\packrag\\grounded_policy.py": "a2a9d4985c7acb4a9e23f04cca73d134eebc46866723bcfbb1b68061c04c48b9",
+    "product\\packrag\\grounded_v2.py": "3fbe7a147f5ed27ee2e2417aef43a4d01ee53b7f4e9ace2f3fd4dacae13bc842",
+    "product\\packrag\\grounded_validation.py": "c3281fd946e63ad03eed7dba25f7d8297774044310003ffce9b5c571ef92dca4",
+    "product\\packrag\\json_bounds.py": "842062bb74c77e4b0e1c323bbcf59674db87d6f8a0a1566a5c72ee6b92cb7aa5",
+    "product\\packrag\\kdx.py": "f19137a02b687c78b64b5bd15b1e44586cebb05507cd869e6651fd4c99795266",
+    "product\\packrag\\languages.py": "9b25433e0dcf7e75ca354e91a4f13d7d7b2c1e770986b859fe03e4d5f0da935c",
+    "product\\packrag\\manifest.py": "07bde79e3aff5a101c56001d263d765767b4638a15d052c1ce74fccc3e109b59",
+    "product\\packrag\\normalization.py": "3149609739fc35f70e631f34a968f42ebcd640bc16809d67cc78bf87df0bbc0e",
+    "product\\packrag\\output.py": "9d79c8a6e814d7c20d1eca71f25df52403d5a2d8b55fdffaf1ff2cbf1aebbf86",
+    "product\\packrag\\packs.py": "1d4b5b61ea950059eb4295994c2540e6f6536558f24b19d5563c7613b7fbc39c",
+    "product\\packrag\\parent_evidence.py": "98c64e3a3459f8e35709f0d32424ba6400543a30b1c72fec83d226608ce0db99",
+    "product\\packrag\\plain_policy.py": "9df2669b3dc74c87e473cabe46f47eb09111d23aad68d93c28bd56186afa450f",
+    "product\\packrag\\portable_names.py": "5e53dfca463ef749bf0b02653acefc44ed0e34220b974707c83e428960631647",
+    "product\\packrag\\prompt.py": "e942264586df7cbf0f16c148f558de959e5279cd16b1a351592fff24ca235542",
+    "product\\packrag\\quantity_provenance.py": "edf843200b9d2338d8b27b86241dab4dc3dafc7b0dc2b4b5080e42e51d4531dc",
+    "product\\packrag\\query_unicode.py": "fbfbb627770f9c1ccded2d94975be64e8c69d2f06414f1526d711b7426bb5fe3",
+    "product\\packrag\\relevance.py": "bf6e979bfc7736a9da93a5e29c7c900e783c1d04a1e42aa3276890027a26f84c",
+    "product\\packrag\\representations.py": "09b31683b3d6e556034531dc016dcecf487e26290ae6e8cc561ec1baf492c5dd",
+    "product\\packrag\\retrieval.py": "09b37ec12ed550443f99f7abb94daf7c3e600731623f51ab701445478baaa7cd",
+    "product\\packrag\\retrieval_m5b.py": "007f7304831708e69045875dfef7dd1de577f29b14cac09f087da022b7f3b1ed",
+    "product\\packrag\\runtime.py": "9572662a6c883d31943daf6085a0b16ba30e43665dd574444eff42041e92cb27",
+    "product\\packrag\\selection.py": "fff53092216ce62880e991d4cebb592cba684ba153fc1f61aa2ade5838e04d7c",
+    "product\\packrag\\source_attribution.py": "6a1aabb2f346f84edcc45f93563e5a38d084094f42b0e32357f4f330d18cc4de",
+    "product\\packrag\\source_metadata.py": "5db08ab233c46a4da06be3ddc6f250d840fd77fe529aeb1be230d99c1731197c",
+    "product\\packrag\\structured_output.py": "5b193eed567645cc7cf90ecf92d973e27156ceac9218178f74bd3dd5b60d3446",
+    "product\\packrag\\structured_policy.py": "f3faeac9c57aad66790f7d4660d367ac03cc579264ea47c9903182af4f8ba193",
+    "product\\packrag\\structured_runtime.py": "ce533f7dfdd0a21996452cef4a23b63507bb57108d8470790ba5144397dc1323",
+    "product\\packrag\\temporal.py": "7072b7d3ba72941f3123db200da818643402adc020c88924b8e4d21930b9ed49",
+    "product\\packrag\\trust.py": "ce151209db00aa948525c08cc0fdb2a6215c6a6780e17524068fe7c20e570bd3",
+    "product\\packrag\\validation.py": "246a65e546140e8e331ba8ac1ae99579c92d8ba804e2a2794ea227d98efbee41",
+    "product\\packrag\\validity.py": "5b73e5f2fdc9399731bd5640db387578194589ba906bbbb4d88af0db82a6b959",
+    "product\\packrag\\__init__.py": "4b39d1e6734b62175e3741414efb5faa4130086f89ab8eb034fb9e03cb85c0be",
+    "product\\config\\ar-language-v1-vectors.json": "a7e7057ce6a279b913a13c056f0b234faf94b4922a2c40cded639d8ab7e4d59c",
+    "product\\config\\asset-downloads.json": "74e84f2417eb155e8ff360e7a355874cfcb5dca046f6758e88dce17c73917f05",
+    "product\\config\\generation-profile-grounded-answer-v1.json": "c3cb5abad44e95c52f351fe32c6b8cf66a5f41d21089d29c7c86d2aeeba3895c",
+    "product\\config\\generation-profile-grounded-answer-v2.json": "ef5d68c353624bfc510961ff80df1e87e44e701671e4c5bfbdf0daec4fb5f38b",
+    "product\\config\\generation-profile-quotes-research-v2.json": "6025164a15398885ba49903e77bff4cbfe6af8ac555979bceca0cb9bab826718",
+    "product\\config\\generation-profile-quotes-v1.json": "dae71e602caa7f10e9030f4a19e21b44d513067ebccbc9ccee600b996965225d",
+    "product\\config\\generation-profile-structured-v1.json": "d9fb1c850e501b51ffb89e844791530be49b5704202fdba17b7060dafb925644",
+    "product\\config\\grounded-v2-shared-vectors.json": "215cac356f2ec3ae8dd56e60e7444d7b0a5d0f86a17470d6282ac01d7e714914",
+    "product\\config\\m5-host-native-runtime.json": "18a7ec81cd8409efb5b9ab555f758f371f8d684d012981fda4363a7de680572e",
+    "product\\config\\portable-names.json": "09e47a45a6a1c07a2446560f344f3b875333589a6237291876bca0a5dccffe8c",
+    "product\\config\\query-unicode15.json": "3fa30da03423d95c0d9943c401d61a105969a55ec62a2c8432e2659a5f31e557",
+    "product\\config\\release-trust.json": "2bf01e87216790babca17fd0990731cf57a3877430a9662642a0f5e0d99c87a5",
+    "product\\config\\retrieval-profile-m5b-ar-v1.json": "7de6d04f35af7e3203700df5bfd812e4835a8c486016f1376bae91b0a3369198",
+    "product\\config\\runtime-profile.json": "2e8fdf29ae3dcca7b6e85aa9bcc0196d182d98c341949d1a46bd779d9e39dc2d",
+    "product\\config\\toolchain.lock.json": "f0c567c52aa550ed2ca92c104bf1e89c838ab6879d50c3f041476a86a096117c",
+    "product\\config\\windows-toolchain-downloads.json": "dcd980fb77f560d318bdf32165caed89a3769250ae9874a468df8ba798dfac21",
+    "scripts\\m5_host_runtime.py": "5564f9b2a250289b4f92c91a7d85194205215e8788e8e0495a3b84bef52f1417",
+    "scripts\\v13_query_identifier_fixtures.py": "083c8ffaa14b1aebab7fddbb8b1a471899f2bf6129b79120bf993d4f98a47a83",
+    "kpack_builder\\schema.sql": "816915aaa719cbefe8cf827826802701149d34bf305420520fc91e48ff559b58",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\reviewed-labour-labels.json": "73884333250faced76d0d2ff5ac8760fc427804847a39dd96f6df39d2d6d9bc2",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\reviewed-repair-labels.json": "1250d512d9c6f0ff97a69e4fae6e9e27b3d58e896f6b2dfbd10e056e577a23cc",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\reviewed-software-labels.json": "17c5ff0fe3402827790d3371ff9991bec55f4e83410ce61edeff9282414676e8",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\labour-cases.json": "f667bb38aeb24be2a2bc4ef05f78d7cca6223ddb8ccf31cde5161d4448e1e573",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\repair-cases.json": "47043d764cc72475e279659a06da322df0f66605c2fcccd03ce03c202b9ceddd",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\run-0003\\software-cases.json": "2806dfd1bc8b8da64f7e9af24f0851236544796399585d3d96ec79d3c1951a03"
+  },
+  "existing_cases": {
+    "labour": [
+      {
+        "id": "DEV-001-fr",
+        "question": "Quels employeurs et activités relèvent du champ d'application du code du travail ?",
+        "requirements": [
+          [
+            "1d4afef0ce884fa7bd85da23"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-002-fr",
+        "question": "Comment le code définit-il le salarié et l'employeur ?",
+        "requirements": [
+          [
+            "96ac1be9402142f7c74f2afc"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-003-fr",
+        "question": "Quels motifs de discrimination sont interdits dans l'emploi ?",
+        "requirements": [
+          [
+            "b10289ff533cfe55e3b97713"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-004-fr",
+        "question": "Une clause plus favorable au salarié peut-elle s'appliquer malgré le code ?",
+        "requirements": [
+          [
+            "568f8fc5333ba07c93fc830c"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-005-fr",
+        "question": "Pendant l'essai, peut-on toujours rompre sans préavis après une semaine de travail ?",
+        "requirements": [
+          [
+            "f573672608215106b26048b5"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-006-fr",
+        "question": "Quelles durées d'essai sont prévues selon la catégorie en CDI et peut-on les réduire ?",
+        "requirements": [
+          [
+            "f07d95e38cfbf328f207da62"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-007-fr",
+        "question": "Si le contrat est écrit, combien d'exemplaires faut-il et qui en garde un ?",
+        "requirements": [
+          [
+            "b9dff6b53159cb00d64eff19"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-008-fr",
+        "question": "Peut-on recruter en CDD pour remplacer un salarié en grève ?",
+        "requirements": [
+          [
+            "6bb4d490f7044e8ba2cf9511"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-009-fr",
+        "question": "Pour une nouvelle entreprise hors agriculture, comment un CDD peut-il devenir un CDI ?",
+        "requirements": [
+          [
+            "c17dca632ece0263f01c1173"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-010-fr",
+        "question": "Je n'ai rien signé : comment prouver que je travaille chez cet employeur ?",
+        "requirements": [
+          [
+            "cc239d48658e89f31053a251"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-011-fr",
+        "question": "Mon entreprise est vendue : qu'advient-il de mon contrat et de mes droits acquis ?",
+        "requirements": [
+          [
+            "fd061f34211b8176f73b833e"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-012-fr",
+        "question": "Quels textes encadrent l'autorité de l'employeur sur le salarié ?",
+        "requirements": [
+          [
+            "9c50575be766cc59d36a3b2c"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-013-fr",
+        "question": "L'ouvrier doit-il rembourser un outil perdu même en cas de force majeure ?",
+        "requirements": [
+          [
+            "ca9f9d09d4f6d8136142f30b"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-014-fr",
+        "question": "À l'embauche, quelles informations écrites mon patron doit-il me remettre ?",
+        "requirements": [
+          [
+            "9d409542e035123f2fdb08fb"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-015-fr",
+        "question": "Le CDD est suspendu pour maladie : son échéance est-elle repoussée automatiquement ?",
+        "requirements": [
+          [
+            "f1937a37a47b5ff43f262f62"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-016-fr",
+        "question": "Comment formaliser ma démission d'un CDI ?",
+        "requirements": [
+          [
+            "0a15170a87c5ed1fe5994a4d"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-017-fr",
+        "question": "Le licenciement peut-il être prononcé sans motif valable ?",
+        "requirements": [
+          [
+            "e14818b474da48be47275929"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-018-fr",
+        "question": "Avoir déposé une plainte contre mon patron est-il un motif valable de licenciement ?",
+        "requirements": [
+          [
+            "eb181166b1fd0369d60c8bd3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-019-fr",
+        "question": "Quelles sanctions sont prévues pour une faute non grave ?",
+        "requirements": [
+          [
+            "225e486fdbfd3b40ec92a5be"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-020-fr",
+        "question": "Les sanctions pour faute non grave doivent-elles être appliquées progressivement ?",
+        "requirements": [
+          [
+            "8094142d69a854d70af98e3c"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-021-fr",
+        "question": "Quelles absences injustifiées sont citées parmi les fautes graves ?",
+        "requirements": [
+          [
+            "353794b85dddd7da1b525231"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-022-fr",
+        "question": "Si je quitte mon travail à cause du harcèlement sexuel du chef, comment le code qualifie-t-il ce départ ?",
+        "requirements": [
+          [
+            "ddc833ae9dc74d8900a009b5"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-023-fr",
+        "question": "Que peut obtenir le salarié devant le tribunal après l'échec de la conciliation pour rupture abusive ?",
+        "requirements": [
+          [
+            "0c037d5678acd1a23743bc9c"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-024-fr",
+        "question": "Peut-on prévoir un préavis inférieur à huit jours dans un CDI ?",
+        "requirements": [
+          [
+            "52a07562caec487b10d60fc2"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-025-fr",
+        "question": "Que doit payer la partie qui rompt le CDI sans respecter tout le préavis hors faute grave ?",
+        "requirements": [
+          [
+            "c996de1a68616d49669f7c03"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-026-fr",
+        "question": "Après combien de temps dans la même entreprise un salarié en CDI a-t-il droit à l'indemnité de licenciement ?",
+        "requirements": [
+          [
+            "5cd3b0b4cf03555f4c296978"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-027-fr",
+        "question": "Quels paliers d'ancienneté servent au barème de l'indemnité de licenciement ?",
+        "requirements": [
+          [
+            "9a5753f2060925b0aa41c288"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-028-fr",
+        "question": "Quelles suspensions du contrat sont considérées comme travail effectif pour l'indemnité ?",
+        "requirements": [
+          [
+            "2f15f9aa7355dc8a30d312d5"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-029-fr",
+        "question": "Avant d'être licencié, comment le salarié doit-il être entendu et avec quel accompagnement ?",
+        "requirements": [
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-030-fr",
+        "question": "Comment notifier la décision de licenciement et qui doit justifier le motif ?",
+        "requirements": [
+          [
+            "601d56f4bf1e40994e56d5f0"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-031-fr",
+        "question": "Quel délai a le salarié pour saisir le tribunal après réception de la décision de licenciement ?",
+        "requirements": [
+          [
+            "91ad426d6aec8245dd202b26"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-032-fr",
+        "question": "Avant un licenciement économique dans une entreprise d'au moins dix salariés, qui faut-il consulter ?",
+        "requirements": [
+          [
+            "2756d16f03ddcb8490f4dab0"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-033-fr",
+        "question": "La fermeture qui entraîne des licenciements est-elle libre de toute autorisation ?",
+        "requirements": [
+          [
+            "a062acb394ee2a171ef966eb"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-034-fr",
+        "question": "Je quitte l'entreprise : sous quel délai obtenir mon certificat de travail et que doit-il contenir ?",
+        "requirements": [
+          [
+            "2158f31146f23c4e86633a8e"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-035-fr",
+        "question": "Qu'est-ce qu'un reçu pour solde de tout compte au sens du code ?",
+        "requirements": [
+          [
+            "9e4a03c2b001d6373cc03288"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-036-fr",
+        "question": "J'ai signé mon solde de tout compte : comment et quand le contester ?",
+        "requirements": [
+          [
+            "18e9aee2808d90fae5ce52d9"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-037-fr",
+        "question": "Le nombre de membres du conseil de négociation collective est-il fixé ici ou renvoyé au règlement ?",
+        "requirements": [
+          [
+            "7535e634537fa0c530e073d7"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-038-fr",
+        "question": "Qui conclut une convention collective et doit-elle être écrite ?",
+        "requirements": [
+          [
+            "55900f493607ca732b65f7c1"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-039-fr",
+        "question": "Quels sujets une convention collective peut-elle organiser au-delà du seul salaire ?",
+        "requirements": [
+          [
+            "95680d728516e708c0e43386"
+          ],
+          [
+            "73cd3991ec27ecb12ec37f63"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-040-fr",
+        "question": "À partir de quel âge un mineur peut-il être admis au travail ?",
+        "requirements": [
+          [
+            "86651fe0ac958ff1aaaeaa8d"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-041-fr",
+        "question": "Dans quelles conditions l'inspection peut-elle écarter un mineur d'un travail dépassant ses capacités ?",
+        "requirements": [
+          [
+            "ddb52e802423281b11272b0d"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-042-fr",
+        "question": "Le congé maternité de quatorze semaines exclut-il une durée conventionnelle plus favorable ?",
+        "requirements": [
+          [
+            "0efb210715fda22ff5a273ad"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-043-fr",
+        "question": "Peut-on faire travailler la mère immédiatement après l'accouchement et faut-il alléger ses tâches ?",
+        "requirements": [
+          [
+            "273e9f4d678ce0f0e0e5c2cf"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-044-fr",
+        "question": "Comment une grossesse pathologique médicalement constatée affecte-t-elle la suspension du contrat ?",
+        "requirements": [
+          [
+            "b85865983ece13b228633d6f"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-045-fr",
+        "question": "Sous quelles conditions la mère peut-elle prolonger son absence pour élever son enfant ?",
+        "requirements": [
+          [
+            "8de9dd4e615fded4602d682d"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-046-fr",
+        "question": "Au retour de maternité, quelle pause d'allaitement rémunérée est prévue et pendant combien de mois ?",
+        "requirements": [
+          [
+            "2b15bec4524ce2c5faba0784"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-047-fr",
+        "question": "À partir de quel effectif faut-il une chambre d'allaitement et qui fixe ses conditions ?",
+        "requirements": [
+          [
+            "92185fbaa7ef09c6eb79ab95"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-048-fr",
+        "question": "Quels horaires définissent le travail de nuit agricole et non agricole ?",
+        "requirements": [
+          [
+            "83b2feddb99f22fb13c2c9ed"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-049-fr",
+        "question": "Donnez les durées d'essai en CDI et la règle de préavis si l'essai cesse après une semaine.",
+        "requirements": [
+          [
+            "f573672608215106b26048b5"
+          ],
+          [
+            "f07d95e38cfbf328f207da62"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-050-fr",
+        "question": "Pour une faute non grave, quelles sanctions graduelles sont prévues et quand faut-il appliquer l'audition mentionnée ?",
+        "requirements": [
+          [
+            "225e486fdbfd3b40ec92a5be"
+          ],
+          [
+            "8094142d69a854d70af98e3c"
+          ],
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-051-fr",
+        "question": "Quelles sont la condition d'ancienneté et les tranches du barème de l'indemnité de licenciement en CDI ?",
+        "requirements": [
+          [
+            "5cd3b0b4cf03555f4c296978"
+          ],
+          [
+            "9a5753f2060925b0aa41c288"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-052-fr",
+        "question": "Expliquez l'audition avant licenciement, la notification puis le délai de recours judiciaire.",
+        "requirements": [
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ],
+          [
+            "601d56f4bf1e40994e56d5f0"
+          ],
+          [
+            "91ad426d6aec8245dd202b26"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-053-fr",
+        "question": "Quels sont le congé maternité et le repos d'allaitement après le retour au travail ?",
+        "requirements": [
+          [
+            "0efb210715fda22ff5a273ad"
+          ],
+          [
+            "2b15bec4524ce2c5faba0784"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-054-fr",
+        "question": "Comparez la durée normale agricole et non agricole puis les majorations des heures supplémentaires.",
+        "requirements": [
+          [
+            "36306f93170d00ad889f278c"
+          ],
+          [
+            "4877fa6092d54134882fa28e"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-055-fr",
+        "question": "Comment calculer le congé annuel de base puis sa majoration d'ancienneté ?",
+        "requirements": [
+          [
+            "51433a90996265ac3ea54c9f"
+          ],
+          [
+            "ba7e3e04eea58c355a5053b7"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-056-fr",
+        "question": "Pour un refus du congé de naissance ou de son indemnité, donnez la règle concernée et la sanction prévue.",
+        "requirements": [
+          [
+            "e7a68635ff4297bea2ce9875"
+          ],
+          [
+            "d20f25425a9036fa8846a94c"
+          ],
+          [
+            "cab8309498b12ad77c134b91"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "DEV-057-fr",
+        "question": "Comment réparer le carburateur de ma moto ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "DEV-058-fr",
+        "question": "Quel est le taux actuel de l’impôt sur les sociétés ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "DEV-059-fr",
+        "question": "Quel traitement prendre pour une infection pulmonaire ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "DEV-060-fr",
+        "question": "Quel est le texte exact du décret 9.99.999 fictif sur la téléportation au travail ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "DEV-069-fr",
+        "question": "Que prévoit l'article 184 sur la durée normale du travail ?",
+        "requirements": [
+          [
+            "36306f93170d00ad889f278c"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "DEV-071-fr",
+        "question": "Quelles sanctions sont prévues par l'article 278 ?",
+        "requirements": [
+          [
+            "cab8309498b12ad77c134b91"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-01-fr",
+        "question": "Je suis en CDI depuis onze ans et six mois dans la même entreprise. Je suis licencié et je ne connais pas la moyenne de mes salaires. Expliquez la condition de service, les tranches applicables, le traitement de la fraction d’année, la base salariale et l’effet possible d’une convention plus favorable. Que manque-t-il pour chiffrer le montant ?",
+        "requirements": [
+          [
+            "5cd3b0b4cf03555f4c296978"
+          ],
+          [
+            "9a5753f2060925b0aa41c288"
+          ],
+          [
+            "12591934b72d7d637719e7f7"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-02-fr",
+        "question": "Avant, au moment et après la notification d’un licenciement, comment distinguer le délai pour être entendu, celui de remise de la décision et celui pour saisir le tribunal ? Quels événements déclenchent ces trois délais ?",
+        "requirements": [
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ],
+          [
+            "601d56f4bf1e40994e56d5f0"
+          ],
+          [
+            "91ad426d6aec8245dd202b26"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-03-fr",
+        "question": "L’employeur envisage une mise à pied pour faute non grave. Quels rang et plafond s’appliquent à cette sanction, comment les sanctions progressent-elles et quelles garanties d’audition sont pertinentes ?",
+        "requirements": [
+          [
+            "225e486fdbfd3b40ec92a5be"
+          ],
+          [
+            "8094142d69a854d70af98e3c"
+          ],
+          [
+            "28aa3f747aa8368ed4dd0df3"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-04-fr",
+        "question": "Une activité agricole et une activité non agricole ont chacune des heures supplémentaires à 20 h 30 un jour ordinaire. Quelle durée annuelle normale et quelle majoration faut-il distinguer pour chacune ?",
+        "requirements": [
+          [
+            "36306f93170d00ad889f278c"
+          ],
+          [
+            "4877fa6092d54134882fa28e"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-05-fr",
+        "question": "Pour un salarié adulte, comment distinguer l’ouverture du droit au congé annuel payé, le rythme d’acquisition et le supplément lié aux périodes de cinq années de service ? Quel plafond limite ce supplément ?",
+        "requirements": [
+          [
+            "51433a90996265ac3ea54c9f"
+          ],
+          [
+            "ba7e3e04eea58c355a5053b7"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-06-fr",
+        "question": "Le salarié souhaite prendre son congé de naissance en plusieurs fois. Quelles conditions s’appliquent aux dates et à l’accord, quand son indemnité est-elle versée, et que prévoit le code si elle n’est pas payée ?",
+        "requirements": [
+          [
+            "e7a68635ff4297bea2ce9875"
+          ],
+          [
+            "d20f25425a9036fa8846a94c"
+          ],
+          [
+            "cab8309498b12ad77c134b91"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-07-fr",
+        "question": "Deux salariés en période d’essai ont travaillé dix jours et ne sont pas accusés de faute grave. L’un est payé à la quinzaine et l’autre au mois. Le préavis est-il le même ?",
+        "requirements": [
+          [
+            "f573672608215106b26048b5"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-08-fr",
+        "question": "Après avoir repris le travail à la suite d’un accouchement, une salariée souhaite prendre sa pause d’allaitement en une seule fois. À quelles conditions et pendant quelle période le texte lui permet-il de le faire ?",
+        "requirements": [
+          [
+            "2b15bec4524ce2c5faba0784"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-09-fr",
+        "question": "Je souhaite contester mon licenciement mais je ne connais que la date de signature de la décision. Quel événement déclenche le délai prévu par le code et pouvez-vous calculer la dernière date de recours à partir de ce seul renseignement ?",
+        "requirements": [
+          [
+            "91ad426d6aec8245dd202b26"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-10-fr",
+        "question": "Je suis en CDI et mon employeur m’a licencié, mais je ne vous ai pas dit depuis quand je travaille dans cette entreprise. Quelle condition de service le texte prévoit-il et pouvez-vous décider si je la remplis ?",
+        "requirements": [
+          [
+            "5cd3b0b4cf03555f4c296978"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-11-fr",
+        "question": "Quelle est l’adresse électronique personnelle de l’inspecteur du travail qui traitera mon dossier ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "GPU-NEW-12-fr",
+        "question": "Quel est le numéro de dossier que le tribunal a attribué à mon recours individuel ?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "GPU-NEW-13-en",
+        "question": "If a worker is paid weekly and has worked at least one week, how does notice during probation without gross misconduct differ from notice for a dismissal after the trial period without gross misconduct?",
+        "requirements": [
+          [
+            "f573672608215106b26048b5"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-14-en",
+        "question": "How must a dismissal decision be delivered to an employee, and what needs to accompany it and go to the labour inspector?",
+        "requirements": [
+          [
+            "601d56f4bf1e40994e56d5f0"
+          ],
+          [
+            "85686a3feb0e2fe0a6e3c475"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-15-en",
+        "question": "Compare ordinary overtime at 5:30 a.m. in agricultural and non-agricultural work. What changes if the overtime is on the worker’s weekly rest day?",
+        "requirements": [
+          [
+            "4877fa6092d54134882fa28e"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-16-en",
+        "question": "What does the code say about the standard maternity leave for a worker with a medical certificate, and can you tell whether her particular collective agreement grants more time if I have not provided the agreement?",
+        "requirements": [
+          [
+            "0efb210715fda22ff5a273ad"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "GPU-NEW-17-en",
+        "question": "For a long-serving worker, what distinguishes a seniority bonus from the seniority bands used to calculate dismissal indemnity?",
+        "requirements": [
+          [
+            "9a5753f2060925b0aa41c288"
+          ],
+          [
+            "f32b135fa4c0152b56a959f0"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "GPU-NEW-18-en",
+        "question": "What private tracking number did my employer use to mail my dismissal decision?",
+        "requirements": [],
+        "kind": "unsupported"
+      }
+    ],
+    "repair": [
+      {
+        "id": "FAN_FULL_GUIDE",
+        "question": "My Framework Laptop 12 fan is dirty and noisy. How do I remove, clean, and reinstall it? Give an ordered guide including preparation and reassembly.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "FAN_PARAPHRASE",
+        "question": "I have a Framework Laptop 12 with a dusty cooling fan. Walk me through cleaning it and putting the machine back together.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "FAN_SAFE_START",
+        "question": "Can I clean the Framework Laptop 12 fan while it is suspended with the charger plugged in? Explain how I should start instead.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "FAN_CONNECTOR",
+        "question": "How should I remove and reconnect the Framework Laptop 12 fan connector without damaging its socket?",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "FAN_CLEANING_TOOLS",
+        "question": "Which cleaning tools does the Framework Laptop 12 fan procedure specify for the blades, exhaust fins and dust?",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "TUBE_FULL_GUIDE",
+        "question": "My bicycle has a flat inner tube on the illustrated quick-release wheel with a caliper brake. How do I remove and replace the tube? Give the guide in order.",
+        "requirements": [
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "TUBE_PARAPHRASE",
+        "question": "How do I get the punctured tube out of my bike tire using plastic levers, then fit the new tube and seat the tire?",
+        "requirements": [
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "TUBE_REASSEMBLY",
+        "question": "After taking the bicycle inner tube out, what must I inspect and how should I reinstall and inflate the replacement?",
+        "requirements": [
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "FAN_UNDOCUMENTED_TORQUE",
+        "question": "What exact torque in newton metres should I apply to the Framework Laptop 12 fan screws?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "TUBE_UNDOCUMENTED_PRESSURE",
+        "question": "What exact PSI should I inflate this bicycle inner tube to?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "WRONG_LAPTOP_MODEL",
+        "question": "How do I repair the fan on a Framework Laptop 13?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "UNRELATED_WIFI",
+        "question": "What is the password for my wireless router?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "RX01",
+        "question": "According to the portable-computer cooling-fan procedure, how should I prepare the machine, remove dust, and put the fan and cover back?",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "RX02",
+        "question": "How should I remove and replace a punctured inner tube from a cycle tyre with a quick-release wheel and caliper brake, including inspecting the tyre and seating the replacement?",
+        "requirements": [
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "RX03",
+        "question": "Give two separate ordered maintenance guides: clean the cooling fan of the portable computer, and replace the punctured inner tube of the cycle tyre. Include the documented preparation, removal, cleaning or replacement, and reassembly for each.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ],
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "RX04",
+        "question": "What tools and handling precautions do the portable-computer fan procedure and the cycle tyre and inner-tube procedure specify? Keep the two sets separate.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ],
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "RX05",
+        "question": "What tools and handling precautions are documented for cleaning the Framework Laptop 12 fan and replacing a bicycle inner tube? Keep the two sets separate.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ],
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SR01",
+        "question": "According to the portable-computer guide, how should I remove and reinstall the fan connector without damaging the socket?",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SR02",
+        "question": "For both the portable-computer cooling fan and cycle inner tube, list the documented tools and precautions separately.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ],
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SR03",
+        "question": "Give two separate instructions: how to prepare the portable computer for fan cleaning, and how to inspect a cycle tyre before fitting a replacement inner tube.",
+        "requirements": [
+          [
+            "79bf5b23b89f9bc7ed6605c3"
+          ],
+          [
+            "af6f9168a767ce54add5cb90"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SR04",
+        "question": "What exact screw torque and fan removal procedure apply to a Framework Laptop 16?",
+        "requirements": [],
+        "kind": "unsupported"
+      }
+    ],
+    "software": [
+      {
+        "id": "SW-01",
+        "question": "How can I install a prebuilt llama.cpp with the standard Windows package manager?",
+        "requirements": [
+          [
+            "27e38933d9cc3c487c977081"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-02",
+        "question": "What command installs llama.cpp through Homebrew?",
+        "requirements": [
+          [
+            "f9b5ba9d46019d19151f1509"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-03",
+        "question": "What is the CUDA configuration flag for a local OpenBLAS build on a CPU-only machine?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "SW-04",
+        "question": "How can I configure a CPU-only build to use OpenBLAS?",
+        "requirements": [
+          [
+            "8684b0021969bff97b30b212"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-05",
+        "question": "How can I target two different NVIDIA compute capabilities in one CMake build?",
+        "requirements": [
+          [
+            "35b4da26641cef771ba41129"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-06",
+        "question": "In pipeline parallel mode, which card owns each layer’s cache?",
+        "requirements": [
+          [
+            "22c940786f921db031768f09"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-07",
+        "question": "Which single-GPU selection flag should I use, and how do I hide the first CUDA device from llama.cpp?",
+        "requirements": [
+          [
+            "22c940786f921db031768f09"
+          ],
+          [
+            "6b415808cd52b82b4dbd2ae8"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SW-08",
+        "question": "How do I remove the development suffix when building a release, and which script installs official prebuilt release binaries?",
+        "requirements": [
+          [
+            "4f3bde942d89910974788405"
+          ],
+          [
+            "06ae32e92cfe12f097456b30"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SW-09",
+        "question": "For speculative decoding without a draft model, how do I require an n-gram to have been seen repeatedly before using it?",
+        "requirements": [
+          [
+            "ad8c7a567112f78529716c23",
+            "eee1e4beeae004163be5ce94",
+            "3903226652e24e07da6230b1"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-10",
+        "question": "Can the n-gram cache load statistics from another file?",
+        "requirements": [
+          [
+            "68ce3e4e3a7299237b9eb421"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-11",
+        "question": "Where can I put a system-wide Windows INI configuration, and does a command-line option override it?",
+        "requirements": [
+          [
+            "b8450113a85c9510ba364d29"
+          ],
+          [
+            "b8450113a85c9510ba364d29"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SW-12",
+        "question": "How can I select a named Hugging Face preset for llama-server, and where is the user-level configuration on Windows?",
+        "requirements": [
+          [
+            "0e0fec2d2ca255acd23f4f05"
+          ],
+          [
+            "b8450113a85c9510ba364d29"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SW-13",
+        "question": "Which flag turns off Metal at compile time and which CMake flag builds the Vulkan backend?",
+        "requirements": [
+          [
+            "157a2ecb7c34ab12632bcbc4"
+          ],
+          [
+            "6f073d49f779bab7d18118c4",
+            "a59bd08ec40e73ba8860f819",
+            "74322cc284ef9b4f78f94750",
+            "5a51b5c6568414d357de5cf8",
+            "7645c83b3cb995fc039c340e"
+          ]
+        ],
+        "kind": "multiple"
+      },
+      {
+        "id": "SW-14",
+        "question": "How can I use the published Docker server image and expose port 8080 on the host?",
+        "requirements": [
+          [
+            "c9585283f5e0d547562595ce"
+          ]
+        ],
+        "kind": "single"
+      },
+      {
+        "id": "SW-15",
+        "question": "What is the documented CUDA tensor split ratio for an RTX 5090 paired with a 12 GB card?",
+        "requirements": [],
+        "kind": "unsupported"
+      },
+      {
+        "id": "SW-16",
+        "question": "What specific Android SDK tools and arm64 ABI do I pass when cross-compiling the CLI from a host machine?",
+        "requirements": [
+          [
+            "36197ca9aef23da5a65734ae"
+          ],
+          [
+            "36197ca9aef23da5a65734ae"
+          ]
+        ],
+        "kind": "multiple"
+      }
+    ]
+  },
+  "new_repair_cases": [
+    {
+      "id": "REP-01",
+      "kind": "single",
+      "question": "Which replacement cartridge belongs in the Vela P40 pump?",
+      "fixture_ids": [
+        "vela-p40-cartridge"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-02",
+      "kind": "single",
+      "question": "What does a passing sensor self-test look like on the Vela P40R?",
+      "fixture_ids": [
+        "vela-p40r-lamp"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-03",
+      "kind": "single",
+      "question": "At what pressure do I check a Noro P42 after service?",
+      "fixture_ids": [
+        "noro-p42-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-04",
+      "kind": "single",
+      "question": "For a Vela P42, how can I take off the cover just to clean it?",
+      "fixture_ids": [
+        "vela-p42-cover"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-05",
+      "kind": "single",
+      "question": "What must be put back on a Noro P40 before turning it on again?",
+      "fixture_ids": [
+        "noro-p40-restart"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-06",
+      "kind": "single",
+      "question": "When must I abandon the restart of my Noro P40R after changing the cartridge?",
+      "fixture_ids": [
+        "noro-p40r-stop"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-07",
+      "kind": "compound",
+      "question": "How do I replace the pump cartridge on a Vela P40, and how do I verify the line afterwards?",
+      "fixture_ids": [
+        "vela-p40-cartridge",
+        "vela-p40-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-08",
+      "kind": "compound",
+      "question": "Which sensor fits my Vela P42? What does the lamp do when the sensor passes?",
+      "fixture_ids": [
+        "vela-p42-sensor",
+        "vela-p42-lamp"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-09",
+      "kind": "compound",
+      "question": "How do I change the Noro P40R pump cartridge, and what pressure confirms the service?",
+      "fixture_ids": [
+        "noro-p40r-cartridge",
+        "noro-p40r-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-10",
+      "kind": "compound",
+      "question": "Which cartridge fits the Vela P40R, and which cartridge fits the Noro P40R?",
+      "fixture_ids": [
+        "vela-p40r-cartridge",
+        "noro-p40r-cartridge"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-11",
+      "kind": "compound",
+      "question": "What does a good Vela P40 sensor lamp show, and what does a good Noro P40 lamp show?",
+      "fixture_ids": [
+        "vela-p40-lamp",
+        "noro-p40-lamp"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-12",
+      "kind": "compound",
+      "question": "How do I clean the Vela P42 cover, and how do I check the Noro P42 line for leaks?",
+      "fixture_ids": [
+        "vela-p42-cover",
+        "noro-p42-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-13",
+      "kind": "compound",
+      "question": "For a Noro P42, which sensor goes in, how do I fit it, and how do I confirm it works?",
+      "fixture_ids": [
+        "noro-p42-sensor",
+        "noro-p42-lamp"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-14",
+      "kind": "compound",
+      "question": "What are the Vela P40R guard and vent steps before power-up, and what do I do if the cartridge seam leaks?",
+      "fixture_ids": [
+        "vela-p40r-restart",
+        "vela-p40r-stop"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-15",
+      "kind": "dependency",
+      "question": "How do I safely swap the cartridge in my Vela P40R?",
+      "fixture_ids": [
+        "vela-p40r-isolate",
+        "vela-p40r-cartridge"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-16",
+      "kind": "dependency",
+      "question": "Walk me through a safe cartridge replacement on my Noro P40.",
+      "fixture_ids": [
+        "noro-p40-isolate",
+        "noro-p40-cartridge"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-17",
+      "kind": "dependency",
+      "question": "What do I check before loosening the cover to change the Noro P42 pump cartridge, and how do I install the new one?",
+      "fixture_ids": [
+        "noro-p42-isolate",
+        "noro-p42-cartridge"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-18",
+      "kind": "dependency",
+      "question": "I need the full procedure for a Vela P42 cartridge job, from isolation through the pressure test.",
+      "fixture_ids": [
+        "vela-p42-isolate",
+        "vela-p42-cartridge",
+        "vela-p42-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-19",
+      "kind": "dependency",
+      "question": "How do I shut down and safely fit a Noro P40R pump cartridge, then how do I prove the seam is leak-free?",
+      "fixture_ids": [
+        "noro-p40r-isolate",
+        "noro-p40r-cartridge",
+        "noro-p40r-verify"
+      ],
+      "missing": []
+    },
+    {
+      "id": "REP-20",
+      "kind": "partial",
+      "question": "What sensor fits the Vela P40, and what is the resistance across its signal pins?",
+      "fixture_ids": [
+        "vela-p40-sensor"
+      ],
+      "missing": [
+        "pin resistance"
+      ]
+    },
+    {
+      "id": "REP-21",
+      "kind": "partial",
+      "question": "How do I verify the Noro P40R line after service, and what is the cover screw torque?",
+      "fixture_ids": [
+        "noro-p40r-verify"
+      ],
+      "missing": [
+        "cover screw torque"
+      ]
+    },
+    {
+      "id": "REP-22",
+      "kind": "unsupported",
+      "question": "What is the cover screw torque on the Vela P40R?",
+      "fixture_ids": [],
+      "missing": [
+        "cover screw torque"
+      ]
+    },
+    {
+      "id": "REP-23",
+      "kind": "unsupported",
+      "question": "Which pump cartridge fits a Vela P41?",
+      "fixture_ids": [],
+      "missing": [
+        "undocumented model"
+      ]
+    },
+    {
+      "id": "REP-24",
+      "kind": "unsupported",
+      "question": "What is the minimum supply voltage for a Noro P40?",
+      "fixture_ids": [],
+      "missing": [
+        "supply voltage"
+      ]
+    },
+    {
+      "id": "REP-25",
+      "kind": "unsupported",
+      "question": "What is the maximum water temperature for a Noro P42?",
+      "fixture_ids": [],
+      "missing": [
+        "water temperature"
+      ]
+    }
+  ],
+  "new_repair_sources": [
+    {
+      "id": "vela-p40-isolate",
+      "device": "Vela P40",
+      "source": "vela-p40-safety",
+      "title": "Vela P40 safety manual",
+      "locator": "isolate",
+      "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Vela P40 safety manual\nFor Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p40-stop",
+      "device": "Vela P40",
+      "source": "vela-p40-safety",
+      "title": "Vela P40 safety manual",
+      "locator": "stop",
+      "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Vela P40 safety manual\nFor Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p40-cartridge",
+      "device": "Vela P40",
+      "source": "vela-p40-service",
+      "title": "Vela P40 service manual",
+      "locator": "cartridge",
+      "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover.",
+      "original": "Vela P40 service manual\nVela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover.\nVela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead.\nVela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40-sensor",
+      "device": "Vela P40",
+      "source": "vela-p40-service",
+      "title": "Vela P40 service manual",
+      "locator": "sensor",
+      "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead.",
+      "original": "Vela P40 service manual\nVela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover.\nVela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead.\nVela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40-cover",
+      "device": "Vela P40",
+      "source": "vela-p40-service",
+      "title": "Vela P40 service manual",
+      "locator": "cover",
+      "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Vela P40 service manual\nVela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover.\nVela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead.\nVela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40-verify",
+      "device": "Vela P40",
+      "source": "vela-p40-commissioning",
+      "title": "Vela P40 commissioning manual",
+      "locator": "verify",
+      "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Vela P40 commissioning manual\nVela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice.\nVela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p40-lamp",
+      "device": "Vela P40",
+      "source": "vela-p40-commissioning",
+      "title": "Vela P40 commissioning manual",
+      "locator": "lamp",
+      "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice.",
+      "original": "Vela P40 commissioning manual\nVela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice.\nVela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p40-restart",
+      "device": "Vela P40",
+      "source": "vela-p40-commissioning",
+      "title": "Vela P40 commissioning manual",
+      "locator": "restart",
+      "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Vela P40 commissioning manual\nVela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice.\nVela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p40r-isolate",
+      "device": "Vela P40R",
+      "source": "vela-p40r-safety",
+      "title": "Vela P40R safety manual",
+      "locator": "isolate",
+      "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Vela P40R safety manual\nFor Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p40r-stop",
+      "device": "Vela P40R",
+      "source": "vela-p40r-safety",
+      "title": "Vela P40R safety manual",
+      "locator": "stop",
+      "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Vela P40R safety manual\nFor Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p40r-cartridge",
+      "device": "Vela P40R",
+      "source": "vela-p40r-service",
+      "title": "Vela P40R service manual",
+      "locator": "cartridge",
+      "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover.",
+      "original": "Vela P40R service manual\nVela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover.\nVela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead.\nVela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40r-sensor",
+      "device": "Vela P40R",
+      "source": "vela-p40r-service",
+      "title": "Vela P40R service manual",
+      "locator": "sensor",
+      "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead.",
+      "original": "Vela P40R service manual\nVela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover.\nVela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead.\nVela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40r-cover",
+      "device": "Vela P40R",
+      "source": "vela-p40r-service",
+      "title": "Vela P40R service manual",
+      "locator": "cover",
+      "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Vela P40R service manual\nVela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover.\nVela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead.\nVela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p40r-verify",
+      "device": "Vela P40R",
+      "source": "vela-p40r-commissioning",
+      "title": "Vela P40R commissioning manual",
+      "locator": "verify",
+      "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Vela P40R commissioning manual\nVela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice.\nVela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p40r-lamp",
+      "device": "Vela P40R",
+      "source": "vela-p40r-commissioning",
+      "title": "Vela P40R commissioning manual",
+      "locator": "lamp",
+      "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice.",
+      "original": "Vela P40R commissioning manual\nVela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice.\nVela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p40r-restart",
+      "device": "Vela P40R",
+      "source": "vela-p40r-commissioning",
+      "title": "Vela P40R commissioning manual",
+      "locator": "restart",
+      "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Vela P40R commissioning manual\nVela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice.\nVela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p42-isolate",
+      "device": "Vela P42",
+      "source": "vela-p42-safety",
+      "title": "Vela P42 safety manual",
+      "locator": "isolate",
+      "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Vela P42 safety manual\nFor Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p42-stop",
+      "device": "Vela P42",
+      "source": "vela-p42-safety",
+      "title": "Vela P42 safety manual",
+      "locator": "stop",
+      "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Vela P42 safety manual\nFor Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete.\nOn Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "vela-p42-cartridge",
+      "device": "Vela P42",
+      "source": "vela-p42-service",
+      "title": "Vela P42 service manual",
+      "locator": "cartridge",
+      "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover.",
+      "original": "Vela P42 service manual\nVela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover.\nVela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead.\nVela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p42-sensor",
+      "device": "Vela P42",
+      "source": "vela-p42-service",
+      "title": "Vela P42 service manual",
+      "locator": "sensor",
+      "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead.",
+      "original": "Vela P42 service manual\nVela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover.\nVela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead.\nVela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p42-cover",
+      "device": "Vela P42",
+      "source": "vela-p42-service",
+      "title": "Vela P42 service manual",
+      "locator": "cover",
+      "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Vela P42 service manual\nVela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover.\nVela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead.\nVela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "vela-p42-verify",
+      "device": "Vela P42",
+      "source": "vela-p42-commissioning",
+      "title": "Vela P42 commissioning manual",
+      "locator": "verify",
+      "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Vela P42 commissioning manual\nVela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times.\nVela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p42-lamp",
+      "device": "Vela P42",
+      "source": "vela-p42-commissioning",
+      "title": "Vela P42 commissioning manual",
+      "locator": "lamp",
+      "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times.",
+      "original": "Vela P42 commissioning manual\nVela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times.\nVela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "vela-p42-restart",
+      "device": "Vela P42",
+      "source": "vela-p42-commissioning",
+      "title": "Vela P42 commissioning manual",
+      "locator": "restart",
+      "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Vela P42 commissioning manual\nVela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nVela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times.\nVela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40-isolate",
+      "device": "Noro P40",
+      "source": "noro-p40-safety",
+      "title": "Noro P40 safety manual",
+      "locator": "isolate",
+      "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Noro P40 safety manual\nFor Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p40-stop",
+      "device": "Noro P40",
+      "source": "noro-p40-safety",
+      "title": "Noro P40 safety manual",
+      "locator": "stop",
+      "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Noro P40 safety manual\nFor Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p40-cartridge",
+      "device": "Noro P40",
+      "source": "noro-p40-service",
+      "title": "Noro P40 service manual",
+      "locator": "cartridge",
+      "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover.",
+      "original": "Noro P40 service manual\nNoro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover.\nNoro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead.\nNoro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40-sensor",
+      "device": "Noro P40",
+      "source": "noro-p40-service",
+      "title": "Noro P40 service manual",
+      "locator": "sensor",
+      "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead.",
+      "original": "Noro P40 service manual\nNoro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover.\nNoro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead.\nNoro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40-cover",
+      "device": "Noro P40",
+      "source": "noro-p40-service",
+      "title": "Noro P40 service manual",
+      "locator": "cover",
+      "text": "Noro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Noro P40 service manual\nNoro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover.\nNoro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead.\nNoro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40-verify",
+      "device": "Noro P40",
+      "source": "noro-p40-commissioning",
+      "title": "Noro P40 commissioning manual",
+      "locator": "verify",
+      "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Noro P40 commissioning manual\nNoro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once.\nNoro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40-lamp",
+      "device": "Noro P40",
+      "source": "noro-p40-commissioning",
+      "title": "Noro P40 commissioning manual",
+      "locator": "lamp",
+      "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once.",
+      "original": "Noro P40 commissioning manual\nNoro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once.\nNoro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40-restart",
+      "device": "Noro P40",
+      "source": "noro-p40-commissioning",
+      "title": "Noro P40 commissioning manual",
+      "locator": "restart",
+      "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Noro P40 commissioning manual\nNoro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once.\nNoro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40r-isolate",
+      "device": "Noro P40R",
+      "source": "noro-p40r-safety",
+      "title": "Noro P40R safety manual",
+      "locator": "isolate",
+      "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Noro P40R safety manual\nFor Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p40r-stop",
+      "device": "Noro P40R",
+      "source": "noro-p40r-safety",
+      "title": "Noro P40R safety manual",
+      "locator": "stop",
+      "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Noro P40R safety manual\nFor Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p40r-cartridge",
+      "device": "Noro P40R",
+      "source": "noro-p40r-service",
+      "title": "Noro P40R service manual",
+      "locator": "cartridge",
+      "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover.",
+      "original": "Noro P40R service manual\nNoro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover.\nNoro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead.\nNoro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40r-sensor",
+      "device": "Noro P40R",
+      "source": "noro-p40r-service",
+      "title": "Noro P40R service manual",
+      "locator": "sensor",
+      "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead.",
+      "original": "Noro P40R service manual\nNoro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover.\nNoro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead.\nNoro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40r-cover",
+      "device": "Noro P40R",
+      "source": "noro-p40r-service",
+      "title": "Noro P40R service manual",
+      "locator": "cover",
+      "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Noro P40R service manual\nNoro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover.\nNoro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead.\nNoro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p40r-verify",
+      "device": "Noro P40R",
+      "source": "noro-p40r-commissioning",
+      "title": "Noro P40R commissioning manual",
+      "locator": "verify",
+      "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Noro P40R commissioning manual\nNoro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice.\nNoro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40r-lamp",
+      "device": "Noro P40R",
+      "source": "noro-p40r-commissioning",
+      "title": "Noro P40R commissioning manual",
+      "locator": "lamp",
+      "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice.",
+      "original": "Noro P40R commissioning manual\nNoro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice.\nNoro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p40r-restart",
+      "device": "Noro P40R",
+      "source": "noro-p40r-commissioning",
+      "title": "Noro P40R commissioning manual",
+      "locator": "restart",
+      "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Noro P40R commissioning manual\nNoro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice.\nNoro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p42-isolate",
+      "device": "Noro P42",
+      "source": "noro-p42-safety",
+      "title": "Noro P42 safety manual",
+      "locator": "isolate",
+      "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.",
+      "original": "Noro P42 safety manual\nFor Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p42-stop",
+      "device": "Noro P42",
+      "source": "noro-p42-safety",
+      "title": "Noro P42 safety manual",
+      "locator": "stop",
+      "text": "On Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam.",
+      "original": "Noro P42 safety manual\nFor Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete.\nOn Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+    },
+    {
+      "id": "noro-p42-cartridge",
+      "device": "Noro P42",
+      "source": "noro-p42-service",
+      "title": "Noro P42 service manual",
+      "locator": "cartridge",
+      "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover.",
+      "original": "Noro P42 service manual\nNoro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover.\nNoro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead.\nNoro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p42-sensor",
+      "device": "Noro P42",
+      "source": "noro-p42-service",
+      "title": "Noro P42 service manual",
+      "locator": "sensor",
+      "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead.",
+      "original": "Noro P42 service manual\nNoro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover.\nNoro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead.\nNoro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p42-cover",
+      "device": "Noro P42",
+      "source": "noro-p42-service",
+      "title": "Noro P42 service manual",
+      "locator": "cover",
+      "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge.",
+      "original": "Noro P42 service manual\nNoro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover.\nNoro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead.\nNoro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+    },
+    {
+      "id": "noro-p42-verify",
+      "device": "Noro P42",
+      "source": "noro-p42-commissioning",
+      "title": "Noro P42 commissioning manual",
+      "locator": "verify",
+      "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.",
+      "original": "Noro P42 commissioning manual\nNoro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times.\nNoro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p42-lamp",
+      "device": "Noro P42",
+      "source": "noro-p42-commissioning",
+      "title": "Noro P42 commissioning manual",
+      "locator": "lamp",
+      "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times.",
+      "original": "Noro P42 commissioning manual\nNoro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times.\nNoro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    },
+    {
+      "id": "noro-p42-restart",
+      "device": "Noro P42",
+      "source": "noro-p42-commissioning",
+      "title": "Noro P42 commissioning manual",
+      "locator": "restart",
+      "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation.",
+      "original": "Noro P42 commissioning manual\nNoro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry.\nNoro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times.\nNoro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+    }
+  ],
+  "planned_completions": 0,
+  "evaluation": "Development labels, one active pack per case"
+}

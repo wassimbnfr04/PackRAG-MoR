@@ -1,0 +1,37 @@
+{
+  "protected": {
+    "scripts/lfm3_budget_eval.py": "94423a57eae950f64a2d51ba51a905830c3a816dc3e45de6f8d6fdd21f3ba96a",
+    "scripts/lfm3_phone_prepare.py": "289fc010732805cdabd088aaf85336976a44da97c212905a58da7061e59e893e",
+    "product/tests/test_lfm3_budget_diagnostic.py": "33cbe474a82a42865612c7b88d6383b394c7809bb564f9db7d8ea3c8fdc1bf62",
+    "docs/adr/ADR-025-lfm3-higher-budget-phone-probe.md": "98d341f44b14942a11b2e32519ce50ad1bf24eca84bc3c97aa4408ec0041e846",
+    "artifacts/improvements/lfm3-2026-10-28-0001/freeze-0003/cases.json": "e43d12c455cc1ecc065d75ba4bec36f0f8ec2ce2547ed139192c3a3590a8adf4",
+    "artifacts/improvements/lfm3-2026-10-28-0001/assets-verified.json": "878988d7ad052fb1a037bb803619de0e77f9f485ef1705f8354d0f0775470876",
+    "artifacts/improvements/lfm3-budget-phone-2026-10-28-0001/android-runtime-source.json": "c178643512070b26c1e6d3ac7c0b5339a2904c8a4cde4c6b4cb3b9a76da2b1e2"
+  },
+  "cases_sha256": "c5dda71f67e4a3445be2736bd80de2497a2f0f2a4bfdd1ae1cfb57b8368c5b10",
+  "host_cases": [
+    "FR12",
+    "NR14"
+  ],
+  "host_initial_output": 4096,
+  "host_initial_context": 6144,
+  "host_conditional_output": 6144,
+  "host_conditional_context": 8192,
+  "host_maximum_calls": 4,
+  "phone_case": "FR12",
+  "phone_baseline": {
+    "output": 2048,
+    "context": 3072
+  },
+  "phone_initial_high": {
+    "output": 4096,
+    "context": 6144
+  },
+  "phone_maximum_calls": 2,
+  "thinking": true,
+  "separate_reasoning_cap": null,
+  "evaluator_context_override": false,
+  "actual_retriever_context_replayed": true,
+  "source_scope_changed": false,
+  "app_modified": false
+}

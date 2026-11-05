@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-27",
+  "milestone": "I1 developer import",
+  "status": "BOUNDED_ACCEPTANCE_PASSED",
+  "source_base_commit": "7b3431c48fda6e88d8f2063d799c8203efe8b494",
+  "branch": "codex/developer-import-improvements",
+  "original_files_preserved": 20806,
+  "original_file_mismatches": 0,
+  "inherited_user_edits": [
+    "docs/m5/M5A_RESULTS.md",
+    "docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md"
+  ],
+  "host_focused": {
+    "passed": 28,
+    "result": "host-import-tests-0003.xml"
+  },
+  "host_full": {
+    "passed": 1406,
+    "sandbox_hardlink_failure": 1,
+    "result": "host-regression-0001.xml"
+  },
+  "host_affected_module_retry": {
+    "passed": 17,
+    "failed": 0,
+    "result": "bootstrap-tests-0002.xml",
+    "unique_cases_green_across_main_and_retry": 1407
+  },
+  "kotlin_jvm": {
+    "passed": 101,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android_device": {
+    "model": "SM_S908B",
+    "tests": 1,
+    "passed": 1,
+    "elapsed_seconds": 2.023,
+    "log": "phone-unsigned-import-0001.log",
+    "result": "phone-result.json"
+  },
+  "native_model_calls": 0,
+  "visual_picker_tests": 0,
+  "publication": false,
+  "original_app_replaced": false,
+  "final_apks_identical_to_device_tested_apks": true,
+  "apks": {
+    "product\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk": {
+      "bytes": 74673824,
+      "sha256": "36bcd5c5f0d8f9ebf809a9e034a29105313f5b48f2b986a291e9b6719fb54ee3"
+    },
+    "product\\android\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk": {
+      "bytes": 11368995,
+      "sha256": "94ff5ecc4ea9ae4bbe3150e7f884554d4cf31de6c69fc8bc81a29da8eeab6650"
+    }
+  },
+  "documentation_sha256": {
+    "STATUS.md": "f7f990407c5eefb8c3e6289c3157f74ccba71b68104f24d65e01d35e3ed6ead2",
+    "PLAN.md": "10f4b4b5229219c8d27fe7fa0681acddb3a8aade36eb1768b5a8edccbbb0102d",
+    "DECISIONS.md": "d1d801cdfb7551ce67c9ae18667efb044c8558faf6e79b29d15259984cc9f1d6",
+    "docs/DEVELOPER_IMPORT.md": "f64d85603bb339f32ef138ff02fb0e9916a38376033549782767611c296a35a2",
+    "docs/ARCHITECTURE_REVIEW_2026-10-27.md": "61e8448c3a66488c2650c575d8d6cdd402be5b250c20dfcca2d37affb78e6f0f",
+    "docs/adr/ADR-016-developer-import-without-publisher-signing.md": "ca5bfe13422278bf7b7a3ba9bb667bc82fce7dcd7cb0dba20568bb4f5ac1c88e",
+    "scripts/developer_import.py": "aece055b1dd8d01b5d5d86fcdde2d59f6e2ffbe8da5c92fa0fbed7b9412022c6",
+    "product/tests/test_unsigned_developer_import.py": "cea2212c0bd8fa3a8ca8b4c17d228b820beedbbf2375ed2e923a892a8d4026bb"
+  },
+  "limits": [
+    "No generator quality promotion",
+    "No general chat/history implementation",
+    "No I2 admission/pack isolation repair yet",
+    "Model assets not migrated into the separate app"
+  ],
+  "failed_attempts_retained": [
+    "host-import-tests.xml",
+    "host-import-tests-0002.xml",
+    "host-regression-0001.xml",
+    "android-build-0001.log"
+  ],
+  "environment_notes": [
+    "Sandbox TEMP caused initial fixture/CLI setup failures; workspace TEMP succeeds",
+    "Sandbox local sockets blocked first Gradle/ADB starts; normal host execution succeeds",
+    "Sandbox denied existing bootstrap hard-link operation; the unchanged module passes outside sandbox"
+  ]
+}

@@ -1,0 +1,40 @@
+# Host query wording comparison
+
+**Decision. Advance curated terminology expansion to a fresh evaluation. Keep LFM2.5-generated rewriting experimental.** The terminology arm improved complete prompt evidence on two development cases without losing a previously complete case. Generated rewriting recovered one of those cases and lost a different one. The original and the added search text stayed separate from the answer prompt in every arm.
+
+## What was tested
+
+- 27 questions written and frozen before retrieval, nine each for Labour Code, technical repair and software documentation. Each field had seven supported and two unsupported controls. The questions were new wordings on known sources, and several topics were previously studied. The small hint dictionaries and development questions were designed in the same experiment, so their gain estimates are in-sample and lack independent review.
+- Labour used the existing 600-chunk French pack. Repair used the same two frozen factual guide digests segmented into 14 chunks of up to two sentences per chunk. Software reused the existing 166-chunk fixture made from the vendored llama.cpp documentation. Pack sources and exact label anchors are recorded in `cases.json` and the scored run catalogs. The repair fixture tests passage selection, with limited manual and device diversity.
+- Original used the existing Granite embedding and SQLite BM25/RRF. Terminology added reviewed phrases to an alternate lexical query while reusing the original vector. Model used one short LFM2.5 completion to generate an alternate query in the pack language and embedded it separately. For both alternate arms, merge votes were `1/(10+original rank) + 0.5/(10+alternate rank)` with a missing vote equal to zero. Exact hits from original search retained priority. Alternate-only exact hits were excluded. Search still used the original as-of scope. The outer merge and hints are experimental code, not a product profile.
+- All arms then used the same existing development ranked admission, at most four roots, actual `prepare()` selection, and the native LFM2.5 template and tokenizer. The fixed caps were four chunks, 1,200 evidence tokens, 1,536 prefill tokens and 3,072 context. Largest actual prompt was 1,503 prefill tokens and largest evidence block was 1,106 tokens. No answer was generated. Uncalibrated ranked admission gives test contexts even when the pack cannot answer the question, so this is not an abstention test.
+- The already installed LFM2.5 QAD Q4_0 checkpoint and llama.cpp b11960 Vulkan binary were hash recorded. Full RTX 4090 Laptop GPU layer offload was verified by the reused launcher. Search timings exclude prompt assembly. The model rewrite timing includes rendering and tokenizing its own prompt. No Android run was made.
+
+## Results
+
+Each cell shows complete evidence in the actual packed prompt, followed by macro shortlist Recall@4 in parentheses. The 21 supported cases are the recall denominator. Unsupported controls are handled separately.
+
+| Arm | Labour Code | Repair | Software | Total |
+|---|---:|---:|---:|---:|
+| Original | 5/7 (78.6%) | 5/7 (85.7%) | 6/7 (85.7%) | 16/21 (83.3%) |
+| Original plus terminology | 6/7 (85.7%) | 6/7 (92.9%) | 6/7 (85.7%) | 18/21 (88.1%) |
+| Original plus LFM2.5 rewrite | 4/7 (64.3%) | 6/7 (92.9%) | 6/7 (100%) | 16/21 (85.7%) |
+
+Every arm had all labeled evidence somewhere in its merged shortlist on all 21 supported cases. **The measured gains came from moving evidence already found into the prompt.** The experiment does not establish recovery of previously undiscovered evidence. All six unsupported controls received some context in all arms. R08 asked about Laptop 16 but every arm admitted Laptop 12 passages. R05 and R06 also admitted unrelated laptop chunks on bicycle questions. These are wrong-scope context findings. No claim about a final refusal or hallucination follows from them.
+
+- L06, hearing and delivery of a dismissal decision. Terminology moved the notification provision from fifth to fourth, completing the evidence with the hearing provision. The model rewrite left notification sixth.
+- R05, inner-tube removal and checking for the cause of a puncture. Terminology moved the inspection passage from sixth to fourth while retaining the removal passage. The model moved inspection to third, but it wrote the supposed English query in Chinese and rendered the tube as an air container. The original search and curated terms already supplied the same useful evidence without that error.
+- L03, what must be communicated in writing at hiring. The model preserved the broad meaning but displaced the right provision from second to seventh. Both original and terminology retained it.
+- S01, limiting software to a single GPU. The model moved the applicable split-mode passage from fifth to fourth. It was admitted, but did not survive token selection. The model arm therefore gained in software Recall@4 while keeping the same actual prompt coverage.
+- L05, base leave plus seniority increase. Both passages were in all shortlists. The baseline and terminology paths returned `REQUIRED_EVIDENCE_NOT_RETRIEVED` during admission because a selected root's required evidence was missing. The model arm packed a prompt with neither of the two requested provisions. R09 likewise retained only one of the two repair requirements with unused token capacity. Both are reasons to work on admission and selection alongside search wording.
+
+The terminology arm had 19 queries with matching hints. Its median paired search overhead was 3.6 ms over all 27 cases and 5.6 ms on the cases that actually ran the alternate search. The model arm added median 196 ms over all 27 cases. The rewrite call itself took median 168 ms and p95 279 ms on the host GPU, with median 21 emitted tokens and a maximum of 52 of the permitted 96. The Labour Code pack's median original search took 103 ms, terminology 191 ms and model 369 ms, so the overall median hides a larger cost on the biggest pack. These are host observations only.
+
+## Rewriter format repairs and review
+
+- `run-0001` loaded its private localhost server but the workspace sandbox denied loopback access. No cases were recorded. Subsequent runs used authorized access to the localhost server.
+- `run-0002` used the chat endpoint with a zero reasoning budget. LFM2.5 emitted tool-call text on 24/27 cases. The harness rejected each and ran only original search for the model arm on those cases. The model received no tools, and none of these strings were executed. The three usable responses were close to the original wording.
+- `run-0003` used native completion, prefilled the reasoning close, and constrained output to one line without reserved delimiters. It removed tool syntax but often elicited meta-commentary. It also regressed R02. This was retained as a failed interface contrast.
+- `run-0004` added one fixed museum example per requested language, a search-query prefix and a check for overt protocol chatter. The scored model arm is from this run. Four outputs fell back due to added numeric strings, including one invented date. Four outputs used Chinese when English was requested. The one-line and number checks did not catch language or meaning drift. Format repairs reused the same cohort, so model results are diagnostic. Baseline and terminology ranks, selected passages, prompt states and token counts reproduced exactly across all three completed runs.
+
+The substantive review covers every rewrite and checks actual evidence for gains, regressions and negatives. See `MANUAL_REVIEW.md`. The exact questions, generated search text, rank lists, admitted and selected source IDs, native token counts and timings are in `run-0004/records.jsonl`, with canonical text in the run catalogs. The relevant existing suite passed 36 tests in `contracts.xml`. Production and Android source were untouched. The next comparison should freeze new labels independently of the hint data and include realistic device variants and exact-span support for each requested part.

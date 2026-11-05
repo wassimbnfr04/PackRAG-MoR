@@ -1,0 +1,473 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :core-model:preBuild UP-TO-DATE
+> Task :core-model:preDebugBuild UP-TO-DATE
+> Task :core-model:processDebugNavigationResources
+> Task :embedding-onnx:preBuild UP-TO-DATE
+> Task :embedding-onnx:preDebugBuild UP-TO-DATE
+> Task :embedding-onnx:processDebugNavigationResources
+> Task :generator-api:preBuild UP-TO-DATE
+> Task :generator-api:preDebugBuild UP-TO-DATE
+> Task :generator-api:processDebugNavigationResources
+> Task :generator-llama:preBuild UP-TO-DATE
+> Task :generator-llama:preDebugBuild UP-TO-DATE
+> Task :generator-llama:processDebugNavigationResources
+> Task :grounded-runtime:preBuild UP-TO-DATE
+> Task :grounded-runtime:preDebugBuild UP-TO-DATE
+> Task :grounded-runtime:processDebugNavigationResources
+> Task :kpack-registry:preBuild UP-TO-DATE
+> Task :kpack-registry:preDebugBuild UP-TO-DATE
+> Task :kpack-registry:processDebugNavigationResources
+> Task :retrieval:preBuild UP-TO-DATE
+> Task :retrieval:preDebugBuild UP-TO-DATE
+> Task :retrieval:processDebugNavigationResources
+> Task :security-crypto:preBuild UP-TO-DATE
+> Task :security-crypto:preDebugBuild UP-TO-DATE
+> Task :security-crypto:processDebugNavigationResources
+> Task :source-viewer:preBuild UP-TO-DATE
+> Task :source-viewer:preDebugBuild UP-TO-DATE
+> Task :source-viewer:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :core-model:generateDebugResources
+> Task :core-model:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :core-model:parseDebugLocalResources
+> Task :core-model:javaPreCompileDebug
+> Task :embedding-onnx:generateDebugResources
+> Task :embedding-onnx:packageDebugResources
+> Task :core-model:generateDebugRFile
+> Task :embedding-onnx:parseDebugLocalResources
+> Task :app:generateDebugRFile
+> Task :embedding-onnx:javaPreCompileDebug
+> Task :generator-api:generateDebugResources
+> Task :embedding-onnx:generateDebugRFile
+> Task :generator-api:packageDebugResources
+> Task :generator-api:javaPreCompileDebug
+> Task :generator-api:parseDebugLocalResources
+> Task :generator-llama:generateDebugResources
+> Task :generator-api:generateDebugRFile
+> Task :generator-llama:packageDebugResources
+> Task :generator-llama:parseDebugLocalResources
+> Task :generator-llama:generateDebugRFile
+> Task :security-crypto:generateDebugResources
+> Task :security-crypto:packageDebugResources
+> Task :security-crypto:parseDebugLocalResources
+> Task :security-crypto:generateDebugRFile
+> Task :security-crypto:compileDebugKotlin
+> Task :security-crypto:javaPreCompileDebug
+> Task :security-crypto:compileDebugJavaWithJavac NO-SOURCE
+> Task :security-crypto:bundleLibCompileToJarDebug
+> Task :generator-api:compileDebugKotlin
+> Task :generator-llama:javaPreCompileDebug
+> Task :generator-api:compileDebugJavaWithJavac NO-SOURCE
+> Task :grounded-runtime:generateDebugResources
+> Task :grounded-runtime:packageDebugResources
+> Task :grounded-runtime:parseDebugLocalResources
+> Task :grounded-runtime:generateDebugRFile
+> Task :kpack-registry:generateDebugResources
+> Task :generator-api:bundleLibCompileToJarDebug
+> Task :kpack-registry:packageDebugResources
+> Task :kpack-registry:parseDebugLocalResources
+> Task :kpack-registry:generateDebugRFile
+> Task :kpack-registry:javaPreCompileDebug
+> Task :retrieval:generateDebugResources
+> Task :retrieval:packageDebugResources
+> Task :retrieval:parseDebugLocalResources
+> Task :retrieval:generateDebugRFile
+> Task :retrieval:javaPreCompileDebug
+> Task :grounded-runtime:javaPreCompileDebug
+> Task :source-viewer:generateDebugResources
+> Task :source-viewer:packageDebugResources
+> Task :source-viewer:parseDebugLocalResources
+> Task :source-viewer:generateDebugRFile
+> Task :source-viewer:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :core-model:writeDebugAarMetadata
+> Task :embedding-onnx:writeDebugAarMetadata
+> Task :generator-api:writeDebugAarMetadata
+> Task :generator-llama:writeDebugAarMetadata
+> Task :grounded-runtime:writeDebugAarMetadata
+> Task :kpack-registry:writeDebugAarMetadata
+> Task :retrieval:writeDebugAarMetadata
+> Task :security-crypto:writeDebugAarMetadata
+> Task :source-viewer:writeDebugAarMetadata
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :generator-llama:compileDebugKotlin
+> Task :generator-llama:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-model:compileDebugKotlin
+> Task :generator-llama:bundleLibCompileToJarDebug
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :core-model:extractDeepLinksDebug
+> Task :core-model:processDebugManifest
+> Task :embedding-onnx:extractDeepLinksDebug
+> Task :core-model:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-model:bundleLibCompileToJarDebug
+> Task :embedding-onnx:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :embedding-onnx:compileDebugKotlin
+> Task :embedding-onnx:compileDebugJavaWithJavac NO-SOURCE
+> Task :embedding-onnx:bundleLibCompileToJarDebug
+> Task :generator-api:extractDeepLinksDebug
+> Task :generator-api:processDebugManifest
+> Task :generator-llama:extractDeepLinksDebug
+> Task :generator-llama:processDebugManifest
+> Task :grounded-runtime:extractDeepLinksDebug
+> Task :grounded-runtime:processDebugManifest
+> Task :kpack-registry:extractDeepLinksDebug
+> Task :kpack-registry:processDebugManifest
+> Task :retrieval:extractDeepLinksDebug
+> Task :retrieval:processDebugManifest
+> Task :security-crypto:extractDeepLinksDebug
+> Task :security-crypto:processDebugManifest
+> Task :source-viewer:extractDeepLinksDebug
+> Task :source-viewer:processDebugManifest
+
+> Task :kpack-registry:compileDebugKotlin
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt:28:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt:52:52 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ByteArray'.
+
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :core-model:mapDebugSourceSetPaths
+> Task :core-model:compileDebugLibraryResources
+> Task :embedding-onnx:mapDebugSourceSetPaths
+> Task :embedding-onnx:compileDebugLibraryResources
+> Task :generator-api:mapDebugSourceSetPaths
+> Task :generator-api:compileDebugLibraryResources
+> Task :generator-llama:mapDebugSourceSetPaths
+> Task :generator-llama:compileDebugLibraryResources
+> Task :grounded-runtime:mapDebugSourceSetPaths
+> Task :grounded-runtime:compileDebugLibraryResources
+> Task :kpack-registry:mapDebugSourceSetPaths
+> Task :kpack-registry:compileDebugLibraryResources
+> Task :retrieval:mapDebugSourceSetPaths
+> Task :retrieval:compileDebugLibraryResources
+> Task :security-crypto:mapDebugSourceSetPaths
+> Task :security-crypto:compileDebugLibraryResources
+> Task :source-viewer:mapDebugSourceSetPaths
+> Task :kpack-registry:compileDebugJavaWithJavac NO-SOURCE
+> Task :source-viewer:compileDebugLibraryResources
+> Task :kpack-registry:bundleLibCompileToJarDebug
+> Task :source-viewer:compileDebugKotlin
+> Task :source-viewer:compileDebugJavaWithJavac NO-SOURCE
+> Task :source-viewer:bundleLibCompileToJarDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :core-model:bundleLibRuntimeToJarDebug
+> Task :core-model:processDebugJavaRes
+> Task :embedding-onnx:bundleLibRuntimeToJarDebug
+> Task :embedding-onnx:processDebugJavaRes
+> Task :generator-api:bundleLibRuntimeToJarDebug
+> Task :generator-api:processDebugJavaRes
+> Task :generator-llama:bundleLibRuntimeToJarDebug
+> Task :generator-llama:processDebugJavaRes
+> Task :kpack-registry:bundleLibRuntimeToJarDebug
+> Task :kpack-registry:processDebugJavaRes
+> Task :security-crypto:bundleLibRuntimeToJarDebug
+> Task :security-crypto:processDebugJavaRes
+> Task :source-viewer:bundleLibRuntimeToJarDebug
+> Task :source-viewer:processDebugJavaRes
+> Task :core-model:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:processDebugResources
+> Task :core-model:javaPreCompileDebugUnitTest
+> Task :embedding-onnx:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-model:generateDebugUnitTestStubRFile
+> Task :embedding-onnx:generateDebugUnitTestStubRFile
+> Task :retrieval:compileDebugKotlin
+> Task :retrieval:compileDebugJavaWithJavac NO-SOURCE
+> Task :retrieval:bundleLibCompileToJarDebug
+> Task :embedding-onnx:compileDebugUnitTestKotlin
+> Task :retrieval:bundleLibRuntimeToJarDebug
+> Task :retrieval:processDebugJavaRes
+> Task :embedding-onnx:javaPreCompileDebugUnitTest
+> Task :embedding-onnx:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :embedding-onnx:processDebugUnitTestJavaRes
+> Task :core-model:compileDebugUnitTestKotlin
+> Task :grounded-runtime:compileDebugKotlin
+> Task :embedding-onnx:testDebugUnitTest
+> Task :grounded-runtime:compileDebugJavaWithJavac NO-SOURCE
+> Task :grounded-runtime:processDebugJavaRes
+> Task :core-model:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :grounded-runtime:bundleLibCompileToJarDebug
+> Task :grounded-runtime:bundleLibRuntimeToJarDebug
+> Task :core-model:processDebugUnitTestJavaRes
+> Task :core-model:testDebugUnitTest
+> Task :generator-api:preDebugUnitTestBuild UP-TO-DATE
+> Task :generator-api:javaPreCompileDebugUnitTest
+> Task :generator-llama:preDebugUnitTestBuild UP-TO-DATE
+> Task :generator-api:generateDebugUnitTestStubRFile
+> Task :generator-llama:generateDebugUnitTestStubRFile
+> Task :generator-llama:compileDebugUnitTestKotlin
+> Task :generator-llama:javaPreCompileDebugUnitTest
+> Task :generator-llama:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :generator-llama:processDebugUnitTestJavaRes
+> Task :generator-api:compileDebugUnitTestKotlin
+> Task :generator-llama:testDebugUnitTest
+> Task :generator-api:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :generator-api:processDebugUnitTestJavaRes
+> Task :generator-api:testDebugUnitTest
+> Task :grounded-runtime:preDebugUnitTestBuild UP-TO-DATE
+> Task :grounded-runtime:javaPreCompileDebugUnitTest
+> Task :kpack-registry:preDebugUnitTestBuild UP-TO-DATE
+> Task :kpack-registry:generateDebugUnitTestStubRFile
+> Task :grounded-runtime:generateDebugUnitTestStubRFile
+> Task :grounded-runtime:compileDebugUnitTestKotlin
+> Task :grounded-runtime:compileDebugUnitTestJavaWithJavac NO-SOURCE
+
+> Task :kpack-registry:compileDebugUnitTestKotlin
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/kpack-registry/src/test/java/org/packrag/packs/DataTypeContractTest.kt:10:23 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/kpack-registry/src/test/java/org/packrag/packs/PackImportObservationTest.kt:68:23 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/kpack-registry/src/test/java/org/packrag/packs/StrictManifestTest.kt:17:25 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :grounded-runtime:processDebugUnitTestJavaRes
+> Task :grounded-runtime:testDebugUnitTest
+> Task :kpack-registry:javaPreCompileDebugUnitTest
+> Task :kpack-registry:processDebugUnitTestJavaRes
+> Task :kpack-registry:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compileDebugKotlin
+> Task :kpack-registry:testDebugUnitTest
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :retrieval:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :retrieval:generateDebugUnitTestStubRFile
+> Task :retrieval:compileDebugUnitTestKotlin NO-SOURCE
+> Task :retrieval:javaPreCompileDebugUnitTest
+> Task :retrieval:processDebugUnitTestJavaRes NO-SOURCE
+> Task :retrieval:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :retrieval:testDebugUnitTest NO-SOURCE
+> Task :security-crypto:preDebugUnitTestBuild UP-TO-DATE
+> Task :security-crypto:javaPreCompileDebugUnitTest
+> Task :source-viewer:preDebugUnitTestBuild UP-TO-DATE
+> Task :security-crypto:generateDebugUnitTestStubRFile
+> Task :source-viewer:generateDebugUnitTestStubRFile
+
+> Task :security-crypto:compileDebugUnitTestKotlin
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/security-crypto/src/test/java/org/packrag/crypto/ApprovedPublishersContractTest.kt:10:23 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :security-crypto:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :security-crypto:processDebugUnitTestJavaRes
+> Task :source-viewer:compileDebugUnitTestKotlin
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/test/java/org/packrag/product/BlockingIoTest.kt:17:43 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/test/java/org/packrag/product/BlockingIoTest.kt:19:100 'val id: Long' is deprecated. Deprecated in Java.
+
+> Task :security-crypto:testDebugUnitTest
+> Task :source-viewer:javaPreCompileDebugUnitTest
+> Task :source-viewer:processDebugUnitTestJavaRes
+> Task :source-viewer:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :source-viewer:testDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :core-model:generateDebugAssets UP-TO-DATE
+> Task :core-model:mergeDebugAssets
+> Task :embedding-onnx:generateDebugAssets UP-TO-DATE
+> Task :embedding-onnx:mergeDebugAssets
+> Task :generator-api:generateDebugAssets UP-TO-DATE
+> Task :generator-api:mergeDebugAssets
+> Task :generator-llama:generateDebugAssets UP-TO-DATE
+> Task :generator-llama:mergeDebugAssets
+> Task :grounded-runtime:generateDebugAssets UP-TO-DATE
+> Task :grounded-runtime:mergeDebugAssets
+> Task :kpack-registry:generateDebugAssets UP-TO-DATE
+> Task :kpack-registry:mergeDebugAssets
+> Task :retrieval:generateDebugAssets UP-TO-DATE
+> Task :retrieval:mergeDebugAssets
+> Task :security-crypto:generateDebugAssets UP-TO-DATE
+> Task :security-crypto:mergeDebugAssets
+> Task :source-viewer:generateDebugAssets UP-TO-DATE
+> Task :source-viewer:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :grounded-runtime:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJavaResource
+> Task :embedding-onnx:bundleLibRuntimeToDirDebug
+> Task :retrieval:bundleLibRuntimeToDirDebug
+> Task :source-viewer:bundleLibRuntimeToDirDebug
+> Task :kpack-registry:bundleLibRuntimeToDirDebug
+> Task :core-model:bundleLibRuntimeToDirDebug
+> Task :generator-llama:bundleLibRuntimeToDirDebug
+> Task :security-crypto:bundleLibRuntimeToDirDebug
+> Task :generator-api:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :core-model:mergeDebugJniLibFolders
+> Task :core-model:mergeDebugNativeLibs NO-SOURCE
+> Task :core-model:copyDebugJniLibsProjectOnly
+> Task :embedding-onnx:mergeDebugJniLibFolders
+> Task :embedding-onnx:mergeDebugNativeLibs NO-SOURCE
+> Task :embedding-onnx:copyDebugJniLibsProjectOnly
+> Task :generator-api:mergeDebugJniLibFolders
+> Task :generator-api:mergeDebugNativeLibs NO-SOURCE
+> Task :generator-api:copyDebugJniLibsProjectOnly
+> Task :generator-llama:preReleaseBuild UP-TO-DATE
+> Task :app:mergeLibDexDebug
+> Task :app:mergeProjectDexDebug
+
+> Task :generator-llama:configureCMakeRelease[arm64-v8a]
+C/C++: CMAKE_BUILD_TYPE=Release
+
+> Task :generator-llama:buildCMakeRelease[arm64-v8a]
+> Task :generator-llama:mergeDebugJniLibFolders
+> Task :grounded-runtime:mergeDebugJniLibFolders
+> Task :grounded-runtime:mergeDebugNativeLibs NO-SOURCE
+> Task :grounded-runtime:copyDebugJniLibsProjectOnly
+> Task :kpack-registry:mergeDebugJniLibFolders
+> Task :kpack-registry:mergeDebugNativeLibs NO-SOURCE
+> Task :kpack-registry:copyDebugJniLibsProjectOnly
+> Task :retrieval:mergeDebugJniLibFolders
+> Task :retrieval:mergeDebugNativeLibs NO-SOURCE
+> Task :retrieval:copyDebugJniLibsProjectOnly
+> Task :security-crypto:mergeDebugJniLibFolders
+> Task :security-crypto:mergeDebugNativeLibs NO-SOURCE
+> Task :security-crypto:copyDebugJniLibsProjectOnly
+> Task :source-viewer:mergeDebugJniLibFolders
+> Task :source-viewer:mergeDebugNativeLibs NO-SOURCE
+> Task :source-viewer:copyDebugJniLibsProjectOnly
+> Task :generator-llama:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :generator-llama:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugAndroidTestManifest
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:generateDebugAndroidTestResources
+> Task :app:packageDebugAndroidTestResources
+> Task :app:processDebugAndroidTestNavigationResources
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:parseDebugAndroidTestLocalResources
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:generateDebugAndroidTestRFile
+> Task :app:stripDebugDebugSymbols
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:generateDebugAndroidTestGlobalSynthetics
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:compileDebugAndroidTestNavigationResources
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:processDebugAndroidTestResources
+
+> Task :app:compileDebugAndroidTestKotlin
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:59:108 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:60:45 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:61:39 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:61:99 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:62:42 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt:79:45 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:70:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:96:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:96:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:96:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:105:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:105:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:105:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:113:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:113:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:113:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:123:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:123:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt:123:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:45:42 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:72:73 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:73:36 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:73:98 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:74:39 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:97:38 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:97:105 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt:98:42 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/EmulatorUiSmokeTest.kt:52:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:96:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:102:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:102:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:102:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:163:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:163:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:163:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:171:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt:172:52 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt:91:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt:92:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt:92:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt:92:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:60:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:72:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:72:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:72:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:82:96 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:83:41 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt:94:83 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackManagementUiTest.kt:60:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackManagementUiTest.kt:80:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackManagementUiTest.kt:80:93 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:87:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:115:88 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:116:170 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:117:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:128:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:128:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt:128:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/ProductAccessibilityUiTest.kt:40:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/ProductE2eTest.kt:74:141 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/ProductUiE2eTest.kt:57:54 Unnecessary safe call on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/ProductUiE2eTest.kt:58:55 Unnecessary safe call on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/ProductUiE2eTest.kt:73:82 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Answer'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:53:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:66:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:66:80 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:66:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:101:79 Unnecessary safe call on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt:102:37 Unnecessary safe call on a non-null receiver of type 'SubmittedQuery'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/QuotedProductionPolicyDeviceTest.kt:27:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JSONObject'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsUiTest.kt:78:21 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsUiTest.kt:106:143 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsUiTest.kt:107:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'RuntimeTrace'.
+w: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsUiTest.kt:135:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ActivityScenario<MainActivity>'.
+
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+
+[Incubating] Problems report is available at: file:///C:/Users/Fkagf/Downloads/MOR%20CAPTSONE/PackRAG-Improved-2026-10-27/product/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 48s
+292 actionable tasks: 292 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

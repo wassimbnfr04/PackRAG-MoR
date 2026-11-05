@@ -83,7 +83,7 @@ Human review CSV has 221 sentence/quote rows; judgement/reviewer cells all blank
 - Design/failed-pilot journey: [M5A_DESIGN_NOTE.md](M5A_DESIGN_NOTE.md), [ADR-010](../adr/ADR-010-grounded-answer-and-language.md).
 - Frozen signed packs/questions/rubrics: `artifacts/m5/grounded-dev-synthetic-0001/`.
 - Original final-only model records, category summary, token counts and blank human-review CSV: `artifacts/m5/grounded-host-eval-0001/`.
-- Post-audit validation and one actual runtime smoke: `artifacts/m5/post-audit-revalidation-0001/`.
+- Post-audit validation and one actual runtime sHOmoke: `artifacts/m5/post-audit-revalidation-0001/`.
 - Final regression: `artifacts/m5/post-audit-regression-0001/`; earlier failures/passes retained at their original M5 locations.
 - Android prerequisites and later acceptance: [ANDROID_DEFERRED_RUNBOOK.md](ANDROID_DEFERRED_RUNBOOK.md).
 

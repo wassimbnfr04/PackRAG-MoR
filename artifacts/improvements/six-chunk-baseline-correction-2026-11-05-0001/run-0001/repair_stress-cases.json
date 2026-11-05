@@ -1,0 +1,4391 @@
+[
+  {
+    "id": "REP-01",
+    "cohort": "repair_stress",
+    "question": "Which replacement cartridge belongs in the Vela P40 pump?",
+    "requirements": [
+      [
+        "96f083d20382e86027165809"
+      ]
+    ],
+    "previous_four": [
+      "96f083d20382e86027165809",
+      "b96cf1c995b81b8055fcdb70",
+      "8c647484b666b005ffe07e9f",
+      "d39b0e6b09a3db63efc09531"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "96f083d20382e86027165809",
+          "373b1eb328eedb51df037ada",
+          "7572b469a9aec712ac7631be",
+          "b96cf1c995b81b8055fcdb70",
+          "74c4713138555cb10cc74b84",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 418,
+        "prompt_sha256": "b2ef9cc63a67cd66b9dcc0fe9218559f184e7aa7e773d68c6ed449b0e9624917",
+        "output_cap": 5566,
+        "evidence": [
+          {
+            "id": "96f083d20382e86027165809",
+            "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover."
+          },
+          {
+            "id": "373b1eb328eedb51df037ada",
+            "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "74c4713138555cb10cc74b84",
+            "text": "Noro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "96f083d20382e86027165809",
+          "373b1eb328eedb51df037ada",
+          "7572b469a9aec712ac7631be"
+        ],
+        "prompt_tokens": 279,
+        "prompt_sha256": "a1d8bf94d596e14121e0a294fd9ab48e28be5016fd9d83124bce30fb1fca96d7",
+        "output_cap": 5705,
+        "evidence": [
+          {
+            "id": "96f083d20382e86027165809",
+            "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover."
+          },
+          {
+            "id": "373b1eb328eedb51df037ada",
+            "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "96f083d20382e86027165809",
+          "373b1eb328eedb51df037ada",
+          "7572b469a9aec712ac7631be",
+          "b96cf1c995b81b8055fcdb70",
+          "74c4713138555cb10cc74b84",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 418,
+        "prompt_sha256": "b2ef9cc63a67cd66b9dcc0fe9218559f184e7aa7e773d68c6ed449b0e9624917",
+        "output_cap": 5566,
+        "evidence": [
+          {
+            "id": "96f083d20382e86027165809",
+            "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover."
+          },
+          {
+            "id": "373b1eb328eedb51df037ada",
+            "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "74c4713138555cb10cc74b84",
+            "text": "Noro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "96f083d20382e86027165809",
+          "373b1eb328eedb51df037ada",
+          "7572b469a9aec712ac7631be",
+          "0aec35f0395c8c197f366818",
+          "fc3731c10a0a00e977d83988"
+        ],
+        "prompt_tokens": 361,
+        "prompt_sha256": "baacd90d9cdf9b2f2044b53c623ecf0cf59570c342c49edd177c14aa961de422",
+        "output_cap": 5623,
+        "evidence": [
+          {
+            "id": "96f083d20382e86027165809",
+            "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover."
+          },
+          {
+            "id": "373b1eb328eedb51df037ada",
+            "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "0aec35f0395c8c197f366818",
+            "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "b96cf1c995b81b8055fcdb70",
+        "74c4713138555cb10cc74b84",
+        "7699a5b7914140c7825e2e10"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "b96cf1c995b81b8055fcdb70",
+        "74c4713138555cb10cc74b84",
+        "7699a5b7914140c7825e2e10"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-02",
+    "cohort": "repair_stress",
+    "question": "What does a passing sensor self-test look like on the Vela P40R?",
+    "requirements": [
+      [
+        "345bcf10e095783619b3f40c"
+      ]
+    ],
+    "previous_four": [
+      "345bcf10e095783619b3f40c",
+      "941be96ce77349ed88e535d2",
+      "c69c06711d0f8154088d48b2",
+      "e4693b6257aa16b78f57ca09"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "345bcf10e095783619b3f40c",
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "941be96ce77349ed88e535d2",
+          "c69c06711d0f8154088d48b2",
+          "a208da702893f7e6b2cdde5b"
+        ],
+        "prompt_tokens": 413,
+        "prompt_sha256": "a2a9d6bd3e0a47afe7099a9f1a01ef6d5945ce237329cd0e047b677d38738274",
+        "output_cap": 5571,
+        "evidence": [
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "345bcf10e095783619b3f40c",
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "941be96ce77349ed88e535d2"
+        ],
+        "prompt_tokens": 327,
+        "prompt_sha256": "edf3242c9d6429ca2dd62c341423fe46fa36dedceb36a6aa43cce64b5d090fb0",
+        "output_cap": 5657,
+        "evidence": [
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "345bcf10e095783619b3f40c",
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "941be96ce77349ed88e535d2",
+          "c69c06711d0f8154088d48b2",
+          "a208da702893f7e6b2cdde5b"
+        ],
+        "prompt_tokens": 413,
+        "prompt_sha256": "a2a9d6bd3e0a47afe7099a9f1a01ef6d5945ce237329cd0e047b677d38738274",
+        "output_cap": 5571,
+        "evidence": [
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "345bcf10e095783619b3f40c",
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "3bfa4246c3f563b4bba89985",
+          "dbf1b99e8f08a01934b68b60",
+          "8c647484b666b005ffe07e9f"
+        ],
+        "prompt_tokens": 430,
+        "prompt_sha256": "7998370d176e51231e0e8c6cc7d1d17a9f62029295cfab80d3c1b2ba980dae9e",
+        "output_cap": 5554,
+        "evidence": [
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "941be96ce77349ed88e535d2",
+        "c69c06711d0f8154088d48b2",
+        "a208da702893f7e6b2cdde5b"
+      ],
+      "four_same_prefill": [
+        "941be96ce77349ed88e535d2"
+      ],
+      "selector_six": [
+        "941be96ce77349ed88e535d2",
+        "c69c06711d0f8154088d48b2",
+        "a208da702893f7e6b2cdde5b"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-03",
+    "cohort": "repair_stress",
+    "question": "At what pressure do I check a Noro P42 after service?",
+    "requirements": [
+      [
+        "1523aff2dac5d0ba5324943f"
+      ]
+    ],
+    "previous_four": [
+      "442723514b55f0d7d503abaa",
+      "b34d6c3a4e98989729575b1f",
+      "1523aff2dac5d0ba5324943f",
+      "182093da513d8eb83a31f09a"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5",
+          "b34d6c3a4e98989729575b1f",
+          "182093da513d8eb83a31f09a"
+        ],
+        "prompt_tokens": 361,
+        "prompt_sha256": "3a307df7cb2302a7ab8ca201fbeb94732a3fd72849f284af1731d25656cb7892",
+        "output_cap": 5623,
+        "evidence": [
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "182093da513d8eb83a31f09a",
+            "text": "On Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5"
+        ],
+        "prompt_tokens": 279,
+        "prompt_sha256": "6c560906828bddfdd5e110937cbbb607c1dde624de8accc8972e8220c9e10445",
+        "output_cap": 5705,
+        "evidence": [
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5",
+          "b34d6c3a4e98989729575b1f",
+          "182093da513d8eb83a31f09a"
+        ],
+        "prompt_tokens": 361,
+        "prompt_sha256": "3a307df7cb2302a7ab8ca201fbeb94732a3fd72849f284af1731d25656cb7892",
+        "output_cap": 5623,
+        "evidence": [
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "182093da513d8eb83a31f09a",
+            "text": "On Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "b34d6c3a4e98989729575b1f",
+          "182093da513d8eb83a31f09a",
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5"
+        ],
+        "prompt_tokens": 361,
+        "prompt_sha256": "5634b64f26446624002036beb57cb277d4db23ff87d3fe3939f1d21808a023ad",
+        "output_cap": 5623,
+        "evidence": [
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "182093da513d8eb83a31f09a",
+            "text": "On Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-04",
+    "cohort": "repair_stress",
+    "question": "For a Vela P42, how can I take off the cover just to clean it?",
+    "requirements": [
+      [
+        "67afe97ae05a255390fe6fda"
+      ]
+    ],
+    "previous_four": [
+      "67afe97ae05a255390fe6fda",
+      "1d934641dfbe42f6b8d6630e",
+      "ddd6f2c5bfec84b047deb84d",
+      "d39b0e6b09a3db63efc09531"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "1d934641dfbe42f6b8d6630e",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 384,
+        "prompt_sha256": "538fdaabf70d416e9e67b5717d0eeb1662b3851265c2fe3168bd81ed02c2654c",
+        "output_cap": 5600,
+        "evidence": [
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "1d934641dfbe42f6b8d6630e"
+        ],
+        "prompt_tokens": 288,
+        "prompt_sha256": "d2f7b6c36995b10788f5bc96d3e42b2ed56122d48b165bbda117301b07f86c41",
+        "output_cap": 5696,
+        "evidence": [
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "1d934641dfbe42f6b8d6630e",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 384,
+        "prompt_sha256": "538fdaabf70d416e9e67b5717d0eeb1662b3851265c2fe3168bd81ed02c2654c",
+        "output_cap": 5600,
+        "evidence": [
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "a4fba9e35f791f4c3460c26f",
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d"
+        ],
+        "prompt_tokens": 366,
+        "prompt_sha256": "d2767beb7bd99b772ec7b38eb5eb57ffe5c5d199fefa97f374fdd6da15091fd9",
+        "output_cap": 5618,
+        "evidence": [
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "ddd6f2c5bfec84b047deb84d",
+        "c7c3d06d31db45f6a0f345b5"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "ddd6f2c5bfec84b047deb84d",
+        "c7c3d06d31db45f6a0f345b5"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-05",
+    "cohort": "repair_stress",
+    "question": "What must be put back on a Noro P40 before turning it on again?",
+    "requirements": [
+      [
+        "cdaa1ae732d81ba4c57cf4a9"
+      ]
+    ],
+    "previous_four": [
+      "cdaa1ae732d81ba4c57cf4a9",
+      "2d55bb7f1646da2d7f0cfd47",
+      "303f6a0909b14c2070aadf64",
+      "f8c76b12e686dbf4dd550a61"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d"
+        ],
+        "prompt_tokens": 397,
+        "prompt_sha256": "dffb1f66352a84c83110eac543d00e5d4bb41a01403db5dca56a67ba8e4eafca",
+        "output_cap": 5587,
+        "evidence": [
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64"
+        ],
+        "prompt_tokens": 311,
+        "prompt_sha256": "538bf24eec4cdc27250fcfcf2e0a07903a5ec22e1016315a8db95129e01d8156",
+        "output_cap": 5673,
+        "evidence": [
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d"
+        ],
+        "prompt_tokens": 397,
+        "prompt_sha256": "dffb1f66352a84c83110eac543d00e5d4bb41a01403db5dca56a67ba8e4eafca",
+        "output_cap": 5587,
+        "evidence": [
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64"
+        ],
+        "prompt_tokens": 363,
+        "prompt_sha256": "277002f1d37f7f7f059485dd5948ba24455510935fd07efd979bd7c7fc26ba5a",
+        "output_cap": 5621,
+        "evidence": [
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "f8c76b12e686dbf4dd550a61",
+        "3b925010e181234b1fee582d"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "f8c76b12e686dbf4dd550a61",
+        "3b925010e181234b1fee582d"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-06",
+    "cohort": "repair_stress",
+    "question": "When must I abandon the restart of my Noro P40R after changing the cartridge?",
+    "requirements": [
+      [
+        "f8c76b12e686dbf4dd550a61"
+      ]
+    ],
+    "previous_four": [
+      "f8c76b12e686dbf4dd550a61",
+      "a208da702893f7e6b2cdde5b",
+      "39bae051a896012e6f13acf7",
+      "2d55bb7f1646da2d7f0cfd47"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "a208da702893f7e6b2cdde5b",
+          "39313d0f1860a118fbbb8554",
+          "39bae051a896012e6f13acf7",
+          "2d55bb7f1646da2d7f0cfd47"
+        ],
+        "prompt_tokens": 406,
+        "prompt_sha256": "bbb6226ed57c21ac11409b2b0e7f4a43a38a0944c0587c7fb05ce6c856f554a7",
+        "output_cap": 5578,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "a208da702893f7e6b2cdde5b",
+          "39313d0f1860a118fbbb8554"
+        ],
+        "prompt_tokens": 334,
+        "prompt_sha256": "71f11e5dbc4f9ad539d1944a52be56306abb083a89f1c05bf7619e702b39b6fc",
+        "output_cap": 5650,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "a208da702893f7e6b2cdde5b",
+          "39313d0f1860a118fbbb8554",
+          "39bae051a896012e6f13acf7",
+          "2d55bb7f1646da2d7f0cfd47"
+        ],
+        "prompt_tokens": 406,
+        "prompt_sha256": "bbb6226ed57c21ac11409b2b0e7f4a43a38a0944c0587c7fb05ce6c856f554a7",
+        "output_cap": 5578,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "a208da702893f7e6b2cdde5b",
+          "c69c06711d0f8154088d48b2",
+          "39313d0f1860a118fbbb8554"
+        ],
+        "prompt_tokens": 375,
+        "prompt_sha256": "2f50cb31227f7da457b79ad6c7853e632c4af593feb43694c3cc35f53cf74661",
+        "output_cap": 5609,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "39bae051a896012e6f13acf7",
+        "2d55bb7f1646da2d7f0cfd47"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "39bae051a896012e6f13acf7",
+        "2d55bb7f1646da2d7f0cfd47"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-07",
+    "cohort": "repair_stress",
+    "question": "How do I replace the pump cartridge on a Vela P40, and how do I verify the line afterwards?",
+    "requirements": [
+      [
+        "96f083d20382e86027165809"
+      ],
+      [
+        "b8f95de44ee674d17aa489b6"
+      ]
+    ],
+    "previous_four": [
+      "b8f95de44ee674d17aa489b6",
+      "0aec35f0395c8c197f366818",
+      "fc3731c10a0a00e977d83988",
+      "1cbcd1130fb6699ac2ab8d4b"
+    ],
+    "parts": [
+      "How do I replace the pump cartridge on a Vela P40",
+      "how do I verify the line afterwards?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35",
+          "0aec35f0395c8c197f366818",
+          "fc3731c10a0a00e977d83988",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "8fe00cd6b7f45ca65db7cbcb"
+        ],
+        "prompt_tokens": 437,
+        "prompt_sha256": "178db7a4638af4c20171528331bd7d4315562a0029b2d9b6728d1fa8b5168e39",
+        "output_cap": 5547,
+        "evidence": [
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "0aec35f0395c8c197f366818",
+            "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35",
+          "0aec35f0395c8c197f366818",
+          "fc3731c10a0a00e977d83988"
+        ],
+        "prompt_tokens": 331,
+        "prompt_sha256": "e73b999a80a440f1632a5020f92f7e07c942abe1b0397105cf4b314029cc51b0",
+        "output_cap": 5653,
+        "evidence": [
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "0aec35f0395c8c197f366818",
+            "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35",
+          "0aec35f0395c8c197f366818",
+          "fc3731c10a0a00e977d83988",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "8fe00cd6b7f45ca65db7cbcb"
+        ],
+        "prompt_tokens": 437,
+        "prompt_sha256": "178db7a4638af4c20171528331bd7d4315562a0029b2d9b6728d1fa8b5168e39",
+        "output_cap": 5547,
+        "evidence": [
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "0aec35f0395c8c197f366818",
+            "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "0aec35f0395c8c197f366818",
+          "fc3731c10a0a00e977d83988",
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35",
+          "941be96ce77349ed88e535d2"
+        ],
+        "prompt_tokens": 370,
+        "prompt_sha256": "d3426c989510ba28c36f5b7f63c21b0c6a939dc190b56be7e692ed98247ac6d9",
+        "output_cap": 5614,
+        "evidence": [
+          {
+            "id": "0aec35f0395c8c197f366818",
+            "text": "On Vela P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 0.5,
+    "recall6": 0.5,
+    "wrong_device": {
+      "six": [
+        "1cbcd1130fb6699ac2ab8d4b",
+        "8fe00cd6b7f45ca65db7cbcb"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "1cbcd1130fb6699ac2ab8d4b",
+        "8fe00cd6b7f45ca65db7cbcb"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-08",
+    "cohort": "repair_stress",
+    "question": "Which sensor fits my Vela P42? What does the lamp do when the sensor passes?",
+    "requirements": [
+      [
+        "a4fba9e35f791f4c3460c26f"
+      ],
+      [
+        "f6825a7ce3ad5a8a7a0d9639"
+      ]
+    ],
+    "previous_four": [
+      "f6825a7ce3ad5a8a7a0d9639",
+      "69b9c4970ff4a012ec8751d5",
+      "345bcf10e095783619b3f40c",
+      "941be96ce77349ed88e535d2"
+    ],
+    "parts": [
+      "Which sensor fits my Vela P42",
+      "What does the lamp do when the sensor passes?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "f6825a7ce3ad5a8a7a0d9639",
+          "69b9c4970ff4a012ec8751d5",
+          "345bcf10e095783619b3f40c",
+          "941be96ce77349ed88e535d2",
+          "a4fba9e35f791f4c3460c26f",
+          "67afe97ae05a255390fe6fda"
+        ],
+        "prompt_tokens": 397,
+        "prompt_sha256": "d0dcbbf6861163dffa7e8c1342e511009f9403c9cc4ffa375e7ee980b1f7aeea",
+        "output_cap": 5587,
+        "evidence": [
+          {
+            "id": "f6825a7ce3ad5a8a7a0d9639",
+            "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "f6825a7ce3ad5a8a7a0d9639",
+          "69b9c4970ff4a012ec8751d5",
+          "345bcf10e095783619b3f40c",
+          "941be96ce77349ed88e535d2"
+        ],
+        "prompt_tokens": 310,
+        "prompt_sha256": "9f604d9979596bfc9bc7510bade1259bce35fc23afa00f754e06c0b470e50b47",
+        "output_cap": 5674,
+        "evidence": [
+          {
+            "id": "f6825a7ce3ad5a8a7a0d9639",
+            "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "f6825a7ce3ad5a8a7a0d9639",
+          "bb77d5ab7b0642cf3951161b",
+          "69b9c4970ff4a012ec8751d5",
+          "345bcf10e095783619b3f40c",
+          "941be96ce77349ed88e535d2"
+        ],
+        "prompt_tokens": 361,
+        "prompt_sha256": "02586a6c17c89e093c3653e4d0891586455f02aa9b5b8e3f9ec634f7cd29214e",
+        "output_cap": 5623,
+        "evidence": [
+          {
+            "id": "f6825a7ce3ad5a8a7a0d9639",
+            "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "f6825a7ce3ad5a8a7a0d9639",
+          "6f53f161b4496895a999044a",
+          "f0a7050caa1f12fe79e8ef6f",
+          "a4fba9e35f791f4c3460c26f",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531"
+        ],
+        "prompt_tokens": 420,
+        "prompt_sha256": "841811a7baec3e80dfe96af227c3c4f83a72146b54d2c9b96c31306987a7ca94",
+        "output_cap": 5564,
+        "evidence": [
+          {
+            "id": "f6825a7ce3ad5a8a7a0d9639",
+            "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times."
+          },
+          {
+            "id": "6f53f161b4496895a999044a",
+            "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "f0a7050caa1f12fe79e8ef6f",
+            "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 2
+    },
+    "recall4": 0.5,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "69b9c4970ff4a012ec8751d5",
+        "345bcf10e095783619b3f40c",
+        "941be96ce77349ed88e535d2"
+      ],
+      "four_same_prefill": [
+        "69b9c4970ff4a012ec8751d5",
+        "345bcf10e095783619b3f40c",
+        "941be96ce77349ed88e535d2"
+      ],
+      "selector_six": [
+        "bb77d5ab7b0642cf3951161b",
+        "69b9c4970ff4a012ec8751d5",
+        "345bcf10e095783619b3f40c",
+        "941be96ce77349ed88e535d2"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-09",
+    "cohort": "repair_stress",
+    "question": "How do I change the Noro P40R pump cartridge, and what pressure confirms the service?",
+    "requirements": [
+      [
+        "5113fdd0b35b7f319ac583a8"
+      ],
+      [
+        "39313d0f1860a118fbbb8554"
+      ]
+    ],
+    "previous_four": [
+      "39313d0f1860a118fbbb8554",
+      "3b925010e181234b1fee582d",
+      "5113fdd0b35b7f319ac583a8",
+      "a0fb06e3b39a002d2fd2cbeb"
+    ],
+    "parts": [
+      "How do I change the Noro P40R pump cartridge",
+      "what pressure confirms the service?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "3b925010e181234b1fee582d",
+          "f8c76b12e686dbf4dd550a61"
+        ],
+        "prompt_tokens": 336,
+        "prompt_sha256": "a5aec0e4d034552463d5df8134e4f00307b5f273b438848be5b67c61d9ed4234",
+        "output_cap": 5648,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "3b925010e181234b1fee582d",
+          "f8c76b12e686dbf4dd550a61"
+        ],
+        "prompt_tokens": 336,
+        "prompt_sha256": "a5aec0e4d034552463d5df8134e4f00307b5f273b438848be5b67c61d9ed4234",
+        "output_cap": 5648,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "3b925010e181234b1fee582d",
+          "f8c76b12e686dbf4dd550a61"
+        ],
+        "prompt_tokens": 336,
+        "prompt_sha256": "a5aec0e4d034552463d5df8134e4f00307b5f273b438848be5b67c61d9ed4234",
+        "output_cap": 5648,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "c69c06711d0f8154088d48b2",
+          "5113fdd0b35b7f319ac583a8",
+          "a0fb06e3b39a002d2fd2cbeb",
+          "abeb0e5d4e1f77c059d594aa"
+        ],
+        "prompt_tokens": 433,
+        "prompt_sha256": "2856dfe5b6c86aad115d82f503d7b5ed04d1cf6cabd4943b8e38616bf805ef62",
+        "output_cap": 5551,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-10",
+    "cohort": "repair_stress",
+    "question": "Which cartridge fits the Vela P40R, and which cartridge fits the Noro P40R?",
+    "requirements": [
+      [
+        "8c647484b666b005ffe07e9f"
+      ],
+      [
+        "5113fdd0b35b7f319ac583a8"
+      ]
+    ],
+    "previous_four": [
+      "f8c76b12e686dbf4dd550a61",
+      "8c647484b666b005ffe07e9f",
+      "5113fdd0b35b7f319ac583a8",
+      "39bae051a896012e6f13acf7"
+    ],
+    "parts": [
+      "Which cartridge fits the Vela P40R",
+      "which cartridge fits the Noro P40R?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 332,
+        "prompt_sha256": "573fd2e571106200d50713152f51c80de25e195e8e7de59a2d48988b94fd5375",
+        "output_cap": 5652,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 332,
+        "prompt_sha256": "573fd2e571106200d50713152f51c80de25e195e8e7de59a2d48988b94fd5375",
+        "output_cap": 5652,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "f8c76b12e686dbf4dd550a61",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 332,
+        "prompt_sha256": "573fd2e571106200d50713152f51c80de25e195e8e7de59a2d48988b94fd5375",
+        "output_cap": 5652,
+        "evidence": [
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d"
+        ],
+        "prompt_tokens": 327,
+        "prompt_sha256": "e2cee600c85251b32b744858619fa58025b4092a6b469071a6b1faf4ead89230",
+        "output_cap": 5657,
+        "evidence": [
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-11",
+    "cohort": "repair_stress",
+    "question": "What does a good Vela P40 sensor lamp show, and what does a good Noro P40 lamp show?",
+    "requirements": [
+      [
+        "941be96ce77349ed88e535d2"
+      ],
+      [
+        "e4693b6257aa16b78f57ca09"
+      ]
+    ],
+    "previous_four": [
+      "e4693b6257aa16b78f57ca09",
+      "941be96ce77349ed88e535d2",
+      "c69c06711d0f8154088d48b2",
+      "345bcf10e095783619b3f40c"
+    ],
+    "parts": [
+      "What does a good Vela P40 sensor lamp show",
+      "what does a good Noro P40 lamp show?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "e4693b6257aa16b78f57ca09",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "941be96ce77349ed88e535d2",
+          "d138fc39ce883f4fae541f35",
+          "c69c06711d0f8154088d48b2",
+          "345bcf10e095783619b3f40c"
+        ],
+        "prompt_tokens": 401,
+        "prompt_sha256": "684e995cc438f4b6fad460ea0882479350869cccbada030097394da4133d044a",
+        "output_cap": 5583,
+        "evidence": [
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "e4693b6257aa16b78f57ca09",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "941be96ce77349ed88e535d2",
+          "d138fc39ce883f4fae541f35"
+        ],
+        "prompt_tokens": 318,
+        "prompt_sha256": "2942c8e69278eada89c6609c82342ca8cb2a3625f90e88c5c6b98276ca9e13c4",
+        "output_cap": 5666,
+        "evidence": [
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "e4693b6257aa16b78f57ca09",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "941be96ce77349ed88e535d2",
+          "d138fc39ce883f4fae541f35",
+          "c69c06711d0f8154088d48b2",
+          "345bcf10e095783619b3f40c"
+        ],
+        "prompt_tokens": 401,
+        "prompt_sha256": "684e995cc438f4b6fad460ea0882479350869cccbada030097394da4133d044a",
+        "output_cap": 5583,
+        "evidence": [
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "e4693b6257aa16b78f57ca09",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "941be96ce77349ed88e535d2",
+          "d138fc39ce883f4fae541f35",
+          "b8f95de44ee674d17aa489b6"
+        ],
+        "prompt_tokens": 422,
+        "prompt_sha256": "51c8db06e3a70af5b6768beeb2f0a9a7c2571769d9bfbb6752d9106c78e12fe2",
+        "output_cap": 5562,
+        "evidence": [
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 2,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "c69c06711d0f8154088d48b2",
+        "345bcf10e095783619b3f40c"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "c69c06711d0f8154088d48b2",
+        "345bcf10e095783619b3f40c"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-12",
+    "cohort": "repair_stress",
+    "question": "How do I clean the Vela P42 cover, and how do I check the Noro P42 line for leaks?",
+    "requirements": [
+      [
+        "67afe97ae05a255390fe6fda"
+      ],
+      [
+        "1523aff2dac5d0ba5324943f"
+      ]
+    ],
+    "previous_four": [
+      "1d934641dfbe42f6b8d6630e",
+      "67afe97ae05a255390fe6fda",
+      "ddd6f2c5bfec84b047deb84d",
+      "b34d6c3a4e98989729575b1f"
+    ],
+    "parts": [
+      "How do I clean the Vela P42 cover",
+      "how do I check the Noro P42 line for leaks?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 425,
+        "prompt_sha256": "15f0a0c9f251764923e42cb7dbb8fc66bfa05a6bb4b6acf019a86299164a375d",
+        "output_cap": 5559,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531"
+        ],
+        "prompt_tokens": 329,
+        "prompt_sha256": "bb0db9bfdd8ed46c63d52e87bf73a99245b172cfe2f134578ec59dbff5dc8e84",
+        "output_cap": 5655,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d",
+          "1523aff2dac5d0ba5324943f",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531"
+        ],
+        "prompt_tokens": 381,
+        "prompt_sha256": "63314ab8bc3c2468799158b3813b2852f45f65b8f873301f21a0f71c0a37aac2",
+        "output_cap": 5603,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531",
+          "a4fba9e35f791f4c3460c26f"
+        ],
+        "prompt_tokens": 372,
+        "prompt_sha256": "18808d128fe506e0ff01cdb700ed364c7a641145bc28be5e7d0fb7761951a350",
+        "output_cap": 5612,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 2,
+      "scoped_six": 1
+    },
+    "recall4": 0.5,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-13",
+    "cohort": "repair_stress",
+    "question": "For a Noro P42, which sensor goes in, how do I fit it, and how do I confirm it works?",
+    "requirements": [
+      [
+        "6d42b288c4d313ae25449753"
+      ],
+      [
+        "69b9c4970ff4a012ec8751d5"
+      ]
+    ],
+    "previous_four": [
+      "6d42b288c4d313ae25449753",
+      "a4fba9e35f791f4c3460c26f",
+      "abeb0e5d4e1f77c059d594aa",
+      "7699a5b7914140c7825e2e10"
+    ],
+    "parts": [
+      "For a Noro P42, which sensor goes in, how do I fit it",
+      "how do I confirm it works?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "6d42b288c4d313ae25449753",
+          "ddd6f2c5bfec84b047deb84d",
+          "a4fba9e35f791f4c3460c26f",
+          "abeb0e5d4e1f77c059d594aa",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 374,
+        "prompt_sha256": "6cd8ace90848be2a009d890ccfbb920e2f2b5ca33bbe411210b2de187405b5a5",
+        "output_cap": 5610,
+        "evidence": [
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "6d42b288c4d313ae25449753",
+          "ddd6f2c5bfec84b047deb84d",
+          "a4fba9e35f791f4c3460c26f",
+          "abeb0e5d4e1f77c059d594aa"
+        ],
+        "prompt_tokens": 331,
+        "prompt_sha256": "81867f8939669db755dcd89642b6614ddffaf9c9d2e250eac05d7d431357b5da",
+        "output_cap": 5653,
+        "evidence": [
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "6d42b288c4d313ae25449753",
+          "ddd6f2c5bfec84b047deb84d",
+          "a4fba9e35f791f4c3460c26f",
+          "abeb0e5d4e1f77c059d594aa",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 374,
+        "prompt_sha256": "6cd8ace90848be2a009d890ccfbb920e2f2b5ca33bbe411210b2de187405b5a5",
+        "output_cap": 5610,
+        "evidence": [
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "6d42b288c4d313ae25449753",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5",
+          "69b9c4970ff4a012ec8751d5",
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa"
+        ],
+        "prompt_tokens": 430,
+        "prompt_sha256": "240af71a58c631beebf42cafd72105ca015aefa08eb7009c8522b4b5d3736c6e",
+        "output_cap": 5554,
+        "evidence": [
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 2
+    },
+    "recall4": 0.5,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "a4fba9e35f791f4c3460c26f",
+        "abeb0e5d4e1f77c059d594aa",
+        "7699a5b7914140c7825e2e10"
+      ],
+      "four_same_prefill": [
+        "a4fba9e35f791f4c3460c26f",
+        "abeb0e5d4e1f77c059d594aa"
+      ],
+      "selector_six": [
+        "a4fba9e35f791f4c3460c26f",
+        "abeb0e5d4e1f77c059d594aa",
+        "7699a5b7914140c7825e2e10"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-14",
+    "cohort": "repair_stress",
+    "question": "What are the Vela P40R guard and vent steps before power-up, and what do I do if the cartridge seam leaks?",
+    "requirements": [
+      [
+        "2bc23cc4cf71d4ea4d7127b0"
+      ],
+      [
+        "39bae051a896012e6f13acf7"
+      ]
+    ],
+    "previous_four": [
+      "2bc23cc4cf71d4ea4d7127b0",
+      "a208da702893f7e6b2cdde5b",
+      "d138fc39ce883f4fae541f35",
+      "cdaa1ae732d81ba4c57cf4a9"
+    ],
+    "parts": [
+      "What are the Vela P40R guard and vent steps before power-up",
+      "what do I do if the cartridge seam leaks?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "a208da702893f7e6b2cdde5b",
+          "d138fc39ce883f4fae541f35",
+          "b8f95de44ee674d17aa489b6",
+          "cdaa1ae732d81ba4c57cf4a9"
+        ],
+        "prompt_tokens": 440,
+        "prompt_sha256": "b2d47b8577c84f11e8f088c292a8e78521294216b2eea49d2530d8fdda7e9942",
+        "output_cap": 5544,
+        "evidence": [
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "a208da702893f7e6b2cdde5b"
+        ],
+        "prompt_tokens": 302,
+        "prompt_sha256": "05d81d0c345c9b4e2e1a19427021ae2897b442b415fc7874648b40f8c4f1488d",
+        "output_cap": 5682,
+        "evidence": [
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b",
+          "a208da702893f7e6b2cdde5b"
+        ],
+        "prompt_tokens": 390,
+        "prompt_sha256": "b9617dfd20df442a6dc7d45b700fb8d3352bd53125c61a5416628fb7d1350ee8",
+        "output_cap": 5594,
+        "evidence": [
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "2bc23cc4cf71d4ea4d7127b0",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "345bcf10e095783619b3f40c",
+          "bb77d5ab7b0642cf3951161b",
+          "39bae051a896012e6f13acf7"
+        ],
+        "prompt_tokens": 387,
+        "prompt_sha256": "9f2e264892a31d3a1e88c049224100164d3515b54241e6d67bdb2def776c90b4",
+        "output_cap": 5597,
+        "evidence": [
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 0.5,
+    "recall6": 0.5,
+    "wrong_device": {
+      "six": [
+        "a208da702893f7e6b2cdde5b",
+        "d138fc39ce883f4fae541f35",
+        "b8f95de44ee674d17aa489b6",
+        "cdaa1ae732d81ba4c57cf4a9"
+      ],
+      "four_same_prefill": [
+        "a208da702893f7e6b2cdde5b"
+      ],
+      "selector_six": [
+        "a208da702893f7e6b2cdde5b"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-15",
+    "cohort": "repair_stress",
+    "question": "How do I safely swap the cartridge in my Vela P40R?",
+    "requirements": [
+      [
+        "bb77d5ab7b0642cf3951161b"
+      ],
+      [
+        "8c647484b666b005ffe07e9f"
+      ]
+    ],
+    "previous_four": [
+      "39bae051a896012e6f13acf7",
+      "8c647484b666b005ffe07e9f",
+      "f8c76b12e686dbf4dd550a61",
+      "bb77d5ab7b0642cf3951161b"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 376,
+        "prompt_sha256": "b9c901ad130cf2f4fefc6121390a5ec600cded3fc30622bbfaeaebeb7801888c",
+        "output_cap": 5608,
+        "evidence": [
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b"
+        ],
+        "prompt_tokens": 234,
+        "prompt_sha256": "51dbf4d89ee12b6d30f7bc661e90b5d9ea8b5e0d98bc7a7ab4a02d1192caa839",
+        "output_cap": 5750,
+        "evidence": [
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 376,
+        "prompt_sha256": "b9c901ad130cf2f4fefc6121390a5ec600cded3fc30622bbfaeaebeb7801888c",
+        "output_cap": 5608,
+        "evidence": [
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "39bae051a896012e6f13acf7",
+          "bb77d5ab7b0642cf3951161b",
+          "8c647484b666b005ffe07e9f",
+          "dbf1b99e8f08a01934b68b60",
+          "3bfa4246c3f563b4bba89985"
+        ],
+        "prompt_tokens": 376,
+        "prompt_sha256": "b9c901ad130cf2f4fefc6121390a5ec600cded3fc30622bbfaeaebeb7801888c",
+        "output_cap": 5608,
+        "evidence": [
+          {
+            "id": "39bae051a896012e6f13acf7",
+            "text": "On Vela P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 1,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-16",
+    "cohort": "repair_stress",
+    "question": "Walk me through a safe cartridge replacement on my Noro P40.",
+    "requirements": [
+      [
+        "303f6a0909b14c2070aadf64"
+      ],
+      [
+        "b96cf1c995b81b8055fcdb70"
+      ]
+    ],
+    "previous_four": [
+      "2d55bb7f1646da2d7f0cfd47",
+      "f8c76b12e686dbf4dd550a61",
+      "b96cf1c995b81b8055fcdb70",
+      "303f6a0909b14c2070aadf64"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "b96cf1c995b81b8055fcdb70",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 408,
+        "prompt_sha256": "7b38d9b0c82313db84e03f8533276a148894b429274d4899494c45b893f99b27",
+        "output_cap": 5576,
+        "evidence": [
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d"
+        ],
+        "prompt_tokens": 313,
+        "prompt_sha256": "525b08c4afa152248fb322a285ed8dfb29d84eb1c7edcfbeec75f81a72ef53b4",
+        "output_cap": 5671,
+        "evidence": [
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "f8c76b12e686dbf4dd550a61",
+          "3b925010e181234b1fee582d",
+          "b96cf1c995b81b8055fcdb70",
+          "7699a5b7914140c7825e2e10"
+        ],
+        "prompt_tokens": 408,
+        "prompt_sha256": "7b38d9b0c82313db84e03f8533276a148894b429274d4899494c45b893f99b27",
+        "output_cap": 5576,
+        "evidence": [
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "2d55bb7f1646da2d7f0cfd47",
+          "303f6a0909b14c2070aadf64",
+          "b96cf1c995b81b8055fcdb70",
+          "7699a5b7914140c7825e2e10",
+          "74c4713138555cb10cc74b84"
+        ],
+        "prompt_tokens": 366,
+        "prompt_sha256": "91f52ebe841ef67492d87183a6a672cc62ac092a144e44a8ad4204ee8b711ae0",
+        "output_cap": 5618,
+        "evidence": [
+          {
+            "id": "2d55bb7f1646da2d7f0cfd47",
+            "text": "On Noro P40, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "303f6a0909b14c2070aadf64",
+            "text": "For Noro P40, open disconnect D1 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          },
+          {
+            "id": "74c4713138555cb10cc74b84",
+            "text": "Noro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 1,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "f8c76b12e686dbf4dd550a61",
+        "3b925010e181234b1fee582d"
+      ],
+      "four_same_prefill": [
+        "f8c76b12e686dbf4dd550a61",
+        "3b925010e181234b1fee582d"
+      ],
+      "selector_six": [
+        "f8c76b12e686dbf4dd550a61",
+        "3b925010e181234b1fee582d"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-17",
+    "cohort": "repair_stress",
+    "question": "What do I check before loosening the cover to change the Noro P42 pump cartridge, and how do I install the new one?",
+    "requirements": [
+      [
+        "b34d6c3a4e98989729575b1f"
+      ],
+      [
+        "c7c3d06d31db45f6a0f345b5"
+      ]
+    ],
+    "previous_four": [
+      "1523aff2dac5d0ba5324943f",
+      "b34d6c3a4e98989729575b1f",
+      "ddd6f2c5bfec84b047deb84d",
+      "c7c3d06d31db45f6a0f345b5"
+    ],
+    "parts": [
+      "What do I check before loosening the cover to change the Noro P42 pump cartridge",
+      "how do I install the new one?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa",
+          "b34d6c3a4e98989729575b1f",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 397,
+        "prompt_sha256": "cfb531e76bcb160efc996957ccb6086d20db80209d25934a0be9e2065a511640",
+        "output_cap": 5587,
+        "evidence": [
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa",
+          "b34d6c3a4e98989729575b1f"
+        ],
+        "prompt_tokens": 301,
+        "prompt_sha256": "294c771d7ff787d0df2cd9a28be2c372ab1391e06afb0afe6875a7ee0aaf3fe7",
+        "output_cap": 5683,
+        "evidence": [
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa",
+          "b34d6c3a4e98989729575b1f",
+          "ddd6f2c5bfec84b047deb84d",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 397,
+        "prompt_sha256": "cfb531e76bcb160efc996957ccb6086d20db80209d25934a0be9e2065a511640",
+        "output_cap": 5587,
+        "evidence": [
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "c7c3d06d31db45f6a0f345b5",
+          "ddd6f2c5bfec84b047deb84d",
+          "6d42b288c4d313ae25449753",
+          "b34d6c3a4e98989729575b1f",
+          "182093da513d8eb83a31f09a"
+        ],
+        "prompt_tokens": 380,
+        "prompt_sha256": "07a418650c84136c346283edb199a72f6e97a71138860a5382bad3a6cad1dacc",
+        "output_cap": 5604,
+        "evidence": [
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "b34d6c3a4e98989729575b1f",
+            "text": "For Noro P42, open disconnect D3 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "182093da513d8eb83a31f09a",
+            "text": "On Noro P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 1,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-18",
+    "cohort": "repair_stress",
+    "question": "I need the full procedure for a Vela P42 cartridge job, from isolation through the pressure test.",
+    "requirements": [
+      [
+        "1d934641dfbe42f6b8d6630e"
+      ],
+      [
+        "d39b0e6b09a3db63efc09531"
+      ],
+      [
+        "f0a7050caa1f12fe79e8ef6f"
+      ]
+    ],
+    "previous_four": [
+      "1d934641dfbe42f6b8d6630e",
+      "6f53f161b4496895a999044a",
+      "fc3731c10a0a00e977d83988",
+      "f0a7050caa1f12fe79e8ef6f"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "6f53f161b4496895a999044a",
+          "f0a7050caa1f12fe79e8ef6f",
+          "fc3731c10a0a00e977d83988",
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa"
+        ],
+        "prompt_tokens": 435,
+        "prompt_sha256": "23a9559e68543a3a1d9427224b2ed2dee9570ced0d668193d01ccc682f09a382",
+        "output_cap": 5549,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "6f53f161b4496895a999044a",
+            "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "f0a7050caa1f12fe79e8ef6f",
+            "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "6f53f161b4496895a999044a",
+          "f0a7050caa1f12fe79e8ef6f",
+          "fc3731c10a0a00e977d83988"
+        ],
+        "prompt_tokens": 340,
+        "prompt_sha256": "a3775ae26f00130a9e8bb9e45b5e1e8dea0a0f2dafc74e0ee7c0b20500e4119a",
+        "output_cap": 5644,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "6f53f161b4496895a999044a",
+            "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "f0a7050caa1f12fe79e8ef6f",
+            "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "6f53f161b4496895a999044a",
+          "f0a7050caa1f12fe79e8ef6f",
+          "fc3731c10a0a00e977d83988",
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa"
+        ],
+        "prompt_tokens": 435,
+        "prompt_sha256": "23a9559e68543a3a1d9427224b2ed2dee9570ced0d668193d01ccc682f09a382",
+        "output_cap": 5549,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "6f53f161b4496895a999044a",
+            "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "f0a7050caa1f12fe79e8ef6f",
+            "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "f0a7050caa1f12fe79e8ef6f",
+          "6f53f161b4496895a999044a",
+          "f6825a7ce3ad5a8a7a0d9639",
+          "1d934641dfbe42f6b8d6630e",
+          "a5cd3de1b6d80d4993e0076d"
+        ],
+        "prompt_tokens": 368,
+        "prompt_sha256": "6dbc675467cf673ec5247195bd4bd9c36122cb40820fbdceae1be64d5b27e110",
+        "output_cap": 5616,
+        "evidence": [
+          {
+            "id": "f0a7050caa1f12fe79e8ef6f",
+            "text": "Vela P42 post-service verification: pressurize the line to 5 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "6f53f161b4496895a999044a",
+            "text": "Vela P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "f6825a7ce3ad5a8a7a0d9639",
+            "text": "Vela P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green three times."
+          },
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "a5cd3de1b6d80d4993e0076d",
+            "text": "On Vela P42, stop the restart and vent the line if fluid appears at the cartridge seam."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 2,
+      "selector_six": 2,
+      "scoped_six": 2
+    },
+    "recall4": 0.6666666666666666,
+    "recall6": 0.6666666666666666,
+    "wrong_device": {
+      "six": [
+        "fc3731c10a0a00e977d83988",
+        "1523aff2dac5d0ba5324943f",
+        "442723514b55f0d7d503abaa"
+      ],
+      "four_same_prefill": [
+        "fc3731c10a0a00e977d83988"
+      ],
+      "selector_six": [
+        "fc3731c10a0a00e977d83988",
+        "1523aff2dac5d0ba5324943f",
+        "442723514b55f0d7d503abaa"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-19",
+    "cohort": "repair_stress",
+    "question": "How do I shut down and safely fit a Noro P40R pump cartridge, then how do I prove the seam is leak-free?",
+    "requirements": [
+      [
+        "3b925010e181234b1fee582d"
+      ],
+      [
+        "5113fdd0b35b7f319ac583a8"
+      ],
+      [
+        "39313d0f1860a118fbbb8554"
+      ]
+    ],
+    "previous_four": [
+      "39313d0f1860a118fbbb8554",
+      "5113fdd0b35b7f319ac583a8",
+      "3b925010e181234b1fee582d",
+      "8c647484b666b005ffe07e9f"
+    ],
+    "parts": [
+      "How do I shut down and safely fit a Noro P40R pump cartridge",
+      "how do I prove the seam is leak-free?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "5113fdd0b35b7f319ac583a8",
+          "abeb0e5d4e1f77c059d594aa",
+          "3b925010e181234b1fee582d",
+          "f8c76b12e686dbf4dd550a61",
+          "8c647484b666b005ffe07e9f"
+        ],
+        "prompt_tokens": 446,
+        "prompt_sha256": "5965c039f4e21b1c2ef82b1397b70e6de5b6c60664225769e435258f50015b2a",
+        "output_cap": 5538,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "5113fdd0b35b7f319ac583a8",
+          "abeb0e5d4e1f77c059d594aa"
+        ],
+        "prompt_tokens": 309,
+        "prompt_sha256": "68a0590d1c480049770b341f4c2edc18b5d8ccb67e621d2bbc6ba19cee33e662",
+        "output_cap": 5675,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "5113fdd0b35b7f319ac583a8",
+          "abeb0e5d4e1f77c059d594aa",
+          "3b925010e181234b1fee582d",
+          "f8c76b12e686dbf4dd550a61",
+          "8c647484b666b005ffe07e9f"
+        ],
+        "prompt_tokens": 446,
+        "prompt_sha256": "5965c039f4e21b1c2ef82b1397b70e6de5b6c60664225769e435258f50015b2a",
+        "output_cap": 5538,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "3b925010e181234b1fee582d",
+            "text": "For Noro P40R, open disconnect D2 and wait until the isolation flag reads SAFE. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "f8c76b12e686dbf4dd550a61",
+            "text": "On Noro P40R, stop the restart and vent the line if fluid appears at the cartridge seam."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "c69c06711d0f8154088d48b2",
+          "5113fdd0b35b7f319ac583a8",
+          "abeb0e5d4e1f77c059d594aa",
+          "a0fb06e3b39a002d2fd2cbeb"
+        ],
+        "prompt_tokens": 441,
+        "prompt_sha256": "fe62ac3bd027fb5c01ae75c8d2e98537ff202af40d3808b518f321c742aeddbc",
+        "output_cap": 5543,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 3,
+      "four_same_prefill": 2,
+      "selector_six": 3,
+      "scoped_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "8c647484b666b005ffe07e9f"
+      ],
+      "four_same_prefill": [],
+      "selector_six": [
+        "8c647484b666b005ffe07e9f"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-20",
+    "cohort": "repair_stress",
+    "question": "What sensor fits the Vela P40, and what is the resistance across its signal pins?",
+    "requirements": [
+      [
+        "7572b469a9aec712ac7631be"
+      ]
+    ],
+    "previous_four": [
+      "7572b469a9aec712ac7631be",
+      "3bfa4246c3f563b4bba89985",
+      "7699a5b7914140c7825e2e10",
+      "a4fba9e35f791f4c3460c26f"
+    ],
+    "parts": [
+      "What sensor fits the Vela P40",
+      "what is the resistance across its signal pins?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "7572b469a9aec712ac7631be",
+          "3bfa4246c3f563b4bba89985",
+          "7699a5b7914140c7825e2e10",
+          "a4fba9e35f791f4c3460c26f",
+          "abeb0e5d4e1f77c059d594aa",
+          "6d42b288c4d313ae25449753"
+        ],
+        "prompt_tokens": 411,
+        "prompt_sha256": "ea754d8f297114da9c599ebfb3f1de11fceaf7c4f9f2d5920c6c2cae38205c48",
+        "output_cap": 5573,
+        "evidence": [
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "7572b469a9aec712ac7631be",
+          "3bfa4246c3f563b4bba89985",
+          "7699a5b7914140c7825e2e10",
+          "a4fba9e35f791f4c3460c26f"
+        ],
+        "prompt_tokens": 323,
+        "prompt_sha256": "d1f156f652590ff8b6d2b049e0730caef786d4b0edaa7395ff408b835240ad26",
+        "output_cap": 5661,
+        "evidence": [
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "7572b469a9aec712ac7631be",
+          "3bfa4246c3f563b4bba89985",
+          "7699a5b7914140c7825e2e10",
+          "a4fba9e35f791f4c3460c26f",
+          "abeb0e5d4e1f77c059d594aa",
+          "6d42b288c4d313ae25449753"
+        ],
+        "prompt_tokens": 411,
+        "prompt_sha256": "ea754d8f297114da9c599ebfb3f1de11fceaf7c4f9f2d5920c6c2cae38205c48",
+        "output_cap": 5573,
+        "evidence": [
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          },
+          {
+            "id": "a4fba9e35f791f4c3460c26f",
+            "text": "Vela P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S42. Refit the clip and lead."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "7572b469a9aec712ac7631be",
+          "373b1eb328eedb51df037ada",
+          "96f083d20382e86027165809",
+          "941be96ce77349ed88e535d2",
+          "d138fc39ce883f4fae541f35",
+          "b8f95de44ee674d17aa489b6"
+        ],
+        "prompt_tokens": 419,
+        "prompt_sha256": "32a0e6995d647bbef943f2c61959d7caa7b74b390be4bfd5e74bdfd60eafa37a",
+        "output_cap": 5565,
+        "evidence": [
+          {
+            "id": "7572b469a9aec712ac7631be",
+            "text": "Vela P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S40. Refit the clip and lead."
+          },
+          {
+            "id": "373b1eb328eedb51df037ada",
+            "text": "Vela P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "96f083d20382e86027165809",
+            "text": "Vela P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C40 with the blue mark up, then close the cover."
+          },
+          {
+            "id": "941be96ce77349ed88e535d2",
+            "text": "Vela P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes green twice."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "3bfa4246c3f563b4bba89985",
+        "7699a5b7914140c7825e2e10",
+        "a4fba9e35f791f4c3460c26f",
+        "abeb0e5d4e1f77c059d594aa",
+        "6d42b288c4d313ae25449753"
+      ],
+      "four_same_prefill": [
+        "3bfa4246c3f563b4bba89985",
+        "7699a5b7914140c7825e2e10",
+        "a4fba9e35f791f4c3460c26f"
+      ],
+      "selector_six": [
+        "3bfa4246c3f563b4bba89985",
+        "7699a5b7914140c7825e2e10",
+        "a4fba9e35f791f4c3460c26f",
+        "abeb0e5d4e1f77c059d594aa",
+        "6d42b288c4d313ae25449753"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-21",
+    "cohort": "repair_stress",
+    "question": "How do I verify the Noro P40R line after service, and what is the cover screw torque?",
+    "requirements": [
+      [
+        "39313d0f1860a118fbbb8554"
+      ]
+    ],
+    "previous_four": [
+      "39313d0f1860a118fbbb8554",
+      "1cbcd1130fb6699ac2ab8d4b",
+      "1523aff2dac5d0ba5324943f",
+      "8fe00cd6b7f45ca65db7cbcb"
+    ],
+    "parts": [
+      "How do I verify the Noro P40R line after service",
+      "what is the cover screw torque?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "1523aff2dac5d0ba5324943f",
+          "8fe00cd6b7f45ca65db7cbcb"
+        ],
+        "prompt_tokens": 409,
+        "prompt_sha256": "63c2e3891e1b7594f03aa961b7a0865443893ce1a869215033b384430a6efd74",
+        "output_cap": 5575,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "1523aff2dac5d0ba5324943f"
+        ],
+        "prompt_tokens": 355,
+        "prompt_sha256": "376599dc24936e5ba8d814b490b3c1cb2bd7dfad6777731aeeb3f96410e1199b",
+        "output_cap": 5629,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "1cbcd1130fb6699ac2ab8d4b",
+          "1523aff2dac5d0ba5324943f",
+          "8fe00cd6b7f45ca65db7cbcb"
+        ],
+        "prompt_tokens": 409,
+        "prompt_sha256": "63c2e3891e1b7594f03aa961b7a0865443893ce1a869215033b384430a6efd74",
+        "output_cap": 5575,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "39313d0f1860a118fbbb8554",
+          "a208da702893f7e6b2cdde5b",
+          "c69c06711d0f8154088d48b2",
+          "a0fb06e3b39a002d2fd2cbeb",
+          "5113fdd0b35b7f319ac583a8",
+          "abeb0e5d4e1f77c059d594aa"
+        ],
+        "prompt_tokens": 434,
+        "prompt_sha256": "4a3d9271b6cc2f4fe0c1778e284525e60a4b0b3e7573bee32b67d9497724015f",
+        "output_cap": 5550,
+        "evidence": [
+          {
+            "id": "39313d0f1860a118fbbb8554",
+            "text": "Noro P40R post-service verification: pressurize the line to 7 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "a208da702893f7e6b2cdde5b",
+            "text": "Noro P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "c69c06711d0f8154088d48b2",
+            "text": "Noro P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue twice."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "abeb0e5d4e1f77c059d594aa",
+            "text": "Noro P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N41. Refit the clip and lead."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 1,
+      "selector_six": 1,
+      "scoped_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0,
+    "wrong_device": {
+      "six": [
+        "1cbcd1130fb6699ac2ab8d4b",
+        "1523aff2dac5d0ba5324943f",
+        "8fe00cd6b7f45ca65db7cbcb"
+      ],
+      "four_same_prefill": [
+        "1cbcd1130fb6699ac2ab8d4b",
+        "1523aff2dac5d0ba5324943f"
+      ],
+      "selector_six": [
+        "1cbcd1130fb6699ac2ab8d4b",
+        "1523aff2dac5d0ba5324943f",
+        "8fe00cd6b7f45ca65db7cbcb"
+      ],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-22",
+    "cohort": "repair_stress",
+    "question": "What is the cover screw torque on the Vela P40R?",
+    "requirements": [],
+    "previous_four": [
+      "dbf1b99e8f08a01934b68b60",
+      "8c647484b666b005ffe07e9f",
+      "a0fb06e3b39a002d2fd2cbeb",
+      "8fe00cd6b7f45ca65db7cbcb"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "dbf1b99e8f08a01934b68b60",
+          "8c647484b666b005ffe07e9f",
+          "a0fb06e3b39a002d2fd2cbeb",
+          "5113fdd0b35b7f319ac583a8",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "2bc23cc4cf71d4ea4d7127b0"
+        ],
+        "prompt_tokens": 437,
+        "prompt_sha256": "f591129c5d4f648bfc401d347e370f4058c408cc6da7d0233e0d2f20d02e4da4",
+        "output_cap": 5547,
+        "evidence": [
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "dbf1b99e8f08a01934b68b60",
+          "8c647484b666b005ffe07e9f",
+          "a0fb06e3b39a002d2fd2cbeb",
+          "5113fdd0b35b7f319ac583a8"
+        ],
+        "prompt_tokens": 338,
+        "prompt_sha256": "7dd486c50253d742c93d65bfb348db3d59caf3ec621df421df07a18892887ddb",
+        "output_cap": 5646,
+        "evidence": [
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "dbf1b99e8f08a01934b68b60",
+          "8c647484b666b005ffe07e9f",
+          "a0fb06e3b39a002d2fd2cbeb",
+          "5113fdd0b35b7f319ac583a8",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "2bc23cc4cf71d4ea4d7127b0"
+        ],
+        "prompt_tokens": 437,
+        "prompt_sha256": "f591129c5d4f648bfc401d347e370f4058c408cc6da7d0233e0d2f20d02e4da4",
+        "output_cap": 5547,
+        "evidence": [
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "a0fb06e3b39a002d2fd2cbeb",
+            "text": "Noro P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "5113fdd0b35b7f319ac583a8",
+            "text": "Noro P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N41 with the tab at noon, then close the cover."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "dbf1b99e8f08a01934b68b60",
+          "8c647484b666b005ffe07e9f",
+          "3bfa4246c3f563b4bba89985",
+          "8fe00cd6b7f45ca65db7cbcb",
+          "2bc23cc4cf71d4ea4d7127b0",
+          "345bcf10e095783619b3f40c"
+        ],
+        "prompt_tokens": 427,
+        "prompt_sha256": "43b1a13714fd4d56e3b4035de9686d103a78318285741696509a44a570052f7d",
+        "output_cap": 5557,
+        "evidence": [
+          {
+            "id": "dbf1b99e8f08a01934b68b60",
+            "text": "Vela P40R cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "8c647484b666b005ffe07e9f",
+            "text": "Vela P40R pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C41 with the red mark down, then close the cover."
+          },
+          {
+            "id": "3bfa4246c3f563b4bba89985",
+            "text": "Vela P40R sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor S41. Refit the clip and lead."
+          },
+          {
+            "id": "8fe00cd6b7f45ca65db7cbcb",
+            "text": "Vela P40R post-service verification: pressurize the line to 4 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "2bc23cc4cf71d4ea4d7127b0",
+            "text": "Vela P40R restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "345bcf10e095783619b3f40c",
+            "text": "Vela P40R sensor verification: start self-test and watch the status lamp. A passing sensor test flashes amber twice."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0,
+      "scoped_six": 0
+    },
+    "recall4": null,
+    "recall6": null,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-23",
+    "cohort": "repair_stress",
+    "question": "Which pump cartridge fits a Vela P41?",
+    "requirements": [],
+    "previous_four": [
+      "1d934641dfbe42f6b8d6630e",
+      "fc3731c10a0a00e977d83988",
+      "bb77d5ab7b0642cf3951161b",
+      "67afe97ae05a255390fe6fda"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "fc3731c10a0a00e977d83988",
+          "bb77d5ab7b0642cf3951161b",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531"
+        ],
+        "prompt_tokens": 378,
+        "prompt_sha256": "c7783288e6cb7a0b6fa910fd57dde0bf092357b19fad3f59153f62abb49b9166",
+        "output_cap": 5606,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "fc3731c10a0a00e977d83988",
+          "bb77d5ab7b0642cf3951161b"
+        ],
+        "prompt_tokens": 285,
+        "prompt_sha256": "99a89b619c4d187d2bbe243f7e64e27d8025da2d4327ea70708cdc139333b354",
+        "output_cap": 5699,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "1d934641dfbe42f6b8d6630e",
+          "fc3731c10a0a00e977d83988",
+          "bb77d5ab7b0642cf3951161b",
+          "67afe97ae05a255390fe6fda",
+          "d39b0e6b09a3db63efc09531"
+        ],
+        "prompt_tokens": 378,
+        "prompt_sha256": "c7783288e6cb7a0b6fa910fd57dde0bf092357b19fad3f59153f62abb49b9166",
+        "output_cap": 5606,
+        "evidence": [
+          {
+            "id": "1d934641dfbe42f6b8d6630e",
+            "text": "For Vela P42, open breaker B7 and wait until the display reads OFF. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "fc3731c10a0a00e977d83988",
+            "text": "For Vela P40, open breaker B4 and wait until the pressure gauge reads zero. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "bb77d5ab7b0642cf3951161b",
+            "text": "For Vela P40R, open service plug J2 and wait until the amber service lamp goes dark. Do not loosen a pump cover before both isolation checks are complete."
+          },
+          {
+            "id": "67afe97ae05a255390fe6fda",
+            "text": "Vela P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "d39b0e6b09a3db63efc09531",
+            "text": "Vela P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge C42 with the white mark up, then close the cover."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [],
+        "prompt_tokens": 141,
+        "prompt_sha256": "fd14d69631a9c3bb6303f293dd841417ecef6b39225ea1578b4fc2f4e855e59f",
+        "output_cap": 5843,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0,
+      "scoped_six": 0
+    },
+    "recall4": null,
+    "recall6": null,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-24",
+    "cohort": "repair_stress",
+    "question": "What is the minimum supply voltage for a Noro P40?",
+    "requirements": [],
+    "previous_four": [
+      "1cbcd1130fb6699ac2ab8d4b",
+      "cdaa1ae732d81ba4c57cf4a9",
+      "b8f95de44ee674d17aa489b6",
+      "39313d0f1860a118fbbb8554"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "1cbcd1130fb6699ac2ab8d4b",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35"
+        ],
+        "prompt_tokens": 372,
+        "prompt_sha256": "db3a48dd14b196dd441b6d8c0a34173eef0591f6450cc92aa1ee8539d29a21eb",
+        "output_cap": 5612,
+        "evidence": [
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "1cbcd1130fb6699ac2ab8d4b",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09"
+        ],
+        "prompt_tokens": 277,
+        "prompt_sha256": "a0fa669b5da44f3b0ce463f42cef079ab9826aca9385302c7cac6333e7336360",
+        "output_cap": 5707,
+        "evidence": [
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "1cbcd1130fb6699ac2ab8d4b",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "b8f95de44ee674d17aa489b6",
+          "d138fc39ce883f4fae541f35"
+        ],
+        "prompt_tokens": 372,
+        "prompt_sha256": "db3a48dd14b196dd441b6d8c0a34173eef0591f6450cc92aa1ee8539d29a21eb",
+        "output_cap": 5612,
+        "evidence": [
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "b8f95de44ee674d17aa489b6",
+            "text": "Vela P40 post-service verification: pressurize the line to 3 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "d138fc39ce883f4fae541f35",
+            "text": "Vela P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "1cbcd1130fb6699ac2ab8d4b",
+          "cdaa1ae732d81ba4c57cf4a9",
+          "e4693b6257aa16b78f57ca09",
+          "7699a5b7914140c7825e2e10",
+          "b96cf1c995b81b8055fcdb70",
+          "74c4713138555cb10cc74b84"
+        ],
+        "prompt_tokens": 416,
+        "prompt_sha256": "706c79cc8b22fbae3abd908846c8be14de53c94694347e6b6f179922eb8ccc2a",
+        "output_cap": 5568,
+        "evidence": [
+          {
+            "id": "1cbcd1130fb6699ac2ab8d4b",
+            "text": "Noro P40 post-service verification: pressurize the line to 6 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "cdaa1ae732d81ba4c57cf4a9",
+            "text": "Noro P40 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "e4693b6257aa16b78f57ca09",
+            "text": "Noro P40 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue once."
+          },
+          {
+            "id": "7699a5b7914140c7825e2e10",
+            "text": "Noro P40 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N40. Refit the clip and lead."
+          },
+          {
+            "id": "b96cf1c995b81b8055fcdb70",
+            "text": "Noro P40 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N40 with the tab at six o’clock, then close the cover."
+          },
+          {
+            "id": "74c4713138555cb10cc74b84",
+            "text": "Noro P40 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0,
+      "scoped_six": 0
+    },
+    "recall4": null,
+    "recall6": null,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  },
+  {
+    "id": "REP-25",
+    "cohort": "repair_stress",
+    "question": "What is the maximum water temperature for a Noro P42?",
+    "requirements": [],
+    "previous_four": [
+      "ddd6f2c5bfec84b047deb84d",
+      "442723514b55f0d7d503abaa",
+      "1523aff2dac5d0ba5324943f",
+      "b34d6c3a4e98989729575b1f"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "ddd6f2c5bfec84b047deb84d",
+          "6d42b288c4d313ae25449753",
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5"
+        ],
+        "prompt_tokens": 365,
+        "prompt_sha256": "d6727b14f78744df6f4ecec490dac4726836f2610ce6ea43984f24bc383fa007",
+        "output_cap": 5619,
+        "evidence": [
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "ddd6f2c5bfec84b047deb84d",
+          "6d42b288c4d313ae25449753"
+        ],
+        "prompt_tokens": 230,
+        "prompt_sha256": "aa84df080d341528271895a8fac088b41b06788fba1bd6fef0cfc36e22c985ca",
+        "output_cap": 5754,
+        "evidence": [
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "ddd6f2c5bfec84b047deb84d",
+          "6d42b288c4d313ae25449753",
+          "442723514b55f0d7d503abaa",
+          "1523aff2dac5d0ba5324943f",
+          "69b9c4970ff4a012ec8751d5"
+        ],
+        "prompt_tokens": 365,
+        "prompt_sha256": "d6727b14f78744df6f4ecec490dac4726836f2610ce6ea43984f24bc383fa007",
+        "output_cap": 5619,
+        "evidence": [
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          }
+        ]
+      },
+      "scoped_six": {
+        "ids": [
+          "1523aff2dac5d0ba5324943f",
+          "442723514b55f0d7d503abaa",
+          "69b9c4970ff4a012ec8751d5",
+          "ddd6f2c5bfec84b047deb84d",
+          "6d42b288c4d313ae25449753",
+          "c7c3d06d31db45f6a0f345b5"
+        ],
+        "prompt_tokens": 417,
+        "prompt_sha256": "6b6dd17888c7948c11ec0c58a36c0cbc603adab830baf24b401413929971df78",
+        "output_cap": 5567,
+        "evidence": [
+          {
+            "id": "1523aff2dac5d0ba5324943f",
+            "text": "Noro P42 post-service verification: pressurize the line to 8 bar and hold for one minute. Pass only if the pressure stays steady and the cartridge seam is dry."
+          },
+          {
+            "id": "442723514b55f0d7d503abaa",
+            "text": "Noro P42 restart checklist: refit the guard and close the vent before applying power. The pressure test is a separate commissioning operation."
+          },
+          {
+            "id": "69b9c4970ff4a012ec8751d5",
+            "text": "Noro P42 sensor verification: start self-test and watch the status lamp. A passing sensor test flashes blue three times."
+          },
+          {
+            "id": "ddd6f2c5bfec84b047deb84d",
+            "text": "Noro P42 cover removal for cleaning: use the outer latches and wash the cover with water. This operation does not remove the pump cartridge."
+          },
+          {
+            "id": "6d42b288c4d313ae25449753",
+            "text": "Noro P42 sensor replacement: disconnect the small signal lead, remove the retaining clip and fit sensor N42. Refit the clip and lead."
+          },
+          {
+            "id": "c7c3d06d31db45f6a0f345b5",
+            "text": "Noro P42 pump cartridge replacement: remove the cover and withdraw the old cartridge. Insert cartridge N42 with the tab at nine o’clock, then close the cover."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0,
+      "scoped_six": 0
+    },
+    "recall4": null,
+    "recall6": null,
+    "wrong_device": {
+      "six": [],
+      "four_same_prefill": [],
+      "selector_six": [],
+      "scoped_six": []
+    }
+  }
+]

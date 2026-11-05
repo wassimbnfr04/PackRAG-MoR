@@ -20,7 +20,8 @@ from .evidence import own
 
 
 class VerifiedPack:
-    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False):
+    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
+                 allow_unsigned_development: bool = False):
         self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
         self.root = Path(self._directory.name)
         try:
@@ -33,7 +34,8 @@ class VerifiedPack:
                     if copied > 513 * 1024 * 1024:
                         raise PackError("Transport exceeds bounded import size")
                     target.write(data)
-            self.audit = validate_product(snapshot, pinned, developer_mode=developer_mode)
+            self.audit = validate_product(snapshot, pinned, developer_mode=developer_mode,
+                                          allow_unsigned_development=allow_unsigned_development)
             self.manifest = self.audit["manifest"]
             if canonical(self.manifest["embedding_profile"]) != canonical(embedding_profile()):
                 raise PackError("Pack is incompatible with pinned v1.3 embedding profile")

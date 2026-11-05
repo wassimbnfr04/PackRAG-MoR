@@ -1,0 +1,188 @@
+0.01.422.938 I srv  llama_server: initializing ...
+0.01.422.963 I cmn  common_param: common_params_print_info: build 11960 (8642541b2) with Clang 20.1.8 for Windows x86_64
+0.01.422.964 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.01.422.968 I cmn  common_param: device_info:
+0.01.427.396 I cmn  common_param:   - Vulkan0 : Intel(R) RaptorLake-S Mobile Graphics Controller (16206 MiB, 15437 MiB free)
+0.01.431.858 I cmn  common_param:   - Vulkan1 : NVIDIA GeForce RTX 4090 Laptop GPU (16048 MiB, 15270 MiB free)
+0.01.431.876 I cmn  common_param:   - CPU     : Intel(R) Core(TM) i9-14900HX (32412 MiB, 17254 MiB free)
+0.01.431.946 I cmn  common_param: system_info: n_threads = 24 (n_threads_batch = 24) / 32 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.432.087 I srv  init_listene: running without SSL
+0.01.432.422 I srv          init: using 31 threads for HTTP server
+0.01.432.535 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.446.330 I srv    load_model: loading model 'C:\Users\Fkagf\Downloads\MOR CAPTSONE\LFM2.5-2.6B-QAD-Q4_0.gguf'
+0.01.446.334 I srv    load_model: local path 'C:\Users\Fkagf\Downloads\MOR CAPTSONE\LFM2.5-2.6B-QAD-Q4_0.gguf'
+0.01.517.106 I llama_model_loader: loaded meta data with 38 key-value pairs and 266 tensors from C:\Users\Fkagf\Downloads\MOR CAPTSONE\LFM2.5-2.6B-QAD-Q4_0.gguf (version GGUF V3 (latest))
+0.01.517.128 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.01.517.138 I llama_model_loader: - kv   0:                       general.architecture str              = lfm2
+0.01.517.140 I llama_model_loader: - kv   1:                               general.type str              = model
+0.01.517.148 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 80
+0.01.517.154 I llama_model_loader: - kv   3:                      general.sampling.temp f32              = 0.200000
+0.01.517.155 I llama_model_loader: - kv   4:                         general.size_label str              = 2.7B
+0.01.517.156 I llama_model_loader: - kv   5:                           lfm2.block_count u32              = 30
+0.01.517.157 I llama_model_loader: - kv   6:                        lfm2.context_length u32              = 128000
+0.01.517.158 I llama_model_loader: - kv   7:                      lfm2.embedding_length u32              = 2048
+0.01.517.158 I llama_model_loader: - kv   8:                   lfm2.feed_forward_length u32              = 10752
+0.01.517.159 I llama_model_loader: - kv   9:                  lfm2.attention.head_count u32              = 32
+0.01.517.173 I llama_model_loader: - kv  10:               lfm2.attention.head_count_kv arr[i32,30]      = [0, 0, 8, 0, 0, 8, 0, 0, 0, 8, 0, 0, ...
+0.01.517.176 I llama_model_loader: - kv  11:                        lfm2.rope.freq_base f32              = 10000000.000000
+0.01.517.178 I llama_model_loader: - kv  12:      lfm2.attention.layer_norm_rms_epsilon f32              = 0.000010
+0.01.517.179 I llama_model_loader: - kv  13:                            lfm2.vocab_size u32              = 128000
+0.01.517.180 I llama_model_loader: - kv  14:                     lfm2.shortconv.l_cache u32              = 3
+0.01.517.181 I llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+0.01.517.182 I llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = lfm2
+0.01.517.186 I llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,128000]  = ["ĊĊĊĊĊĊĊĊĊĊ", "ĊĊĊĊĊ�...
+0.01.517.189 I llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,128000]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.01.517.192 I llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,293320]  = ["ĊĊĊĊĊĊĊĊĊ Ċ", "ĊĊĊĊĊ...
+0.01.517.193 I llama_model_loader: - kv  20:                tokenizer.ggml.bos_token_id u32              = 124894
+0.01.517.194 I llama_model_loader: - kv  21:                tokenizer.ggml.eos_token_id u32              = 124900
+0.01.517.195 I llama_model_loader: - kv  22:            tokenizer.ggml.padding_token_id u32              = 124893
+0.01.517.199 I llama_model_loader: - kv  23:                    tokenizer.chat_template str              = {{- bos_token -}}\n{%- set preserve_th...
+0.01.517.200 I llama_model_loader: - kv  24:               general.quantization_version u32              = 2
+0.01.517.201 I llama_model_loader: - kv  25:                          general.file_type u32              = 2
+0.01.517.203 I llama_model_loader: - kv  26:                               general.name str              = LFM2.5-2.6B-QAD-Q4_0
+0.01.517.204 I llama_model_loader: - kv  27:                           general.finetune str              = QAD
+0.01.517.205 I llama_model_loader: - kv  28:                           general.basename str              = LFM2.5-2.6B-QAD
+0.01.517.206 I llama_model_loader: - kv  29:                             general.author str              = Liquid AI
+0.01.517.207 I llama_model_loader: - kv  30:                       general.organization str              = Liquid AI
+0.01.517.209 I llama_model_loader: - kv  31:                        general.description str              = LFM2.5-2.6B Q4_0 Quantization-Aware D...
+0.01.517.210 I llama_model_loader: - kv  32:                       general.quantized_by str              = Liquid AI
+0.01.517.211 I llama_model_loader: - kv  33:                            general.license str              = other
+0.01.517.212 I llama_model_loader: - kv  34:                       general.license.name str              = lfm1.0
+0.01.517.213 I llama_model_loader: - kv  35:                       general.license.link str              = LICENSE
+0.01.517.216 I llama_model_loader: - kv  36:                          general.languages arr[str,8]       = ["en", "ar", "zh", "fr", "de", "ja", ...
+0.01.517.219 I llama_model_loader: - kv  37:                               general.tags arr[str,8]       = ["liquid", "lfm2.5", "edge", "text-ge...
+0.01.517.222 I llama_model_loader: - type  f32:   99 tensors
+0.01.517.223 I llama_model_loader: - type q4_0:  166 tensors
+0.01.517.224 I llama_model_loader: - type q6_K:    1 tensors
+0.01.517.227 I print_info: file format = GGUF V3 (latest)
+0.01.517.228 I print_info: file type   = Q4_0
+0.01.517.230 I print_info: file size   = 1.48 GiB (4.70 BPW) 
+0.01.521.806 I llama_prepare_model_devices: using device Vulkan1 (NVIDIA GeForce RTX 4090 Laptop GPU) (0000:01:00.0) - 15270 MiB free
+0.01.621.952 I load: 0 unused tokens
+0.01.648.554 I load: printing all EOG tokens:
+0.01.648.559 I load:   - 124895 ('<|endoftext|>')
+0.01.648.560 I load:   - 124900 ('<|im_end|>')
+0.01.648.809 I load: special tokens cache size = 124
+0.01.670.644 I load: token to piece cache size = 0.7666 MB
+0.01.670.668 I print_info: arch                  = lfm2
+0.01.670.669 I print_info: vocab_only            = 0
+0.01.670.670 I print_info: no_alloc              = 0
+0.01.670.671 I print_info: n_ctx_train           = 128000
+0.01.670.672 I print_info: n_embd_inp            = 2048
+0.01.670.672 I print_info: n_embd                = 2048
+0.01.670.672 I print_info: n_embd_out            = 2048
+0.01.670.673 I print_info: n_layer               = 30
+0.01.670.673 I print_info: n_layer_all           = 30
+0.01.670.703 I print_info: n_head                = 32
+0.01.670.717 I print_info: n_head_kv             = [0, 0, 8, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 8, 0, 0, 8, 0, 0]
+0.01.670.718 I print_info: n_rot                 = 64
+0.01.670.719 I print_info: n_swa                 = 0
+0.01.670.720 I print_info: is_swa_any            = 0
+0.01.670.720 I print_info: non_causal_type       = 0
+0.01.670.721 I print_info: n_embd_head_k         = 64
+0.01.670.721 I print_info: n_embd_head_v         = 64
+0.01.670.736 I print_info: n_gqa                 = [0, 0, 4, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0]
+0.01.670.749 I print_info: n_embd_k_gqa          = [0, 0, 512, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0, 512, 0, 0]
+0.01.670.761 I print_info: n_embd_v_gqa          = [0, 0, 512, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0, 512, 0, 0]
+0.01.670.763 I print_info: f_norm_eps            = 0.0e+00
+0.01.670.765 I print_info: f_norm_rms_eps        = 1.0e-05
+0.01.670.768 I print_info: f_clamp_kqv           = 0.0e+00
+0.01.670.769 I print_info: f_max_alibi_bias      = 0.0e+00
+0.01.670.770 I print_info: f_logit_scale         = 0.0e+00
+0.01.670.770 I print_info: f_attn_scale          = 0.0e+00
+0.01.670.774 I print_info: f_attn_value_scale    = 0.0000
+0.01.670.777 I print_info: n_ff                  = 10752
+0.01.670.778 I print_info: n_expert              = 0
+0.01.670.778 I print_info: n_expert_used         = 0
+0.01.670.779 I print_info: n_expert_groups       = 0
+0.01.670.779 I print_info: n_group_used          = 0
+0.01.670.780 I print_info: causal attn           = 1
+0.01.670.780 I print_info: pooling type          = -1
+0.01.670.781 I print_info: rope type             = 2
+0.01.670.781 I print_info: rope scaling          = linear
+0.01.670.782 I print_info: freq_base_train       = 10000000.0
+0.01.670.785 I print_info: freq_scale_train      = 1
+0.01.670.785 I print_info: n_ctx_orig_yarn       = 128000
+0.01.670.786 I print_info: rope_yarn_log_mul     = 0.0000
+0.01.670.786 I print_info: rope_finetuned        = unknown
+0.01.670.787 I print_info: model type            = 2.6B
+0.01.670.789 I print_info: model params          = 2.70 B
+0.01.670.790 I print_info: general.name          = LFM2.5-2.6B-QAD-Q4_0
+0.01.670.791 I print_info: vocab type            = BPE
+0.01.670.791 I print_info: n_vocab               = 128000
+0.01.670.792 I print_info: n_merges              = 293320
+0.01.670.792 I print_info: BOS token             = 124894 '<|startoftext|>'
+0.01.670.793 I print_info: EOS token             = 124900 '<|im_end|>'
+0.01.670.794 I print_info: EOT token             = 124900 '<|im_end|>'
+0.01.670.794 I print_info: PAD token             = 124893 '<|pad|>'
+0.01.670.795 I print_info: LF token              = 207 'Ċ'
+0.01.670.796 I print_info: EOG token             = 124895 '<|endoftext|>'
+0.01.670.796 I print_info: EOG token             = 124900 '<|im_end|>'
+0.01.670.797 I print_info: max token length      = 386
+0.01.679.618 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.01.929.441 I load_tensors: offloading output layer to GPU
+0.01.929.449 I load_tensors: offloading 29 repeating layers to GPU
+0.01.929.450 I load_tensors: offloaded 31/31 layers to GPU
+0.01.929.454 I load_tensors:   CPU_Mapped model buffer size =   205.08 MiB
+0.01.929.456 I load_tensors:      Vulkan1 model buffer size =  1512.20 MiB
+0.03.207.687 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.03.207.695 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.03.207.866 I llama_context: constructing llama_context
+0.03.207.875 I llama_context: n_seq_max             = 1
+0.03.207.876 I llama_context: n_ctx                 = 6144
+0.03.207.876 I llama_context: n_ctx_seq             = 6144
+0.03.207.877 I llama_context: n_batch               = 2048
+0.03.207.877 I llama_context: n_ubatch              = 512
+0.03.207.878 I llama_context: causal_attn           = 1
+0.03.207.878 I llama_context: flash_attn            = auto
+0.03.207.879 I llama_context: kv_unified            = false
+0.03.207.882 I llama_context: freq_base             = 10000000.0
+0.03.207.884 I llama_context: freq_scale            = 1
+0.03.207.884 I llama_context: n_rs_seq              = 0
+0.03.207.885 I llama_context: n_outputs_max         = 1
+0.03.207.886 I llama_context: n_outputs_max_per_seq = 1
+0.03.207.888 I llama_context: n_ctx_seq (6144) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+0.03.208.169 I llama_context: Vulkan_Host  output buffer size =     0.49 MiB
+0.03.248.381 I llama_kv_cache:    Vulkan1 KV buffer size =    96.00 MiB
+0.03.248.389 I llama_kv_cache: size =   96.00 MiB (  6144 cells,   8 layers,  1/1 seqs), K (f16):   48.00 MiB, V (f16):   48.00 MiB
+0.03.248.399 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64
+0.03.248.400 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64
+0.03.249.183 I llama_memory_recurrent:    Vulkan1 RS buffer size =     0.34 MiB
+0.03.249.197 I llama_memory_recurrent: size =    0.34 MiB (     1 cells,  30 layers,  1 seqs  0 rs_seq), R (f32):    0.34 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.03.249.211 I sched_reserve: reserving ...
+0.03.253.694 I resolve_fused_ops: Flash Attention enabled
+0.03.253.699 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.03.256.828 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.03.259.876 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.03.262.926 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.03.274.973 I sched_reserve:    Vulkan1 compute buffer size =    85.01 MiB
+0.03.274.978 I sched_reserve: Vulkan_Host compute buffer size =    22.02 MiB
+0.03.274.984 I sched_reserve: graph: nodes = 1037, splits = 2, input objects = 4, input tensors = 10
+0.03.274.986 I sched_reserve: reserve took 25.77 ms, sched copies = 1
+0.03.275.062 I cmn          init: llama threadpool init, n_threads = 24
+0.03.362.843 I cmn  common_conte: the context does not support partial sequence removal
+0.03.365.860 I srv    load_model: speculative decoding will use checkpoints
+0.03.365.865 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 6144, kv_unified = 'false'
+0.03.365.878 I spec common_specu: no implementations specified for speculative decoding
+0.03.365.882 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 6144
+0.03.365.909 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.03.365.911 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.03.365.912 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.03.365.913 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+0.03.365.941 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+0.03.373.510 I srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>'
+0.03.374.141 I srv          init: init: chat template, thinking = 1
+0.03.374.168 I srv          init: preserve_reasoning kwarg: true
+0.03.374.169 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.374.203 I srv  server_run_i: model loaded
+0.03.374.206 I srv  server_on_li: listening on http://127.0.0.1:50475
+0.03.374.277 I srv  update_slots: all slots are idle

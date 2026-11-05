@@ -1,0 +1,85 @@
+{
+  "case": "DEV-055-fr",
+  "question": "Comment calculer le congé annuel de base puis sa majoration d'ancienneté ?",
+  "required": [
+    231,
+    232
+  ],
+  "top": [
+    234,
+    354,
+    245,
+    350
+  ],
+  "selected": [
+    234,
+    354,
+    245,
+    350
+  ],
+  "generated": false,
+  "evidence_tokens": 876,
+  "prefill_tokens": 1275,
+  "state": "PROMPT_READY",
+  "sources": [
+    "La durée des services ouvrant droit au congé supplémentaire d'ancienneté défini à l'article 232 ci-dessus est appréciée soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat lorsque celui-ci ouvre droit à l'attribution d'une indemnité compensatrice du congé annuel payé.",
+    "Lorsque le salarié est rémunéré, en totalité ou en partie, au pourcentage des bénéfices, à la commission, au rendement ou à la pièce, la prime d'ancienneté est calculée sur la base de la moyenne de la rémunération nette perçue durant les trois mois précédant l'échéance de ladite prime.",
+    "Les dates du congé annuel sont fixées par l'employeur après consultation des délégués des salariés et, le cas échéant, des représentants des syndicats dans l'entreprise. Les dates de départ des salariés en congé annuel payé sont fixées après consultation des intéressés, en tenant compte de la situation de famille des salariés et de leur ancienneté dans l'entreprise. Toutefois, en cas d'accord avec les intéressés, la date de départ en congé annuel payé peut être :\n1. soit avancée et, dans ce cas, l'employeur doit, avant le départ du salarié, rectifier la fiche et le registre prévus à l'article 246 ci-dessous ;\n2. soit retardée et, dans ce cas, l'employeur doit apporter sur l'affiche ou le registre la modification nécessaire, au plus tard le jour prévu initialement pour le départ du salarié. L'employeur doit, dans les cas prévus à l'alinéa précédent aviser l'agent chargé de l'inspection du travail de la modification, par lettre recommandée avec accusé de réception.",
+    "A moins que le salaire ne soit basé sur l'ancienneté, en vertu d'une clause du contrat de travail, du règlement intérieur ou d'une convention collective de travail, tout salarié doit bénéficier d'une prime d'ancienneté dont le montant est fixé à : - 5% du salaire versé, après deux ans de service ; - 10 % du salaire versé, après cinq ans de service ; - 15 % du salaire versé, après douze ans de service ; - 20% du salaire versé, après vingt ans de service ; - 25% du salaire versé, après vingt-cinq ans de service."
+  ],
+  "prompt_sha256": "cd3e0289dbf53089bbecad3fe39ffd39cc1b584dc9148b7313e8987ab5f54834",
+  "trials": [
+    {
+      "cap": 1536,
+      "state": "QUOTES_ONLY",
+      "reason": "missing_supporting_quote",
+      "final": "ANSWER:\nLe congé annuel de base est fixé par l'employeur après consultation des délégués et, le cas échéant, des représentants des syndicats [S3][S4][S1][S2]\nLa majoration d'ancienneté est calculée sur la base de la moyenne de la rémunération nette perçue durant les trois mois précédant l'échéance de la prime [S2]\nLe congé supplémentaire d'ancienneté est apprécié soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat [S1]\nLes dates du congé annuel sont fixées par l'employeur après consultation des délégués des salariés et, le cas échéant, des représentants des syndicats [S3]\nLa prime d'ancienneté est calculée sur la base de la moyenne de la rémunération nette perçue durant les trois mois précédant l'échéance de la prime [S2]\nLe congé annuel est un droit de l'employeur qui doit être accordé après consultation des intéressés [S3]\nSi un accord est trouvé avec les intéressés, la date de départ en congé annuel payé peut être avancée ou retardée [S3][S4][S1][S2]\nLa durée des services ouvrant droit au congé supplémentaire d'ancienneté est appréciée soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat [S1][S4][S2][S3]\nQUOTES:\nU1 [S1]\nU2 [S2]\nU3 [S3]\nU4 [S3]",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1283,
+        "prompt_ms": 34240.113,
+        "prompt_per_token_ms": 26.687539360872954,
+        "prompt_per_second": 37.47067073055513,
+        "predicted_n": 619,
+        "predicted_ms": 48334.579,
+        "predicted_per_token_ms": 78.2112928802589,
+        "predicted_per_second": 12.785877373629344,
+        "host_generation_wall_ms": 82652.98310000071,
+        "emitted_token_count": 619,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 362,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    },
+    {
+      "cap": 4096,
+      "state": "QUOTES_ONLY",
+      "reason": "missing_supporting_quote",
+      "final": "ANSWER:\nLe congé annuel de base est fixé par l'employeur après consultation des délégués et, le cas échéant, des représentants des syndicats [S3][S4][S1][S2]\nLa majoration d'ancienneté est calculée sur la base de la moyenne de la rémunération nette perçue durant les trois mois précédant l'échéance de la prime [S2]\nLe congé supplémentaire d'ancienneté est apprécié soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat [S1]\nLes dates du congé annuel sont fixées par l'employeur après consultation des délégués des salariés et, le cas échéant, des représentants des syndicats [S3]\nLa prime d'ancienneté est calculée sur la base de la moyenne de la rémunération nette perçue durant les trois mois précédant l'échéance de la prime [S2]\nLe congé annuel est un droit de l'employeur qui doit être accordé après consultation des intéressés [S3]\nSi un accord est trouvé avec les intéressés, la date de départ en congé annuel payé peut être avancée ou retardée [S3][S4][S1][S2]\nLa durée des services ouvrant droit au congé supplémentaire d'ancienneté est appréciée soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat [S1][S4][S2][S3]\nQUOTES:\nU1 [S1]\nU2 [S2]\nU3 [S3]\nU4 [S3]",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1283,
+        "prompt_ms": 33371.343,
+        "prompt_per_token_ms": 26.010399844115355,
+        "prompt_per_second": 38.44616022795366,
+        "predicted_n": 619,
+        "predicted_ms": 43698.205,
+        "predicted_per_token_ms": 70.70906957928803,
+        "predicted_per_second": 14.142457338922732,
+        "host_generation_wall_ms": 77095.15109999847,
+        "emitted_token_count": 619,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 362,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    }
+  ]
+}

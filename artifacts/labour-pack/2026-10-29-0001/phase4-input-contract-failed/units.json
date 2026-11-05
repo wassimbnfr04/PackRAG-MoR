@@ -1,0 +1,51 @@
+{
+  "articles_with_text": 588,
+  "limitations": [
+    "French physical evidence units;Arabic separate edition records",
+    "250words is heuristic;actual512Granite hard cap governs",
+    "Flattened paragraphs may require sentence or semicolon boundaries;see source spans",
+    "No generated answers or phone measurements"
+  ],
+  "max_granite": 431,
+  "max_lfm": 420,
+  "notice_records": [
+    {
+      "article": 256,
+      "hash": "14306dde0742b82d1f0324f0769ae4b9c0d33ba92115812ee9beba1d7e74cb3b",
+      "id": "MA-65-99:fr:2011-10-26:art256",
+      "kind": "editorial_notice_not_retrievable_law",
+      "notice": "[NOTICE ÉDITORIALE — ARTICLE ABROGÉ DANS L’ÉDITION DE RÉFÉRENCE]\nLe PDF Adala laisse l’article 256 sans corps de texte et renvoie à la note 35 :\n« Abrogé par l’article unique de la loi 48-06 portant suppression du service militaire. »\nCette notice explique l’absence du texte sur Ma Loi ; elle ne reproduit pas un article en vigueur."
+    }
+  ],
+  "seconds": 23.927020000000994,
+  "split_articles": [
+    105,
+    335,
+    361,
+    375,
+    450,
+    462,
+    522,
+    533,
+    586
+  ],
+  "status": "PASS_CANONICAL_SPANS_AND_ACTUAL_TOKEN_COUNTS",
+  "tokenizer": {
+    "backend": {
+      "backend": "llama.cpp-windows-cpu-research",
+      "generation_profile_id": "plain-grounded-fr-v2",
+      "llama_cpp_commit": "19e28a27702117d8f2eb16b825b9a308111f67d9",
+      "model_sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03",
+      "quantization": "QAD-Q4_0",
+      "reasoning_budget_tokens": 1024,
+      "research_only": true,
+      "runtime_binary_sha256": "85f3a187114b08f8c97e6718cc5e166f43cd5ebb04c754f6e818605e62a225bd",
+      "template_sha256": "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"
+    },
+    "native_completions": 0,
+    "requests": {
+      "/tokenize": 1200
+    }
+  },
+  "units": 600
+}

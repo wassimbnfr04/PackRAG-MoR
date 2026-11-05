@@ -1,0 +1,998 @@
+{
+  "347cc9c1bb19b947ab59c2b6": {
+    "source_title": "Android",
+    "locator": "Build GUI binding using Android Studio (android-000)",
+    "canonical_text": "Import the `examples/llama.android` directory into Android Studio, then perform a Gradle sync and build the project.\n![Project imported into Android Studio](./android/imported-into-android-studio.jpg)\n\nThis Android binding supports hardware acceleration up to `SME2` for **Arm** and `AMX` for **x86-64** CPUs on Android and ChromeOS devices.\nIt automatically detects the host's hardware to load compatible kernels. As a result, it runs seamlessly on both the latest premium devices and older devices that may lack modern CPU features or have limited RAM, without requiring any manual configuration.\n\nA minimal Android app frontend is included to showcase the binding’s core functionalities:\n1.\t**Parse GGUF metadata** via `GgufMetadataReader` from either a `ContentResolver` provided `Uri` from shared storage, or a local `File` from your app's private storage.\n2.\t**Obtain a `InferenceEngine`** instance through the `AiChat` facade and load your selected model via its app-private file path.\n3.\t**Send a raw user prompt** for automatic template formatting, prefill, and batch decoding. Then collect the generated tokens in a Kotlin `Flow`.",
+    "article": null
+  },
+  "6eeab36a295bd6e456ff93e9": {
+    "source_title": "Android",
+    "locator": "Build GUI binding using Android Studio (android-001)",
+    "canonical_text": "For a production-ready experience that leverages advanced features such as system prompts and benchmarks, plus friendly UI features such as model management and Arm feature visualizer, check out [Arm AI Chat](https://play.google.com/store/apps/details?id=com.arm.aichat) on Google Play.\nThis project is made possible through a collaborative effort by Arm's **CT-ML**, **CE-ML** and **STE** groups:\n\n| ![Home screen](https://naco-siren.github.io/ai-chat/policy/index/1-llm-starter-pack.png)  | ![System prompt](https://naco-siren.github.io/ai-chat/policy/index/5-system-prompt.png)  | ![\"Haiku\"](https://naco-siren.github.io/ai-chat/policy/index/4-metrics.png)  |\n|:------------------------------------------------------:|:----------------------------------------------------:|:--------------------------------------------------------:|\n|                      Home screen                       |                    System prompt                     |                         \"Haiku\"                          |",
+    "article": null
+  },
+  "35336a16611c5b9765416478": {
+    "source_title": "Android",
+    "locator": "Build CLI on Android using Termux (android-002)",
+    "canonical_text": "[Termux](https://termux.dev/en/) is an Android terminal emulator and Linux environment app (no root required). As of writing, Termux is available experimentally in the Google Play Store; otherwise, it may be obtained directly from the project repo or on F-Droid.\n\nWith Termux, you can install and run `llama.cpp` as if the environment were Linux. Once in the Termux shell:\n\n```\n$ apt update && apt upgrade -y\n$ apt install git cmake libandroid-spawn\n```\n\nThen, follow the [build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md), specifically for CMake.\n\nOnce the binaries are built, download your model of choice (e.g., from Hugging Face). It's recommended to place it in the `~/` directory for best performance:\n\n```\n$ curl -L {model-url} -o ~/{model}.gguf\n```\n\nThen, if you are not already in the repo directory, `cd` into `llama.cpp` and:\n\n```\n$ ./build/bin/llama-cli -m ~/{model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nHere, we show `llama-cli`, but any of the executables under `examples` should work, in theory. Be sure to set `context-size` to a reasonable number (say, 4096) to start with; otherwise, memory could spike and kill your terminal.\n\nTo see what it might look like visually, here's an old demo of an interactive session running on a Pixel 5 phone:\n\nhttps://user-images.githubusercontent.com/271616/225014776-1d567049-ad71-4ef2-b050-55b0b3b9274c.mp4",
+    "article": null
+  },
+  "36197ca9aef23da5a65734ae": {
+    "source_title": "Android",
+    "locator": "Cross-compile CLI using Android NDK (android-003)",
+    "canonical_text": "It's possible to build `llama.cpp` for Android on your host system via CMake and the Android NDK. If you are interested in this path, ensure you already have an environment prepared to cross-compile programs for Android (i.e., install the Android SDK/NDK and set `ANDROID_NDK` to the NDK root). Note that, unlike desktop environments, the Android environment ships with a limited set of native libraries, and so only those libraries are available to CMake when building with the Android NDK (see: https://developer.android.com/ndk/guides/stable_apis.)\n\nOnce you're ready and have cloned `llama.cpp`, invoke the following in the project directory:\n\n```\n$ cmake \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DGGML_NATIVE=OFF \\\n  -DGGML_OPENMP=OFF \\\n  -DGGML_LLAMAFILE=OFF \\\n  -DLLAMA_OPENSSL=OFF \\\n  -B build-android\n```\n\nNotes:\n  - `GGML_NATIVE=OFF` is required for cross-compilation because the host CPU is not the Android target CPU\n  - While later versions of Android NDK ship with OpenMP, it must still be installed by CMake as a dependency, which is not supported at this time\n  - `llamafile` does not appear to support Android devices (see: https://github.com/Mozilla-Ocho/llamafile/issues/325)\n  - `LLAMA_OPENSSL=OFF` avoids depending on OpenSSL, which is not part of the Android NDK stable native API set",
+    "article": null
+  },
+  "94e26f6a4d061175ed2e7717": {
+    "source_title": "Android",
+    "locator": "Cross-compile CLI using Android NDK (android-004)",
+    "canonical_text": "The above command configures a portable Android `arm64-v8a` build. Do not add a global `-march` flag unless you intentionally want to raise the baseline instruction set for every compiled source.\n\nFor optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build.md#arm-kleidiai).\n\nFeel free to adjust the Android ABI for your target. Once the project is configured:\n\n```\n$ cmake --build build-android --config Release -j{n}\n$ cmake --install build-android --prefix {install-dir} --config Release\n```\n\nAfter installing, go ahead and download the model of your choice to your host system. Then:\n\n```\n$ adb shell \"mkdir /data/local/tmp/llama.cpp\"\n$ adb push {install-dir} /data/local/tmp/llama.cpp/\n$ adb push {model}.gguf /data/local/tmp/llama.cpp/\n$ adb shell\n```\n\nIn the `adb shell`:\n\n```\n$ cd /data/local/tmp/llama.cpp\n$ LD_LIBRARY_PATH=lib ./bin/llama-simple -m {model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nThat's it!\n\nBe aware that Android will not find the library path `lib` on its own, so we must specify `LD_LIBRARY_PATH` in order to run the installed executables. Android does support `RPATH` in later API levels, so this could change in the future. Refer to the previous section for information about `context-size` (very important!) and running other `examples`.",
+    "article": null
+  },
+  "fbe2d63a856dd50f3f1a7e5b": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Build llama.cpp locally (build-005)",
+    "canonical_text": "The main product of this project is the `llama` library. Its C-style interface can be found in [include/llama.h](../include/llama.h).\n\nThe project also includes many example programs and tools using the `llama` library. The examples range from simple, minimal code snippets to sophisticated sub-projects such as an OpenAI-compatible HTTP server.\n\n**To get the Code:**\n\n```bash\ngit clone https://github.com/ggml-org/llama.cpp\ncd llama.cpp\n```\n\nThe following sections describe how to build with different backends and options.\n\n* [CPU Build](#cpu-build)\n* [BLAS Build](#blas-build)\n* [Metal Build](#metal-build)\n* [SYCL](#sycl)\n* [CUDA](#cuda)\n* [MUSA](#musa)\n* [HIP](#hip)\n* [Vulkan](#vulkan)\n* [CANN](#cann)\n* [ZenDNN](#zendnn)\n* [Arm® KleidiAI™](#arm-kleidiai)\n* [OpenCL](#opencl)\n* [Android](#android-1)\n* [OpenVINO](#openvino)\n* [Hexagon](#hexagon)\n* [Notes about GPU-accelerated backends](#notes-about-gpu-accelerated-backends)",
+    "article": null
+  },
+  "ee10b628ed203ab485ae68e9": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CPU Build (build-006)",
+    "canonical_text": "Build llama.cpp using `CMake`:\n\n```bash\ncmake -B build\ncmake --build build --config Release\n```\n\n**Notes**:\n\n- For faster compilation, add the `-j` argument to run multiple jobs in parallel, or use a generator that does this automatically such as Ninja. For example, `cmake --build build --config Release -j 8` will run 8 jobs in parallel.\n- For faster repeated compilation, install [ccache](https://ccache.dev/)\n- For debug builds, there are two cases:\n\n    1. Single-config generators (e.g. default = `Unix Makefiles`; note that they just ignore the `--config` flag):\n\n       ```bash\n       cmake -B build -DCMAKE_BUILD_TYPE=Debug\n       cmake --build build\n       ```\n\n    2. Multi-config generators (`-G` param set to Visual Studio, XCode...):\n\n       ```bash\n       cmake -B build -G \"Xcode\"\n       cmake --build build --config Debug\n       ```\n\n    For more details and a list of supported generators, see the [CMake documentation](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html).\n- For static builds, add `-DBUILD_SHARED_LIBS=OFF`:\n  ```\n  cmake -B build -DBUILD_SHARED_LIBS=OFF\n  cmake --build build --config Release\n  ```",
+    "article": null
+  },
+  "b37349531f0037c2fb0b5096": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CPU Build (build-007)",
+    "canonical_text": "- Building for Windows (x86, x64 and arm64) with MSVC or clang as compilers:\n    - Install Visual Studio 2022, e.g. via the [Community Edition](https://visualstudio.microsoft.com/vs/community/). In the installer, select at least the following options (this also automatically installs the required additional tools like CMake,...):\n    - Tab Workload: Desktop-development with C++\n    - Tab Components (select quickly via search): C++-_CMake_ Tools for Windows, _Git_ for Windows, C++-_Clang_ Compiler for Windows, MS-Build Support for LLVM-Toolset (clang)\n    - Please remember to always use a Developer Command Prompt / PowerShell for VS2022 for git, build, test\n    - For Windows on ARM (arm64, WoA), build with:\n      ```bash\n      cmake --preset arm64-windows-llvm-release -D GGML_OPENMP_FETCH=ON\n      cmake --build build-arm64-windows-llvm-release\n      ```\n      - Use `ARM64 Native Tools Command Prompt for VS 2022` if you are building on an ARM64 machine.",
+    "article": null
+  },
+  "242f99d0e963c05235e29326": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CPU Build (build-008)",
+    "canonical_text": "      - `GGML_OPENMP_FETCH` downloads the official LLVM OpenMP runtime and requires Clang, 7-Zip and network access during configuration. CMake selects the runtime from the target architecture, so this also works when cross-compiling for WoA from x64. The extracted header, import library, DLL and OpenMP license are placed under `build/_deps`. The build copies `libomp.dll` and `LICENSE-LLVM-OpenMP` to the runtime output directory and installs them together. Omit the option to use CMake's normal OpenMP detection, or pass `-D GGML_OPENMP=OFF` to disable OpenMP.\n    - For building with ninja generator and clang compiler as default:\n      - Set path:\n        ```\n        set LIB=C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.22621.0\\um\\x64;C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.41.34120\\lib\\x64\\uwp;C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.22621.0\\ucrt\\x64\n        ```\n      - Run:\n        ```bash\n        cmake --preset x64-windows-llvm-release\n        cmake --build build-x64-windows-llvm-release\n        ```\n- If you want HTTPS/TLS features, you may install OpenSSL development libraries. If not installed, the project will build and run without SSL support.\n  - **Debian / Ubuntu:** `sudo apt-get install libssl-dev`\n  - **Fedora / RHEL / Rocky / Alma:** `sudo dnf install openssl-devel`\n  - **Arch / Manjaro:** `sudo pacman -S openssl`",
+    "article": null
+  },
+  "c531bb657799dbf9486856b4": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "BLAS Build (build-009)",
+    "canonical_text": "Building the program with BLAS support may lead to some performance improvements in prompt processing using batch sizes higher than 32 (the default is 512). Using BLAS doesn't affect the generation performance. There are currently several different BLAS implementations available for build and use:",
+    "article": null
+  },
+  "45fce29f7be5e729695edd5f": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Accelerate Framework (build-010)",
+    "canonical_text": "This is only available on Mac PCs and it's enabled by default. You can just build using the normal instructions.",
+    "article": null
+  },
+  "8684b0021969bff97b30b212": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "OpenBLAS (build-011)",
+    "canonical_text": "This provides BLAS acceleration using only the CPU. Make sure to have OpenBLAS installed on your machine.\n\n- Using `CMake` on Linux:\n\n    ```bash\n    cmake -B build -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS\n    cmake --build build --config Release\n    ```",
+    "article": null
+  },
+  "1a60eda1fe8ce6f1736358e2": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "BLIS (build-012)",
+    "canonical_text": "Check [BLIS.md](./backend/BLIS.md) for more information.",
+    "article": null
+  },
+  "504f55704bfef9fc7748ede8": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Intel oneMKL (build-013)",
+    "canonical_text": "Building through oneAPI compilers will make avx_vnni instruction set available for intel processors that do not support avx512 and avx512_vnni. Please note that this build config **does not support Intel GPU**. For Intel GPU support, please refer to [llama.cpp for SYCL](./backend/SYCL.md).\n\n- Using manual oneAPI installation:\n  By default, `GGML_BLAS_VENDOR` is set to `Generic`, so if you already sourced intel environment script and assign `-DGGML_BLAS=ON` in cmake, the mkl version of Blas will automatically been selected. Otherwise please install oneAPI and follow the below steps:\n    ```bash\n    source /opt/intel/oneapi/setvars.sh # You can skip this step if  in oneapi-basekit docker image, only required for manual installation\n    cmake -B build -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=Intel10_64lp -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx -DGGML_NATIVE=ON\n    cmake --build build --config Release\n    ```\n\n- Using oneAPI docker image:\n  If you do not want to source the environment vars and install oneAPI manually, you can also build the code using intel docker container: [oneAPI-basekit](https://hub.docker.com/r/intel/oneapi-basekit). Then, you can use the commands given above.\n\nCheck [Optimizing and Running LLaMA2 on Intel® CPU](https://builders.intel.com/solutionslibrary/optimizing-and-running-llama2-on-intel-cpu) for more information.",
+    "article": null
+  },
+  "36756bfc4ab04988906c3445": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Other BLAS libraries (build-014)",
+    "canonical_text": "Any other BLAS library can be used by setting the `GGML_BLAS_VENDOR` option. See the [CMake documentation](https://cmake.org/cmake/help/latest/module/FindBLAS.html#blas-lapack-vendors) for a list of supported vendors.",
+    "article": null
+  },
+  "157a2ecb7c34ab12632bcbc4": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Metal Build (build-015)",
+    "canonical_text": "On MacOS, Metal is enabled by default. Using Metal makes the computation run on the GPU.\nTo disable the Metal build at compile time use the `-DGGML_METAL=OFF` cmake option.\n\nWhen built with Metal support, you can explicitly disable GPU inference with the `--n-gpu-layers 0` command-line argument.",
+    "article": null
+  },
+  "7e44167a6bcea72a982246f0": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "SYCL (build-016)",
+    "canonical_text": "SYCL is a higher-level programming model to improve programming productivity on various hardware accelerators.\n\nllama.cpp based on SYCL is used to **support Intel GPU** (Data Center Max series, Flex series, Arc series, Built-in GPU and iGPU).\n\nFor detailed info, please refer to [llama.cpp for SYCL](./backend/SYCL.md).",
+    "article": null
+  },
+  "2759dcd9093e6e13bc7fc31d": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CUDA (build-017)",
+    "canonical_text": "This provides GPU acceleration using an NVIDIA GPU. Make sure to have the [CUDA toolkit](https://developer.nvidia.com/cuda-toolkit) installed.",
+    "article": null
+  },
+  "60c17bb9a0849110f86afc86": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Download directly from NVIDIA (build-018)",
+    "canonical_text": "You may find the official downloads here: [NVIDIA developer site](https://developer.nvidia.com/cuda-downloads).",
+    "article": null
+  },
+  "8022ced44d3df187984daa7b": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Compile and run inside a Fedora Toolbox Container (build-019)",
+    "canonical_text": "We also have a [guide](./backend/CUDA-FEDORA.md) for setting up CUDA toolkit in a Fedora [toolbox container](https://containertoolbx.org/).\n\n**Recommended for:**\n- ***Necessary*** for users of [Atomic Desktops for Fedora](https://fedoraproject.org/atomic-desktops/); such as: [Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/) and [Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/).\n  - (there are no supported CUDA packages for these systems)\n- ***Necessary*** for users that have a host that is not a: [Supported Nvidia CUDA Release Platform](https://developer.nvidia.com/cuda-downloads).\n  - (for example, you may have [Fedora 42 Beta](https://fedoramagazine.org/announcing-fedora-linux-42-beta/) as your host operating system)\n- ***Convenient*** For those running [Fedora Workstation](https://fedoraproject.org/workstation/) or [Fedora KDE Plasma Desktop](https://fedoraproject.org/spins/kde), and want to keep their host system clean.\n- *Optionally* toolbox packages are available: [Arch Linux](https://archlinux.org/), [Red Hat Enterprise Linux >= 8.5](https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux), or [Ubuntu](https://ubuntu.com/download)",
+    "article": null
+  },
+  "d2bd5b10fef7db7760ef0233": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Compilation (build-020)",
+    "canonical_text": "Make sure to read the notes about the CPU build for general instructions for e.g. speeding up the compilation.\n\n```bash\ncmake -B build -DGGML_CUDA=ON\ncmake --build build --config Release\n```\n\nNote that this also builds the CPU backend by default. On Windows on ARM, MSVC's\nsupport for the ARM NEON intrinsics used by the CPU backend may be incomplete, so\na CUDA build produced entirely with MSVC might have a slower CPU backend. If CPU\nperformance matters, try following the split build used in our release workflow\n([.github/workflows/release.yml](../.github/workflows/release.yml)): the CPU backend\nis built with clang (`cmake/arm64-windows-llvm.cmake`) and the CUDA backend with MSVC\n(`cmake/arm64-windows-msvc-cuda.cmake`), and the artifacts are merged afterwards.",
+    "article": null
+  },
+  "0b13c3c2d82c602ea75c5795": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Non-Native Builds (build-021)",
+    "canonical_text": "By default llama.cpp will be built for the hardware that is connected to the system at that time.\nFor a build covering all CUDA GPUs, disable `GGML_NATIVE`:\n\n```bash\ncmake -B build -DGGML_CUDA=ON -DGGML_NATIVE=OFF\n```\n\nThe resulting binary should run on all CUDA GPUs with optimal performance, though some just-in-time compilation may be required.",
+    "article": null
+  },
+  "fbd868d4857029bf821cfe3a": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Override Compute Capability Specifications (build-022)",
+    "canonical_text": "If `nvcc` cannot detect your gpu, you may get compile warnings such as:\n ```text\nnvcc warning : Cannot find valid GPU for '-arch=native', default arch is used\n```\n\nOne option is to do a non-native build as described above.\nHowever, this will result in a large binary that takes a long time to compile.\nAlternatively it is also possible to explicitly specify CUDA architectures.\nThis may also make sense for a non-native build, for that one should look at the logic in `ggml/src/ggml-cuda/CMakeLists.txt` as a starting point.\n\nTo override the default CUDA architectures:",
+    "article": null
+  },
+  "8a1905325c8b5204dbed751d": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "1. Take note of the `Compute Capability` of your NVIDIA devices: [\"CUDA: Your GPU Compute > Capability\"](https://developer.nvidia.com/cuda-gpus). (build-023)",
+    "canonical_text": "```text\nGeForce RTX 4090      8.9\nGeForce RTX 3080 Ti   8.6\nGeForce RTX 3070      8.6\n```",
+    "article": null
+  },
+  "35b4da26641cef771ba41129": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "2. Manually list each varying `Compute Capability` in the `CMAKE_CUDA_ARCHITECTURES` list. (build-024)",
+    "canonical_text": "```bash\ncmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=\"86;89\"\n```",
+    "article": null
+  },
+  "070ec31bed693022a2686508": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Overriding the CUDA Version (build-025)",
+    "canonical_text": "If you have multiple CUDA installations on your system and want to compile llama.cpp for a specific one, e.g. for CUDA 11.7 installed under `/opt/cuda-11.7`:\n\n```bash\ncmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_COMPILER=/opt/cuda-11.7/bin/nvcc -DCMAKE_INSTALL_RPATH=\"/opt/cuda-11.7/lib64;\\$ORIGIN\" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON\n```",
+    "article": null
+  },
+  "95ebe377a7cb0dab706722fe": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Fixing Compatibility Issues with Old CUDA and New glibc (build-026)",
+    "canonical_text": "If you try to use an old CUDA version (e.g. v11.7) with a new glibc version you can get errors like this:\n\n```\n/usr/include/bits/mathcalls.h(83): error: exception specification is\n  incompatible with that of previous function \"cospi\"\n\n\n  /opt/cuda-11.7/bin/../targets/x86_64-linux/include/crt/math_functions.h(5545):\n  here\n```\n\nIt seems the least bad solution is to patch the CUDA installation to declare the correct signatures.\nReplace the following lines in `/path/to/your/cuda/installation/targets/x86_64-linux/include/crt/math_functions.h`:\n\n```C++\n// original lines\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 cospi(double x);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  cospif(float x);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 sinpi(double x);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  sinpif(float x);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 rsqrt(double x);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  rsqrtf(float x);\n\n// edited lines\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 cospi(double x) noexcept (true);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  cospif(float x) noexcept (true);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 sinpi(double x) noexcept (true);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  sinpif(float x) noexcept (true);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double                 rsqrt(double x) noexcept (true);\nextern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float                  rsqrtf(float x) noexcept (true);\n```",
+    "article": null
+  },
+  "6b415808cd52b82b4dbd2ae8": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Runtime CUDA environmental variables (build-027)",
+    "canonical_text": "You may set the [cuda environmental variables](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#env-vars) at runtime.\n\n```bash\n# Use `CUDA_VISIBLE_DEVICES` to hide the first compute device.\nCUDA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```",
+    "article": null
+  },
+  "e1bd908fa15c45d358fb0da3": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CUDA_SCALE_LAUNCH_QUEUES (build-028)",
+    "canonical_text": "The environment variable [`CUDA_SCALE_LAUNCH_QUEUES`](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/environment-variables.html#cuda-scale-launch-queues) controls the size of CUDA's command buffer, which determines how many GPU operations can be queued before the CPU must wait for the GPU to catch up. A larger buffer reduces CPU-side stalls and allows more work to be queued on a GPU.\n\nConsider setting `CUDA_SCALE_LAUNCH_QUEUES=4x`, which increases the CUDA command buffer to 4 times its default size. This optimization is particularly beneficial for **Multi-GPU setups with pipeline parallelism**, where it significantly improves prompt processing throughput by allowing more operations to be enqueued across GPUs.",
+    "article": null
+  },
+  "a67a8e1cf8c770d1df60b70f": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "GGML_CUDA_CUBLAS_COMPUTE_TYPE (build-029)",
+    "canonical_text": "Override default, speed-optimized compute types for cuBLAS matrix multiplications.\nLegal values: `auto`, `f16`, `fp16`, `bf16`, `f32`, `fp32`.",
+    "article": null
+  },
+  "d0c126890246b2fbfc39e797": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "GGML_CUDA_MMQ_PREC (build-030)",
+    "canonical_text": "Override the activation precision that the model requests for NVFP4 and MXFP4 matrix multiplications.\nCurrently supported values: `auto`, `q8`, `q4`.\n\nNVFP4 and MXFP4 layers marked as W4A16 request 8-bit activations, so on Blackwell those layers run through the W4A8 path instead of the native W4A4 path. Set `q4` to keep the native W4A4 path for faster prompt processing at the cost of accuracy, or `q8` to use the W4A8 path for every layer, `auto` uses per-tensor prec metadata (this is the same behavior as when the environment variable is not set).",
+    "article": null
+  },
+  "6adae2b7db78be4a0cc3dd0b": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Unified Memory (build-031)",
+    "canonical_text": "The environment variable `GGML_CUDA_ENABLE_UNIFIED_MEMORY=1` can be used to enable unified memory in Linux. This allows swapping to system RAM instead of crashing when the GPU VRAM is exhausted. In Windows this setting is available in the NVIDIA control panel as `System Memory Fallback`.",
+    "article": null
+  },
+  "94c43f5c617b3b35a8f997f0": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Peer Access (build-032)",
+    "canonical_text": "The environment variable `GGML_CUDA_P2P` can be set to enable peer-to-peer access between multiple GPUs, allowing them to transfer data directly rather than to go through system memory.\nRequires driver support (usually restricted to workstation/datacenter GPUs).\nMay cause crashes or corrupted outputs for some motherboards and BIOS settings (e.g. IOMMU).",
+    "article": null
+  },
+  "e851707c84cd3163dd137c02": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Performance Tuning (build-033)",
+    "canonical_text": "The following compilation options are also available to tweak performance:",
+    "article": null
+  },
+  "aaeb68fa69832b038e2854ac": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Performance Tuning (build-034)",
+    "canonical_text": "| Option                        | Legal values           | Default | Description                                                                                                                                                                                                                                                                                                                                                                      |\n|-------------------------------|------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| GGML_CUDA_FORCE_MMQ           | Boolean                | false   | Force the use of custom matrix multiplication kernels for quantized models instead of FP16 cuBLAS even if there is no int8 tensor core implementation available (affects V100, CDNA and RDNA3+). MMQ kernels are enabled by default on GPUs with int8 tensor core support. With MMQ force enabled, speed for large batch sizes will be worse but VRAM consumption will be lower. |\n| GGML_CUDA_FORCE_CUBLAS        | Boolean                | false   | Force the use of FP16 cuBLAS instead of custom matrix multiplication kernels for quantized models. There may be issues with numerical overflows (except for V100, CDNA and RDNA4 which use FP32 compute type by default) and memory use will be higher. Prompt processing may become faster on recent datacenter GPUs (the custom kernels were tuned primarily for RTX 3000/4000).   |\n| GGML_CUDA_FA_QUANTS           | `all` or `type_K-type_V` list | q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16 | Select which K/V type combinations to compile the FlashAttention CUDA kernels for. `all` compiles every combination, but compilation takes much longer. Otherwise a `;`-separated list of `type_K-type_V` pairs; f16-f16 is always compiled. Combinations that were not compiled fall back to f16-f16 kernel with a warning. Legal types: f16, bf16, q4_0, q4_1, q5_0, q5_1, q8_0. |\n| GGML_CUDA_FA_ALL_QUANTS       | Boolean                | false   | Deprecated alias for `GGML_CUDA_FA_QUANTS=all`.                                                                                                                                                                                                                                                                                                                               |",
+    "article": null
+  },
+  "331ec5c0de23c2056a3323c7": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "MUSA (build-035)",
+    "canonical_text": "This provides GPU acceleration using a Moore Threads GPU. Make sure to have the [MUSA SDK](https://developer.mthreads.com/musa/musa-sdk) installed.",
+    "article": null
+  },
+  "ce8901cb41de36c507406309": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Download directly from Moore Threads (build-036)",
+    "canonical_text": "You may find the official downloads here: [Moore Threads developer site](https://developer.mthreads.com/sdk/download/musa).",
+    "article": null
+  },
+  "9747e2290b5bc5ccbf0077f2": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Compilation (build-037)",
+    "canonical_text": "```bash\ncmake -B build -DGGML_MUSA=ON\ncmake --build build --config Release\n```",
+    "article": null
+  },
+  "95983c11bd1455440f3f0bff": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Override Compute Capability Specifications (build-038)",
+    "canonical_text": "By default, all supported compute capabilities are enabled. To customize this behavior, you can specify the `MUSA_ARCHITECTURES` option in the CMake command:\n\n```bash\ncmake -B build -DGGML_MUSA=ON -DMUSA_ARCHITECTURES=\"31\"\ncmake --build build --config Release\n```\n\nThis configuration enables only compute capability `3.1` (MTT S5000) during compilation, which can help reduce compilation time.",
+    "article": null
+  },
+  "25069fc5d3e7cf616194f0ee": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Compilation options (build-039)",
+    "canonical_text": "Most of the compilation options available for CUDA should also be available for MUSA, though they haven't been thoroughly tested yet.\n\n- For static builds, add `-DBUILD_SHARED_LIBS=OFF` and `-DCMAKE_POSITION_INDEPENDENT_CODE=ON`:\n  ```\n  cmake -B build -DGGML_MUSA=ON \\\n    -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON\n  cmake --build build --config Release\n  ```",
+    "article": null
+  },
+  "786c24381c0e0581db9258b7": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Runtime MUSA environmental variables (build-040)",
+    "canonical_text": "You may set the [musa environmental variables](https://docs.mthreads.com/musa-sdk/musa-sdk-doc-online/programming_guide/Z%E9%99%84%E5%BD%95/) at runtime.\n\n```bash\n# Use `MUSA_VISIBLE_DEVICES` to hide the first compute device.\nMUSA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```",
+    "article": null
+  },
+  "9de5104afbedcddf2294dd40": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Unified Memory (build-041)",
+    "canonical_text": "The environment variable `GGML_CUDA_ENABLE_UNIFIED_MEMORY=1` can be used to enable unified memory in Linux. This allows swapping to system RAM instead of crashing when the GPU VRAM is exhausted.",
+    "article": null
+  },
+  "df94d921190209a983bc3efe": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "HIP (build-042)",
+    "canonical_text": "This provides GPU acceleration on HIP-supported AMD GPUs.\nMake sure to have ROCm installed.\nYou can download it from your Linux distro's package manager or from here: [ROCm Quick Start (Linux)](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/tutorial/quick-start.html#rocm-install-quick).\n\n- Using `CMake` for Linux (assuming a gfx1030-compatible AMD GPU):\n  ```bash\n  HIPCXX=\"$(hipconfig -l)/clang\" HIP_PATH=\"$(hipconfig -R)\" \\\n      cmake -S . -B build -DGGML_HIP=ON -DGPU_TARGETS=gfx1030 -DCMAKE_BUILD_TYPE=Release \\\n      && cmake --build build --config Release -- -j 16\n  ```\n\n  Note: `GPU_TARGETS` is optional, omitting it will build the code for all GPUs in the current system.\n\n  Note that if you get the following error:\n  ```\n  clang: error: cannot find ROCm device library; provide its path via '--rocm-path' or '--rocm-device-lib-path', or pass '-nogpulib' to build without ROCm device library\n  ```\n  Try searching for a directory under `HIP_PATH` that contains the file\n  `oclc_abi_version_400.bc`. Then, add the following to the start of the\n  command: `HIP_DEVICE_LIB_PATH=<directory-you-just-found>`, so something\n  like:\n  ```bash\n  HIPCXX=\"$(hipconfig -l)/clang\" HIP_PATH=\"$(hipconfig -p)\" \\\n  HIP_DEVICE_LIB_PATH=<directory-you-just-found> \\\n      cmake -S . -B build -DGGML_HIP=ON -DGPU_TARGETS=gfx1030 -DCMAKE_BUILD_TYPE=Release \\\n      && cmake --build build -- -j 16\n  ```",
+    "article": null
+  },
+  "14e9afa65a808c089eedc718": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "HIP (build-043)",
+    "canonical_text": "- Using `CMake` for Windows (using x64 Native Tools Command Prompt for VS, and assuming a gfx1100-compatible AMD GPU):\n  ```bash\n  set PATH=%HIP_PATH%\\bin;%PATH%\n  cmake -S . -B build -G Ninja -DGPU_TARGETS=gfx1100 -DGGML_HIP=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release\n  cmake --build build\n  ```\n  If necessary, adapt `GPU_TARGETS` to the GPU arch you want to compile for. The above example uses `gfx1100` that corresponds to Radeon RX 7900XTX/XT/GRE. You can find a list of targets [here](https://llvm.org/docs/AMDGPUUsage.html#processors)\n  Find your gpu version string by matching the most significant version information from `rocminfo | grep gfx | head -1 | awk '{print $2}'` with the list of processors, e.g. `gfx1035` maps to `gfx1030`.\n\n\nThe environment variable [`HIP_VISIBLE_DEVICES`](https://rocm.docs.amd.com/en/latest/understand/gpu_isolation.html#hip-visible-devices) can be used to specify which GPU(s) will be used.\nIf your GPU is not officially supported you can use the environment variable [`HSA_OVERRIDE_GFX_VERSION`] set to a similar GPU, for example 10.3.0 on RDNA2 (e.g. gfx1030, gfx1031, or gfx1035) or 11.0.0 on RDNA3. Note that [`HSA_OVERRIDE_GFX_VERSION`] is [not supported on Windows](https://github.com/ROCm/ROCm/issues/2654)",
+    "article": null
+  },
+  "74c0a1e7cb858447ec6b33ed": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Unified Memory (build-044)",
+    "canonical_text": "On Linux it is possible to use unified memory architecture (UMA) to share main memory between the CPU and integrated GPU by setting environment variable `GGML_CUDA_ENABLE_UNIFIED_MEMORY=1`. However, this hurts performance for non-integrated GPUs (but enables working with integrated GPUs).",
+    "article": null
+  },
+  "6f073d49f779bab7d18118c4": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "For Windows Users: (build-045)",
+    "canonical_text": "**w64devkit**\n\nDownload and extract [`w64devkit`](https://github.com/skeeto/w64devkit/releases).\n\nDownload and install the [`Vulkan SDK`](https://vulkan.lunarg.com/sdk/home#windows) with the default settings.\n\nLaunch `w64devkit.exe` and run the following commands to copy Vulkan dependencies:\n```sh\nSDK_VERSION=1.3.283.0\ncp /VulkanSDK/$SDK_VERSION/Bin/glslc.exe $W64DEVKIT_HOME/bin/\ncp /VulkanSDK/$SDK_VERSION/Lib/vulkan-1.lib $W64DEVKIT_HOME/x86_64-w64-mingw32/lib/\ncp -r /VulkanSDK/$SDK_VERSION/Include/* $W64DEVKIT_HOME/x86_64-w64-mingw32/include/\ncat > $W64DEVKIT_HOME/x86_64-w64-mingw32/lib/pkgconfig/vulkan.pc <<EOF\nName: Vulkan-Loader\nDescription: Vulkan Loader\nVersion: $SDK_VERSION\nLibs: -lvulkan-1\nEOF\n\n```\n\nSwitch into the `llama.cpp` directory and build using CMake.\n```sh\ncmake -B build -DGGML_VULKAN=ON\ncmake --build build --config Release\n```\n\n**Git Bash MINGW64**\n\nDownload and install [`Git-SCM`](https://git-scm.com/downloads/win) with the default settings\n\nDownload and install [`Visual Studio Community Edition`](https://visualstudio.microsoft.com/) and make sure you select `C++`",
+    "article": null
+  },
+  "a59bd08ec40e73ba8860f819": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "For Windows Users: (build-046)",
+    "canonical_text": "Download and install [`CMake`](https://cmake.org/download/) with the default settings\n\nDownload and install the [`Vulkan SDK`](https://vulkan.lunarg.com/sdk/home#windows) with the default settings.\n\nGo into your `llama.cpp` directory and right click, select `Open Git Bash Here` and then run the following commands\n\n```\ncmake -B build -DGGML_VULKAN=ON\ncmake --build build --config Release\n```\n\nNow you can load the model in conversation mode using `Vulkan`\n\n```sh\nbuild/bin/Release/llama-cli -m \"[PATH TO MODEL]\" -ngl 100 -c 16384 -t 10 -n -2 -cnv\n```\n\n**MSYS2**\n\nInstall [MSYS2](https://www.msys2.org/) and then run the following commands in a UCRT terminal to install dependencies.\n```sh\npacman -S git \\\n    mingw-w64-ucrt-x86_64-gcc \\\n    mingw-w64-ucrt-x86_64-cmake \\\n    mingw-w64-ucrt-x86_64-vulkan-devel \\\n    mingw-w64-ucrt-x86_64-shaderc \\\n    mingw-w64-ucrt-x86_64-spirv-headers\n```\n\nSwitch into the `llama.cpp` directory and build using CMake.\n```sh\ncmake -B build -DGGML_VULKAN=ON\ncmake --build build --config Release\n```",
+    "article": null
+  },
+  "8ba61d751c398097c22662fc": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "For Docker users: (build-047)",
+    "canonical_text": "You don't need to install the Vulkan SDK. It will be installed inside the container.\n\n```sh\n# Build the image\ndocker build -t llama-cpp-vulkan --target light -f .devops/vulkan.Dockerfile .\n\n# Then, use it:\ndocker run -it --rm -v \"$(pwd):/app:Z\" --device /dev/dri/renderD128:/dev/dri/renderD128 --device /dev/dri/card1:/dev/dri/card1 llama-cpp-vulkan -m \"/app/models/YOUR_MODEL_FILE\" -p \"Building a website can be done in 10 simple steps:\" -n 400 -e -ngl 33\n```",
+    "article": null
+  },
+  "a78c25de05ec271d4de1cd06": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Using the LunarG Vulkan SDK (build-048)",
+    "canonical_text": "First, follow the official LunarG instructions for the installation and setup of the Vulkan SDK in the [Getting Started with the Linux Tarball Vulkan SDK](https://vulkan.lunarg.com/doc/sdk/latest/linux/getting_started.html) guide.\n\n> [!IMPORTANT]\n> After completing the first step, ensure that you have used the `source` command on the `setup_env.sh` file inside of the Vulkan SDK in your current terminal session. Otherwise, the build won't work. Additionally, if you close out of your terminal, you must perform this step again if you intend to perform a build. However, there are ways to make this persistent. Refer to the Vulkan SDK guide linked in the first step for more information about any of this.",
+    "article": null
+  },
+  "8d8d01026293b42a34e14c7a": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Using system packages (build-049)",
+    "canonical_text": "On Debian / Ubuntu, you can install the required dependencies using:\n```sh\nsudo apt-get install libvulkan-dev glslc spirv-headers\n```\n\nSPIRV-Headers (`spirv/unified1/spirv.hpp`) are required for the Vulkan backend and are **not** always pulled in by the Vulkan loader dev package alone. Other distros use names such as `spirv-headers` (Ubuntu / Debian / Arch), or `spirv-headers-devel` (Fedora / openSUSE). On Windows, the LunarG Vulkan SDK’s `Include` directory already contains these headers.",
+    "article": null
+  },
+  "74322cc284ef9b4f78f94750": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Common steps (build-050)",
+    "canonical_text": "Second, after verifying that you have followed all of the SDK installation/setup steps, use this command to make sure before proceeding:\n```bash\nvulkaninfo\n```\n\nThen, assuming you have `cd` into your llama.cpp folder and there are no errors with running `vulkaninfo`, you can proceed to build llama.cpp using the CMake commands below:\n```bash\ncmake -B build -DGGML_VULKAN=1\ncmake --build build --config Release\n```\n\nFinally, after finishing your build, you should be able to do something like this:\n```bash\n# Test the output binary\n# \"-ngl 99\" should offload all of the layers to GPU for most (if not all) models.\n./build/bin/llama-cli -m \"PATH_TO_MODEL\" -p \"Hi you how are you\" -ngl 99\n\n# You should see in the output, ggml_vulkan detected your GPU. For example:\n# ggml_vulkan: Using Intel(R) Graphics (ADL GT2) | uma: 1 | fp16: 1 | warp size: 32\n```",
+    "article": null
+  },
+  "5d42512c929571eaaa73101c": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "For Mac users: (build-051)",
+    "canonical_text": "Generally, follow LunarG's [Getting Started with the MacOS Vulkan SDK](https://vulkan.lunarg.com/doc/sdk/latest/mac/getting_started.html) guide for installation and setup of the Vulkan SDK. There are two options of Vulkan drivers on macOS, both of which implement translation layers to map Vulkan to Metal. They can be hot-swapped by setting the `VK_ICD_FILENAMES` environment variable to point to the respective ICD JSON file.\n\nCheck the box for \"KosmicKrisp\" during the LunarG Vulkan SDK installation.\n\nSet environment variable for the LunarG Vulkan SDK after installation (and optionally add to your shell profile for persistence):\n```bash\nsource /path/to/vulkan-sdk/setup-env.sh\n```",
+    "article": null
+  },
+  "74a1349a94e0dcbc685712a5": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Using MoltenVK (build-052)",
+    "canonical_text": "MoltenVK is the default Vulkan driver installed with the LunarG Vulkan SDK on macOS, so you can use the above environment variable settings as is.",
+    "article": null
+  },
+  "a603ade2870b05b4fdfae849": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Using KosmicKrisp (build-053)",
+    "canonical_text": "Override the environment variable for KosmicKrisp:\n```bash\nexport VK_ICD_FILENAMES=$VULKAN_SDK/share/vulkan/icd.d/libkosmickrisp_icd.json\nexport VK_DRIVER_FILES=$VULKAN_SDK/share/vulkan/icd.d/libkosmickrisp_icd.json\n```",
+    "article": null
+  },
+  "5a51b5c6568414d357de5cf8": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Build (build-054)",
+    "canonical_text": "This is the only step different from [above](#common-steps) instructions.\n```bash\ncmake -B build -DGGML_VULKAN=1 -DGGML_METAL=OFF\ncmake --build build --config Release\n```",
+    "article": null
+  },
+  "1344a2d1541af29f9bdb652d": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "CANN (build-055)",
+    "canonical_text": "This provides NPU acceleration using the AI cores of your Ascend NPU. And [CANN](https://www.hiascend.com/en/software/cann) is a hierarchical APIs to help you to quickly build AI applications and service based on Ascend NPU.\n\nFor more information about Ascend NPU in [Ascend Community](https://www.hiascend.com/en/).\n\nMake sure to have the CANN toolkit installed. You can download it from here: [CANN Toolkit](https://www.hiascend.com/developer/download/community/result?module=cann)\n\nGo to `llama.cpp` directory and build using CMake.\n```bash\ncmake -B build -DGGML_CANN=on -DCMAKE_BUILD_TYPE=release\ncmake --build build --config release\n```\n\nYou can test with:\n\n```bash\n./build/bin/llama-cli -m PATH_TO_MODEL -p \"Building a website can be done in 10 steps:\" -ngl 32\n```\n\nIf the following info is output on screen, you are using `llama.cpp` with the CANN backend:\n```bash\nllm_load_tensors:       CANN model buffer size = 13313.00 MiB\nllama_new_context_with_model:       CANN compute buffer size =  1260.81 MiB\n```\n\nFor detailed info, such as model/device supports, CANN install, please refer to [llama.cpp for CANN](./backend/CANN.md).",
+    "article": null
+  },
+  "54d77ff8909be52fe1e407ab": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "ZenDNN (build-056)",
+    "canonical_text": "ZenDNN provides optimized deep learning primitives for AMD EPYC™ CPUs. It accelerates matrix multiplication operations for inference workloads.",
+    "article": null
+  },
+  "c088fca8b4d8d5d032bebf6c": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Compilation (build-057)",
+    "canonical_text": "- Using `CMake` on Linux (automatic build):\n\n    ```bash\n    cmake -B build -DGGML_ZENDNN=ON\n    cmake --build build --config Release\n    ```\n\n    The first build will automatically download and build ZenDNN, which may take 5-10 minutes. Subsequent builds will be much faster.\n\n- Using `CMake` with custom ZenDNN installation:\n\n    ```bash\n    cmake -B build -DGGML_ZENDNN=ON -DZENDNN_ROOT=/path/to/zendnn/install\n    cmake --build build --config Release\n    ```",
+    "article": null
+  },
+  "5a4db184df809f0a5edce326": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Testing (build-058)",
+    "canonical_text": "You can test with:\n\n```bash\n./build/bin/llama-cli -m PATH_TO_MODEL -p \"Building a website can be done in 10 steps:\" -n 50\n```\n\nFor detailed information about hardware support, setup instructions, and performance optimization, refer to [llama.cpp for ZenDNN](./backend/ZenDNN.md).",
+    "article": null
+  },
+  "4e5778fcdc3c8b543341a52c": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Arm® KleidiAI™ (build-059)",
+    "canonical_text": "KleidiAI provides optimized Arm CPU microkernels used by the ggml CPU backend. Enabling it at build time makes those kernels available; it does not force every operation to use KleidiAI. At runtime, llama.cpp selects the best compatible CPU kernel from the detected CPU features, tensor type, operation shape, and active backend priority.\n\nSupported targets:\n\n| Platform | Supported ABI / architecture | Notes |\n| --- | --- | --- |\n| Linux | AArch64 / arm64 | Runtime CPU feature detection is automatic. |\n| Android | `arm64-v8a` | Use the Android NDK command below for a portable build. |\n| Apple | arm64 | Runtime CPU feature detection is automatic. Non-streaming SVE vector length is treated as unavailable. |\n| Windows | arm64 | Runtime CPU feature detection is automatic. SMCU count is treated as unknown until a detection path is verified. |\n\n`GGML_CPU_KLEIDIAI=ON` is valid only for AArch64/arm64 builds. Do not enable it for x86, 32-bit Arm, or Android ABIs other than `arm64-v8a`.",
+    "article": null
+  },
+  "5ebd1a894bc187200b205f2c": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Native AArch64/arm64 build (build-060)",
+    "canonical_text": "From the llama.cpp source directory:\n\n```bash\ncmake -S . -B build -DGGML_CPU_KLEIDIAI=ON\ncmake --build build --config Release\n```",
+    "article": null
+  },
+  "5edb279dac725f708cbd3d50": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Android arm64-v8a NDK build (build-061)",
+    "canonical_text": "Set `ANDROID_NDK` to the Android NDK root, then run the following from the llama.cpp source directory. This command configures a portable Android `arm64-v8a` build with KleidiAI enabled and avoids Android dependencies that are not part of the NDK stable native API set.\n\n```bash\ncmake -S . -B build-android \\\n  -DCMAKE_BUILD_TYPE=Release \\\n  -DCMAKE_TOOLCHAIN_FILE=\"$ANDROID_NDK/build/cmake/android.toolchain.cmake\" \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DGGML_CPU_KLEIDIAI=ON \\\n  -DGGML_NATIVE=OFF \\\n  -DGGML_OPENMP=OFF \\\n  -DGGML_LLAMAFILE=OFF \\\n  -DLLAMA_OPENSSL=OFF\ncmake --build build-android --config Release --parallel\ncmake --install build-android --prefix {install-dir} --config Release\n```\n\nImportant Android options:",
+    "article": null
+  },
+  "c24fac166e64faf4b6c58fbf": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Android arm64-v8a NDK build (build-062)",
+    "canonical_text": "- `GGML_CPU_KLEIDIAI=ON` enables KleidiAI for Android `arm64-v8a`.\n- `GGML_NATIVE=OFF` is required for cross-compilation because the build host CPU is not the Android target CPU.\n- `GGML_OPENMP=OFF` avoids adding an OpenMP runtime dependency to this NDK command-line build.\n- `GGML_LLAMAFILE=OFF` avoids the llamafile backend, which is not supported on Android.\n- `LLAMA_OPENSSL=OFF` avoids depending on OpenSSL, which is not part of the Android NDK stable native API set.\n\nThe Android Studio project under `examples/llama.android` enables KleidiAI automatically for `arm64-v8a`. For Android command-line CMake builds on `arm64-v8a`, pass `-DGGML_CPU_KLEIDIAI=ON` explicitly.\n\nGlobal -march flags such as `-march=armv8.7a` flag are not required for a portable Android `arm64-v8a` build. Global `-march` flags raise the baseline instruction set for generic code. No manual architecture-specific source selection is required; llama.cpp selects compatible KleidiAI kernels at runtime. The KleidiAI libraries internal CMake handles the -march flags for each particular kernel.",
+    "article": null
+  },
+  "1b7dc184d5ab2791ce3d9858": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Verifying the build (build-063)",
+    "canonical_text": "Run an installed or in-tree binary:\n\n```bash\n./build/bin/llama-cli -m PATH_TO_MODEL -p \"What is a car?\"\n```\n\nIf KleidiAI is enabled, the output contains a line similar to:\n\n```\nload_tensors: CPU_KLEIDIAI model buffer size =  3474.00 MiB\n```\n\nThis confirms that the model has tensors allocated through the KleidiAI CPU buffer. It does not prove that every operation, or any specific SME-family operation, used a KleidiAI microkernel. Runtime CPU features, tensor type, operation shape, and backend priority still control dispatch.\n\nDepending on the build target, another backend may have higher priority than the CPU backend. To force CPU execution for a run, disable higher priority backends at build time, for example `-DGGML_METAL=OFF`, or use a runtime device option such as `--device none` where supported.",
+    "article": null
+  },
+  "ebc6105f04b776a61e43bd3b": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Runtime dispatch (build-064)",
+    "canonical_text": "KleidiAI microkernels use Arm CPU features such as dotprod, i8mm, SVE, and SME/SME2. Build-time configuration makes the kernels available. Runtime dispatch selects a compatible kernel for the detected CPU and operation. Older or lower-feature CPUs fall back automatically to compatible kernels.\n\nKleidiAI accelerates selected `GGML_OP_MUL_MAT` paths for F32 and common quantized formats. Exact coverage depends on the bundled KleidiAI version and the llama.cpp runtime selector, so unsupported tensor types, unsupported operation shapes, or higher priority backends may bypass KleidiAI even when the CPU supports the required Arm feature. This is also why a model may not use SME-family kernels on SME-capable hardware.",
+    "article": null
+  },
+  "ab907efc879a24cc4fa345fb": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Runtime dispatch (build-065)",
+    "canonical_text": "The current llama.cpp KleidiAI SVE selector only enables SVE kernels when the runtime SVE vector length is known to be QK8_0 bytes, currently 32 bytes. Linux and Android query this at runtime. Apple reports SVE capability separately from userspace non-streaming SVE availability, so llama.cpp treats the SVE vector length as unknown there. Windows exposes SVE feature presence but not the runtime SVE vector length used by this selector, so that value is also treated as unknown. Windows arm64 also treats SMCU count as unknown until a detection mechanism is verified.\n\nThe set of available SME-family kernels depends on the bundled KleidiAI version and the detected CPU capabilities. Production configuration does not require any KleidiAI runtime environment variables.",
+    "article": null
+  },
+  "14fd259cc47b5e1e86f09ad2": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Diagnostics and debug overrides (build-066)",
+    "canonical_text": "KleidiAI runtime environment variables are diagnostics/debug overrides, not production configuration. Leave them unset for normal use.\n\n`GGML_KLEIDIAI_SME` controls SME-family kernel selection and overrides the maximum number of threads assigned to selected quantized SME-family kernels:\n\n- Not set: use automatic runtime detection.\n- `0`: disable SME-family kernels.\n- `<n> > 0`: enable compatible SME-family kernels and allow up to `<n>` threads for quantized SME-family kernels.\n\nOn Windows arm64, use `GGML_KLEIDIAI_SME=<n>` as the temporary diagnostics/debug override for SME thread-cap calibration until automatic SMCU count detection is verified.\n\nIf the CPU does not support the required SME-family capability for a bundled kernel, that kernel is disabled regardless of the environment variable.",
+    "article": null
+  },
+  "d49f3804f13e9139dda1936e": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "OpenCL (build-067)",
+    "canonical_text": "This provides GPU acceleration through OpenCL on recent Adreno GPU.\nMore information about OpenCL backend can be found in [OPENCL.md](./backend/OPENCL.md) for more information.",
+    "article": null
+  },
+  "2347e65fc32205a85aaf9fa9": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Android (build-068)",
+    "canonical_text": "Assume NDK is available in `$ANDROID_NDK`. First, install OpenCL headers and ICD loader library if not available,\n\n```sh\nmkdir -p ~/dev/llm\ncd ~/dev/llm\n\ngit clone https://github.com/KhronosGroup/OpenCL-Headers && \\\ncd OpenCL-Headers && \\\ncp -r CL $ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include\n\ncd ~/dev/llm\n\ngit clone https://github.com/KhronosGroup/OpenCL-ICD-Loader && \\\ncd OpenCL-ICD-Loader && \\\nmkdir build_ndk && cd build_ndk && \\\ncmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DOPENCL_ICD_LOADER_HEADERS_DIR=$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=24 \\\n  -DANDROID_STL=c++_shared && \\\nninja && \\\ncp libOpenCL.so $ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android\n```\n\nThen build llama.cpp with OpenCL enabled,\n\n```sh\ncd ~/dev/llm\n\ngit clone https://github.com/ggml-org/llama.cpp && \\\ncd llama.cpp && \\\nmkdir build-android && cd build-android\n\ncmake .. -G Ninja \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DBUILD_SHARED_LIBS=OFF \\\n  -DGGML_OPENCL=ON\n\nninja\n```",
+    "article": null
+  },
+  "d79ae4c0883fb6b343b15a54": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Windows Arm64 (build-069)",
+    "canonical_text": "First, install OpenCL headers and ICD loader library if not available,\n\n```powershell\nmkdir -p ~/dev/llm\n\ncd ~/dev/llm\ngit clone https://github.com/KhronosGroup/OpenCL-Headers && cd OpenCL-Headers\nmkdir build && cd build\ncmake .. -G Ninja `\n  -DBUILD_TESTING=OFF `\n  -DOPENCL_HEADERS_BUILD_TESTING=OFF `\n  -DOPENCL_HEADERS_BUILD_CXX_TESTS=OFF `\n  -DCMAKE_INSTALL_PREFIX=\"$HOME/dev/llm/opencl\"\ncmake --build . --target install\n\ncd ~/dev/llm\ngit clone https://github.com/KhronosGroup/OpenCL-ICD-Loader && cd OpenCL-ICD-Loader\nmkdir build && cd build\ncmake .. -G Ninja `\n  -DCMAKE_BUILD_TYPE=Release `\n  -DCMAKE_PREFIX_PATH=\"$HOME/dev/llm/opencl\" `\n  -DCMAKE_INSTALL_PREFIX=\"$HOME/dev/llm/opencl\"\ncmake --build . --target install\n```\n\nThen build llama.cpp with OpenCL enabled,\n\n```powershell\ncmake .. -G Ninja `\n  -DCMAKE_TOOLCHAIN_FILE=\"$HOME/dev/llm/llama.cpp/cmake/arm64-windows-llvm.cmake\" `\n  -DCMAKE_BUILD_TYPE=Release `\n  -DCMAKE_PREFIX_PATH=\"$HOME/dev/llm/opencl\" `\n  -DBUILD_SHARED_LIBS=OFF `\n  -DGGML_OPENCL=ON\nninja\n```",
+    "article": null
+  },
+  "b4dbd5a2c6d7f37dbec1a6f5": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Android (build-070)",
+    "canonical_text": "To read documentation for how to build on Android, [click here](./android.md)",
+    "article": null
+  },
+  "cbe204abd35098752a6750a7": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "WebGPU (build-071)",
+    "canonical_text": "The WebGPU backend relies on [Dawn](https://dawn.googlesource.com/dawn). Follow the instructions [here](https://dawn.googlesource.com/dawn/+/refs/heads/main/docs/quickstart-cmake.md) to install Dawn locally so that llama.cpp can find it using CMake. The current implementation is up-to-date with Dawn commit `94c3c9c`.\n\nIn the llama.cpp directory, build with CMake:\n\n```\ncmake -B build -DGGML_WEBGPU=ON\ncmake --build build --config Release\n```",
+    "article": null
+  },
+  "19422f6fef9dc9ecf1001e5b": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Browser Support (build-072)",
+    "canonical_text": "WebGPU allows cross-platform access to the GPU from supported browsers. We utilize [Emscripten](https://emscripten.org/) to compile ggml's WebGPU backend to WebAssembly. Emscripten does not officially support WebGPU bindings yet, but Dawn currently maintains its own WebGPU bindings called emdawnwebgpu.\n\nFollow the instructions [here](https://dawn.googlesource.com/dawn/+/refs/heads/main/src/emdawnwebgpu/) to download or build the emdawnwebgpu package (Note that it might be safer to build the emdawnwebgpu package locally, so that it stays in sync with the version of Dawn you have installed above). When building using CMake, the path to the emdawnwebgpu port file needs to be set with the flag `EMDAWNWEBGPU_DIR`.",
+    "article": null
+  },
+  "9294c36334199ce764b15e25": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "IBM Z & LinuxONE (build-073)",
+    "canonical_text": "To read documentation for how to build on IBM Z & LinuxONE, [click here](./build-s390x.md)",
+    "article": null
+  },
+  "94395a5b8e3889720131b447": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "OpenVINO (build-074)",
+    "canonical_text": "[OpenVINO](https://docs.openvino.ai/) is an open-source toolkit for optimizing and deploying high-performance AI inference, specifically designed for Intel hardware (CPUs, GPUs, and NPUs).\n\nFor build instructions and usage examples, refer to [OPENVINO.md](backend/OPENVINO.md).",
+    "article": null
+  },
+  "ae7655dcd993592c54da2ef6": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Hexagon (build-075)",
+    "canonical_text": "Check [README.md](./backend/snapdragon/README.md) for target specific build and run info.\n\n---",
+    "article": null
+  },
+  "7645c83b3cb995fc039c340e": {
+    "source_title": "Build llama.cpp locally",
+    "locator": "Notes about GPU-accelerated backends (build-076)",
+    "canonical_text": "The GPU may still be used to accelerate some parts of the computation even when using the `-ngl 0` option. You can fully disable GPU acceleration by using `--device none`.\n\nIn most cases, it is possible to build and use multiple backends at the same time. For example, you can build llama.cpp with both CUDA and Vulkan support by using the `-DGGML_CUDA=ON -DGGML_VULKAN=ON` options with CMake. At runtime, you can specify which backend devices to use with the `--device` option. To see a list of available devices, use the `--list-devices` option.\n\nBackends can be built as dynamic libraries that can be loaded dynamically at runtime. This allows you to use the same llama.cpp binary on different machines with different GPUs. To enable this feature, use the `GGML_BACKEND_DL` option when building.",
+    "article": null
+  },
+  "2cee26e90aefdea8029bb934": {
+    "source_title": "Build profiling",
+    "locator": "Build profiling (build-profiling-077)",
+    "canonical_text": "This page is a working document for analyzing the current build and try to\nidentify ways to improve the build time.",
+    "article": null
+  },
+  "d003c385a2aab704e4a61ffb": {
+    "source_title": "Build profiling",
+    "locator": "Requirements (build-profiling-078)",
+    "canonical_text": "The profiling script requires clang to be used as the compiler tool chain and\nalso requires that ClangBuildAnalyzer is installed.\n\nMac:\n```console\nbrew install clang-build-analyzer\n```\n\nLinux:\n```console\ngit clone https://github.com/aras-p/ClangBuildAnalyzer.git\ncd ClangBuildAnalyzer\ncmake -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build -j$(nproc)\nsudo cp build/ClangBuildAnalyzer /usr/local/bin/\n```\n\nWindows: install LLVM/clang and Ninja (e.g. via the\n[LLVM releases page](https://github.com/llvm/llvm-project/releases) and\n`winget install Ninja-build.Ninja`), then build ClangBuildAnalyzer the same\nway as on Linux:\n```console\ngit clone https://github.com/aras-p/ClangBuildAnalyzer.git\ncd ClangBuildAnalyzer\ncmake -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release\ncmake --build build --config Release\n```\nThen add `ClangBuildAnalyzer\\build` to `PATH`.",
+    "article": null
+  },
+  "91237bd0bd8e162b7fc567de": {
+    "source_title": "Build profiling",
+    "locator": "Usage (build-profiling-079)",
+    "canonical_text": "Mac/Linux:\n```console\n$ ./scripts/build-profile.sh\n```\n\nWindows:\n```console\n> .\\scripts\\build-profile.ps1\n```\n\nBoth accept `--full`/`-Full` (include Server, Tools, and Tests) and a jobs\noverride (`-jN` / `-Jobs N`).\n\nNote: on Windows, `cmake` defaults to the Visual Studio generator, which\nignores `CMAKE_C_COMPILER`/`CMAKE_CXX_COMPILER` and silently falls back to\nMSVC. `build-profile.ps1` passes `-G Ninja` so clang is actually used, this\nis required on ARM64.",
+    "article": null
+  },
+  "fb6584f21fbaedbd3228bafd": {
+    "source_title": "Build profiling",
+    "locator": "Linux (Ubuntu 24.04) (build-profiling-080)",
+    "canonical_text": "Environment:\n- Clang:     18.1.3 (Ubuntu clang version 18.1.3 (1ubuntu1))\n- libstdc++: GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)\n- Target:    x86_64-pc-linux-gnu\n\n```console\n+------------------------+-----+------------+------------+------------+\n| Build                  | TUs | Frontend   | Backend    | Total      |\n+------------------------+-----+------------+------------+------------+\n| Minimal, master        | 249 |   468.2 s  |   270.3 s  |   738.5 s  |\n| Minimal, with PCH      | 253 |   177.1 s  |   265.8 s  |   442.9 s  |\n| Full,    master        | 396 |   811.0 s  |   692.2 s  | 1,503.2 s  |\n| Full,    with PCH      | 405 |   380.0 s  |   664.7 s  | 1,044.7 s  |\n| Full,    with PCH + UB | 264 |   357.7 s  |   635.7 s  |   993.4 s  |\n+------------------------+-----+------------+------------+------------+\n\nPCH  = precompiled header.\nFull = includes building Server, Tools, and Tests.\nUB   = unity build for models\n```\nNote that the number of translation units (TUs) increases when using precompiled\nheaders — each PCH target adds one extra TU for the precompilation step itself.",
+    "article": null
+  },
+  "af2c07fd52c639a184152028": {
+    "source_title": "Build profiling",
+    "locator": "Mac (Apple M3) (build-profiling-081)",
+    "canonical_text": "Environment:\n- Clang:  Apple clang version 17.0.0 (clang-1700.3.19.1)\n- libc++: ships with Apple clang 17.0.0 (Xcode toolchain)\n- Target: arm64-apple-macosx15.6\n\n```console\n+------------------------+-----+------------+------------+------------+\n| Build                  | TUs | Frontend   | Backend    | Total      |\n+------------------------+-----+------------+------------+------------+\n| Minimal, master        | 256 |   154.5 s  |    94.8 s  |   249.3 s  |\n| Minimal, with PCH      | 261 |    65.9 s  |    90.0 s  |   155.9 s  |\n| Full,    master        | 407 |   265.7 s  |   209.7 s  |   475.4 s  |\n| Full,    with PCH      | 414 |   154.6 s  |   197.5 s  |   352.1 s  |\n| Full,    with PCH + UB | 274 |   143.0 s  |   192.2 s  |   335.2 s  |\n+------------------------+-----+------------+------------+------------+\n\nPCH = precompiled header.\nFull = includes building Server, Tools, and Tests.\nUB   = unity build for models\n```",
+    "article": null
+  },
+  "3038b95bf8a099eb0fe17da4": {
+    "source_title": "Build profiling",
+    "locator": "Windows (ARM64) (build-profiling-082)",
+    "canonical_text": "Environment:\n- Clang:  clang version 22.1.8 (LLVM, `C:\\Program Files\\LLVM`)\n- STL:    MSVC STL (Visual Studio 2022 Build Tools 14.44.35207)\n- Target: aarch64-pc-windows-msvc\n\n```console\n+------------------------+-----+------------+------------+------------+\n| Build                  | TUs | Frontend   | Backend    | Total      |\n+------------------------+-----+------------+------------+------------+\n| Minimal, master        | 249 |   159.4 s  |    82.2 s  |   241.6 s  |\n| Full,    master        | 373 |   337.2 s  |   167.4 s  |   504.6 s  |\n| Minimal, with PCH + UB | 113 |    62.3 s  |    82.4 s  |   144.7 s  |\n| Full,    with PCH + UB | 240 |   233.0 s  |   185.1 s  |   418.1 s  |\n+------------------------+-----+------------+------------+------------+\n\nPCH = precompiled header.\nFull = includes building Server, Tools, and Tests.\nUB   = unity build for models\n```",
+    "article": null
+  },
+  "51b70d507e1851f63e1593da": {
+    "source_title": "Docker",
+    "locator": "Prerequisites (docker-083)",
+    "canonical_text": "* Docker must be installed and running on your system.\n* Create a folder to store big models & intermediate files (ex. /llama/models)",
+    "article": null
+  },
+  "54c011944ea356bf2233ef66": {
+    "source_title": "Docker",
+    "locator": "Images (docker-084)",
+    "canonical_text": "We have three Docker images available for this project:\n\n1. `ghcr.io/ggml-org/llama.cpp:full`: This image includes both the `llama-cli` and `llama-completion` executables and the tools to convert LLaMA models into ggml and convert into 4-bit quantization. (platforms: `linux/amd64`, `linux/arm64`, `linux/s390x`)\n2. `ghcr.io/ggml-org/llama.cpp:light`: This image only includes the `llama-cli` and `llama-completion` executables. (platforms: `linux/amd64`, `linux/arm64`, `linux/s390x`)\n3. `ghcr.io/ggml-org/llama.cpp:server`: This image only includes the `llama-server` executable. (platforms: `linux/amd64`, `linux/arm64`, `linux/s390x`)\n\nAdditionally, there the following images, similar to the above:",
+    "article": null
+  },
+  "558a18a3ed7c3f2c4f25d4eb": {
+    "source_title": "Docker",
+    "locator": "Images (docker-085)",
+    "canonical_text": "- `ghcr.io/ggml-org/llama.cpp:full-cuda`: Same as `full` but compiled with CUDA 12 support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:full-cuda13`: Same as `full` but compiled with CUDA 13 support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:light-cuda`: Same as `light` but compiled with CUDA 12 support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:light-cuda13`: Same as `light` but compiled with CUDA 13 support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:server-cuda`: Same as `server` but compiled with CUDA 12 support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:server-cuda13`: Same as `server` but compiled with CUDA 13 support. (platforms: `linux/amd64`, `linux/arm64`)",
+    "article": null
+  },
+  "d62b7cd67db0266ba01310d5": {
+    "source_title": "Docker",
+    "locator": "Images (docker-086)",
+    "canonical_text": "- `ghcr.io/ggml-org/llama.cpp:full-rocm`: Same as `full` but compiled with ROCm support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:light-rocm`: Same as `light` but compiled with ROCm support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:server-rocm`: Same as `server` but compiled with ROCm support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:full-musa`: Same as `full` but compiled with MUSA support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:light-musa`: Same as `light` but compiled with MUSA support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:server-musa`: Same as `server` but compiled with MUSA support. (platforms: `linux/amd64`)",
+    "article": null
+  },
+  "2b724305aaddb35650e6af66": {
+    "source_title": "Docker",
+    "locator": "Images (docker-087)",
+    "canonical_text": "- `ghcr.io/ggml-org/llama.cpp:full-intel`: Same as `full` but compiled with SYCL support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:light-intel`: Same as `light` but compiled with SYCL support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:server-intel`: Same as `server` but compiled with SYCL support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:full-vulkan`: Same as `full` but compiled with Vulkan support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:light-vulkan`: Same as `light` but compiled with Vulkan support. (platforms: `linux/amd64`, `linux/arm64`)\n- `ghcr.io/ggml-org/llama.cpp:server-vulkan`: Same as `server` but compiled with Vulkan support. (platforms: `linux/amd64`, `linux/arm64`)",
+    "article": null
+  },
+  "2130871b945c1b8c2806d9d3": {
+    "source_title": "Docker",
+    "locator": "Images (docker-088)",
+    "canonical_text": "- `ghcr.io/ggml-org/llama.cpp:full-openvino`: Same as `full` but compiled with OpenVino support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:light-openvino`: Same as `light` but compiled with OpenVino support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:server-openvino`: Same as `server` but compiled with OpenVino support. (platforms: `linux/amd64`)\n- `ghcr.io/ggml-org/llama.cpp:full-s390x`: Identical to `full`, an alias for the `s390x` platform. (platforms: `linux/s390x`)\n- `ghcr.io/ggml-org/llama.cpp:light-s390x`: Identical to `light`, an alias for the `s390x` platform. (platforms: `linux/s390x`)\n- `ghcr.io/ggml-org/llama.cpp:server-s390x`: Identical to `server`, an alias for the `s390x` platform. (platforms: `linux/s390x`)",
+    "article": null
+  },
+  "def86cf5bb4f032f44beecc0": {
+    "source_title": "Docker",
+    "locator": "Images (docker-089)",
+    "canonical_text": "The GPU enabled images are not currently tested by CI beyond being built. They are not built with any variation from the ones in the Dockerfiles defined in [.devops/](../.devops/) and the GitHub Action defined in [.github/workflows/docker.yml](../.github/workflows/docker.yml). If you need different settings (for example, a different CUDA, ROCm or MUSA library, you'll need to build the images locally for now).",
+    "article": null
+  },
+  "c9585283f5e0d547562595ce": {
+    "source_title": "Docker",
+    "locator": "Usage (docker-090)",
+    "canonical_text": "The easiest way to download the models, convert them to ggml and optimize them is with the --all-in-one command which includes the full docker image.\n\nReplace `/path/to/models` below with the actual path where you downloaded the models.\n\n```bash\ndocker run -v /path/to/models:/models ghcr.io/ggml-org/llama.cpp:full --all-in-one \"/models/\" 7B\n```\n\nOn completion, you are ready to play!\n\n```bash\ndocker run -v /path/to/models:/models ghcr.io/ggml-org/llama.cpp:full --run -m /models/7B/ggml-model-q4_0.gguf\ndocker run -v /path/to/models:/models ghcr.io/ggml-org/llama.cpp:full --run-legacy -m /models/32B/ggml-model-q8_0.gguf -no-cnv -p \"Building a mobile app can be done in 15 steps:\" -n 512\n```\n\nor with a light image:\n\n```bash\ndocker run -v /path/to/models:/models --entrypoint /app/llama-cli ghcr.io/ggml-org/llama.cpp:light -m /models/7B/ggml-model-q4_0.gguf\ndocker run -v /path/to/models:/models --entrypoint /app/llama-completion ghcr.io/ggml-org/llama.cpp:light -m /models/32B/ggml-model-q8_0.gguf -no-cnv -p \"Building a mobile app can be done in 15 steps:\" -n 512\n```\n\nor with a server image:\n\n```bash\ndocker run -v /path/to/models:/models -p 8080:8080 ghcr.io/ggml-org/llama.cpp:server -m /models/7B/ggml-model-q4_0.gguf --port 8080 --host 0.0.0.0 -n 512\n```\n\nIn the above examples, `--entrypoint /app/llama-cli` is specified for clarity, but you can safely omit it since it's the default entrypoint in the container.",
+    "article": null
+  },
+  "11493117dbfc07547b27754f": {
+    "source_title": "Docker",
+    "locator": "Docker With CUDA (docker-091)",
+    "canonical_text": "Assuming one has the [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-container-toolkit) properly installed on Linux, or is using a GPU enabled cloud, `cuBLAS` should be accessible inside the container.",
+    "article": null
+  },
+  "723f6ee1b8d9554070914a66": {
+    "source_title": "Docker",
+    "locator": "Building Docker locally (docker-092)",
+    "canonical_text": "```bash\ndocker build -t local/llama.cpp:full-cuda --target full -f .devops/cuda.Dockerfile .\ndocker build -t local/llama.cpp:light-cuda --target light -f .devops/cuda.Dockerfile .\ndocker build -t local/llama.cpp:server-cuda --target server -f .devops/cuda.Dockerfile .\n```\n\nYou may want to pass in some different `ARGS`, depending on the CUDA environment supported by your container host, as well as the GPU architecture.\n\nThe defaults are:\n\n- `CUDA_VERSION` set to `12.8.1`\n- `CUDA_DOCKER_ARCH` set to the cmake build default, which includes all the supported architectures\n\nThe resulting images, are essentially the same as the non-CUDA images:\n\n1. `local/llama.cpp:full-cuda`: This image includes both the `llama-cli` and `llama-completion` executables and the tools to convert LLaMA models into ggml and convert into 4-bit quantization.\n2. `local/llama.cpp:light-cuda`: This image only includes the `llama-cli` and `llama-completion` executables.\n3. `local/llama.cpp:server-cuda`: This image only includes the `llama-server` executable.",
+    "article": null
+  },
+  "7288b00281e3e994c213c5e5": {
+    "source_title": "Docker",
+    "locator": "Usage (docker-093)",
+    "canonical_text": "After building locally, Usage is similar to the non-CUDA examples, but you'll need to add the `--gpus` flag. You will also want to use the `--n-gpu-layers` flag.\n\n```bash\ndocker run --gpus all -v /path/to/models:/models local/llama.cpp:full-cuda --run -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 1\ndocker run --gpus all -v /path/to/models:/models local/llama.cpp:light-cuda -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 1\ndocker run --gpus all -v /path/to/models:/models local/llama.cpp:server-cuda -m /models/7B/ggml-model-q4_0.gguf --port 8080 --host 0.0.0.0 -n 512 --n-gpu-layers 1\n```",
+    "article": null
+  },
+  "871ea8efadc97c19098dae82": {
+    "source_title": "Docker",
+    "locator": "Docker With MUSA (docker-094)",
+    "canonical_text": "Assuming one has the [mt-container-toolkit](https://developer.mthreads.com/musa/native) properly installed on Linux, `muBLAS` should be accessible inside the container.",
+    "article": null
+  },
+  "d5ccedaa65675c7d8f5912d0": {
+    "source_title": "Docker",
+    "locator": "Building Docker locally (docker-095)",
+    "canonical_text": "```bash\ndocker build -t local/llama.cpp:full-musa --target full -f .devops/musa.Dockerfile .\ndocker build -t local/llama.cpp:light-musa --target light -f .devops/musa.Dockerfile .\ndocker build -t local/llama.cpp:server-musa --target server -f .devops/musa.Dockerfile .\n```\n\nYou may want to pass in some different `ARGS`, depending on the MUSA environment supported by your container host, as well as the GPU architecture.\n\nThe defaults are:\n\n- the base image is the MUSA 5.2.0 image from the Moore Threads registry\n\nThe resulting images, are essentially the same as the non-MUSA images:\n\n1. `local/llama.cpp:full-musa`: This image includes both the `llama-cli` and `llama-completion` executables and the tools to convert LLaMA models into ggml and convert into 4-bit quantization.\n2. `local/llama.cpp:light-musa`: This image only includes the `llama-cli` and `llama-completion` executables.\n3. `local/llama.cpp:server-musa`: This image only includes the `llama-server` executable.",
+    "article": null
+  },
+  "62a1c9d472069d2eafab4d96": {
+    "source_title": "Docker",
+    "locator": "Usage (docker-096)",
+    "canonical_text": "After building locally, Usage is similar to the non-MUSA examples, but you'll need to set `mthreads` as default Docker runtime. This can be done by executing `(cd /usr/bin/musa && sudo ./docker setup $PWD)` and verifying the changes by executing `docker info | grep mthreads` on the host machine. You will also want to use the `--n-gpu-layers` flag.\n\n```bash\ndocker run -v /path/to/models:/models local/llama.cpp:full-musa --run -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 1\ndocker run -v /path/to/models:/models local/llama.cpp:light-musa -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 1\ndocker run -v /path/to/models:/models local/llama.cpp:server-musa -m /models/7B/ggml-model-q4_0.gguf --port 8080 --host 0.0.0.0 -n 512 --n-gpu-layers 1\n```",
+    "article": null
+  },
+  "81ec1e1d37babbb7b911d8a7": {
+    "source_title": "Docker",
+    "locator": "Building Docker locally (docker-097)",
+    "canonical_text": "```bash\ndocker build -t local/llama.cpp:full-intel --target full -f .devops/intel.Dockerfile .\ndocker build -t local/llama.cpp:light-intel --target light -f .devops/intel.Dockerfile .\ndocker build -t local/llama.cpp:server-intel --target server -f .devops/intel.Dockerfile .\n```\n\nYou may want to pass in some different `ARGS`, depending on the SYCL environment supported by your container host, as well as the GPU architecture.\nRefer to [.devops/intel.Dockerfile](../.devops/intel.Dockerfile) for the available `ARGS` and their defaults.\n\nThe resulting images, are essentially the same as the non-SYCL images:\n\n1. `local/llama.cpp:full-intel`: This image includes both the `llama-cli` and `llama-completion` executables and the tools to convert LLaMA models into ggml and convert into 4-bit quantization.\n2. `local/llama.cpp:light-intel`: This image only includes the `llama-cli` and `llama-completion` executables.\n3. `local/llama.cpp:server-intel`: This image only includes the `llama-server` executable.",
+    "article": null
+  },
+  "e1af59d010af86ebef7d3771": {
+    "source_title": "Docker",
+    "locator": "Usage (docker-098)",
+    "canonical_text": "After building locally, usage is similar to the non-SYCL examples, but you'll need to add the `--device` flag.\n\n```bash\n# First, find all the DRI cards\nls -la /dev/dri\n# Then, pick the card that you want to use (here for e.g. /dev/dri/card0).\ndocker run --device /dev/dri/renderD128:/dev/dri/renderD128 --device /dev/dri/card0:/dev/dri/card0 -v /path/to/models:/models local/llama.cpp:full-intel -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 99\ndocker run --device /dev/dri/renderD128:/dev/dri/renderD128 --device /dev/dri/card0:/dev/dri/card0 -v /path/to/models:/models local/llama.cpp:light-intel -m /models/7B/ggml-model-q4_0.gguf -p \"Building a website can be done in 10 simple steps:\" -n 512 --n-gpu-layers 99\ndocker run --device /dev/dri/renderD128:/dev/dri/renderD128 --device /dev/dri/card0:/dev/dri/card0 -v /path/to/models:/models local/llama.cpp:server-intel -m /models/7B/ggml-model-q4_0.gguf --port 8080 --host 0.0.0.0 -n 512 --n-gpu-layers 99\n```\n\n*Notes:*\n- Docker has been tested successfully on native Linux. WSL support has not been verified yet.\n- You may need to install Intel GPU driver on the **host** machine *(Please refer to the [Linux configuration](./backend/SYCL.md#linux) for details)*.",
+    "article": null
+  },
+  "c212dbb4736772965720ec40": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "Install pre-built version of llama.cpp (install-099)",
+    "canonical_text": "| Install via | Windows | Mac  | Linux |\n|-------------|---------|------|-------|\n| conda-forge | ✅      | ✅   | ✅   |\n| Winget      | ✅      |      |      |\n| Homebrew    |         | ✅   | ✅   |\n| MacPorts    |         | ✅   |      |\n| Nix         |         | ✅   | ✅   |",
+    "article": null
+  },
+  "b11f37d17e6310fafb73603e": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "conda-forge (Windows, Mac and Linux) (install-100)",
+    "canonical_text": "conda-forge provides builds for:\n - CUDA (Windows and Linux)\n - Vulkan (Windows and Linux)\n - Apple Metal (macOS)\n\n```sh\nconda install -c conda-forge llama.cpp\n```\n\n```sh\nmamba install -c conda-forge llama.cpp\n```\n\n```sh\n# Project-local installation\npixi add llama.cpp\n\n# Global installation\npixi global install llama.cpp\n```\n\nThis distribution is managed on [`conda-forge/llama.cpp-feedstock`](https://github.com/conda-forge/llama.cpp-feedstock/).\n\nShall you have any problems, please open an issue on [its issue tracker](https://github.com/conda-forge/llama.cpp-feedstock/issues).",
+    "article": null
+  },
+  "27e38933d9cc3c487c977081": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "Winget (Windows) (install-101)",
+    "canonical_text": "```sh\nwinget install llama.cpp\n```\n\nThe package is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/issues/8188",
+    "article": null
+  },
+  "f9b5ba9d46019d19151f1509": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "Homebrew (Mac and Linux) (install-102)",
+    "canonical_text": "```sh\nbrew install llama.cpp\n```\n\nThe formula is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/discussions/7668",
+    "article": null
+  },
+  "bd56dd30f7f99911dee76d2b": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "MacPorts (Mac) (install-103)",
+    "canonical_text": "```sh\nsudo port install llama.cpp\n```\n\nSee also: https://ports.macports.org/port/llama.cpp/details/",
+    "article": null
+  },
+  "e6eccf51e672dec284fa7197": {
+    "source_title": "Install pre-built version of llama.cpp",
+    "locator": "Nix (Mac and Linux) (install-104)",
+    "canonical_text": "```sh\nnix profile install nixpkgs#llama-cpp\n```\n\nFor flake enabled installs.\n\nOr\n\n```sh\nnix-env --file '<nixpkgs>' --install --attr llama-cpp\n```\n\nFor non-flake enabled installs.\n\nThis expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164).",
+    "article": null
+  },
+  "a4eb62ebb8682f93357a3d16": {
+    "source_title": "Obtaining and quantizing models",
+    "locator": "Obtaining and quantizing models (models-105)",
+    "canonical_text": "The [Hugging Face](https://huggingface.co) platform hosts [thousands of models](https://huggingface.co/models?library=gguf&sort=trending) compatible with `llama.cpp`:\n\n- [Trending](https://huggingface.co/models?library=gguf&sort=trending)\n\nYou can use any `llama.cpp`-compatible model from [Hugging Face](https://huggingface.co/) using this CLI argument: `-hf <user>/<model>[:quant]`. For example:\n\n```sh\nllama cli -hf ggml-org/gemma-3-1b-it-GGUF\n```\n\nYou can use the same CLI invocation to download from other sites, by pointing the `MODEL_ENDPOINT` environment variable to an endpoint compatible with the Hugging Face API.\n`llama.cpp` can also run models you have downloaded locally to your filesystem.\n\nAfter downloading a model, use the CLI tools to run it locally - see below.\n\n`llama.cpp` requires the model to be stored in the [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) file format. Models in other data formats can be converted to GGUF using the `convert_*.py` Python scripts in this repo.\nTo learn more about model quantization, [read this documentation](../tools/quantize/README.md)",
+    "article": null
+  },
+  "045dc412cfbe1289f445ee59": {
+    "source_title": "Obtaining and quantizing models",
+    "locator": "Obtaining and quantizing models (models-106)",
+    "canonical_text": "The Hugging Face platform provides a variety of online tools for converting, quantizing and hosting models with `llama.cpp`:\n\n- Use the [GGUF-my-repo space](https://huggingface.co/spaces/ggml-org/gguf-my-repo) to convert to GGUF format and quantize model weights to smaller sizes\n- Use the [GGUF-my-LoRA space](https://huggingface.co/spaces/ggml-org/gguf-my-lora) to convert LoRA adapters to GGUF format (more info: https://github.com/ggml-org/llama.cpp/discussions/10123)\n- Use the [GGUF-editor space](https://huggingface.co/spaces/CISCai/gguf-editor) to edit GGUF meta data in the browser (more info: https://github.com/ggml-org/llama.cpp/discussions/9268)\n- Use the [Inference Endpoints](https://ui.endpoints.huggingface.co/) to directly host `llama.cpp` in the cloud (more info: https://github.com/ggml-org/llama.cpp/discussions/9669)",
+    "article": null
+  },
+  "c120622a01a648e5d5dde1df": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Using multiple GPUs with llama.cpp (multi-gpu-107)",
+    "canonical_text": "This guide explains how to run [llama.cpp](https://github.com/ggml-org/llama.cpp) across more than one GPU. It covers the split modes, the command-line flags that control them, the limitations you need to know about, and ready-to-use recipes for `llama-cli` and `llama-server`.\n\nThe CLI arguments listed here are the same for both tools - or most llama.cpp binaries for that matter.\n\n---",
+    "article": null
+  },
+  "f360aee1b9a086e4ff3ff0ac": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "When you need multi-GPU (multi-gpu-108)",
+    "canonical_text": "Reach for multi-GPU when one of these is true:\n\n- **The model doesn't fit in a single GPU's VRAM.** By spreading the weights across two or more GPUs the whole model can stay on accelerators. Otherwise part of the model will need to be run off of the comparatively slower system RAM.\n- **You want more throughput.** By distributing the computation across multiple GPUs, each individual GPU has to do less work. This can result in better prefill and/or token generation performance, depending on the split mode and interconnect speed vs. the speed of an individual GPU.\n\n---",
+    "article": null
+  },
+  "66647a247bfd9a4c1ff1255a": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "The split modes (multi-gpu-109)",
+    "canonical_text": "Set with `--split-mode` / `-sm`.",
+    "article": null
+  },
+  "22c940786f921db031768f09": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "The split modes (multi-gpu-110)",
+    "canonical_text": "| Mode | What it does | When to use |\n|---|---|---|\n| `none` | Use a single GPU only. Pick which one with `--main-gpu`. | You explicitly want to confine the model to one GPU even though more are visible. |\n| `layer` (**default**) | Pipeline parallelism. Each GPU holds a contiguous slice of layers. The KV cache for layer *l* lives on the GPU that owns layer *l*. | Default and most compatible multi-GPU choice. You want more memory than a single GPU provides and your priority is a fast prefill. Can tolerate slow interconnect speeds between GPUs. |\n| `row` | **Deprecated.** Older row-split tensor-parallel path with comparatively poor performance. Splits only dense weights across GPUs. Superseded by `tensor` which should be universally superior if it can be used. | Avoid in new deployments. |\n| `tensor` | **EXPERIMENTAL.** Tensor parallelism that splits both weights *and* KV across the participating GPUs via a \"meta device\" abstraction. | You want more memory than a single GPU provides and your priority is fast token generation. Prefill speeds approach pipeline parallel speeds for large, dense models and fast GPU interconnect speeds. Treat as experimental as the code is less mature than pipeline parallelism. Performance should be good for multiple NVIDIA GPUs using the CUDA backend, no guarantees otherwise. |",
+    "article": null
+  },
+  "2bd5af9d9fc8fd70900024a4": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "The split modes (multi-gpu-111)",
+    "canonical_text": "> Pipeline parallel (`layer`) vs. tensor parallel (`tensor`): pipeline-parallel runs different layers on different GPUs and processes tokens sequentially through the pipeline. This minimizes data transfers between GPUs but requires many tokens to scale well. Tensor-parallel splits each layer across GPUs and does multiple cross-GPU reductions per layer. This enables parallelizing any workload but is much more bottlenecked by the GPU interconnect speed. Pipeline-parallel maximizes batch throughput; tensor-parallel minimizes latency.\n\n---",
+    "article": null
+  },
+  "c3aeb85ebaf805a8ad1ecaaf": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Command-line arguments reference (multi-gpu-112)",
+    "canonical_text": "| Short | Long | Value | Default | Notes |\n|---|---|---|---|---|\n| `-sm` | `--split-mode` | `none` \\| `layer` \\| `tensor` | `layer` | See modes above. |\n| `-ts` | `--tensor-split` | comma-separated proportions, e.g. `3,1` | mode-dependent | How much of the model goes to each GPU. If omitted, `layer`/`row` use automatic splitting proportional to memory, while `tensor` splits tensor segments evenly. With `3,1` on two GPUs, GPU 0 gets 75 %, GPU 1 gets 25 %. The values follow the order in `--device`. |\n| `-mg` | `--main-gpu` | integer device index | `0` | The single GPU used in `--split-mode none`. |\n| `-ngl` | `--n-gpu-layers` / `--gpu-layers` | integer \\| `auto` \\| `all` | `auto` | Maximum number of layers to keep in VRAM. Use `999` or `all` to push everything possible to the GPUs. |",
+    "article": null
+  },
+  "c54a96360661fadd9c69d7cf": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Command-line arguments reference (multi-gpu-113)",
+    "canonical_text": "| `-dev` | `--device` | comma-separated device names, or `none` | auto | Restrict which devices llama.cpp may use. See `--list-devices` for names. |\n| | `--list-devices` | - | - | Print the available devices and their memory. Run this first to learn the names you'd pass to `--device`. |\n| `-fa` | `--flash-attn` | `on` \\| `off` \\| `auto` | `auto` | Required when using `--split-mode tensor` and/or quantized V cache. Supported (and therefore enabled by default) for most combinations of models and backends. |\n| `-ctk` | `--cache-type-k` | `f32` \\| `f16` \\| `bf16` \\| `q8_0` \\| `q4_0` \\| ... | `f16` | KV cache type for K. |\n| `-ctv` | `--cache-type-v` | same as `-ctk` | `f16` | KV cache type for V. |\n| `-fit` | `--fit` | `on` \\| `off` | `on` | Auto-fit unset args to device memory. **Not supported with `tensor`. You may need to manually set the `--ctx-size` to make the model fit.**  |",
+    "article": null
+  },
+  "3bd22857fdfe584c4870eaf8": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Command-line arguments reference (multi-gpu-114)",
+    "canonical_text": "As for any CUDA program, the environment variable `CUDA_VISIBLE_DEVICES` can be used to control which GPUs to use for the CUDA backend: if you set it, llama.cpp only sees the specified GPUs. Use `--device` for selecting GPUs from among those visible to llama.cpp, this works for any backend.\n\n---",
+    "article": null
+  },
+  "35bb4459b998886fc69e3a6f": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "1. Default - pipeline parallel across all visible GPUs (multi-gpu-115)",
+    "canonical_text": "```bash\nllama-cli -m model.gguf\nllama-server -m model.gguf\n```\n\nEasiest configuration. KV cache spreads across the GPUs along with the layers. `--fit` (on by default) sizes things automatically.",
+    "article": null
+  },
+  "900039f2200b94e7e0091217": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "2. Pipeline parallel with a custom split ratio (multi-gpu-116)",
+    "canonical_text": "```bash\nllama-cli -m model.gguf -ts 3,1\n```\n\nUseful when GPUs have different memory: GPU 0 (3 parts) and GPU 1 (1 part). Proportions are normalized so `-ts 3,1` is the same as e.g. `-ts 75,25`.",
+    "article": null
+  },
+  "2875ad3d9ea15abc0c3b70a5": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "3. Single-GPU mode, picking a specific GPU (multi-gpu-117)",
+    "canonical_text": "```bash\nllama-cli --list-devices\nllama-cli -m model.gguf -dev CUDA1\n```\n\nUse only the device listed as `CUDA1` when calling with `--list-devices`.",
+    "article": null
+  },
+  "9b9de878b11c3bdbffe445ab": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "4. Tensor parallelism (experimental) (multi-gpu-118)",
+    "canonical_text": "```bash\nllama-cli -m model.gguf -sm tensor -ctk f16 -ctv f16\n```\n\n- `--flash-attn off` or (`--flash-attn auto` resolving to `off` when it isn't supported) is a hard error.\n- KV cache types must be non-quantized: `f32`, `f16`, or `bf16`. Support for quantized KV cache is not implemented and trying to use it will result in an error.\n- Mark this configuration as experimental in your tooling: validate output quality before deploying.\n- `--split-mode tensor`is not implemented for all architectures. The following will fail with *\"LLAMA_SPLIT_MODE_TENSOR not implemented for architecture '...'\"*:\n\n  - **MoE / hybrid:** Grok, MPT, OLMoE, DeepSeek2, GLM-DSA, Nemotron-H, Nemotron-H-MoE, Granite-Hybrid, LFM2-MoE, Minimax-M2, Mistral4, Kimi-Linear, Jamba, Falcon-H1\n  - **State-space / RWKV-style:** Mamba, Mamba2 (and the hybrid Mamba-attention models above)\n  - **Other:** PLAMO2, MiniCPM3, Gemma-3n, OLMo2, BitNet, T5",
+    "article": null
+  },
+  "6c5a389e21f9078866865d90": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "5. With NCCL (multi-gpu-119)",
+    "canonical_text": "There's no runtime flag for NCCL - it's selected at build time (`-DGGML_CUDA_NCCL=ON`, this is the default). Note that NCCL is **not** automatically distributed with CUDA and you may need to install it manually - when in doubt check the CMake log to see whether or not it can find the package. When llama.cpp is compiled with NCCL support it uses it automatically for cross-GPU reductions in `tensor` mode. When NCCL is missing on a multi-GPU build, you'll see this one-time warning and performance will be lower:\n\n```\nNVIDIA Collective Communications Library (NCCL) is unavailable, multi GPU performance will be suboptimal\n```\n\nWhen using the \"ROCm\" backend (which is the ggml CUDA code translated for AMD via HIP), the AMD equivalent RCCL can be used by compiling with `-DGGML_HIP_RCCL=ON`. Note that RCCL is by default *disabled* because (unlike NCCL) it was not universally beneficial during testing.",
+    "article": null
+  },
+  "50290754d1c9cbbbd3506f19": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "6. With CUDA peer-to-peer access (`GGML_CUDA_P2P`) (multi-gpu-120)",
+    "canonical_text": "CUDA peer-to-peer (P2P) lets GPUs transfer data directly between each other instead of going through system memory, which generally improves multi-GPU performance. It is **opt-in** at runtime - set the environment variable `GGML_CUDA_P2P` to any value to enable it:\n\n```bash\nGGML_CUDA_P2P=1 llama-cli -m model.gguf -sm tensor\n```\n\nP2P requires driver support (usually restricted to workstation/datacenter GPUs) and **may cause crashes or corrupted outputs on some motherboards or BIOS configurations** (e.g. when IOMMU is enabled). If you see instability after enabling it, unset the variable.\n\n---",
+    "article": null
+  },
+  "f4eba4529952982af26e5dee": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Troubleshooting (multi-gpu-121)",
+    "canonical_text": "| Symptom | How to fix |\n|---|---|\n| Startup error *\"SPLIT_MODE_TENSOR requires flash_attn to be enabled\"* | Add `-fa on` or remove `-fa off`. |\n| Startup error *\"simultaneous use of SPLIT_MODE_TENSOR and KV cache quantization not implemented\"* | Use `-ctk f16 -ctv f16` (or `bf16`/`f32`) with `--split-mode tensor`. |\n| Startup error *\"LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'X'\"* | Architecture not on the TENSOR allow-list. Use `--split-mode layer`. |\n| Warning *\"NCCL is unavailable, multi GPU performance will be suboptimal\"* | llama.cpp wasn't built with NCCL. Either accept the lower performance or install NCCL and rebuild. |\n| CUDA OOM at startup or during prefill in `--split-mode tensor` | Auto-fit is disabled in this mode, so reduce memory pressure yourself. In order from least to most disruptive: lower `--ctx-size` (`-c`) (KV cache is roughly proportional to `n_ctx`); for `llama-server`, lower `--parallel` (`-np`) (a slot KV cache is allocated per concurrent sequence); as a last resort, reduce `--n-gpu-layers` (`-ngl`) (the remaining layers run on CPU and inference will be much slower). |",
+    "article": null
+  },
+  "7157cb9ac39aa50d18e7b2db": {
+    "source_title": "Using multiple GPUs with llama.cpp",
+    "locator": "Troubleshooting (multi-gpu-122)",
+    "canonical_text": "| Performance is worse with multi-GPU than single-GPU | The performance is bottlenecked by GPU interconnect speed. For `--split-mode tensor`, verify that NCCL is being used. Try `--split-mode layer` (less communication than `tensor`). Increase GPU interconnect speed via more PCIe lanes or e.g. NVLink (if available). |\n| GPU not used at all | `--n-gpu-layers` is `0` or too low - try explicitly setting `-ngl all`. Or you are accidentally hiding the GPUs via an environment variable like `CUDA_VISIBLE_DEVICES=-1`. Or your build doesn't include support for the relevant backend. |\n| Crashes or corrupted outputs after setting `GGML_CUDA_P2P=1` | Some motherboards and BIOS settings (e.g. with IOMMU enabled) don't support CUDA peer-to-peer reliably. Unset `GGML_CUDA_P2P`. |",
+    "article": null
+  },
+  "1c323c40335c036843a60d49": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "Introduction (preset-123)",
+    "canonical_text": "The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp.",
+    "article": null
+  },
+  "8168df419e5c102cad974ec2": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "Using Presets with the Server (preset-124)",
+    "canonical_text": "When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details.",
+    "article": null
+  },
+  "a4899fef88102c5698c17048": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "Using a Hugging Face Preset (preset-125)",
+    "canonical_text": "> [!IMPORTANT]\n>\n> Please only use presets that you can trust! Unknown presets may be unsafe\n\nYou can push your preset to Hugging Face Hub and share with other users by:\n1. Creating an empty model repository on Hugging Face\n2. Creating a `preset.ini` file in the root directory of the repository\n\nExample of a `preset.ini`:\n\n```ini\n[*]\nctx-size             = 0\nmmap                 = 1\nkv-unified           = 1\nparallel             = 4\nspec-default         = 1\n\n[Qwen3.5-4B]\nhf                   = unsloth/Qwen3.5-4B-GGUF:Q4_K_M\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\n\n[gpt-oss-120b-hf]\nhf                   = ggml-org/gpt-oss-120b-GGUF\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nThe preset will be loaded similarly to the `--models-preset` option. Therefore, you can also override certain params via CLI arguments:\n\n```sh\n# Force temp = 0.1, overriding the preset value\nllama-cli -hf username/my-preset --temp 0.1\n```",
+    "article": null
+  },
+  "0e0fec2d2ca255acd23f4f05": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "Named presets (preset-126)",
+    "canonical_text": "If you want to define multiple preset configurations for one or more GGUF models, you can create a blank HF repo containing a single `preset.ini` file that references the actual model(s):\n\n```ini\n[*]\nmmap = 1\n\n[gpt-oss-20b-hf]\nhf          = ggml-org/gpt-oss-20b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n\n[gpt-oss-120b-hf]\nhf          = ggml-org/gpt-oss-120b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nYou can then use it via `llama-cli` or `llama-server`, example:\n\n```sh\nllama-server -hf user/repo:gpt-oss-120b-hf\n```\n\nPlease make sure to provide the correct `hf-repo` for each child preset. Otherwise, you may get error: `The specified tag is not a valid quantization scheme.`",
+    "article": null
+  },
+  "b8450113a85c9510ba364d29": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "System-level config (preset-127)",
+    "canonical_text": "The system-level config, added in PR [#26118](https://github.com/ggml-org/llama.cpp/pull/26118), allows sharing the same set of options among multiple tools and examples. Unlike the sections above, it is not limited to the server.\n\nThese files are loaded on startup if present. A later file overrides an earlier one:\n1. System-wide: `/etc/llama.cpp/config.ini` (or `%PROGRAMDATA%\\llama.cpp\\config.ini` on Windows)\n2. User-level: `$XDG_CONFIG_HOME/llama.cpp/config.ini`, `~/.config/llama.cpp/config.ini` by default (or `%APPDATA%\\llama.cpp\\config.ini` on Windows)\n\nThe config file is applied first, then its options are overridden by ENV variables, CLI arguments and model presets (in router mode).",
+    "article": null
+  },
+  "4bc2f78a7ae7720ff3cd4e75": {
+    "source_title": "llama.cpp INI Presets",
+    "locator": "System-level config (preset-128)",
+    "canonical_text": "Note:\n- Only the `[*]` and default sections are used; options written before any section header belong to \"default. Named sections are ignored\n- Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it\n- `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected",
+    "article": null
+  },
+  "496f19587f27f769817e3eec": {
+    "source_title": "Release process",
+    "locator": "Release process (release-129)",
+    "canonical_text": "llama.cpp uses [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`).",
+    "article": null
+  },
+  "e6c56d5ddb1febc980896f81": {
+    "source_title": "Release process",
+    "locator": "Version bump guidelines (release-130)",
+    "canonical_text": "| Change type | Version component |\n|---|---|\n| Breaking change to the public C API (`include/llama.h`)         | `MAJOR` |\n| Backward-compatible features, model support, or API addition    | `MINOR` |\n| Bug fix with no API change                                      | `PATCH` |\n\nThe version is set in the three variables at the top of the root `CMakeLists.txt`:\n\n```cmake\nset(LLAMA_VERSION_MAJOR 0)\nset(LLAMA_VERSION_MINOR 1)\nset(LLAMA_VERSION_PATCH 0)\n```\n\n_A version bump should be included in the PR that introduces the change, or in a\ndedicated bump commit merged before the release is cut._\n\n_TODO: add PR labels (`semver: patch`, `semver: minor`, `semver: major`) to help\nidentify which PRs require a version bump before cutting a release._",
+    "article": null
+  },
+  "e1e46ec84f4593d3601c733d": {
+    "source_title": "Release process",
+    "locator": "Making a release (release-131)",
+    "canonical_text": "Releases are created by running the [make-release](.github/workflows/make-release.yml)\nwhich is a manual workflow.\n\nThe workflow runs against the branch selected in the \"Run workflow\" dialog\n(default `master`) and takes an optional `commit` SHA. When a commit is given,\nthe workflow validates that the commit belongs to the branch and is not older\nthan 3 days from the branch HEAD, then releases that commit instead of the\nbranch HEAD.\n\nThe workflow creates an annotated git tag (e.g. `v0.1.0`) and pushes it to the\nremote. No GitHub Release object is created, the tag is the release artifact.",
+    "article": null
+  },
+  "4f3bde942d89910974788405": {
+    "source_title": "Release process",
+    "locator": "Building a release (release-132)",
+    "canonical_text": "By default, `LLAMA_BUILD_IS_DEV=ON` which appends a `-dev` suffix to `LLAMA_VERSION`,\nmarking the build as a nightly/development build. Distributors building from a\nrelease tag must pass `-DLLAMA_BUILD_IS_DEV=OFF` to produce a clean version string\n(e.g. `0.1.0` instead of `0.1.0-dev`).",
+    "article": null
+  },
+  "06ae32e92cfe12f097456b30": {
+    "source_title": "Release process",
+    "locator": "How releases reach users (release-133)",
+    "canonical_text": "Currently releases are not published to github releases, only nightly/development\nbuilds are available there. The way users can access releases are using the following\nchannels:\n\n- **llama-install.sh**  — downloads pre-built binaries built from the release tag.\n- **Package managers**  — consume the git tag directly.\n- **Build from source** — users clone the repo and check out the tag.",
+    "article": null
+  },
+  "c48daeb9b409d19166ceb6dd": {
+    "source_title": "Speculative Decoding",
+    "locator": "Speculative Decoding (speculative-134)",
+    "canonical_text": "llama.cpp supports speculative decoding, a technique that can significantly accelerate token generation by predicting multiple tokens ahead of the main model.\n\n[Speculative decoding](https://en.wikipedia.org/wiki/Transformer_(deep_learning)#Speculative_decoding) leverages the fact that computing n tokens in a batch (as in prompt processing) is more efficient than computing n sequentially (as in response generation). By generating draft tokens quickly and then verifying them with the target model in a single batch, this approach can achieve substantial speedups when the draft predictions are frequently correct.",
+    "article": null
+  },
+  "2c4eade05960fd903cde9844": {
+    "source_title": "Speculative Decoding",
+    "locator": "Implementations (speculative-135)",
+    "canonical_text": "The `llama-server` application supports several implementations of speculative decoding. An implementation with draft model can be mixed with an implementation without draft model.",
+    "article": null
+  },
+  "853a8f9f6276d24029f39516": {
+    "source_title": "Speculative Decoding",
+    "locator": "Draft Model (`draft`) (speculative-136)",
+    "canonical_text": "A much smaller model (called the _draft model_) generates drafts.\nA draft model is the most used approach in speculative decoding.",
+    "article": null
+  },
+  "5bf75e0f30fa22e0778feae9": {
+    "source_title": "Speculative Decoding",
+    "locator": "EAGLE-3 (`draft-eagle3`) (speculative-137)",
+    "canonical_text": "EAGLE-3 uses a small draft model that reads the target model's hidden states to predict the next tokens, so it\nreaches higher acceptance than a standalone draft model of the same size. The draft is a one-layer transformer\ntrained for a specific target model; it shares the target model's tokenizer and, optionally, uses a reduced draft\nvocabulary with its own `lm_head`, which is mapped back using a `d2t` table.\n\nConvert the EAGLE-3 checkpoint with `--target-model-dir` so it inherits the target's tokenizer and the layer\nindices to read. Both the SpecForge `LlamaForCausalLMEagle3` and the vLLM/AngelSlim `Eagle3LlamaForCausalLM`\ncheckpoint formats are supported (for example [`AngelSlim/Qwen3-4B_eagle3`](https://huggingface.co/AngelSlim/Qwen3-4B_eagle3)\nfor `Qwen/Qwen3-4B`):\n\n```bash\npython convert_hf_to_gguf.py AngelSlim/Qwen3-4B_eagle3 \\\n    --target-model-dir Qwen/Qwen3-4B --outtype bf16 --outfile Qwen3-4B-eagle3.gguf\n\nllama-server -m Qwen3-4B.gguf -md Qwen3-4B-eagle3.gguf --spec-type draft-eagle3\n```\n\nSupported EAGLE-3 draft models include:",
+    "article": null
+  },
+  "41920df36da66e9abab26067": {
+    "source_title": "Speculative Decoding",
+    "locator": "EAGLE-3 (`draft-eagle3`) (speculative-138)",
+    "canonical_text": "- [yuhuili/EAGLE3-LLaMA3.1-Instruct-8B](https://huggingface.co/yuhuili/EAGLE3-LLaMA3.1-Instruct-8B)\n- [yuhuili/EAGLE3-LLaMA3.3-Instruct-70B](https://huggingface.co/yuhuili/EAGLE3-LLaMA3.3-Instruct-70B)\n- [RedHatAI/gemma-4-31B-it-speculator.eagle3](https://huggingface.co/RedHatAI/gemma-4-31B-it-speculator.eagle3)\n- [RedHatAI/gemma-4-26B-A4B-it-speculator.eagle3](https://huggingface.co/RedHatAI/gemma-4-26B-A4B-it-speculator.eagle3)\n- [Tengyunw/qwen3_8b_eagle3](https://huggingface.co/Tengyunw/qwen3_8b_eagle3)\n- [Tengyunw/qwen3_30b_moe_eagle3](https://huggingface.co/Tengyunw/qwen3_30b_moe_eagle3)\n- [AngelSlim/Qwen3-1.7B_eagle3](https://huggingface.co/AngelSlim/Qwen3-1.7B_eagle3)\n- [AngelSlim/Qwen3-4B_eagle3](https://huggingface.co/AngelSlim/Qwen3-4B_eagle3)",
+    "article": null
+  },
+  "762c837fda29ed898b0f07d8": {
+    "source_title": "Speculative Decoding",
+    "locator": "EAGLE-3 (`draft-eagle3`) (speculative-139)",
+    "canonical_text": "- [AngelSlim/Qwen3-8B_eagle3](https://huggingface.co/AngelSlim/Qwen3-8B_eagle3)\n- [AngelSlim/Qwen3-14B_eagle3](https://huggingface.co/AngelSlim/Qwen3-14B_eagle3)\n- [AngelSlim/Qwen3-32B_eagle3](https://huggingface.co/AngelSlim/Qwen3-32B_eagle3)\n- [AngelSlim/Qwen3-a3B_eagle3](https://huggingface.co/AngelSlim/Qwen3-a3B_eagle3)\n- [RedHatAI/gpt-oss-20b-speculator.eagle3](https://huggingface.co/RedHatAI/gpt-oss-20b-speculator.eagle3)\n- [lmsys/EAGLE3-gpt-oss-120b-bf16](https://huggingface.co/lmsys/EAGLE3-gpt-oss-120b-bf16)\n- [nvidia/gpt-oss-120b-Eagle3-long-context](https://huggingface.co/nvidia/gpt-oss-120b-Eagle3-long-context)\n\nFor the full and up-to-date list of supported models, see #18039.",
+    "article": null
+  },
+  "9437c79f4a0d5c7d54c4accd": {
+    "source_title": "Speculative Decoding",
+    "locator": "DFlash (`draft-dflash`) (speculative-140)",
+    "canonical_text": "DFlash produces an entire block of draft tokens in a single forward pass (block diffusion) and\ninjects the target model's hidden states into the draft model's attention, instead of drafting one\ntoken at a time. This keeps the draft model small while making drafting GPU-friendly. Unlike EAGLE-3\n(a single-layer autoregressive draft), the DFlash draft uses several transformer layers but emits a\nwhole block per draft step.\n\nThe draft is a small block-diffusion model trained for a specific target (for example\n`z-lab/Qwen3-4B-DFlash` for `Qwen/Qwen3-4B`). Convert it with `--target-model-dir` so it inherits the\ntarget's tokenizer and token embeddings:\n\n```bash\npython convert_hf_to_gguf.py z-lab/Qwen3-4B-DFlash \\\n    --target-model-dir Qwen/Qwen3-4B --outtype bf16 --outfile Qwen3-4B-DFlash.gguf\n\nllama-server -m Qwen3-4B.gguf -md Qwen3-4B-DFlash.gguf \\\n    --spec-type draft-dflash --spec-draft-n-max 15 -fa on --jinja\n```\n\n`--spec-draft-n-max` is clamped to the draft model's trained block size.\n\nSee:\n\n- #22105",
+    "article": null
+  },
+  "36f0644bb915323475d8deb9": {
+    "source_title": "Speculative Decoding",
+    "locator": "DSpark (`draft-dspark`) (speculative-141)",
+    "canonical_text": "DSpark extends DFlash with a semi-autoregressive _Markov head_: the draft still emits a whole\nblock per forward pass, but each block position's logits are biased by a low-rank term keyed on\nthe previous token, chained in-graph across the block. This keeps drafting at one decode per\nblock while recovering some of the left-to-right signal that pure block diffusion loses.\n\nThe draft is a small DeepSpec checkpoint trained for a specific target (for example\n[`deepseek-ai/dspark_qwen3_4b_block7`](https://huggingface.co/deepseek-ai/dspark_qwen3_4b_block7)\nfor `Qwen/Qwen3-4B`). Convert it with `--target-model-dir` so it inherits the target's tokenizer\nand token embeddings:\n\n```bash\npython convert_hf_to_gguf.py deepseek-ai/dspark_qwen3_4b_block7 \\\n    --target-model-dir Qwen/Qwen3-4B --outtype bf16 --outfile Qwen3-4B-DSpark.gguf\n\nllama-server -m Qwen3-4B.gguf -md Qwen3-4B-DSpark.gguf \\\n    --spec-type draft-dspark --spec-draft-n-max 7 -fa on --jinja\n```\n\n`--spec-draft-n-max` is clamped to the draft model's trained block size.\n\n`--spec-draft-conf-min P` truncates each drafted block at the first position whose predicted\nacceptance (from the draft's confidence head, if present) falls below `P` (default 0 = disabled).\n\nCurrently only drafts with a Qwen3 backbone are supported; support for other backbones\n(e.g. Gemma4) is planned.\n\nDSpark drafts exported in the [speculators](https://github.com/vllm-project/speculators) format\n(for example [`RedHatAI/gemma-4-31B-it-speculator.dspark`](https://huggingface.co/RedHatAI/gemma-4-31B-it-speculator.dspark))\nconvert the same way.\n\nSee:\n\n- #25173",
+    "article": null
+  },
+  "68ce3e4e3a7299237b9eb421": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Cache (`ngram-cache`) (speculative-142)",
+    "canonical_text": "An n-gram is a sequence of n tokens. The n-gram cache implementation maintains statistics about short n-gram sequences.\nA draft is computed using probabilities derived from these statistics. External statistics can also be loaded from files for improved accuracy.\n\nSee:\n\n- #5479, #6828, #6848",
+    "article": null
+  },
+  "b8632c7affe8036cd4f3ab87": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map (`ngram-simple`, `ngram-map-*`) (speculative-143)",
+    "canonical_text": "These implementations search the token history for patterns and use matching sequences as draft candidates.\nThey require no additional model but rely on patterns that have already appeared in the generated text.\nAn example to use this approach can be the rewriting of source code by a LLM.",
+    "article": null
+  },
+  "1715596e14df6c93b5d8dbb6": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map (`ngram-simple`) (speculative-144)",
+    "canonical_text": "This implementation looks for the last n-gram in history that matches the current n-gram and creates a draft using the m tokens following the matched n-gram. It is the simplest self-speculative approach with minimal overhead.\n\n```\nllama-server [...] --spec-type ngram-simple --spec-draft-n-max 64\n```",
+    "article": null
+  },
+  "ad8c7a567112f78529716c23": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map Key (`ngram-map-k`) (speculative-145)",
+    "canonical_text": "This implementation looks for the current n-gram of size n (called the _key_) in the token history. If the key n-gram is followed by the same m tokens (called the _mgram_) multiple times, it creates a draft using these m tokens. This approach requires a minimum number of occurrences (argument `--spec-ngram-map-k-min-hits`, default is 1) before generating drafts.\n\nThe number of accepted tokens is stored for each used n-gram.\n\n**Example:**\n```\nllama-server [...] --spec-type ngram-map-k --spec-draft-n-max 64\n```",
+    "article": null
+  },
+  "eea0c37ece511a7c182e49af": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map Key-4-Values (`ngram-map-k4v`) (speculative-146)",
+    "canonical_text": "This experimental implementation looks for the current n-gram of size n (called the _key_) in the token history. For each key, up to four _values_ (n-grams of size m, called _mgrams_) are tracked. An internal statistic counts the occurrences of each mgram after the key n-gram. If one mgram is significantly more frequent than the others, it is used as the draft.\n\nThe number of accepted tokens is stored for each used n-gram.\n\n**Example:** Server options to be used if there are a lot of longer repetitions.\n```\nllama-server [...] --spec-type ngram-map-k4v --spec-ngram-map-k4v-size-n 8 --spec-ngram-map-k4v-size-m 8 --spec-ngram-map-k4v-min-hits 2 --spec-draft-n-max 64\n```",
+    "article": null
+  },
+  "deedde2e81755a0053893f2a": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Mod (`ngram-mod`) (speculative-147)",
+    "canonical_text": "Add basic ngram hasher for speculative decoding:\n\n- For each ngram, compute a hash using LCG\n- For each computed hash, store the next token\n- During speculation, iteratively compute the rolling hash of the last n tokens and pick the next token from the storage\n\nSome characteristics:\n\n- Lightweight (~16 MB)\n- Constant memory and complexity\n- Can generate variable draft lengths (i.e. m is not fixed)\n\nCurrently, a single hash pool is shared across all server slots, so different requests can benefit from each other.\n\n**Sample usage:**\n\n```\n# notes:\n# - small `n` are not recommended\n# - MoEs require long drafts\n# - dense models: can reduce `--spec-ngram-mod-n-min` and `--spec-ngram-mod-n-max`\n\nllama-server ... --spec-type ngram-mod --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 48 --spec-ngram-mod-n-max 64\n```\n\nApplications:\n\n- Iterating over a block of text/code (e.g. in llama.vim)\n- Reasoning models (when they have to repeat their thinking in the final answer)\n- Summarization\n\nExample Video:\n\n- See #19164",
+    "article": null
+  },
+  "d26c202baa49eecd28de5343": {
+    "source_title": "Speculative Decoding",
+    "locator": "Differences between ngram-simple, ngram-map and ngram-mod (speculative-148)",
+    "canonical_text": "- ngram-simple looks for a previous matching n-gram and inserts the following m-gram.\n- ngram-map-k looks for a previous matching n-gram and inserts the following m-gram but uses an internal hash-map of n-grams in the current context window.\n- ngram-mod uses a hash pool which is shared across all server slots. The hash pool is a map from n-gram hash to the next token (not the next m-gram as in ngram-map).",
+    "article": null
+  },
+  "03b41adb11e01c12cff4d769": {
+    "source_title": "Speculative Decoding",
+    "locator": "Command-Line Options (speculative-149)",
+    "canonical_text": "If a draft model is combined with a draftless decoding the draftless decoding has higher precedence.",
+    "article": null
+  },
+  "a67dee3fc63cc7f1b25abd60": {
+    "source_title": "Speculative Decoding",
+    "locator": "Backend Sampling (speculative-150)",
+    "canonical_text": "Use `--backend-sampling` to run supported target-model samplers on the model backend. Draft-model sampling uses the backend by default and can be controlled with `--spec-draft-backend-sampling` and `--no-spec-draft-backend-sampling`.\n\nUnsupported samplers and device layouts fall back to CPU sampling. Tensor split mode does not support backend sampling. A fixed seed produces repeatable random draws, but stochastic CPU and backend sampling can still select different tokens because floating-point operations can differ between implementations and devices. Use greedy sampling when exact output matching is required.",
+    "article": null
+  },
+  "231812d632cb3db5b1806c08": {
+    "source_title": "Speculative Decoding",
+    "locator": "Synthetic Acceptance (speculative-151)",
+    "canonical_text": "`llama-server` and `llama-cli` can replace normal speculative verification with synthetic decisions for benchmarking. The generated output is not valid model output because accepted draft tokens do not have to match the target model.\n\nUse exactly one of these options:\n\n- `--spec-synth-rates P0,P1,...` sets unconditional per-position acceptance probabilities. Entry `i` is the probability that the first `i+1` draft tokens are all accepted. The number of entries must match the effective maximum draft length. Values must be finite, within `[0, 1]`, and monotonically non-increasing.\n- `--spec-synth-len L` sets the target mean acceptance length, including the target token. For `K` maximum draft tokens, `L` must be within `[1, K+1]`. The server finds a constant conditional probability `p` such that `p + p^2 + ... + p^K = L - 1`, then uses unconditional rates `[p, p^2, ..., p^K]`.",
+    "article": null
+  },
+  "de31551653449b6d38d21342": {
+    "source_title": "Speculative Decoding",
+    "locator": "General Speculative Parameters (speculative-152)",
+    "canonical_text": "```\n--spec-type [none|draft-simple|draft-eagle3|draft-dflash|draft-dspark|draft-mtp|ngram-cache|ngram-simple|ngram-map-k|ngram-map-k4v|ngram-mod]\n                                        comma-separated list of types of speculative decoding to use\n                                        (default: none)\n                                        (env: LLAMA_ARG_SPEC_TYPE)\n--spec-default                          use default speculative decoding config\n                                        (enables ngram-mod)\n```",
+    "article": null
+  },
+  "d4adabc585b45e29f51d480a": {
+    "source_title": "Speculative Decoding",
+    "locator": "Draft Model Parameters (speculative-153)",
+    "canonical_text": "```\n--spec-draft-model, -md, --model-draft  FNAME\n                                        draft model for speculative decoding (default: unused)\n                                        (env: LLAMA_ARG_SPEC_DRAFT_MODEL)\n--spec-draft-hf, -hfd, -hfrd, --hf-repo-draft  <user>/<model>[:quant]\n                                        HuggingFace repository for the draft model\n                                        (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)\n--spec-draft-n-max                      N\n                                        number of tokens to draft for speculative decoding (default: 3)\n                                        (env: LLAMA_ARG_SPEC_DRAFT_N_MAX)\n--spec-draft-n-min                      N\n                                        minimum number of draft tokens to use for speculative decoding (default: 0)\n                                        (env: LLAMA_ARG_SPEC_DRAFT_N_MIN)\n--spec-draft-p-split, --draft-p-split   P\n                                        speculative decoding split probability (default: 0.10)\n                                        (env: LLAMA_ARG_SPEC_DRAFT_P_SPLIT)\n--spec-draft-p-min, --draft-p-min       P\n                                        minimum speculative decoding probability (greedy) (default: 0.00)\n                                        (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)\n--spec-draft-ngl, -ngld, --gpu-layers-draft, --n-gpu-layers-draft  N\n                                        max. number of draft model layers to store in VRAM, either an exact number, 'auto', or 'all' (default: auto)\n                                        (env: LLAMA_ARG_N_GPU_LAYERS_DRAFT)\n--spec-draft-device, -devd, --device-draft  <dev1,dev2,..>\n                                        comma-separated list of devices to use for offloading the draft model\n                                        (use --list-devices to see available devices)\n```",
+    "article": null
+  },
+  "94e35e20fcc3a33369a11f74": {
+    "source_title": "Speculative Decoding",
+    "locator": "Draft Model CPU Scheduling Parameters (speculative-154)",
+    "canonical_text": "```\n--spec-draft-threads, -td, --threads-draft  N\n                                        number of CPU threads to use during generation\n--spec-draft-threads-batch, -tbd, --threads-batch-draft  N\n                                        number of threads to use during batch and prompt processing (default: same as --threads-draft)\n--spec-draft-cpu-mask, -Cd, --cpu-mask-draft  M\n                                        Draft model CPU affinity mask. Complements cpu-range-draft\n--spec-draft-cpu-range, -Crd, --cpu-range-draft  lo-hi\n                                        Ranges of CPUs for affinity. Complements --cpu-mask-draft\n--spec-draft-cpu-strict, --cpu-strict-draft  <0|1>\n                                        Use strict CPU placement for draft model (default: same as --cpu-strict)\n--spec-draft-prio, --prio-draft  N\n                                        set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime\n--spec-draft-poll, --poll-draft  <0|1>\n                                        Use polling to wait for draft model work (default: same as --poll)\n--spec-draft-cpu-mask-batch, -Cbd, --cpu-mask-batch-draft  M\n                                        Draft model CPU affinity mask for batch. Complements cpu-range-batch-draft\n--spec-draft-cpu-range-batch, -Crbd, --cpu-range-batch-draft  lo-hi\n                                        Ranges of CPUs for affinity for batch. Complements --cpu-mask-batch-draft\n--spec-draft-cpu-strict-batch, --cpu-strict-batch-draft  <0|1>\n                                        Use strict CPU placement for draft model batch (default: --cpu-strict-draft)\n--spec-draft-prio-batch, --prio-batch-draft  N\n                                        set draft process/thread priority for batch : 0-normal, 1-medium, 2-high, 3-realtime\n--spec-draft-poll-batch, --poll-batch-draft  <0|1>\n                                        Use polling to wait for draft model work for batch (default: --poll-draft)\n```",
+    "article": null
+  },
+  "0d13ec50520dbb89a8cebf89": {
+    "source_title": "Speculative Decoding",
+    "locator": "Draft Model KV Cache and Tensor Override Parameters (speculative-155)",
+    "canonical_text": "```\n--spec-draft-type-k, -ctkd, --cache-type-k-draft  TYPE\n                                        KV cache data type for K for the draft model\n                                        allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1\n                                        (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)\n--spec-draft-type-v, -ctvd, --cache-type-v-draft  TYPE\n                                        KV cache data type for V for the draft model\n                                        allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1\n                                        (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)\n--spec-draft-override-tensor, -otd, --override-tensor-draft  <tensor name pattern>=<buffer type>,...\n                                        override tensor buffer type for draft model\n--spec-draft-cpu-moe, -cmoed, --cpu-moe-draft\n                                        keep all Mixture of Experts (MoE) weights in the CPU for the draft model\n                                        (env: LLAMA_ARG_SPEC_DRAFT_CPU_MOE)\n--spec-draft-n-cpu-moe, --spec-draft-ncmoe, -ncmoed, --n-cpu-moe-draft  N\n                                        keep the MoE weights of the first N layers in the CPU for the draft model\n                                        (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)\n```",
+    "article": null
+  },
+  "c2d92181d85a1efd6bc53b55": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Mod Parameters (speculative-156)",
+    "canonical_text": "```\n--spec-ngram-mod-n-match                N\n                                        ngram-mod lookup length (default: 24)\n--spec-ngram-mod-n-min                  N\n                                        minimum number of ngram tokens to use for ngram-based speculative decoding (default: 48)\n--spec-ngram-mod-n-max                  N\n                                        maximum number of ngram tokens to use for ngram-based speculative decoding (default: 64)\n```",
+    "article": null
+  },
+  "d4195899b4d639f4d471021a": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Simple Parameters (speculative-157)",
+    "canonical_text": "```\n--spec-ngram-simple-size-n              N\n                                        ngram size N for ngram-simple speculative decoding, length of lookup n-gram (default: 12)\n--spec-ngram-simple-size-m              N\n                                        ngram size M for ngram-simple speculative decoding, length of draft m-gram (default: 48)\n--spec-ngram-simple-min-hits            N\n                                        minimum hits for ngram-simple speculative decoding (default: 1)\n```",
+    "article": null
+  },
+  "eee1e4beeae004163be5ce94": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map Key Parameters (speculative-158)",
+    "canonical_text": "```\n--spec-ngram-map-k-size-n               N\n                                        ngram size N for ngram-map-k speculative decoding, length of lookup n-gram (default: 12)\n--spec-ngram-map-k-size-m               N\n                                        ngram size M for ngram-map-k speculative decoding, length of draft m-gram (default: 48)\n--spec-ngram-map-k-min-hits             N\n                                        minimum hits for ngram-map-k speculative decoding (default: 1)\n```",
+    "article": null
+  },
+  "ec4c022ae3db18bc4cfe6588": {
+    "source_title": "Speculative Decoding",
+    "locator": "n-gram Map Key-4-Values Parameters (speculative-159)",
+    "canonical_text": "```\n--spec-ngram-map-k4v-size-n             N\n                                        ngram size N for ngram-map-k4v speculative decoding, length of lookup n-gram (default: 12)\n--spec-ngram-map-k4v-size-m             N\n                                        ngram size M for ngram-map-k4v speculative decoding, length of draft m-gram (default: 48)\n--spec-ngram-map-k4v-min-hits           N\n                                        minimum hits for ngram-map-k4v speculative decoding (default: 1)\n```",
+    "article": null
+  },
+  "f6f41edcff9040f31762ee8d": {
+    "source_title": "Speculative Decoding",
+    "locator": "`--spec-type TYPE` (speculative-160)",
+    "canonical_text": "Specifies a comma-separated list of speculative decoding types to use.\n\n| Type | Description |\n|------|-------------|\n| `none` | No speculative decoding (default) |\n| `draft-simple` | Use a simple draft model for speculation |\n| `draft-eagle3` | Use an EAGLE-3 draft model that reads the target's hidden states |\n| `draft-dflash` | Use a DFlash block-diffusion draft model that emits a block per step |\n| `draft-dspark` | Use a DSpark draft model (DFlash backbone + semi-autoregressive Markov head) |\n| `draft-mtp` | Use Multi Token Prediction (MTP) heads from the main model |\n| `ngram-cache` | Use n-gram cache lookup |\n| `ngram-simple` | Use simple n-gram pattern matching |\n| `ngram-map-k` | Use n-gram pattern matching with n-gram-keys |\n| `ngram-map-k4v` | Use n-gram pattern matching with n-gram-keys and up to four m-gram values (experimental) |\n| `ngram-mod` | Use basic ngram hasher for speculative decoding with shared pool |\n\n**Example:** Server-instance used to refactor source code.\n```bash\n./llama-server [...] --spec-type ngram-simple\n```\n\n**Example:** Multiple speculative implementations.\n```bash\n./llama-server [...] --spec-type ngram-mod,ngram-map-k4v\n```",
+    "article": null
+  },
+  "dd77e1b941151c189b0b9679": {
+    "source_title": "Speculative Decoding",
+    "locator": "`--spec-ngram-*-size-n N` (speculative-161)",
+    "canonical_text": "Sets the size N of the lookup n-gram for n-gram map based speculative decoding.\nThe n-gram size N determines how many tokens in a row to look back when searching for matching patterns.\n\nEach n-gram implementation has its own parameter:\n\n- `--spec-ngram-simple-size-n` for `ngram-simple`\n- `--spec-ngram-map-k-size-n` for `ngram-map-k`\n- `--spec-ngram-map-k4v-size-n` for `ngram-map-k4v`\n- `--spec-ngram-mod-n-match` for `ngram-mod`",
+    "article": null
+  },
+  "63de7ce20c263635a4dd402a": {
+    "source_title": "Speculative Decoding",
+    "locator": "`--spec-ngram-*-size-m M` (speculative-162)",
+    "canonical_text": "Sets the size M of the draft m-gram for n-gram map based speculative decoding.\nThe m-gram size determines how many tokens to draft when a match is found.\nLarger values can provide more speedup but may reduce acceptance rate.\n\nEach n-gram implementation has its own parameter:\n\n- `--spec-ngram-simple-size-m` for `ngram-simple`\n- `--spec-ngram-map-k-size-m` for `ngram-map-k`\n- `--spec-ngram-map-k4v-size-m` for `ngram-map-k4v`",
+    "article": null
+  },
+  "3903226652e24e07da6230b1": {
+    "source_title": "Speculative Decoding",
+    "locator": "`--spec-ngram-*-min-hits H` (speculative-163)",
+    "canonical_text": "This option defines how often a key has to appear in the token history to be used as a draft (default is 1).\n\nEach n-gram implementation has its own parameter:\n\n- `--spec-ngram-simple-min-hits` for `ngram-simple`\n- `--spec-ngram-map-k-min-hits` for `ngram-map-k`\n- `--spec-ngram-map-k4v-min-hits` for `ngram-map-k4v`",
+    "article": null
+  },
+  "77eb33b1703af7691c5e27c4": {
+    "source_title": "Speculative Decoding",
+    "locator": "Statistics (speculative-164)",
+    "canonical_text": "Each speculative decoding implementation prints statistics.\n\n```\ndraft acceptance rate = 0.57576 (  171 accepted /   297 generated)\nstatistics ngram_simple: #calls = 15, #gen drafts = 5, #acc drafts = 5, #gen tokens = 187, #acc tokens = 73\nstatistics draft: #calls = 10, #gen drafts = 10, #acc drafts = 10, #gen tokens = 110, #acc tokens = 98\n```\n\n```\ndraft acceptance rate = 0.70312 (   90 accepted /   128 generated)\nstatistics ngram_mod: #calls = 810, #gen drafts = 15, #acc drafts = 15, #gen tokens = 960, #acc tokens = 730, dur(b,g,a) = 0.149, 0.347, 0.005 ms\n```\n\n```\nstatistics ngram_map_k: #calls(b,g,a) = 6 1690 26, #gen drafts = 26, #acc drafts = 26, #gen tokens = 1248, #acc tokens = 968, dur(b,g,a) = 2.234, 1.427, 0.016 ms\n```\n\n\n- `#calls(b,g,a)`: number of calls of begin (new prompt), generation and accumulation of this implementations\n- `#gen drafts`: number of drafts generated by this implementation\n- `#acc drafts`: number of drafts accepted (partially) by the main model\n- `#gen tokens`: number of tokens generated by this implementation (including rejected tokens)\n- `#acc tokens`: number of tokens accepted by the main model\n- `dur(b,g,a): durations of begin (new prompt), generation and accumulation (process acceptance).",
+    "article": null
+  },
+  "cd2fb22b892cd602d5805785": {
+    "source_title": "Speculative Decoding",
+    "locator": "Benchmarking (speculative-165)",
+    "canonical_text": "To measure the end-to-end effect of speculative decoding (throughput, latency, and draft acceptance) across diverse prompts, see the SPEED-Bench client in [tools/server/bench/speed-bench](../tools/server/bench/speed-bench/README.md).\nIt runs against a running `llama-server` and can compare a baseline run against a speculative-decoding run.",
+    "article": null
+  }
+}

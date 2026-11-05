@@ -69,7 +69,7 @@ import org.packrag.model.SourceRecord
                 Column(Modifier.heightIn(max=240.dp).verticalScroll(rememberScrollState()).padding(12.dp)) {
                     Text("Your local assistant",style=MaterialTheme.typography.titleMedium)
                     ProductButton(onClick={menu=false;onAssets()},enabled=!state.busy,modifier=Modifier.testTag("local-assets-open")){Text("Local model & files")}
-                    ProductButton(onClick={menu=false;onImport()},enabled=!state.busy,modifier=Modifier.testTag("menu-import-kpack")){Text("Import signed knowledge pack")}
+                    ProductButton(onClick={menu=false;onImport()},enabled=!state.busy,modifier=Modifier.testTag("menu-import-kpack")){Text("Import knowledge pack")}
                     ProductButton(onClick=onDiagnostics,modifier=Modifier.testTag("diagnostics-toggle")){Text(if(diagnosticsEnabled) "Hide diagnostics" else "Show diagnostics")}
                     ActivePackChips(state.installed,state.busy){menu=false;onInspect(it)}
                     Text("This app processes your question locally.",fontSize=12.sp,modifier=Modifier.testTag("local-processing"))
@@ -145,7 +145,7 @@ import org.packrag.model.SourceRecord
                         }
                     }
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                        IconButton(onClick=onImport,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("import-kpack").semantics{contentDescription="Import signed knowledge pack"}){ChatIcon("plus")}
+                        IconButton(onClick=onImport,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("import-kpack").semantics{contentDescription="Import knowledge pack"}){ChatIcon("plus")}
                         TextButton(onClick={controls=!controls},modifier=Modifier.heightIn(min=48.dp).testTag("query-controls-toggle")){Text(if(controls) "Close filters" else "Filters")}
                         Spacer(Modifier.weight(1f))
                         if(state.busy && state.submission!=null) IconButton(onClick=onCancel,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("query-cancel").semantics{contentDescription="Cancel"}){ChatIcon("stop")}

@@ -1,0 +1,176 @@
+{
+  "cache_entries": 117,
+  "encoder_calls": 2,
+  "frozen_inputs_unchanged": true,
+  "limits": [
+    "Assistant-authored seen development source labels,not independent legal gold",
+    "Paired bootstrap does not remove label bias or overlap across topics",
+    "Precision is labeled-required-source precision,not independent relevance judgment",
+    "Unsupported context proposal is not an accepted wrong answer;no sufficiency calibration",
+    "Native tokenizer request cache affects budget timing;retrieval timing excludes budgeting",
+    "French source corpus;multilingual questions do not establish multilingual answer quality",
+    "No phone performance inference or generated answers"
+  ],
+  "native_actual_requests": {
+    "/apply-template": 30,
+    "/tokenize": 87
+  },
+  "native_completions": 0,
+  "native_logical_requests": {
+    "/apply-template": 113,
+    "/tokenize": 339
+  },
+  "owner_verified": false,
+  "profiles": {
+    "L0": {
+      "category": {
+        "direct": {
+          "existing_uncalibrated_exact_alias_permission_rate": null,
+          "mean": {
+            "complete1": 0.5,
+            "complete4": 1.0,
+            "complete8": 1.0,
+            "complete_selected": 0.5,
+            "mrr": 0.6666666666666666,
+            "precision4": 0.25,
+            "recall1": 0.5,
+            "recall4": 1.0,
+            "recall8": 1.0,
+            "selected_precision": 0.16666666666666666,
+            "selected_recall": 0.5
+          },
+          "prefill_tokens_mean": 923.0,
+          "prefill_tokens_mean_nonempty": 923.0,
+          "questions": 2,
+          "retrieval_ms_median": 274.58615000068676,
+          "supported": 2,
+          "unsupported": 0,
+          "unsupported_context_proposal_rate": null,
+          "whole_required_set_fits_caps_rate": 1.0
+        }
+      },
+      "language": {
+        "ar": {
+          "existing_uncalibrated_exact_alias_permission_rate": null,
+          "mean": {
+            "complete1": 0.0,
+            "complete4": 1.0,
+            "complete8": 1.0,
+            "complete_selected": 0.0,
+            "mrr": 0.3333333333333333,
+            "precision4": 0.25,
+            "recall1": 0.0,
+            "recall4": 1.0,
+            "recall8": 1.0,
+            "selected_precision": 0.0,
+            "selected_recall": 0.0
+          },
+          "prefill_tokens_mean": 921.0,
+          "prefill_tokens_mean_nonempty": 921.0,
+          "questions": 1,
+          "retrieval_ms_median": 245.84180000056222,
+          "supported": 1,
+          "unsupported": 0,
+          "unsupported_context_proposal_rate": null,
+          "whole_required_set_fits_caps_rate": 1.0
+        },
+        "fr": {
+          "existing_uncalibrated_exact_alias_permission_rate": null,
+          "mean": {
+            "complete1": 1.0,
+            "complete4": 1.0,
+            "complete8": 1.0,
+            "complete_selected": 1.0,
+            "mrr": 1.0,
+            "precision4": 0.25,
+            "recall1": 1.0,
+            "recall4": 1.0,
+            "recall8": 1.0,
+            "selected_precision": 0.3333333333333333,
+            "selected_recall": 1.0
+          },
+          "prefill_tokens_mean": 925.0,
+          "prefill_tokens_mean_nonempty": 925.0,
+          "questions": 1,
+          "retrieval_ms_median": 303.3305000008113,
+          "supported": 1,
+          "unsupported": 0,
+          "unsupported_context_proposal_rate": null,
+          "whole_required_set_fits_caps_rate": 1.0
+        }
+      },
+      "overall": {
+        "existing_uncalibrated_exact_alias_permission_rate": null,
+        "mean": {
+          "complete1": 0.5,
+          "complete4": 1.0,
+          "complete8": 1.0,
+          "complete_selected": 0.5,
+          "mrr": 0.6666666666666666,
+          "precision4": 0.25,
+          "recall1": 0.5,
+          "recall4": 1.0,
+          "recall8": 1.0,
+          "selected_precision": 0.16666666666666666,
+          "selected_recall": 0.5
+        },
+        "paired_cluster_bootstrap95": {
+          "complete1": [
+            0.5,
+            0.5
+          ],
+          "complete4": [
+            1.0,
+            1.0
+          ],
+          "complete8": [
+            1.0,
+            1.0
+          ],
+          "complete_selected": [
+            0.5,
+            0.5
+          ],
+          "mrr": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "precision4": [
+            0.25,
+            0.25
+          ],
+          "recall1": [
+            0.5,
+            0.5
+          ],
+          "recall4": [
+            1.0,
+            1.0
+          ],
+          "recall8": [
+            1.0,
+            1.0
+          ],
+          "selected_precision": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "selected_recall": [
+            0.5,
+            0.5
+          ]
+        },
+        "prefill_tokens_mean": 923.0,
+        "prefill_tokens_mean_nonempty": 923.0,
+        "questions": 2,
+        "retrieval_ms_median": 274.58615000068676,
+        "supported": 2,
+        "unsupported": 0,
+        "unsupported_context_proposal_rate": null,
+        "whole_required_set_fits_caps_rate": 1.0
+      }
+    }
+  },
+  "records": 2,
+  "status": "MEASURED_DEVELOPMENT_RETRIEVAL_NOT_PROMOTION"
+}

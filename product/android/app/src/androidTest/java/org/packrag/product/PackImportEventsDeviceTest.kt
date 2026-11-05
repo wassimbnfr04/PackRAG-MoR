@@ -55,7 +55,7 @@ class PackImportEventsDeviceTest {
                 assertEquals(expected().getString("manifest_sha256"),Crypto.fileHash(File(pack.root,"manifest.json")))
                 assertEquals(listOf("SNAPSHOT_COPY","ARCHIVE_AUDIT","SIGNATURE_AUTHENTICATION","MANIFEST_PROFILE_POLICY","PAYLOAD_INTEGRITY","DATABASE_INDEX","REGISTRY_COMMIT"),
                     events.filter { it.state==PackImportState.STARTED }.map { it.stage.name })
-                for(stage in PackImportStage.entries.filter { it!=PackImportStage.SELECTED_DOCUMENT_COPY })
+                for(stage in PackImportStage.entries.filter { it!=PackImportStage.SELECTED_DOCUMENT_COPY && it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST })
                     assertEquals(1,events.count { it.stage==stage && it.state==PackImportState.PASSED })
                 val copy=events.single { it.stage==PackImportStage.SNAPSHOT_COPY && it.state==PackImportState.PASSED }
                 val payload=events.single { it.stage==PackImportStage.PAYLOAD_INTEGRITY && it.state==PackImportState.PASSED }
@@ -104,7 +104,7 @@ class PackImportEventsDeviceTest {
             instrument.runOnMainSync { model=PackRagViewModel(context.applicationContext as Application,registry);store.put("test",model) };ready()
             instrument.runOnMainSync { model.importPack(Uri.fromFile(input)) };ready()
             val accepted=model.state.value
-            assertEquals(PackImportStage.entries.toList(),accepted.packImportEvents.map { it.stage })
+            assertEquals(PackImportStage.entries.filter { it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST },accepted.packImportEvents.map { it.stage })
             assertTrue(accepted.packImportEvents.all { it.state==PackImportState.PASSED });assertEquals(1,accepted.packs.size)
             assertNull(accepted.answer);assertNull(accepted.trace);assertNull(accepted.submission)
             input.writeBytes(byteArrayOf(1,2,3));instrument.runOnMainSync { model.importPack(Uri.fromFile(input)) };ready()

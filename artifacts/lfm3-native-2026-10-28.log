@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_eval.py", line 296, in <module>
+    freeze() if args.phase == 'freeze' else run(args.phase)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_eval.py", line 266, in run
+    row = final_record(response, closing[0])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_eval.py", line 68, in final_record
+    raise RuntimeError('Native setting not echoed: ' + key)
+RuntimeError: Native setting not echoed: reasoning_budget_tokens

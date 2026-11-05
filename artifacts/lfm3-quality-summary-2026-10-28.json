@@ -1,0 +1,140 @@
+{
+  "language_groups": {
+    "fr": {
+      "cases": 6,
+      "supported": 5,
+      "unsupported": 1,
+      "complete_4096": 4,
+      "paired_cases": 5,
+      "paired_complete_2048": 1,
+      "paired_complete_4096": 3,
+      "structurally_accepted_4096": 3,
+      "quantity_guard_failures_4096": 1,
+      "reviewed_supported": 5,
+      "requested_core_correct": 2,
+      "semantically_adequate_supported": 1,
+      "materially_wrong_completed": 1,
+      "unsupported_correct": 1,
+      "mean_wall_seconds_4096": 83.53894291666695,
+      "emitted_tokens_4096": 18238,
+      "reasoning_partition_tokens_4096": 17377
+    },
+    "ar": {
+      "cases": 6,
+      "supported": 5,
+      "unsupported": 1,
+      "complete_4096": 6,
+      "paired_cases": 6,
+      "paired_complete_2048": 3,
+      "paired_complete_4096": 6,
+      "structurally_accepted_4096": 0,
+      "quantity_guard_failures_4096": 6,
+      "reviewed_supported": 5,
+      "requested_core_correct": 2,
+      "semantically_adequate_supported": 2,
+      "materially_wrong_completed": 2,
+      "unsupported_correct": 1,
+      "mean_wall_seconds_4096": 58.98741534999999,
+      "emitted_tokens_4096": 13625,
+      "reasoning_partition_tokens_4096": 12379
+    }
+  },
+  "paired_completion": {
+    "cases": 11,
+    "baseline_complete": 4,
+    "larger_complete": 9
+  },
+  "transitions": [
+    {
+      "case": "FR02",
+      "complete_2048": false,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": true
+    },
+    {
+      "case": "FR12",
+      "complete_2048": false,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "FR14",
+      "complete_2048": false,
+      "complete_4096": false,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "FR15",
+      "complete_2048": false,
+      "complete_4096": false,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "FR16",
+      "complete_2048": true,
+      "complete_4096": true,
+      "semantic_adequate_2048": true,
+      "semantic_adequate_4096": true
+    },
+    {
+      "case": "NR02",
+      "complete_2048": true,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "NR04",
+      "complete_2048": false,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "NR11",
+      "complete_2048": true,
+      "complete_4096": true,
+      "semantic_adequate_2048": true,
+      "semantic_adequate_4096": true
+    },
+    {
+      "case": "NR12",
+      "complete_2048": true,
+      "complete_4096": true,
+      "semantic_adequate_2048": true,
+      "semantic_adequate_4096": true
+    },
+    {
+      "case": "NR14",
+      "complete_2048": false,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    },
+    {
+      "case": "NR16",
+      "complete_2048": false,
+      "complete_4096": true,
+      "semantic_adequate_2048": false,
+      "semantic_adequate_4096": false
+    }
+  ],
+  "new_native_calls": 10,
+  "reused_records": 2,
+  "review_status": "ASSISTANT_SOURCE_BASED_NOT_INDEPENDENT",
+  "model_promotion": false,
+  "controls": {
+    "model_fixed": true,
+    "sampler_fixed": true,
+    "source_messages_exact_reverified": true,
+    "input_limit_fixed": true,
+    "total_output_and_context_headroom_increased": true,
+    "phone_performance_inferred": false
+  },
+  "unpaired_case": "FR01: lost initial2048final",
+  "fresh_or_independent_evaluation": false
+}

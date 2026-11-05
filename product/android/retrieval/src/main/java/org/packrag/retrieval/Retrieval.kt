@@ -22,6 +22,8 @@ import org.packrag.model.EvidenceOrigin
 import org.packrag.model.CalibrationSnapshot
 import org.packrag.model.sourceMetadata
 import org.packrag.model.ownedOrigin
+import org.packrag.model.AdmissionItem
+import org.packrag.model.EvidenceAdmission
 
 data class Candidate(val pack: ActivePack, override val chunk: Chunk, val exact: Boolean,
     val sparseRank: Int?, val denseRank: Int?, val cosine: Double, val rrf: Double,
@@ -45,11 +47,17 @@ data class Candidate(val pack: ActivePack, override val chunk: Chunk, val exact:
 data class RetrievalResult(val candidates: List<Candidate>, val ambiguous: Boolean)
 
 object Retrieval {
+    fun admittedCandidates(candidates:List<Candidate>):List<Candidate> {
+        val keys=EvidenceAdmission.focusedKeys(candidates.map { item -> AdmissionItem(item.originKey,
+            item.chunk.originalSha256 to item.chunk.textSha256,item.relevant,item.conflicts.flatMap { it.required }.distinct()) }).toSet()
+        return candidates.filter { it.originKey in keys }
+    }
     private val order = compareBy<Candidate> { if (it.exact) 0 else 1 }.thenByDescending { it.rrf }
         .thenByDescending { it.exact }.thenByDescending { it.cosine }.thenBy { it.pack.id }.thenBy { it.chunk.id }
 
     fun retrieve(packs: List<ActivePack>, query: Query, vector: FloatArray,
-        sparseLookup:(ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) }): RetrievalResult {
+        sparseLookup:(ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) },
+        candidateWise:Boolean = false): RetrievalResult {
         require(vector.size == 384 && vector.all { it.isFinite() })
         require(abs(sqrt(vector.sumOf { it.toDouble() * it }) - 1) <= .01)
         val interpretations=linkedMapOf<String,MutableSet<String>>()
@@ -126,12 +134,13 @@ object Retrieval {
                 originRecords=prior.originRecords+candidate.originRecords)
         }
         val merged=dedup.values.take(32)
-        val flags=RelevanceGate.mark(merged.map { item ->
+        val signals=merged.map { item ->
             val calibration=item.pack.manifest.getJSONObject("calibration")
             val calibrated=calibration.optString("status","CALIBRATED")!="UNCALIBRATED"
             RelevanceSignal(item.exact,item.sparseRank,item.denseRank,item.cosine,calibrated,
                 if(calibrated) calibration.getDouble("min_agreed_dense_cosine") else null,
-                if(calibrated) calibration.getDouble("min_dense_only_cosine") else null) })
+                if(calibrated) calibration.getDouble("min_dense_only_cosine") else null) }
+        val flags=if(candidateWise) RelevanceGate.markAll(signals) else RelevanceGate.mark(signals)
         return RetrievalResult(merged.zip(flags).mapIndexed { index,(item,flag) -> item.copy(relevant=flag,finalRank=index+1) }, ambiguous)
     }
 }

@@ -20,6 +20,7 @@ fun diagnosticLines(trace:RuntimeTrace):List<DiagnosticLine> {
         trace.answer.state=="NO_ACTIVE_PACK" -> "Not reached";else -> "Unknown" }
     return listOf(
         DiagnosticLine("Completed outcome",trace.answer.state),DiagnosticLine("Generation in this query",generated),
+        DiagnosticLine("Evidence admission profile",data?.admissionProfileId ?: "Not reached"),
         DiagnosticLine("Prefill tokens",measuredCount(trace.prefillTokens)),DiagnosticLine("Evidence tokens",measuredCount(trace.evidenceTokens)),
         DiagnosticLine("Emitted tokens (includes terminal)",measuredCount(trace.emittedTokens)),
         DiagnosticLine("Reasoning emission (through closing marker)",measuredCount(trace.reasoningTokens)),

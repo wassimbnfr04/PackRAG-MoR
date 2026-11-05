@@ -1,0 +1,243 @@
+{
+  "status": "MEASURED_NOT_PROMOTED",
+  "questions": 57,
+  "generator_calls": 0,
+  "historical_rank_and_score_reproductions": 36,
+  "groups": {
+    "fr/existing": {
+      "questions": 18,
+      "supported": 12,
+      "unsupported": 6,
+      "all_required_at_k": {
+        "1": 12,
+        "3": 12,
+        "5": 12,
+        "32": 12
+      },
+      "macro_required_recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "32": 1.0
+      },
+      "admission": {
+        "candidate-wise-v2": {
+          "complete_required": 0,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": [
+            "FR01",
+            "FR02",
+            "FR03",
+            "FR04",
+            "FR05",
+            "FR06",
+            "FR10",
+            "FR11",
+            "FR12",
+            "FR13",
+            "FR14",
+            "FR15"
+          ]
+        },
+        "ranked-three": {
+          "complete_required": 12,
+          "errors": 0,
+          "unsupported_with_context": 6,
+          "supported_omissions": []
+        },
+        "focused-margin-0.025": {
+          "complete_required": 12,
+          "errors": 0,
+          "unsupported_with_context": 6,
+          "supported_omissions": []
+        }
+      }
+    },
+    "fr/new-development-probe": {
+      "questions": 4,
+      "supported": 4,
+      "unsupported": 0,
+      "all_required_at_k": {
+        "1": 0,
+        "3": 4,
+        "5": 4,
+        "32": 4
+      },
+      "macro_required_recall_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "32": 1.0
+      },
+      "admission": {
+        "candidate-wise-v2": {
+          "complete_required": 0,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": [
+            "FX01",
+            "FX02",
+            "FX03",
+            "FX04"
+          ]
+        },
+        "ranked-three": {
+          "complete_required": 4,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": []
+        },
+        "focused-margin-0.025": {
+          "complete_required": 1,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": [
+            "FX01",
+            "FX02",
+            "FX03"
+          ]
+        }
+      }
+    },
+    "ar/existing": {
+      "questions": 18,
+      "supported": 12,
+      "unsupported": 6,
+      "all_required_at_k": {
+        "1": 8,
+        "3": 12,
+        "5": 12,
+        "32": 12
+      },
+      "macro_required_recall_at_k": {
+        "1": 0.75,
+        "3": 1.0,
+        "5": 1.0,
+        "32": 1.0
+      },
+      "admission": {
+        "candidate-wise-v2": {
+          "complete_required": 8,
+          "errors": 0,
+          "unsupported_with_context": 1,
+          "supported_omissions": [
+            "NR02",
+            "NR03",
+            "NR06",
+            "NR15"
+          ]
+        },
+        "ranked-three": {
+          "complete_required": 9,
+          "errors": 0,
+          "unsupported_with_context": 1,
+          "supported_omissions": [
+            "NR03",
+            "NR06",
+            "NR15"
+          ]
+        },
+        "focused-margin-0.025": {
+          "complete_required": 9,
+          "errors": 0,
+          "unsupported_with_context": 1,
+          "supported_omissions": [
+            "NR03",
+            "NR06",
+            "NR15"
+          ]
+        }
+      }
+    },
+    "repair/existing": {
+      "questions": 12,
+      "supported": 8,
+      "unsupported": 4,
+      "all_required_at_k": {
+        "1": 8,
+        "3": 8,
+        "5": 8,
+        "32": 8
+      },
+      "macro_required_recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "32": 1.0
+      },
+      "admission": {
+        "candidate-wise-v2": {
+          "complete_required": 8,
+          "errors": 0,
+          "unsupported_with_context": 2,
+          "supported_omissions": []
+        },
+        "ranked-three": {
+          "complete_required": 8,
+          "errors": 0,
+          "unsupported_with_context": 4,
+          "supported_omissions": []
+        },
+        "focused-margin-0.025": {
+          "complete_required": 8,
+          "errors": 0,
+          "unsupported_with_context": 4,
+          "supported_omissions": []
+        }
+      }
+    },
+    "repair/new-development-probe": {
+      "questions": 5,
+      "supported": 5,
+      "unsupported": 0,
+      "all_required_at_k": {
+        "1": 2,
+        "3": 5,
+        "5": 5,
+        "32": 5
+      },
+      "macro_required_recall_at_k": {
+        "1": 0.7,
+        "3": 1.0,
+        "5": 1.0,
+        "32": 1.0
+      },
+      "admission": {
+        "candidate-wise-v2": {
+          "complete_required": 1,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": [
+            "RX01",
+            "RX02",
+            "RX03",
+            "RX04"
+          ]
+        },
+        "ranked-three": {
+          "complete_required": 5,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": []
+        },
+        "focused-margin-0.025": {
+          "complete_required": 4,
+          "errors": 0,
+          "unsupported_with_context": 0,
+          "supported_omissions": [
+            "RX03"
+          ]
+        }
+      }
+    }
+  },
+  "final_prompt_token_selection_measured": false,
+  "limitations": [
+    "Nine-article law packs and two whole-guide repair chunks; not scale or fragmented-procedure validation.",
+    "No independent relevance labels, no generator answer assessment, no production/default changes.",
+    "Context admission on an unsupported question is not automatically a wrong accepted answer.",
+    "Known missing dependencies fail closed; undeclared dependencies cannot be measured by these labels.",
+    "Ranked-three and focused closure are pre-token contexts, not guaranteed final prompts."
+  ]
+}

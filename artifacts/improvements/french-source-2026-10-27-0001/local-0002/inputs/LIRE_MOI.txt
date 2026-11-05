@@ -1,0 +1,48 @@
+CODE DU TRAVAIL MAROCAIN — EXTRACTION FRANÇAISE
+
+Commencez par code_du_travail_fr.txt : tous les articles dans un fichier UTF-8.
+Le dossier articles/ contient un fichier par numéro (001 à 589).
+Il y a 588 articles avec texte et une notice explicite pour l’article 256,
+abrogé dans l’édition de référence. articles.json contient le même texte avec
+les sources et les compléments. Aucune découpe pour moteur de recherche.
+
+COLLECTE ET COMPLÉMENT
+Les 12 pages françaises Ma Loi ont été relues intégralement le 26 octobre 2026.
+Le texte complet des données publiques de chaque page est utilisé, et non le
+résumé tronqué avec « Afficher plus ». Les 588 textes correspondent aux textes
+de la comparaison préalable. Un seul article reçoit un complément légal :
+l’article 278, fin du dernier point et paragraphe final, PDF Adala pp.100–101.
+Le contenu ajouté est enregistré textuellement dans audit/corrections.csv.
+
+NETTOYAGE
+Les notes de bas de page intrusives, appels de notes, titres du chapitre suivant,
+marques de saut de page et table des matières de l’article 589 sont séparés du
+corps des articles à l’aide de la comparaison PDF. Les mots et nombres de Ma Loi
+sont conservés, sauf ajout déclaré à l’article 278. La ponctuation du PDF sert
+à raccorder les passages interrompus par une note ou en fin d’article.
+Les paragraphes ne sont pas segmentés en passages de recherche.
+
+DIVERGENCES CONSERVÉES
+L’article 219 garde le premier paragraphe de Ma Loi absent du PDF Adala.
+Le Bulletin Officiel, p.625, confirme qu’il ne faut pas le supprimer.
+Le « est donné » de Ma Loi à l’article 222 est également conservé.
+Les petites particularités de rédaction de Ma Loi ne sont pas corrigées
+silencieusement : « à le l’heure » (219), « du colis prévue » (303),
+« de la protection prévues » (472). Elles figurent aussi dans articles.json.
+Le point 1 de l’article 32 demeure un repère abrogé, expliqué par une note
+éditoriale distincte. Aucun ancien texte abrogé n’est inventé ou rétabli.
+
+ÉDITION
+Le PDF Adala porte « Version consolidée en date du 26 octobre 2011 » en
+couverture ; certaines notes éditoriales citent 2012. La collecte en 2026 ne
+signifie pas que ce texte inclut tous les amendements applicables en 2026.
+Le Bulletin Officiel de 2004 est fourni comme preuve des différences ciblées,
+et non comme une édition consolidée actuelle. Ce ZIP est une extraction
+documentée, pas une nouvelle publication officielle ni une certification juridique.
+
+TRACABILITÉ
+sources/ : textes Ma Loi originaux, URLs, empreintes, PDF Adala et Bulletin.
+audit/ : complément de l’article 278, retraits d’annotations et validation.
+SHA256SUMS.json : empreintes de tous les autres fichiers du paquet.
+Les captures HTML brutes des 12 pages sont gardées dans le dossier de travail
+de collecte, avec leurs empreintes dans sources/maloi_fetch_manifest.json.

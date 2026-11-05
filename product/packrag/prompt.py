@@ -88,7 +88,17 @@ def user_message(query: Query, identities: tuple[tuple[str, str, str], ...], can
             f"<VERIFIED_EVIDENCE>\n{evidence_block(candidates,representations,grounded=grounded)}\n</VERIFIED_EVIDENCE>")
 
 
-def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, generation_policy=BASELINE) -> PreparedPrompt:
+def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, generation_policy=BASELINE,*,required_by_origin=None,selection_order=None) -> PreparedPrompt:
+    # Own declared development-context companion requirements before tokenizer
+    # callbacks. This argument never supplies source text or retrieval candidates.
+    required_by_origin={} if required_by_origin is None else {k:tuple(tuple(p) for p in v) for k,v in required_by_origin.items()}
+    positions=None
+    if selection_order is not None:
+        selection_order=tuple(selection_order)
+        if (len(selection_order)!=len(candidates) or len(set(selection_order))!=len(selection_order)
+            or set(selection_order)!={c.origin_key for c in candidates}):
+            raise RuntimeContractError('INVALID_SELECTION_ORDER')
+        positions={key:i for i,key in enumerate(selection_order,1)}
     context=(freeze_context(query,identities,tokenizer) if generation_policy==BASELINE
              else freeze_context(query,identities,tokenizer,generation_policy.runtime_profile(PROFILE)))
     system=system_for_evidence(generation_policy,SYSTEM,candidates)
@@ -120,17 +130,24 @@ def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, ge
             validity=validity_provenance(row), metadata=source_metadata(item.pack,row),
             conflicts=[asdict(value) for value in item.conflicts],
             exact=item.exact,relevant=item.relevant),sort_keys=True,ensure_ascii=False,separators=(',',':'))
-        rows.append(SelectionItem(item.origin_key,item.final_rank if item.final_rank is not None else index,
+        rows.append(SelectionItem(item.origin_key,positions[item.origin_key] if positions is not None else item.final_rank if item.final_rank is not None else index,
             (row['sha256_original'],row['text_sha256']),row['sha256_original'],
             (0 if item.exact else 1,item.rrf,int(item.exact),item.dense_cosine),(redundancy,),
-            tuple(dict.fromkeys(pair for conflict in item.conflicts for pair in conflict.required)),
+            tuple(dict.fromkeys(tuple(pair for conflict in item.conflicts for pair in conflict.required)+required_by_origin.get(item.origin_key,()))),
             all(conflict.resolved for conflict in item.conflicts)))
     def measure(keys):
         trial=[by_key[key] for key in keys]
         return (len(tokenizer.tokenize(evidence_block(trial,representations,grounded=grounded),add_special=False)),
                 len(tokenizer.render_tokens(system,user_message(query,identities,trial,representations,grounded=grounded))))
-    selection=select(tuple(rows),chunk_cap=profile['max_evidence_chunks'],evidence_cap=available,
-        prefill_cap=profile['prefill_tokens_cap'],measure=measure)
+    try:
+        selection=select(tuple(rows),chunk_cap=profile['max_evidence_chunks'],evidence_cap=available,
+            prefill_cap=profile['prefill_tokens_cap'],measure=measure)
+    except SelectionFailure as error:
+        # Generic development requirements reuse atomic selection without
+        # reporting a legal conflict when a complete group exceeds its budget.
+        if any(required_by_origin.values()) and any(d.reason in ('MANDATORY_CHUNK_CAP','MANDATORY_TOKEN_CAP') for d in error.selection.decisions):
+            raise SelectionFailure('INPUT_TOO_LONG',replace(error.selection,admission='INPUT_TOO_LONG')) from error
+        raise
     selected=[by_key[key] for key in selection.keys]
     if not selected:
         raise SelectionFailure('INPUT_TOO_LONG',replace(selection,keys=(),sources=(),admission='INPUT_TOO_LONG'))

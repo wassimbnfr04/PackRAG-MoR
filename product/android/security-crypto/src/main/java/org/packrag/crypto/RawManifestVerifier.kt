@@ -21,6 +21,14 @@ object RawManifestVerifier {
     fun canonical(json: String): ByteArray = JsonCanonicalizer(json).encodedUTF8
     fun keyId(key: ByteArray): String = "ed25519:" + sha256(key)
 
+    /** Developer-only caller policy is enforced by PackVerifier. No identity authentication. */
+    fun parseUnsigned(raw: ByteArray): JSONObject {
+        require(raw.size in 1..1024 * 1024)
+        JsonBounds.check(raw)
+        require(canonical(raw.toString(Charsets.UTF_8)).contentEquals(raw)) { "Noncanonical unsigned manifest" }
+        return JSONObject(raw.toString(Charsets.UTF_8))
+    }
+
     fun verify(raw: ByteArray, signature: ByteArray, pinned: List<ByteArray>): JSONObject {
         require(raw.size in 1..1024 * 1024 && signature.size == 64)
         require(pinned.size in 1..8 && pinned.all { it.size == 32 })

@@ -1,0 +1,5869 @@
+{
+  "method": "Saved physical branch ranks, before admission and prompt packing. Pure dense excludes exact-identifier priority.",
+  "caveat": "Only five supported English questions. Development labels and seen queries. Hybrid fused list has a 16-hit cap, so its @24 is a shortlist score.",
+  "inputs": {
+    "artifacts\\labour-pack\\retrieval-root-cause-2026-11-04-0001\\rank-trace.json": "0a8ce81e9cd749862145abea0b94d8069b85e24d62533bd421fcdc32e9939032",
+    "artifacts\\labour-pack\\host-gpu-model-comparison-2026-11-04-prep-0001\\questions.jsonl": "c6fcb5bc47a10a24930cb4a20fe2fb08925a548ee54649588fbd8b58ec4be631",
+    "artifacts\\improvements\\cross-domain-retrieval-2026-11-04-0001\\reviewed-labour-labels.json": "73884333250faced76d0d2ff5ac8760fc427804847a39dd96f6df39d2d6d9bc2",
+    "artifacts\\improvements\\cross-language-retrieval-research-2026-11-05-0001\\audit.py": "a3565c15d9eb18d5d6ed79ed264f60174facb28d51a20e47e634f049ff5aadf2"
+  },
+  "summary": {
+    "fr": {
+      "supported": 68,
+      "unsupported": 6,
+      "arms": {
+        "sparse": {
+          "4": {
+            "complete": 44,
+            "macro_recall": 0.7254901960784315
+          },
+          "6": {
+            "complete": 47,
+            "macro_recall": 0.7426470588235294
+          },
+          "24": {
+            "complete": 58,
+            "macro_recall": 0.8823529411764706
+          }
+        },
+        "dense": {
+          "4": {
+            "complete": 51,
+            "macro_recall": 0.8186274509803921
+          },
+          "6": {
+            "complete": 57,
+            "macro_recall": 0.8799019607843137
+          },
+          "24": {
+            "complete": 62,
+            "macro_recall": 0.9411764705882353
+          }
+        },
+        "hybrid": {
+          "4": {
+            "complete": 55,
+            "macro_recall": 0.8676470588235294
+          },
+          "6": {
+            "complete": 57,
+            "macro_recall": 0.8848039215686274
+          },
+          "24": {
+            "complete": 60,
+            "macro_recall": 0.9191176470588235
+          }
+        }
+      },
+      "dense6_gains": [
+        "DEV-002-fr",
+        "DEV-004-fr"
+      ],
+      "dense6_losses": [
+        "DEV-016-fr",
+        "DEV-071-fr"
+      ]
+    },
+    "en": {
+      "supported": 5,
+      "unsupported": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "complete": 1,
+            "macro_recall": 0.2
+          },
+          "6": {
+            "complete": 2,
+            "macro_recall": 0.5
+          },
+          "24": {
+            "complete": 3,
+            "macro_recall": 0.6
+          }
+        },
+        "dense": {
+          "4": {
+            "complete": 2,
+            "macro_recall": 0.6
+          },
+          "6": {
+            "complete": 3,
+            "macro_recall": 0.7
+          },
+          "24": {
+            "complete": 3,
+            "macro_recall": 0.7
+          }
+        },
+        "hybrid": {
+          "4": {
+            "complete": 3,
+            "macro_recall": 0.6
+          },
+          "6": {
+            "complete": 3,
+            "macro_recall": 0.7
+          },
+          "24": {
+            "complete": 3,
+            "macro_recall": 0.7
+          }
+        }
+      },
+      "dense6_gains": [],
+      "dense6_losses": []
+    }
+  },
+  "records": [
+    {
+      "id": "DEV-001-fr",
+      "language": "fr",
+      "question": "Quels employeurs et activités relèvent du champ d'application du code du travail ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 1,
+          "chunk_id": "1d4afef0ce884fa7bd85da23",
+          "sparse": {
+            "rank": 1,
+            "score": -13.048264779641036
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9083802103996277
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-002-fr",
+      "language": "fr",
+      "question": "Comment le code définit-il le salarié et l'employeur ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 6,
+          "chunk_id": "96ac1be9402142f7c74f2afc",
+          "sparse": {
+            "rank": 104,
+            "score": -1.5444174552808754
+          },
+          "dense": {
+            "rank": 5,
+            "score": 0.9002583026885986
+          },
+          "fused": {
+            "rank": 12,
+            "score": 0.015384615384615385
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-003-fr",
+      "language": "fr",
+      "question": "Quels motifs de discrimination sont interdits dans l'emploi ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 9,
+          "chunk_id": "b10289ff533cfe55e3b97713",
+          "sparse": {
+            "rank": 13,
+            "score": -6.064803015962265
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8884761929512024
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.029571646010002173
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-004-fr",
+      "language": "fr",
+      "question": "Une clause plus favorable au salarié peut-elle s'appliquer malgré le code ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 11,
+          "chunk_id": "568f8fc5333ba07c93fc830c",
+          "sparse": {
+            "rank": 101,
+            "score": -3.000241807875759
+          },
+          "dense": {
+            "rank": 6,
+            "score": 0.8684203028678894
+          },
+          "fused": {
+            "rank": 11,
+            "score": 0.015151515151515152
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-005-fr",
+      "language": "fr",
+      "question": "Pendant l'essai, peut-on toujours rompre sans préavis après une semaine de travail ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 13,
+          "chunk_id": "f573672608215106b26048b5",
+          "sparse": {
+            "rank": 1,
+            "score": -38.714612024946334
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9239659905433655
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-006-fr",
+      "language": "fr",
+      "question": "Quelles durées d'essai sont prévues selon la catégorie en CDI et peut-on les réduire ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 14,
+          "chunk_id": "f07d95e38cfbf328f207da62",
+          "sparse": {
+            "rank": 1,
+            "score": -12.411996044256721
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8621089458465576
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-007-fr",
+      "language": "fr",
+      "question": "Si le contrat est écrit, combien d'exemplaires faut-il et qui en garde un ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 15,
+          "chunk_id": "b9dff6b53159cb00d64eff19",
+          "sparse": {
+            "rank": 1,
+            "score": -16.0410780377281
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8777421712875366
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-008-fr",
+      "language": "fr",
+      "question": "Peut-on recruter en CDD pour remplacer un salarié en grève ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 16,
+          "chunk_id": "6bb4d490f7044e8ba2cf9511",
+          "sparse": {
+            "rank": 9,
+            "score": -7.179689938548748
+          },
+          "dense": {
+            "rank": 87,
+            "score": 0.8164560198783875
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "DEV-009-fr",
+      "language": "fr",
+      "question": "Pour une nouvelle entreprise hors agriculture, comment un CDD peut-il devenir un CDI ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 17,
+          "chunk_id": "c17dca632ece0263f01c1173",
+          "sparse": {
+            "rank": 7,
+            "score": -4.907777971077778
+          },
+          "dense": {
+            "rank": 6,
+            "score": 0.7974439859390259
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03007688828584351
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-010-fr",
+      "language": "fr",
+      "question": "Je n'ai rien signé : comment prouver que je travaille chez cet employeur ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 18,
+          "chunk_id": "cc239d48658e89f31053a251",
+          "sparse": null,
+          "dense": {
+            "rank": 1,
+            "score": 0.8695021867752075
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.01639344262295082
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-011-fr",
+      "language": "fr",
+      "question": "Mon entreprise est vendue : qu'advient-il de mon contrat et de mes droits acquis ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 19,
+          "chunk_id": "fd061f34211b8176f73b833e",
+          "sparse": {
+            "rank": 1,
+            "score": -11.487363748809118
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8392096757888794
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-012-fr",
+      "language": "fr",
+      "question": "Quels textes encadrent l'autorité de l'employeur sur le salarié ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 21,
+          "chunk_id": "9c50575be766cc59d36a3b2c",
+          "sparse": {
+            "rank": 1,
+            "score": -10.696491382406382
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9512290954589844
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-013-fr",
+      "language": "fr",
+      "question": "L'ouvrier doit-il rembourser un outil perdu même en cas de force majeure ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 22,
+          "chunk_id": "ca9f9d09d4f6d8136142f30b",
+          "sparse": {
+            "rank": 8,
+            "score": -11.346655065309145
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8201034069061279
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.03057889822595705
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-014-fr",
+      "language": "fr",
+      "question": "À l'embauche, quelles informations écrites mon patron doit-il me remettre ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 24,
+          "chunk_id": "9d409542e035123f2fdb08fb",
+          "sparse": {
+            "rank": 244,
+            "score": -0.5657281571267893
+          },
+          "dense": {
+            "rank": 32,
+            "score": 0.853406548500061
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "DEV-015-fr",
+      "language": "fr",
+      "question": "Le CDD est suspendu pour maladie : son échéance est-elle repoussée automatiquement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 32,
+          "chunk_id": "f1937a37a47b5ff43f262f62",
+          "sparse": {
+            "rank": 1,
+            "score": -14.868480318651741
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8583574295043945
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.032266458495966696
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-016-fr",
+      "language": "fr",
+      "question": "Comment formaliser ma démission d'un CDI ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 34,
+          "chunk_id": "0a15170a87c5ed1fe5994a4d",
+          "sparse": {
+            "rank": 4,
+            "score": -6.2871470346649
+          },
+          "dense": {
+            "rank": 23,
+            "score": 0.8194198608398438
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.027673192771084338
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-017-fr",
+      "language": "fr",
+      "question": "Le licenciement peut-il être prononcé sans motif valable ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 35,
+          "chunk_id": "e14818b474da48be47275929",
+          "sparse": {
+            "rank": 1,
+            "score": -18.519067859515435
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8955116271972656
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-018-fr",
+      "language": "fr",
+      "question": "Avoir déposé une plainte contre mon patron est-il un motif valable de licenciement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 36,
+          "chunk_id": "eb181166b1fd0369d60c8bd3",
+          "sparse": {
+            "rank": 1,
+            "score": -19.81218861749692
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8560850620269775
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-019-fr",
+      "language": "fr",
+      "question": "Quelles sanctions sont prévues pour une faute non grave ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 37,
+          "chunk_id": "225e486fdbfd3b40ec92a5be",
+          "sparse": {
+            "rank": 1,
+            "score": -24.031854155292866
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8824546337127686
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-020-fr",
+      "language": "fr",
+      "question": "Les sanctions pour faute non grave doivent-elles être appliquées progressivement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 38,
+          "chunk_id": "8094142d69a854d70af98e3c",
+          "sparse": {
+            "rank": 16,
+            "score": -8.397949006107684
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8689242005348206
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.02928692699490662
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-021-fr",
+      "language": "fr",
+      "question": "Quelles absences injustifiées sont citées parmi les fautes graves ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 39,
+          "chunk_id": "353794b85dddd7da1b525231",
+          "sparse": {
+            "rank": 2,
+            "score": -11.782824257107459
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8739646673202515
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-022-fr",
+      "language": "fr",
+      "question": "Si je quitte mon travail à cause du harcèlement sexuel du chef, comment le code qualifie-t-il ce départ ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 40,
+          "chunk_id": "ddc833ae9dc74d8900a009b5",
+          "sparse": {
+            "rank": 1,
+            "score": -20.97158350878054
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8628236055374146
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-023-fr",
+      "language": "fr",
+      "question": "Que peut obtenir le salarié devant le tribunal après l'échec de la conciliation pour rupture abusive ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 41,
+          "chunk_id": "0c037d5678acd1a23743bc9c",
+          "sparse": {
+            "rank": 1,
+            "score": -29.210023026305894
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9083219766616821
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-024-fr",
+      "language": "fr",
+      "question": "Peut-on prévoir un préavis inférieur à huit jours dans un CDI ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 43,
+          "chunk_id": "52a07562caec487b10d60fc2",
+          "sparse": {
+            "rank": 2,
+            "score": -13.488176665654207
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8645659685134888
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-025-fr",
+      "language": "fr",
+      "question": "Que doit payer la partie qui rompt le CDI sans respecter tout le préavis hors faute grave ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 51,
+          "chunk_id": "c996de1a68616d49669f7c03",
+          "sparse": {
+            "rank": 1,
+            "score": -26.021636903278704
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8732770681381226
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-026-fr",
+      "language": "fr",
+      "question": "Après combien de temps dans la même entreprise un salarié en CDI a-t-il droit à l'indemnité de licenciement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 52,
+          "chunk_id": "5cd3b0b4cf03555f4c296978",
+          "sparse": {
+            "rank": 1,
+            "score": -20.508006622679027
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9029487371444702
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-027-fr",
+      "language": "fr",
+      "question": "Quels paliers d'ancienneté servent au barème de l'indemnité de licenciement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 53,
+          "chunk_id": "9a5753f2060925b0aa41c288",
+          "sparse": {
+            "rank": 2,
+            "score": -14.759386887129292
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9057756662368774
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-028-fr",
+      "language": "fr",
+      "question": "Quelles suspensions du contrat sont considérées comme travail effectif pour l'indemnité ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 54,
+          "chunk_id": "2f15f9aa7355dc8a30d312d5",
+          "sparse": {
+            "rank": 1,
+            "score": -18.146737372866202
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.9047625064849854
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-029-fr",
+      "language": "fr",
+      "question": "Avant d'être licencié, comment le salarié doit-il être entendu et avec quel accompagnement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 62,
+          "chunk_id": "28aa3f747aa8368ed4dd0df3",
+          "sparse": {
+            "rank": 1,
+            "score": -15.004075836200455
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8959879279136658
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-030-fr",
+      "language": "fr",
+      "question": "Comment notifier la décision de licenciement et qui doit justifier le motif ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 63,
+          "chunk_id": "601d56f4bf1e40994e56d5f0",
+          "sparse": {
+            "rank": 1,
+            "score": -17.429817157045456
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8964273929595947
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-031-fr",
+      "language": "fr",
+      "question": "Quel délai a le salarié pour saisir le tribunal après réception de la décision de licenciement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 65,
+          "chunk_id": "91ad426d6aec8245dd202b26",
+          "sparse": {
+            "rank": 1,
+            "score": -23.533153953716912
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.9076292514801025
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.032266458495966696
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-032-fr",
+      "language": "fr",
+      "question": "Avant un licenciement économique dans une entreprise d'au moins dix salariés, qui faut-il consulter ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 66,
+          "chunk_id": "2756d16f03ddcb8490f4dab0",
+          "sparse": {
+            "rank": 2,
+            "score": -16.821674465477088
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9156308770179749
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-033-fr",
+      "language": "fr",
+      "question": "La fermeture qui entraîne des licenciements est-elle libre de toute autorisation ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 69,
+          "chunk_id": "a062acb394ee2a171ef966eb",
+          "sparse": {
+            "rank": 2,
+            "score": -13.9866597561442
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9228216409683228
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-034-fr",
+      "language": "fr",
+      "question": "Je quitte l'entreprise : sous quel délai obtenir mon certificat de travail et que doit-il contenir ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 72,
+          "chunk_id": "2158f31146f23c4e86633a8e",
+          "sparse": {
+            "rank": 1,
+            "score": -17.354624246331326
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9052285552024841
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-035-fr",
+      "language": "fr",
+      "question": "Qu'est-ce qu'un reçu pour solde de tout compte au sens du code ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 73,
+          "chunk_id": "9e4a03c2b001d6373cc03288",
+          "sparse": {
+            "rank": 2,
+            "score": -25.95617853348606
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.9105156064033508
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.03225806451612903
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-036-fr",
+      "language": "fr",
+      "question": "J'ai signé mon solde de tout compte : comment et quand le contester ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 75,
+          "chunk_id": "18e9aee2808d90fae5ce52d9",
+          "sparse": {
+            "rank": 3,
+            "score": -15.371295660750475
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.887994110584259
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.03200204813108039
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-037-fr",
+      "language": "fr",
+      "question": "Le nombre de membres du conseil de négociation collective est-il fixé ici ou renvoyé au règlement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 103,
+          "chunk_id": "7535e634537fa0c530e073d7",
+          "sparse": {
+            "rank": 1,
+            "score": -27.779821236956778
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9259592294692993
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-038-fr",
+      "language": "fr",
+      "question": "Qui conclut une convention collective et doit-elle être écrite ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 104,
+          "chunk_id": "55900f493607ca732b65f7c1",
+          "sparse": {
+            "rank": 9,
+            "score": -11.384094493278914
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9018158316612244
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.030886196246139225
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-039-fr",
+      "language": "fr",
+      "question": "Quels sujets une convention collective peut-elle organiser au-delà du seul salaire ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 105,
+          "chunk_id": "95680d728516e708c0e43386",
+          "sparse": {
+            "rank": 27,
+            "score": -8.427218648036039
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9030693769454956
+          },
+          "fused": {
+            "rank": 4,
+            "score": 0.01639344262295082
+          }
+        },
+        {
+          "article": 105,
+          "chunk_id": "73cd3991ec27ecb12ec37f63",
+          "sparse": {
+            "rank": 78,
+            "score": -6.06100127034346
+          },
+          "dense": {
+            "rank": 14,
+            "score": 0.869774580001831
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "DEV-040-fr",
+      "language": "fr",
+      "question": "À partir de quel âge un mineur peut-il être admis au travail ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 143,
+          "chunk_id": "86651fe0ac958ff1aaaeaa8d",
+          "sparse": {
+            "rank": 1,
+            "score": -19.965900046628505
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9471218585968018
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-041-fr",
+      "language": "fr",
+      "question": "Dans quelles conditions l'inspection peut-elle écarter un mineur d'un travail dépassant ses capacités ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 144,
+          "chunk_id": "ddb52e802423281b11272b0d",
+          "sparse": {
+            "rank": 1,
+            "score": -12.665023404073931
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8736255764961243
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-042-fr",
+      "language": "fr",
+      "question": "Le congé maternité de quatorze semaines exclut-il une durée conventionnelle plus favorable ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 152,
+          "chunk_id": "0efb210715fda22ff5a273ad",
+          "sparse": {
+            "rank": 1,
+            "score": -26.773477634080827
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8949422240257263
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-043-fr",
+      "language": "fr",
+      "question": "Peut-on faire travailler la mère immédiatement après l'accouchement et faut-il alléger ses tâches ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 153,
+          "chunk_id": "273e9f4d678ce0f0e0e5c2cf",
+          "sparse": {
+            "rank": 1,
+            "score": -23.770301312548785
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8911107778549194
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-044-fr",
+      "language": "fr",
+      "question": "Comment une grossesse pathologique médicalement constatée affecte-t-elle la suspension du contrat ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 154,
+          "chunk_id": "b85865983ece13b228633d6f",
+          "sparse": {
+            "rank": 2,
+            "score": -19.91260000283176
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8886510133743286
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-045-fr",
+      "language": "fr",
+      "question": "Sous quelles conditions la mère peut-elle prolonger son absence pour élever son enfant ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 156,
+          "chunk_id": "8de9dd4e615fded4602d682d",
+          "sparse": {
+            "rank": 1,
+            "score": -33.80732047000903
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8756908178329468
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-046-fr",
+      "language": "fr",
+      "question": "Au retour de maternité, quelle pause d'allaitement rémunérée est prévue et pendant combien de mois ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 161,
+          "chunk_id": "2b15bec4524ce2c5faba0784",
+          "sparse": {
+            "rank": 1,
+            "score": -16.888303989135554
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8997334837913513
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-047-fr",
+      "language": "fr",
+      "question": "À partir de quel effectif faut-il une chambre d'allaitement et qui fixe ses conditions ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 162,
+          "chunk_id": "92185fbaa7ef09c6eb79ab95",
+          "sparse": {
+            "rank": 1,
+            "score": -15.203608929476292
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9159827828407288
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-048-fr",
+      "language": "fr",
+      "question": "Quels horaires définissent le travail de nuit agricole et non agricole ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 172,
+          "chunk_id": "83b2feddb99f22fb13c2c9ed",
+          "sparse": {
+            "rank": 2,
+            "score": -9.694440615623483
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9150435924530029
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-049-fr",
+      "language": "fr",
+      "question": "Donnez les durées d'essai en CDI et la règle de préavis si l'essai cesse après une semaine.",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 13,
+          "chunk_id": "f573672608215106b26048b5",
+          "sparse": {
+            "rank": 1,
+            "score": -24.884780834904372
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8940476179122925
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        },
+        {
+          "article": 14,
+          "chunk_id": "f07d95e38cfbf328f207da62",
+          "sparse": {
+            "rank": 3,
+            "score": -12.379211082146586
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.88442063331604
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.031746031746031744
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-050-fr",
+      "language": "fr",
+      "question": "Pour une faute non grave, quelles sanctions graduelles sont prévues et quand faut-il appliquer l'audition mentionnée ?",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 37,
+          "chunk_id": "225e486fdbfd3b40ec92a5be",
+          "sparse": {
+            "rank": 1,
+            "score": -24.03185769245249
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8545026779174805
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        },
+        {
+          "article": 38,
+          "chunk_id": "8094142d69a854d70af98e3c",
+          "sparse": {
+            "rank": 15,
+            "score": -9.638747318398824
+          },
+          "dense": {
+            "rank": 8,
+            "score": 0.8283358812332153
+          },
+          "fused": {
+            "rank": 5,
+            "score": 0.02803921568627451
+          }
+        },
+        {
+          "article": 62,
+          "chunk_id": "28aa3f747aa8368ed4dd0df3",
+          "sparse": {
+            "rank": 262,
+            "score": -1.065371962612115
+          },
+          "dense": {
+            "rank": 128,
+            "score": 0.781803548336029
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "DEV-051-fr",
+      "language": "fr",
+      "question": "Quelles sont la condition d'ancienneté et les tranches du barème de l'indemnité de licenciement en CDI ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 52,
+          "chunk_id": "5cd3b0b4cf03555f4c296978",
+          "sparse": {
+            "rank": 8,
+            "score": -8.241516123252095
+          },
+          "dense": {
+            "rank": 5,
+            "score": 0.8672699928283691
+          },
+          "fused": {
+            "rank": 5,
+            "score": 0.030090497737556562
+          }
+        },
+        {
+          "article": 53,
+          "chunk_id": "9a5753f2060925b0aa41c288",
+          "sparse": {
+            "rank": 1,
+            "score": -14.759392751300691
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9028527140617371
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-052-fr",
+      "language": "fr",
+      "question": "Expliquez l'audition avant licenciement, la notification puis le délai de recours judiciaire.",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 62,
+          "chunk_id": "28aa3f747aa8368ed4dd0df3",
+          "sparse": {
+            "rank": 3,
+            "score": -13.73578905482999
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8882129192352295
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.032266458495966696
+          }
+        },
+        {
+          "article": 63,
+          "chunk_id": "601d56f4bf1e40994e56d5f0",
+          "sparse": {
+            "rank": 18,
+            "score": -7.159208473296713
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8702163696289062
+          },
+          "fused": {
+            "rank": 5,
+            "score": 0.028693528693528692
+          }
+        },
+        {
+          "article": 65,
+          "chunk_id": "91ad426d6aec8245dd202b26",
+          "sparse": {
+            "rank": 10,
+            "score": -8.48922591119246
+          },
+          "dense": {
+            "rank": 5,
+            "score": 0.8652936220169067
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.02967032967032967
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-053-fr",
+      "language": "fr",
+      "question": "Quels sont le congé maternité et le repos d'allaitement après le retour au travail ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 152,
+          "chunk_id": "0efb210715fda22ff5a273ad",
+          "sparse": {
+            "rank": 7,
+            "score": -10.088109634242377
+          },
+          "dense": {
+            "rank": 4,
+            "score": 0.8505058288574219
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.03055037313432836
+          }
+        },
+        {
+          "article": 161,
+          "chunk_id": "2b15bec4524ce2c5faba0784",
+          "sparse": {
+            "rank": 1,
+            "score": -17.228344116086703
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8969196081161499
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-054-fr",
+      "language": "fr",
+      "question": "Comparez la durée normale agricole et non agricole puis les majorations des heures supplémentaires.",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 184,
+          "chunk_id": "36306f93170d00ad889f278c",
+          "sparse": {
+            "rank": 9,
+            "score": -15.148801733378672
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9163163304328918
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.030886196246139225
+          }
+        },
+        {
+          "article": 201,
+          "chunk_id": "4877fa6092d54134882fa28e",
+          "sparse": {
+            "rank": 2,
+            "score": -18.863424716574453
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.9120597839355469
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03225806451612903
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-055-fr",
+      "language": "fr",
+      "question": "Comment calculer le congé annuel de base puis sa majoration d'ancienneté ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 231,
+          "chunk_id": "51433a90996265ac3ea54c9f",
+          "sparse": {
+            "rank": 36,
+            "score": -7.836312406408907
+          },
+          "dense": {
+            "rank": 13,
+            "score": 0.8443635702133179
+          },
+          "fused": null
+        },
+        {
+          "article": 232,
+          "chunk_id": "ba7e3e04eea58c355a5053b7",
+          "sparse": {
+            "rank": 29,
+            "score": -8.672749195320831
+          },
+          "dense": {
+            "rank": 9,
+            "score": 0.8488211631774902
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "DEV-056-fr",
+      "language": "fr",
+      "question": "Pour un refus du congé de naissance ou de son indemnité, donnez la règle concernée et la sanction prévue.",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 3,
+            "complete": true
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 269,
+          "chunk_id": "e7a68635ff4297bea2ce9875",
+          "sparse": {
+            "rank": 5,
+            "score": -12.023567093452304
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8730547428131104
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.03177805800756621
+          }
+        },
+        {
+          "article": 270,
+          "chunk_id": "d20f25425a9036fa8846a94c",
+          "sparse": {
+            "rank": 2,
+            "score": -15.86682446037507
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8666859865188599
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03225806451612903
+          }
+        },
+        {
+          "article": 278,
+          "chunk_id": "cab8309498b12ad77c134b91",
+          "sparse": {
+            "rank": 1,
+            "score": -20.602782624525517
+          },
+          "dense": {
+            "rank": 5,
+            "score": 0.8573510646820068
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.03177805800756621
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-057-fr",
+      "language": "fr",
+      "question": "Comment réparer le carburateur de ma moto ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "DEV-058-fr",
+      "language": "fr",
+      "question": "Quel est le taux actuel de l’impôt sur les sociétés ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "DEV-059-fr",
+      "language": "fr",
+      "question": "Quel traitement prendre pour une infection pulmonaire ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "DEV-060-fr",
+      "language": "fr",
+      "question": "Quel est le texte exact du décret 9.99.999 fictif sur la téléportation au travail ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "DEV-069-fr",
+      "language": "fr",
+      "question": "Que prévoit l'article 184 sur la durée normale du travail ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 184,
+          "chunk_id": "36306f93170d00ad889f278c",
+          "sparse": {
+            "rank": 1,
+            "score": -17.913742810315078
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9076609015464783
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEV-071-fr",
+      "language": "fr",
+      "question": "Quelles sanctions sont prévues par l'article 278 ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 278,
+          "chunk_id": "cab8309498b12ad77c134b91",
+          "sparse": {
+            "rank": 4,
+            "score": -9.352099262380479
+          },
+          "dense": {
+            "rank": 30,
+            "score": 0.845973551273346
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.015625
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-01-fr",
+      "language": "fr",
+      "question": "Je suis en CDI depuis onze ans et six mois dans la même entreprise. Je suis licencié et je ne connais pas la moyenne de mes salaires. Expliquez la condition de service, les tranches applicables, le traitement de la fraction d’année, la base salariale et l’effet possible d’une convention plus favorable. Que manque-t-il pour chiffrer le montant ?",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 52,
+          "chunk_id": "5cd3b0b4cf03555f4c296978",
+          "sparse": {
+            "rank": 27,
+            "score": -14.410941526915728
+          },
+          "dense": {
+            "rank": 12,
+            "score": 0.8538992404937744
+          },
+          "fused": null
+        },
+        {
+          "article": 53,
+          "chunk_id": "9a5753f2060925b0aa41c288",
+          "sparse": {
+            "rank": 3,
+            "score": -24.567180046623626
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8722336292266846
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03200204813108039
+          }
+        },
+        {
+          "article": 55,
+          "chunk_id": "12591934b72d7d637719e7f7",
+          "sparse": {
+            "rank": 13,
+            "score": -17.322081792298356
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8691372871398926
+          },
+          "fused": {
+            "rank": 4,
+            "score": 0.029571646010002173
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-02-fr",
+      "language": "fr",
+      "question": "Avant, au moment et après la notification d’un licenciement, comment distinguer le délai pour être entendu, celui de remise de la décision et celui pour saisir le tribunal ? Quels événements déclenchent ces trois délais ?",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 3,
+            "complete": true
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 3,
+            "complete": true
+          },
+          "6": {
+            "found": 3,
+            "complete": true
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 62,
+          "chunk_id": "28aa3f747aa8368ed4dd0df3",
+          "sparse": {
+            "rank": 2,
+            "score": -23.374088599687347
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8785507082939148
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.03200204813108039
+          }
+        },
+        {
+          "article": 63,
+          "chunk_id": "601d56f4bf1e40994e56d5f0",
+          "sparse": {
+            "rank": 5,
+            "score": -19.111350025813604
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8824602961540222
+          },
+          "fused": {
+            "rank": 4,
+            "score": 0.0315136476426799
+          }
+        },
+        {
+          "article": 65,
+          "chunk_id": "91ad426d6aec8245dd202b26",
+          "sparse": {
+            "rank": 3,
+            "score": -20.800383771905647
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.885242760181427
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.032266458495966696
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-03-fr",
+      "language": "fr",
+      "question": "L’employeur envisage une mise à pied pour faute non grave. Quels rang et plafond s’appliquent à cette sanction, comment les sanctions progressent-elles et quelles garanties d’audition sont pertinentes ?",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 37,
+          "chunk_id": "225e486fdbfd3b40ec92a5be",
+          "sparse": {
+            "rank": 1,
+            "score": -33.20055696152133
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8795686960220337
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        },
+        {
+          "article": 38,
+          "chunk_id": "8094142d69a854d70af98e3c",
+          "sparse": {
+            "rank": 21,
+            "score": -11.376416254452995
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8666178584098816
+          },
+          "fused": {
+            "rank": 4,
+            "score": 0.02821869488536155
+          }
+        },
+        {
+          "article": 62,
+          "chunk_id": "28aa3f747aa8368ed4dd0df3",
+          "sparse": {
+            "rank": 310,
+            "score": -1.3657328545859504
+          },
+          "dense": {
+            "rank": 202,
+            "score": 0.8021683692932129
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-04-fr",
+      "language": "fr",
+      "question": "Une activité agricole et une activité non agricole ont chacune des heures supplémentaires à 20 h 30 un jour ordinaire. Quelle durée annuelle normale et quelle majoration faut-il distinguer pour chacune ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 184,
+          "chunk_id": "36306f93170d00ad889f278c",
+          "sparse": {
+            "rank": 3,
+            "score": -24.076525240713394
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.9137817621231079
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.03200204813108039
+          }
+        },
+        {
+          "article": 201,
+          "chunk_id": "4877fa6092d54134882fa28e",
+          "sparse": {
+            "rank": 1,
+            "score": -35.01615162293352
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9216863512992859
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-05-fr",
+      "language": "fr",
+      "question": "Pour un salarié adulte, comment distinguer l’ouverture du droit au congé annuel payé, le rythme d’acquisition et le supplément lié aux périodes de cinq années de service ? Quel plafond limite ce supplément ?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 231,
+          "chunk_id": "51433a90996265ac3ea54c9f",
+          "sparse": {
+            "rank": 6,
+            "score": -19.329655690336306
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9087610244750977
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.031544957774465976
+          }
+        },
+        {
+          "article": 232,
+          "chunk_id": "ba7e3e04eea58c355a5053b7",
+          "sparse": {
+            "rank": 1,
+            "score": -29.361200326351202
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8940922021865845
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03252247488101534
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-06-fr",
+      "language": "fr",
+      "question": "Le salarié souhaite prendre son congé de naissance en plusieurs fois. Quelles conditions s’appliquent aux dates et à l’accord, quand son indemnité est-elle versée, et que prévoit le code si elle n’est pas payée ?",
+      "supported": true,
+      "requirements": 3,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": false
+          },
+          "24": {
+            "found": 3,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 269,
+          "chunk_id": "e7a68635ff4297bea2ce9875",
+          "sparse": {
+            "rank": 21,
+            "score": -14.30027727966899
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.9188521504402161
+          },
+          "fused": {
+            "rank": 3,
+            "score": 0.028474711270410194
+          }
+        },
+        {
+          "article": 270,
+          "chunk_id": "d20f25425a9036fa8846a94c",
+          "sparse": {
+            "rank": 1,
+            "score": -23.891913313811266
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9315009713172913
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        },
+        {
+          "article": 278,
+          "chunk_id": "cab8309498b12ad77c134b91",
+          "sparse": {
+            "rank": 4,
+            "score": -18.252324829556652
+          },
+          "dense": {
+            "rank": 31,
+            "score": 0.8678579330444336
+          },
+          "fused": {
+            "rank": 13,
+            "score": 0.015625
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-07-fr",
+      "language": "fr",
+      "question": "Deux salariés en période d’essai ont travaillé dix jours et ne sont pas accusés de faute grave. L’un est payé à la quinzaine et l’autre au mois. Le préavis est-il le même ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 13,
+          "chunk_id": "f573672608215106b26048b5",
+          "sparse": {
+            "rank": 1,
+            "score": -50.002888452786834
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9005621671676636
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-08-fr",
+      "language": "fr",
+      "question": "Après avoir repris le travail à la suite d’un accouchement, une salariée souhaite prendre sa pause d’allaitement en une seule fois. À quelles conditions et pendant quelle période le texte lui permet-il de le faire ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 161,
+          "chunk_id": "2b15bec4524ce2c5faba0784",
+          "sparse": {
+            "rank": 1,
+            "score": -29.934339225780004
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9088008403778076
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-09-fr",
+      "language": "fr",
+      "question": "Je souhaite contester mon licenciement mais je ne connais que la date de signature de la décision. Quel événement déclenche le délai prévu par le code et pouvez-vous calculer la dernière date de recours à partir de ce seul renseignement ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 65,
+          "chunk_id": "91ad426d6aec8245dd202b26",
+          "sparse": {
+            "rank": 1,
+            "score": -17.992468552697616
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.8924021124839783
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-10-fr",
+      "language": "fr",
+      "question": "Je suis en CDI et mon employeur m’a licencié, mais je ne vous ai pas dit depuis quand je travaille dans cette entreprise. Quelle condition de service le texte prévoit-il et pouvez-vous décider si je la remplis ?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 52,
+          "chunk_id": "5cd3b0b4cf03555f4c296978",
+          "sparse": {
+            "rank": 361,
+            "score": -1.477112633797592
+          },
+          "dense": {
+            "rank": 23,
+            "score": 0.8288263082504272
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-11-fr",
+      "language": "fr",
+      "question": "Quelle est l’adresse électronique personnelle de l’inspecteur du travail qui traitera mon dossier ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "GPU-NEW-12-fr",
+      "language": "fr",
+      "question": "Quel est le numéro de dossier que le tribunal a attribué à mon recours individuel ?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    },
+    {
+      "id": "GPU-NEW-13-en",
+      "language": "en",
+      "question": "If a worker is paid weekly and has worked at least one week, how does notice during probation without gross misconduct differ from notice for a dismissal after the trial period without gross misconduct?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 13,
+          "chunk_id": "f573672608215106b26048b5",
+          "sparse": {
+            "rank": 101,
+            "score": -1.8431903590516102e-06
+          },
+          "dense": {
+            "rank": 27,
+            "score": 0.8352725505828857
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-14-en",
+      "language": "en",
+      "question": "How must a dismissal decision be delivered to an employee, and what needs to accompany it and go to the labour inspector?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 2,
+            "complete": true
+          },
+          "6": {
+            "found": 2,
+            "complete": true
+          },
+          "24": {
+            "found": 2,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 63,
+          "chunk_id": "601d56f4bf1e40994e56d5f0",
+          "sparse": {
+            "rank": 6,
+            "score": -5.613726939720533
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8643767237663269
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.031024531024531024
+          }
+        },
+        {
+          "article": 64,
+          "chunk_id": "85686a3feb0e2fe0a6e3c475",
+          "sparse": {
+            "rank": 7,
+            "score": -5.607548447629745
+          },
+          "dense": {
+            "rank": 6,
+            "score": 0.8627331256866455
+          },
+          "fused": {
+            "rank": 2,
+            "score": 0.03007688828584351
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-15-en",
+      "language": "en",
+      "question": "Compare ordinary overtime at 5:30 a.m. in agricultural and non-agricultural work. What changes if the overtime is on the worker’s weekly rest day?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 201,
+          "chunk_id": "4877fa6092d54134882fa28e",
+          "sparse": {
+            "rank": 5,
+            "score": -6.854711331661228
+          },
+          "dense": {
+            "rank": 3,
+            "score": 0.8870184421539307
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03125763125763126
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-16-en",
+      "language": "en",
+      "question": "What does the code say about the standard maternity leave for a worker with a medical certificate, and can you tell whether her particular collective agreement grants more time if I have not provided the agreement?",
+      "supported": true,
+      "requirements": 1,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 1,
+            "complete": true
+          },
+          "6": {
+            "found": 1,
+            "complete": true
+          },
+          "24": {
+            "found": 1,
+            "complete": true
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 152,
+          "chunk_id": "0efb210715fda22ff5a273ad",
+          "sparse": {
+            "rank": 1,
+            "score": -8.072171203677716
+          },
+          "dense": {
+            "rank": 1,
+            "score": 0.9105657339096069
+          },
+          "fused": {
+            "rank": 1,
+            "score": 0.03278688524590164
+          }
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-17-en",
+      "language": "en",
+      "question": "For a long-serving worker, what distinguishes a seniority bonus from the seniority bands used to calculate dismissal indemnity?",
+      "supported": true,
+      "requirements": 2,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 0,
+            "complete": false
+          },
+          "24": {
+            "found": 0,
+            "complete": false
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 1,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": false
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": false
+          },
+          "6": {
+            "found": 1,
+            "complete": false
+          },
+          "24": {
+            "found": 1,
+            "complete": false
+          }
+        }
+      },
+      "ranks": [
+        {
+          "article": 53,
+          "chunk_id": "9a5753f2060925b0aa41c288",
+          "sparse": {
+            "rank": 96,
+            "score": -1.8494142996116771e-06
+          },
+          "dense": {
+            "rank": 2,
+            "score": 0.8552739024162292
+          },
+          "fused": {
+            "rank": 5,
+            "score": 0.016129032258064516
+          }
+        },
+        {
+          "article": 350,
+          "chunk_id": "f32b135fa4c0152b56a959f0",
+          "sparse": {
+            "rank": 266,
+            "score": -1.637448214006065e-06
+          },
+          "dense": {
+            "rank": 34,
+            "score": 0.8294714689254761
+          },
+          "fused": null
+        }
+      ]
+    },
+    {
+      "id": "GPU-NEW-18-en",
+      "language": "en",
+      "question": "What private tracking number did my employer use to mail my dismissal decision?",
+      "supported": false,
+      "requirements": 0,
+      "arms": {
+        "sparse": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "dense": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        },
+        "hybrid": {
+          "4": {
+            "found": 0,
+            "complete": true
+          },
+          "6": {
+            "found": 0,
+            "complete": true
+          },
+          "24": {
+            "found": 0,
+            "complete": true
+          }
+        }
+      },
+      "ranks": []
+    }
+  ]
+}

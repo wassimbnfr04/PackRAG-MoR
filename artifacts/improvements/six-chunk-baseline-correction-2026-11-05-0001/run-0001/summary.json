@@ -1,0 +1,141 @@
+{
+  "cohorts": {
+    "labour": {
+      "questions": 80,
+      "supported": 73,
+      "multiple": 17,
+      "recall4": 0.8493150684931506,
+      "recall6": 0.8721461187214612,
+      "complete": {
+        "six": 60,
+        "four_same_prefill": 58,
+        "selector_six": 60
+      },
+      "complete_multiple": {
+        "six": 10,
+        "four_same_prefill": 8,
+        "selector_six": 10
+      },
+      "original_four_complete": 58,
+      "selector_gains": [],
+      "selector_losses": [],
+      "six_vs_four_gains": [
+        "DEV-051-fr",
+        "DEV-052-fr"
+      ],
+      "six_vs_four_losses": [],
+      "wrong_device": {
+        "six": 0,
+        "four_same_prefill": 0,
+        "selector_six": 0
+      }
+    },
+    "repair": {
+      "questions": 21,
+      "supported": 16,
+      "multiple": 5,
+      "recall4": 1.0,
+      "recall6": 1.0,
+      "complete": {
+        "six": 16,
+        "four_same_prefill": 16,
+        "selector_six": 16
+      },
+      "complete_multiple": {
+        "six": 5,
+        "four_same_prefill": 5,
+        "selector_six": 5
+      },
+      "original_four_complete": 16,
+      "selector_gains": [],
+      "selector_losses": [],
+      "six_vs_four_gains": [],
+      "six_vs_four_losses": [],
+      "wrong_device": {
+        "six": 0,
+        "four_same_prefill": 0,
+        "selector_six": 0
+      }
+    },
+    "software": {
+      "questions": 16,
+      "supported": 14,
+      "multiple": 6,
+      "recall4": 0.9285714285714286,
+      "recall6": 0.9285714285714286,
+      "complete": {
+        "six": 6,
+        "four_same_prefill": 1,
+        "selector_six": 6
+      },
+      "complete_multiple": {
+        "six": 4,
+        "four_same_prefill": 1,
+        "selector_six": 4
+      },
+      "original_four_complete": 11,
+      "selector_gains": [],
+      "selector_losses": [],
+      "six_vs_four_gains": [
+        "SW-01",
+        "SW-02",
+        "SW-08",
+        "SW-11",
+        "SW-12"
+      ],
+      "six_vs_four_losses": [],
+      "wrong_device": {
+        "six": 0,
+        "four_same_prefill": 0,
+        "selector_six": 0
+      }
+    },
+    "repair_stress": {
+      "questions": 25,
+      "supported": 21,
+      "multiple": 13,
+      "recall4": 0.8650793650793651,
+      "recall6": 0.9365079365079365,
+      "complete": {
+        "six": 14,
+        "four_same_prefill": 9,
+        "selector_six": 15,
+        "scoped_six": 16
+      },
+      "complete_multiple": {
+        "six": 6,
+        "four_same_prefill": 1,
+        "selector_six": 7,
+        "scoped_six": 8
+      },
+      "original_four_complete": 15,
+      "selector_gains": [
+        "REP-12",
+        "REP-14"
+      ],
+      "selector_losses": [
+        "REP-08"
+      ],
+      "six_vs_four_gains": [
+        "REP-08",
+        "REP-15",
+        "REP-16",
+        "REP-17",
+        "REP-19"
+      ],
+      "six_vs_four_losses": [],
+      "wrong_device": {
+        "six": 15,
+        "four_same_prefill": 8,
+        "selector_six": 15,
+        "scoped_six": 0
+      }
+    }
+  },
+  "endpoints": {
+    "/apply-template": 317,
+    "/tokenize": 317
+  },
+  "completions": 0,
+  "latest_law_prompts_reproduced": 80
+}

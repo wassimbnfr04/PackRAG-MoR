@@ -1,0 +1,87 @@
+{
+  "schema": "architecture-counterexamples-v1",
+  "date": "2026-10-27",
+  "native_model_calls": 0,
+  "phone_calls": 0,
+  "production_files_modified": false,
+  "note": "Synthetic counterexamples demonstrate software behavior, not failure rates or real model outputs.",
+  "checks": [
+    {
+      "name": "first_nonexact_gate_hides_qualifying_lower_candidate",
+      "weak_first_and_strong_second": [
+        false,
+        false
+      ],
+      "strong_alone": [
+        true
+      ],
+      "evidence_kind": "actual relevance function with synthetic scores"
+    },
+    {
+      "name": "no_pack_general_question_is_blocked",
+      "state": "NO_ACTIVE_PACK",
+      "synthetic_generator_calls": 0
+    },
+    {
+      "name": "legacy_pool_admits_unrelated_literal_answer",
+      "state": "ANSWER_ACCEPTED",
+      "question": "How do I inspect Cobalt-Q?",
+      "deliberately_supplied_test_double_answer": "1. Garden seedlings need moist soil. [S2]",
+      "selected": [
+        {
+          "chunk_id": "0072517ee4459095b012a21f",
+          "relevant": true
+        },
+        {
+          "chunk_id": "f388faadd47f1103b269fe1a",
+          "relevant": false
+        }
+      ],
+      "synthetic_generator_calls": 1,
+      "evidence_kind": "signed fixture, real retrieval/selection/output contract, synthetic encoder/tokenizer/generator"
+    },
+    {
+      "name": "unrelated_valid_pack_without_translation_blocks_request",
+      "state": "NO_ELIGIBLE_GENERATOR_REPRESENTATION",
+      "synthetic_generator_calls": 0,
+      "candidates": [
+        {
+          "pack_id": "org.packrag.m5.audit-english",
+          "relevant": true
+        },
+        {
+          "pack_id": "org.packrag.m5.audit-arabic",
+          "relevant": false
+        },
+        {
+          "pack_id": "org.packrag.m5.audit-english",
+          "relevant": false
+        }
+      ],
+      "evidence_kind": "two signature-verified schema1.0 synthetic packs; no malformed pack required"
+    },
+    {
+      "name": "arabic_research_policy_rejects_active_legacy_pack",
+      "state": "UNSUPPORTED_RETRIEVAL_COMPATIBILITY",
+      "evidence_kind": "actual compatibility function with a verified legacy fixture"
+    },
+    {
+      "name": "later_pool_conflict_rejects_already_filled_selection",
+      "state": "LEGAL_CONFLICT_UNRESOLVED",
+      "evidence_kind": "selection unit probe; applicability is not represented in this interface"
+    }
+  ],
+  "source_sha256": {
+    "product/packrag/runtime.py": "ce6825ba675c24b58fa401da484fe1f8d4b5adf52f783a57b3a1ab89a0002d62",
+    "product/packrag/retrieval.py": "b465a2c4fd2049edea7d3825ce2c22f3207512dd849a14beb70c74d2def51ad2",
+    "product/packrag/relevance.py": "1b69ef1db253bec45af0d0b62e0812c95f78e5c86130b67717a200eaa254d861",
+    "product/packrag/prompt.py": "5b7ec11bee07b0c7dcdb56d52b246fee98a68742791c01c9365eecb596839500",
+    "product/packrag/selection.py": "fff53092216ce62880e991d4cebb592cba684ba153fc1f61aa2ade5838e04d7c",
+    "product/packrag/representations.py": "09b31683b3d6e556034531dc016dcecf487e26290ae6e8cc561ec1baf492c5dd",
+    "product/packrag/retrieval_m5b.py": "007f7304831708e69045875dfef7dd1de577f29b14cac09f087da022b7f3b1ed",
+    "product/packrag/output.py": "e0fc93715cb8015c45eaf9973dbc4688478bd14c7e601b0dd92158e33b2a83ff",
+    "product/packrag/generation_policy.py": "b7373900d73214aff9ae55b131f1ff3da9a891c5910099f83e661a9566e9a399",
+    "product/tests/test_runtime_contracts.py": "8347c686c957cf4e35beda1a0b2c0df68f038583070bd1c2d554e6b773c73eb3",
+    "scripts/m5_synthetic_pack.py": "6cdf81cec381927a4c8395d761a1409dd1cb5db1bae419cb322760327c379ec4"
+  }
+}

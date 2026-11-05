@@ -1,0 +1,14 @@
+{
+  "models": [
+    {"id":"lfm25","file":"../LFM2.5-2.6B-QAD-Q4_0.gguf","sha256":"a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03","bytes":1593894944},
+    {"id":"qwen35","file":"models/comparison/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf","sha256":"aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223","bytes":1280835840},
+    {"id":"lfm3","file":"models/comparison/lfm3-1.7b/LFM3-1.7B-QAD-Q4_0.gguf","sha256":"43a7d09a0e9cba91b63eb7052488b9564569bdfd65754d2e426465e572a7452","bytes":1049615680},
+    {"id":"gemma4","file":"models/comparison/gemma4-e2b/gemma-4-E2B_q4_0-it.gguf","sha256":"fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634","listed_gb":3.35,"url":"https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/main/gemma-4-E2B_q4_0-it.gguf"},
+    {"id":"ministral3","file":"models/comparison/ministral3-3b/Ministral-3-3B-Reasoning-2512-Q4_K_M.gguf","sha256":"a2648395d533b6d1408667d00e0b778f3823f3f3179ba371f89355f2e957e42e","listed_gb":2.15,"url":"https://huggingface.co/unsloth/Ministral-3-3B-Reasoning-2512-GGUF/resolve/main/Ministral-3-3B-Reasoning-2512-Q4_K_M.gguf"}
+  ],
+  "gpu_runtime": [
+    {"file":"llama-b11960-bin-win-cuda-12.4-x64.zip","sha256":"8d9d819261de10cc2f03921b8b79c779c5c458e21edb60c170ee30a7d462d684","listed_mb":267,"url":"https://github.com/ggml-org/llama.cpp/releases/download/b11960/llama-b11960-bin-win-cuda-12.4-x64.zip"},
+    {"file":"cudart-llama-bin-win-cuda-12.4-x64.zip","sha256":"8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6","listed_mb":373,"url":"https://github.com/ggml-org/llama.cpp/releases/download/b11960/cudart-llama-bin-win-cuda-12.4-x64.zip"}
+  ],
+  "budget": {"context":6000,"max_prefill":2400,"final_reserve":1024,"boundary_margin":16}
+}

@@ -1,0 +1,23 @@
+0.00.057.810 I srv  llama_server: initializing ...
+0.00.057.901 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.060.281 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.063.527 I srv    load_model: loading model '/data/local/tmp/packrag-lfm25-26b/model.gguf'
+0.03.346.455 I cmn          init: llama threadpool init, n_threads = 4
+0.03.590.352 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 6144, kv_unified = 'false'
+0.03.595.687 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.595.735 I srv  server_run_i: model loaded
+0.03.595.740 I srv  server_on_li: listening on http://127.0.0.1:27833
+0.04.443.458 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.443.505 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.12.175.239 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.34, t =  67.73 s / 30.24 tokens per second
+2.46.921.266 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.68, t = 162.47 s / 25.21 tokens per second
+4.14.785.611 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5484, progress = 0.91, t = 250.34 s / 21.91 tokens per second
+4.51.322.147 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5996, progress = 1.00, t = 286.88 s / 20.90 tokens per second
+5.01.443.327 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  10.12 t/s, tg_3s =  10.22 t/s
+5.04.263.250 I slot print_timing: id  0 | task 0 | prompt eval time =  287214.97 ms /  6000 tokens (   47.87 ms per token,    20.89 tokens per second)
+5.04.263.711 I slot print_timing: id  0 | task 0 |        eval time =   12604.67 ms /   128 tokens (   99.25 ms per token,    10.08 tokens per second)
+5.04.263.954 I slot print_timing: id  0 | task 0 |       total time =  299819.64 ms /  6128 tokens
+5.04.263.977 I slot print_timing: id  0 | task 0 |    graphs reused =        126
+5.04.263.980 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+5.04.264.654 I slot      release: id  0 | task 0 | stop processing: n_tokens = 6127, truncated = 0
+5.04.493.918 I srv    operator(): operator(): cleaning up before exit...

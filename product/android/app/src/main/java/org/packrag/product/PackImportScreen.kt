@@ -17,6 +17,7 @@ fun packImportStageLabel(stage:PackImportStage):String = when(stage) {
     PackImportStage.SNAPSHOT_COPY->"Private verification copy (transport bytes)"
     PackImportStage.ARCHIVE_AUDIT->"Archive safety audit"
     PackImportStage.SIGNATURE_AUTHENTICATION->"Signature and signed-manifest authentication"
+    PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST->"Unsigned developer manifest (publisher NOT authenticated)"
     PackImportStage.MANIFEST_PROFILE_POLICY->"Manifest, profile and policy validation"
     PackImportStage.PAYLOAD_INTEGRITY->"Payload verification (uncompressed bytes)"
     PackImportStage.DATABASE_INDEX->"Knowledge database and dense index validation"

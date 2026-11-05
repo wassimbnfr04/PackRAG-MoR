@@ -1,0 +1,29 @@
+{
+  "completion_requests": {
+    "initial": 21,
+    "higher_budget": 4,
+    "cpu_gpu": 5,
+    "confirmation": 2
+  },
+  "total_requests": 32,
+  "unscorable_initial_final": 1,
+  "failed_single_token_control": 1,
+  "confirmation_within_180s": true,
+  "phone_use_condition": "Only final longArabic trial contended; initial four micros and two confirmation micros untouched per owner",
+  "best_observed_long_decode": "CPU4",
+  "gpu_offload_verified": true,
+  "gpu_utilization_percent": "NOT_MEASURED",
+  "model_quality_gate": "FAILED",
+  "all_native_jobs_finished": true,
+  "product_app_changed": false,
+  "independent_review": "NOT_DONE",
+  "validations": {
+    "host_regressions": 1532,
+    "confirmation_window_contracts": 2
+  },
+  "native_result_locations": [
+    "lfm3-2026-10-28-0001",
+    "lfm3-budget-phone-2026-10-28-0001",
+    "lfm3-gpu-phone-2026-10-28-0001"
+  ]
+}

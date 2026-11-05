@@ -27,7 +27,7 @@ class LocalAssetImportViewModelDeviceTest {
         fun waitUntil(timeoutMs:Long=600_000,condition:()->Boolean){val end=System.nanoTime()+timeoutMs*1_000_000;while(!condition() && System.nanoTime()<end)android.os.SystemClock.sleep(10);assertTrue(condition())}
         fun ready(timeoutMs:Long=600_000){waitUntil(timeoutMs){!model.state.value.busy};assertNotEquals("RUNTIME_ERROR",model.state.value.answer?.state);assertNull(model.state.value.localAssetImport)}
         fun passed(id:String){cases.put(JSONObject().put("id",id).put("passed",true))}
-        fun uri(name:String)=Uri.parse("content://org.packrag.product.test.asset-fixtures/$name")
+        fun uri(name:String)=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/$name")
         try {
             progress("PREPARING");assertTrue(android.os.StatFs(root.absolutePath).availableBytes>=LocalAssetSlot.entries.sumOf{it.expectedBytes}+64L*1024*1024)
             envelope.put("grant_full",support.grant("GRANT_FULL_ASSETS")).put("grant_faults",support.grant("GRANT_CASES"))

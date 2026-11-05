@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="16" time="1.946" timestamp="2026-10-29T12:45:32.580389+00:00" hostname="razer"><testcase classname="product.tests.test_labour_pack_ingest" name="test_canonical_wording_and_editorial_notice_have_distinct_ownership" time="0.006" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-ARTICLE_COUNT]" time="0.003" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-ARTICLE_NUMBERING]" time="0.002" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-ARTICLE_TEXT_HASH]" time="0.002" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-ARTICLE_256]" time="0.003" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-ARTICLE_278]" time="0.003" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_ingest_rejects_source_identity_or_documentation_changes[&lt;lambda&gt;-UNDECLARED_ARTICLE_SUPPLEMENT]" time="0.002" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_checksum_verification_detects_modified_and_extra_files" time="0.029"><failure message="LookupError: unknown encoding: utf8-sig">product\tests\test_labour_pack_ingest.py:41: in test_checksum_verification_detects_modified_and_extra_files
+    assert verify_checksums(tmp_path)['article.txt']==sha_bytes(body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+kpack_builder\labour\ingest.py:18: in verify_checksums
+    source=Path(source).resolve();manifest=read_json(source/'SHA256SUMS.json')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kpack_builder\labour\common.py:26: in read_json
+    return json.loads(Path(path).read_text(encoding='utf8-sig'),object_pairs_hook=_pairs,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   LookupError: unknown encoding: utf8-sig</failure></testcase><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[../outside]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[C:/outside]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[/absolute]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[a\\b]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[a/../b]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_collection_paths_cannot_escape[a//b]" time="0.001" /><testcase classname="product.tests.test_labour_pack_ingest" name="test_duplicate_json_keys_are_not_silently_overwritten" time="0.019"><failure message="LookupError: unknown encoding: utf8-sig">product\tests\test_labour_pack_ingest.py:55: in test_duplicate_json_keys_are_not_silently_overwritten
+    with pytest.raises(CorpusError,match='DUPLICATE_JSON_KEY'):read_json(path)
+                                                               ^^^^^^^^^^^^^^^
+kpack_builder\labour\common.py:26: in read_json
+    return json.loads(Path(path).read_text(encoding='utf8-sig'),object_pairs_hook=_pairs,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   LookupError: unknown encoding: utf8-sig</failure></testcase><testcase classname="product.tests.test_labour_pack_ingest" name="test_archive_and_directory_must_be_the_same_snapshot" time="0.027" /></testsuite></testsuites>

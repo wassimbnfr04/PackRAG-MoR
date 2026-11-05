@@ -22,7 +22,9 @@ internal fun execute(db: SQLiteConnection, sql: String) { db.prepare(sql).use { 
 
 /** Format validation for M2 activation. Full hostile-format/lifecycle audit is M3. */
 class PackVerifier(private val keys: List<ByteArray>, private val expectedProfile: JSONObject,
-                   private val schema: String, private val developerMode: Boolean) {
+                   private val schema: String, private val developerMode: Boolean,
+                   private val allowUnsignedDevelopment: Boolean = false) {
+    init { require(!allowUnsignedDevelopment || developerMode) { "Unsigned import requires developer mode" } }
     fun stage(archive: File, directory: File, observer:(PackImportEvent)->Unit={}): JSONObject {
         val observation=PackImportObservation(observer)
         require(!directory.exists() && directory.mkdirs())
@@ -39,12 +41,19 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
                 target.fd.sync()
             } }
             }
-            observation.checked(PackImportStage.ARCHIVE_AUDIT) { ArchivePolicy.audit(snapshot) }
+            observation.checked(PackImportStage.ARCHIVE_AUDIT) { ArchivePolicy.audit(snapshot,allowUnsignedDevelopment) }
             ZipFile(snapshot).use { zip ->
-                lateinit var raw:ByteArray;lateinit var signature:ByteArray
-                val manifest = observation.checked(PackImportStage.SIGNATURE_AUTHENTICATION) {
-                    raw=read(zip,"manifest.json",1024L*1024);signature=read(zip,"manifest.sig",64)
-                    Crypto.verify(raw,signature,keys)
+                lateinit var raw:ByteArray;var signature:ByteArray?=null
+                val signed=zip.getEntry("manifest.sig")!=null
+                val manifest = observation.checked(if(signed) PackImportStage.SIGNATURE_AUTHENTICATION else PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST) {
+                    raw=read(zip,"manifest.json",1024L*1024)
+                    if(signed) {
+                        signature=read(zip,"manifest.sig",64)
+                        Crypto.verify(raw,signature!!,keys)
+                    } else {
+                        require(allowUnsignedDevelopment) { "Unsigned developer import is disabled" }
+                        Crypto.parseUnsigned(raw)
+                    }
                 }
                 observation.checked(PackImportStage.MANIFEST_PROFILE_POLICY) {
                 ManifestSchema.validate(manifest, expectedProfile, developerMode)
@@ -96,7 +105,7 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
                 }
                 require(ordered == ordered.sortedWith(PortableNames.order) && ordered.map(PortableNames::fold).distinct().size == ordered.size)
                 require(declared.containsAll(setOf("knowledge.sqlite", "dense.kdx")))
-                require(zip.entries().asSequence().map { it.name }.toSet() == declared + ArchivePolicy.controls)
+                require(zip.entries().asSequence().map { it.name }.toSet() == declared + if(signed) ArchivePolicy.controls else setOf("manifest.json"))
                 }
                 observation.checked(PackImportStage.DATABASE_INDEX) {
                 val original = File(directory, "knowledge.sqlite")
@@ -107,7 +116,7 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
                 require(mappingHash == Crypto.sha256(Crypto.canonical(JSONArray(ids).toString()))) { "KDX profile/mapping hash mismatch" }
                 }
                 File(directory, "manifest.json").writeBytes(raw)
-                File(directory, "manifest.sig").writeBytes(signature)
+                signature?.let { File(directory, "manifest.sig").writeBytes(it) }
                 return manifest
             }
         } catch (error: Throwable) {

@@ -30,3 +30,8 @@ def mark_relevance(signals: list[RelevanceSignal]) -> tuple[bool, ...]:
                 or item.dense_rank == 1 and item.dense_score >= item.dense_only_threshold
             )
     return tuple(marked)
+
+
+def mark_relevance_v2(signals: list[RelevanceSignal]) -> tuple[bool, ...]:
+    """Apply the same declared thresholds independently to every candidate."""
+    return tuple(mark_relevance([item])[0] for item in signals)

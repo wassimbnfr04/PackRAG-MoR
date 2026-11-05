@@ -427,3 +427,29 @@ Owner authorizes host implementation/testing first; Android source, builds, test
 
 ## Labour Code domain pilot (owner requested actual articles)
 Test current host profiles before deciding the two-call/roles redesign. Official Adala PDF consolidation2021-02-09 acquired and SHA-pinned; nine visually checked articles13/14/143/152/161/184/205/231/232 form11chunks.16fresh questions frozen before inference,4genuine model-only controls and3integrated runtime checks. Source edition only, not complete/current law or final owner pack. Paired profiles share actual selected evidence. Review meaning separately from numeric-format/citation failures; especially Arabic written quantities versus digits and partial questions. Source/fixture contracts4passed. Next: run frozen pilot, complete regression, read actual answers, write separate domain report. Android/default/historical outputs unchanged.
+
+## Coverage selection gate
+
+Coverage v3 failed manual answer review. Keep it experimental. A future candidate must retain the shared subject when selecting evidence for each part and demonstrate complete prompt coverage on compound questions under the four-chunk limit. Verify that the answer identifies missing parts when the selected evidence is incomplete.
+
+Before choosing a production budget, compare a targeted evidence expansion against the four-chunk baseline on fixed questions while holding reasoning constant. On cases with complete evidence, compare reasoning caps independently and score factual support and citation quality manually.
+
+## Cross-domain retrieval gate
+
+The ranking replay rejected promotion of wider search, steeper fusion and lexical novelty on the present evidence. Expand the repair evaluation beyond the two-guide ceiling, retain the law and software regressions, and add a different reference corpus. Freeze required spans and acceptable alternatives before measurement. Trace each support span through retrieval, admission and the real token-limited prompt. Use offline oracle packing to distinguish selection mistakes from budget infeasibility. Compare one bounded evidence-selection candidate only after that baseline exists. Acceptance requires per-domain Recall@4, better complete prompt evidence without material regressions on simple lookups or wrong-scope controls, measured host cost, and manual review of changed cases. Seek owner review before a shared production policy or schema change. A passing host candidate proceeds to manual paired answer review and then the necessary Android cost check.
+
+The multi-evidence host benchmark completed the trace, packing oracle and bounded selector comparison on existing law, software and repair cases plus a 48-chunk synthetic repair stress pack. The selector failed the cross-domain gate. The remaining evidence requirement is realistic and independently reviewed repair and reference cases, including wrong-device and wrong-version near misses. Evaluate applicability metadata and verified companion links separately, with the existing four-chunk baseline and separate pack-calibration metrics. See `artifacts/improvements/multipart-retrieval-benchmark-2026-11-04-0001/RESULTS.md`.
+
+Pilot exact scope and conditional bundles independently on real held-out repair and versioned software sources before changing shared policy. Require positive complete-prompt coverage, zero selected passages outside an accurately resolved hard scope, atomic mandatory spans or a deterministic gap, and no material regression in simple, ambiguous or unsupported requests. Compare normal admission with a separately labeled calibration split before generation and phone checks. Development probes and research are in `artifacts/improvements/evidence-contract-research-2026-11-04-0001/RESEARCH.md`.
+
+Baseline correction on 5 November 2026 supersedes the four-chunk references above for upcoming host comparisons. Use six physical chunks, 2,400 maximum prompt tokens and 6,000 total context, with the saved matched planner and exact prompt identities for Labour Code. Label four-chunk runs as lower-budget ablations. Recheck oracle and companion behavior under six before relying on their old absolute losses. The corrected 142-case replay is `artifacts/improvements/six-chunk-baseline-correction-2026-11-05-0001/RESULTS.md`.
+
+For language routing, compare the existing hybrid with dense plus exact identifiers on clear mismatches, bilingual search phrases and validated query translation. Freeze parallel language-pair questions and exact spans with independently reviewed splits, including same-language, reverse-language, mixed, short-ID, scope and negative cases. Keep six/2400/6000. Test branch and prompt coverage separately from calibrated admission, since the current dense-only fallback marks only rank 1. Research and the saved-rank diagnostic are in `artifacts/improvements/cross-language-retrieval-research-2026-11-05-0001/RESEARCH.md`. Routing and threshold changes remain proposed.
+
+The owner placed the cumulative GitHub checkpoint ahead of the next retrieval
+experiment on 5 November. Publication verification covers source completeness,
+dependency pointers, sensitive-file exclusions and all 1,646 exported host tests.
+The current source map is `docs/CURRENT_CHECKPOINT_2026-11-05.md`, with exact
+publication evidence under `docs/publication/checkpoint-2026-11-05/`.
+
+The first native-budget query wording comparison gives a development signal for curated pack terms. Freeze hint dictionaries and fresh questions independently and rerun on realistic repair variants, a reference pack and the law regression. Track discovery, rank, admission and packing separately. Generated rewriting has no promotion evidence at the tested budget. Evaluate device/version applicability and the selected four-chunk evidence before considering a shared production change.

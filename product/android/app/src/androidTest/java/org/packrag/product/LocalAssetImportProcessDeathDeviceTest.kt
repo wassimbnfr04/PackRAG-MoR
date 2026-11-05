@@ -69,7 +69,7 @@ class LocalAssetImportProcessDeathDeviceTest {
         val envelope=JSONObject().put("status","RUNNING").put("test_id",id).put("cases",cases)
         fun progress(state:String){File(context.filesDir,"m4-local-asset-import-process-death-progress.json").writeText(envelope.put("status",state).put("current_point",point).toString(2),Charsets.UTF_8)}
         fun session()=ProductSession(PrivateContext(context,root),File(root,"registry"),ProductConfiguration.keys(context),true)
-        val uri=android.net.Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid")
+        val uri=android.net.Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid")
         try {
             progress("RUNNING");File(root,"owned-probe-v1").outputStream().use{it.write("PackRAG F2 crash root v1\n".toByteArray(Charsets.US_ASCII));it.fd.sync()}
             syncLocalAssetDirectory(root.toPath())

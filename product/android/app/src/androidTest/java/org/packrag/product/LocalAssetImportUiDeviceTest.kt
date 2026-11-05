@@ -71,12 +71,12 @@ class LocalAssetImportUiDeviceTest {
         fun snapshot(name:String){val bitmap=requireNotNull(instrument.uiAutomation.takeScreenshot());val file=File(context.filesDir,name)
             try{file.outputStream().use{assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))}}finally{bitmap.recycle()}
             images.put(name,JSONObject().put("sha256",Crypto.fileHash(file)).put("bytes",file.length()))}
-        val document=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","full-template")
+        val document=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","full-template")
         try {
             progress("BACKGROUND_PREPARATION");assertTrue(android.os.StatFs(root.absolutePath).availableBytes>=LocalAssetSlot.entries.sumOf{it.expectedBytes}+64L*1024*1024)
             envelope.put("grant_full_for_background_setup_only",support.grant("GRANT_FULL_ASSETS"))
             ProductSession(app,registry,ProductConfiguration.keys(context),true).use { session ->
-                for(slot in LocalAssetSlot.entries)session.importLocalAsset(slot,Uri.parse("content://org.packrag.product.test.asset-fixtures/full-${slot.name.lowercase()}"))
+                for(slot in LocalAssetSlot.entries)session.importLocalAsset(slot,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-${slot.name.lowercase()}"))
                 val pack=File(root,"input.kpack");instrument.context.assets.open("walking-skeleton.kpack").use{source->pack.outputStream().use{source.copyTo(it)}}
                 assertEquals("19da286b9f0860c312dc8d14ce0ee8681bf12ca092a7b8a12171fd86abe02c7f",Crypto.fileHash(pack));session.registry.activate(pack)
             }

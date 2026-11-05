@@ -1,0 +1,40 @@
+{
+  "labour": [
+    ["L01", "What advance warning is required to end the trial period for a monthly paid employee who has worked more than a week, without serious misconduct?", ["13"]],
+    ["L02", "Sans rien avoir signé, comment montrer qu'il y a bien une relation de travail avec l'entreprise ?", ["18"]],
+    ["L03", "À mon arrivée dans l'entreprise, quelles informations mon patron doit-il me transmettre par écrit ?", ["24"]],
+    ["L04", "Dans un CDI, de combien de temps dispose-t-on pour essayer un poste de cadre, et peut-on prolonger cet essai ?", ["14"]],
+    ["L05", "What is the basic paid annual leave entitlement, and how does seniority increase it?", ["231", "232"]],
+    ["L06", "Avant le renvoi, comment le salarié peut-il présenter sa défense, puis comment doit-on lui remettre la décision ?", ["62", "63"]],
+    ["L07", "Pour un salarié payé au mois, quel préavis pendant l'essai est prévu par l'article 13, sans faute grave et après au moins une semaine de travail ?", ["13"]],
+    ["L08", "What fixed statutory amount does the pack give for an employee's monthly home internet allowance?", []],
+    ["L09", "Quel taux de TVA s'applique à un ordinateur portable acheté par un salarié ?", []]
+  ],
+  "repair": [
+    ["R01", "Before I open the Framework Laptop 12 to clean its fan, how do I check it is fully powered off rather than asleep?", ["Framework|edge LEDs are off"]],
+    ["R02", "On the Framework Laptop 12, how do I unplug the fan wire without yanking it, and how do I clean dust off the fins?", ["Framework|fan connector edges loose", "Framework|soft-bristled brush"]],
+    ["R03", "How do I get the Framework Laptop 12 keyboard deck back on so all four corners sit flat?", ["Framework|base tabs"]],
+    ["R04", "My bicycle wheel has a quick release and a caliper brake. How do I free the wheel from the frame before working on the flat?", ["Bicycle|unhook the brake cable"]],
+    ["R05", "Comment enlever la chambre à air du vélo et vérifier que le pneu ne contient plus ce qui l'a percée ?", ["Bicycle|Push the valve through", "Bicycle|remove debris"]],
+    ["R06", "How can I tell the bicycle tire edge is seated correctly while I pump it up?", ["Bicycle|Inflate slowly"]],
+    ["R07", "What's the exact PSI to inflate this bicycle inner tube to?", []],
+    ["R08", "What torque is specified for the fan mounting screws on a Framework Laptop 16?", []],
+    ["R09", "With the Framework Laptop 12 already off, what tool do I need for the bottom screws and what do I check if the keyboard cover won't lift?", ["Framework|T5 Torx bit", "Framework|If excessive force"]]
+  ],
+  "software": [
+    ["S01", "How do I limit llama.cpp to one GPU even when the machine can see several?", ["multi-gpu|Pick which one with `--main-gpu`"]],
+    ["S02", "How do I build a normal release version string instead of getting a nightly suffix?", ["release|-DLLAMA_BUILD_IS_DEV=OFF"]],
+    ["S03", "Avec llama.cpp sur Windows, où puis-je enregistrer un fichier INI pour mon compte uniquement ?", ["preset|%APPDATA%\\llama.cpp\\config.ini"]],
+    ["S04", "Can I give one GPU three times the share of the other, and which flag sets the proportions?", ["multi-gpu|--tensor-split"]],
+    ["S05", "Which n-gram approach can run without a second model, and which setting makes its key recur before drafting?", ["speculative|--spec-ngram-map-k-min-hits"]],
+    ["S06", "What should point to the Android NDK installation, and which ABI do I set for a 64-bit Arm CLI build?", ["android|set `ANDROID_NDK` to the NDK root", "android|-DANDROID_ABI=arm64-v8a"]],
+    ["S07", "What do I type to install the packaged CLI using Windows Package Manager?", ["install|winget install llama.cpp"]],
+    ["S08", "Which command installs the llama.cpp prebuilt package with apt on FreeBSD?", []],
+    ["S09", "What is the measured token generation speed on an RTX 5090 with 12 GB VRAM using the Docker server image?", []]
+  ],
+  "hints": {
+    "labour": {"advance warning":"préavis", "trial period":"période d’essai", "serious misconduct":"faute grave", "paid annual leave":"congé annuel payé", "seniority":"ancienneté", "rien avoir signé":"preuve contrat de travail écrit", "patron":"employeur", "à mon arrivée":"embauchage embauche", "transmettre par écrit":"communiquer par écrit", "essayer un poste":"période d’essai", "renvoi":"licenciement", "présenter sa défense":"être entendu", "remettre la décision":"notification décision"},
+    "repair": {"powered off":"shut down", "asleep":"suspended", "fan wire":"fan connector", "keyboard deck":"Input Cover", "keyboard cover":"Input Cover", "corners sit flat":"corners flush", "free the wheel":"release wheel", "chambre à air":"inner tube", "pneu":"tire", "percée":"puncture", "tire edge":"tire bead", "pump it up":"inflate"},
+    "software": {"nightly suffix":"development version suffix", "pour mon compte":"user-level configuration", "fichier ini":"INI config file", "share":"split ratio", "proportions":"tensor split", "second model":"draft model", "recur":"minimum hits", "64-bit arm":"arm64-v8a", "windows package manager":"winget"}
+  }
+}

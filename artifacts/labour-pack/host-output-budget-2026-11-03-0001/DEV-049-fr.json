@@ -1,0 +1,85 @@
+{
+  "case": "DEV-049-fr",
+  "question": "Donnez les durées d'essai en CDI et la règle de préavis si l'essai cesse après une semaine.",
+  "required": [
+    13,
+    14
+  ],
+  "top": [
+    13,
+    14,
+    502,
+    49
+  ],
+  "selected": [
+    13,
+    14,
+    502,
+    49
+  ],
+  "generated": false,
+  "evidence_tokens": 909,
+  "prefill_tokens": 1316,
+  "state": "PROMPT_READY",
+  "sources": [
+    "La période d'essai est la période pendant laquelle chacune des parties peut rompre volontairement le contrat de travail, sans préavis ni indemnité. Toutefois, après au moins une semaine de travail, la rupture de la période d'essai non motivée par la faute grave du salarié, ne peut avoir lieu qu'en donnant l'un des délais de préavis suivants : - deux jours avant la rupture s'il est payé à la journée, à la semaine ou à la quinzaine ; - huit jours avant la rupture s'il est payé au mois. Si, après l'expiration de la période d'essai, le salarié vient à être licencié sans qu'il ait commis de faute grave, celui-ci doit bénéficier d'un délai de préavis qui ne peut être inférieur à huit jours.",
+    "1. La période d'essai en ce qui concerne les contrats à durée indéterminée est fixée à : - trois mois pour les cadres et assimilés ; - un mois et demi pour les employés ; - quinze jours pour les ouvriers. La période d'essai peut être renouvelée une seule fois.\n2. La période d'essai en ce qui concerne les contrats à durée déterminée ne peut dépasser : - une journée au titre de chaque semaine de travail dans la limite de deux semaines lorsqu'il s'agit de contrats d'une durée inférieure à six mois ; - un mois lorsqu'il s'agit de contrats d'une durée supérieure à six mois. Des périodes d'essai inférieures à celles mentionnées ci-dessus peuvent être prévues par le contrat de travail, la convention collective ou le règlement intérieur.",
+    "La période d'essai ne peut dépasser :\n1. deux jours si le contrat est conclu pour une durée de moins d'un mois ;\n2. trois jours si le contrat est conclu pour une durée variant entre un et deux mois ;\n3. cinq jours si la durée du contrat dépasse deux mois.",
+    "Les permissions d'absence prévues à l'article 48 ci-dessus sont accordées à raison de deux heures par jour sans qu'elles puissent excéder huit heures dans une même semaine ou trente heures dans une période de trente jours consécutifs. Cependant, si le salarié est occupé dans une entreprise, établissement ou sur un chantier situé à plus de dix kilomètres d'une ville érigée en municipalité, il pourra s'absenter quatre heures consécutives deux fois par semaine ou huit heures consécutives une fois par semaine, durant les heures consacrées au travail dans l'entreprise, l'établissement ou le chantier."
+  ],
+  "prompt_sha256": "5d7790bd0f889b8335b56b20350062b22015b8408cc646397979a59f1ca1de14",
+  "trials": [
+    {
+      "cap": 1536,
+      "state": "QUOTES_ONLY",
+      "reason": "missing_supporting_quote",
+      "final": "ANSWER:\nLa période d'essai en CDI est de trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4][S1]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nSi le salarié est licencié après l'expiration de la période d'essai sans faute grave, il doit bénéficier d'un délai de préavis d'au moins huit jours [S1][S3][S4][S2]\nLa période d'essai en CDI est fixée à trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nSi le salarié est licencié après l'expiration de la période d'essai sans faute grave, il doit bénéficier d'un délai de préavis d'au moins huit jours [S1][S3][S4][S2]\nLa période d'essai en CDI est de trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nQUOTES:\nU2 [S2]\nU5 [S3]\nU6 [S3]\nU7 [S3]",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1324,
+        "prompt_ms": 20087.349,
+        "prompt_per_token_ms": 15.171713746223563,
+        "prompt_per_second": 65.91213205883963,
+        "predicted_n": 719,
+        "predicted_ms": 31760.094,
+        "predicted_per_token_ms": 44.23411420612813,
+        "predicted_per_second": 22.606985986880265,
+        "host_generation_wall_ms": 51856.89629999979,
+        "emitted_token_count": 719,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 462,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    },
+    {
+      "cap": 4096,
+      "state": "QUOTES_ONLY",
+      "reason": "missing_supporting_quote",
+      "final": "ANSWER:\nLa période d'essai en CDI est de trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4][S1]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nSi le salarié est licencié après l'expiration de la période d'essai sans faute grave, il doit bénéficier d'un délai de préavis d'au moins huit jours [S1][S3][S4][S2]\nLa période d'essai en CDI est fixée à trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nSi le salarié est licencié après l'expiration de la période d'essai sans faute grave, il doit bénéficier d'un délai de préavis d'au moins huit jours [S1][S3][S4][S2]\nLa période d'essai en CDI est de trois mois pour les cadres et assimilés, un mois et demi pour les employés, et quinze jours pour les ouvriers [S2][S3][S4]\nSi l'essai cesse après une semaine, la rupture ne peut avoir lieu qu'en donnant un délai de préavis de deux jours (si payé à la journée, à la semaine ou à la quinzaine) ou de huit jours (si payé au mois) [S1]\nQUOTES:\nU2 [S2]\nU5 [S3]\nU6 [S3]\nU7 [S3]",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1324,
+        "prompt_ms": 19658.323,
+        "prompt_per_token_ms": 14.847675981873111,
+        "prompt_per_second": 67.35060767899682,
+        "predicted_n": 719,
+        "predicted_ms": 35901.371,
+        "predicted_per_token_ms": 50.00190947075209,
+        "predicted_per_second": 19.99923624086668,
+        "host_generation_wall_ms": 55568.61299999946,
+        "emitted_token_count": 719,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 462,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    }
+  ]
+}

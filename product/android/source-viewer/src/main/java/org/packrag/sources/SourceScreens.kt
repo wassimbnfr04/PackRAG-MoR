@@ -24,10 +24,10 @@ import java.util.Locale
 @Composable fun SourceScreen(value:SourceRecord) {
     Text(value.title,style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
     Text("Captured evidence provenance",modifier=Modifier.testTag("source-details"))
-    Text("Publisher authentication, signed source assertions and answer grounding are separate. Output/citation-format checks do not establish semantic entailment or completeness. Declared license/reviewer fields are not independent approval.")
+    Text("Publisher authentication, source assertions and answer grounding are separate. Unsigned developer packs do not authenticate the publisher. Output/citation-format checks do not establish semantic entailment or completeness. Declared license/reviewer fields are not independent approval.")
     Lines(sourceLines(value))
     Text(if(value.attribution?.snapshotPath!=null) "The packaged original snapshot's hash was verified at admission. This screen displays captured text, without opening a file or network link."
-        else "No original snapshot was packaged. The original hash is a signed assertion; an external original document was not checked by this screen.")
+        else "No original snapshot was packaged. The original hash is a pack assertion; an external original document was not checked by this screen.")
     Text("Canonical text",style=MaterialTheme.typography.titleMedium)
     Canonical(value.canonicalText,value.canonicalLanguage,"source-canonical-text")
     val rendering=value.generatorRepresentation
@@ -49,7 +49,7 @@ import java.util.Locale
             Text("This origin's canonical bytes and language match the primary record above.")
         else Canonical(origin.chunk.canonicalText,origin.chunk.language,"source-origin-$index")
         origin.derived.forEach { derived ->
-            Text("Available signed derivation: ${derived.language} · ${derived.derivationMethod} · ${derived.textSha256}; source ${unknown(derived.derivationSource)}; reviewer assertion ${unknown(derived.reviewerId)}; reviewed ${unknown(derived.reviewedAt)}. Availability does not mean it was selected for generation.")
+            Text("Available pack derivation: ${derived.language} · ${derived.derivationMethod} · ${derived.textSha256}; source ${unknown(derived.derivationSource)}; reviewer assertion ${unknown(derived.reviewerId)}; reviewed ${unknown(derived.reviewedAt)}. Availability does not mean it was selected for generation.")
         }
     }
 }
@@ -57,7 +57,7 @@ import java.util.Locale
 @Composable fun PackDetailsScreen(value:PackDetails) {
     Text(value.name,style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
     Text("Installed content freshly verified",modifier=Modifier.testTag("pack-details-verified"))
-    Text("Viewing these details does not activate a version. Signature verification authenticates publisher content; source licenses, calibration and review metadata remain signed assertions.")
+    Text("Viewing these details does not activate a version. Signed packs authenticate publisher content; unsigned developer packs do not. Source licenses, calibration and review metadata remain pack assertions.")
     Text("${value.identity.packId}@${value.identity.version} · ${value.identity.manifestSha256}")
     Text("Publisher: ${value.publisherName} · signing key: ${value.publisherKeyId}")
     Text("Domain: ${value.domain} · languages: ${value.languages.joinToString()} · jurisdictions: ${value.jurisdictions.joinToString().ifEmpty { "None declared" }}")

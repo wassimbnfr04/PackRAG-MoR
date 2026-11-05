@@ -1,0 +1,22 @@
+{
+  "profile_id": "lfm3-sm-s908b-native-research-20261028",
+  "status": "RESEARCH_ONLY_QUALITY_GATE_FAILED_NOT_APK_DEFAULT",
+  "model_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+  "model": "LiquidAI/LFM3-1.7B-QAD-Q4_0",
+  "native_commit": "8642541b255bfb5dc39cd351a178be09013a55d6",
+  "phone_model": "SM-S908B",
+  "cpu_threads": 4,
+  "cpu_batch_threads": 4,
+  "gpu_layers": 0,
+  "context_tokens": 6144,
+  "total_generated_cap": 4096,
+  "thinking_enabled": true,
+  "separate_reasoning_cap": null,
+  "basis": "Highest decode throughput in tested configurations and untouched warm confirmation; GPU still improves prefill",
+  "not_a_global_optimum": true,
+  "source_fidelity_qualified": false,
+  "app_model_changed": false,
+  "thermal_control_bypassed": false,
+  "gpu_alternative": "Verified Vulkan Xclipse920 plugin,25/25layer placement; slower measured decode",
+  "warning": "Configured/actual4096-token budget fits tested RAM, but long Arabic trial did not finish and its latency was contended"
+}

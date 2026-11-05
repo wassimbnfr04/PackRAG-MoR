@@ -117,7 +117,7 @@ class ChatWorkflowUiTest {
         val expected=support.instrument.context.assets.open("pack-overview-corpus/expectations.json").bufferedReader().use {
             JSONObject(it.readText()).getJSONObject("fixtures").getJSONObject("release-trust-corpus/calibration-schema-only.kpack")
         }
-        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","signed-kpack")
+        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","signed-kpack")
         // Instrumentation executes under the target UID; a real picker selection must supply this grant.
         support.context.revokeUriPermission(uri,android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
         assertThrows(SecurityException::class.java) { support.context.contentResolver.openFileDescriptor(uri,"r")?.close() }
@@ -161,7 +161,7 @@ class ChatWorkflowUiTest {
             select("Signed synthetic test pack.kpack")
             val accepted=model.state.value;assertNull(accepted.answer);assertEquals(1,accepted.packs.size)
             assertEquals(expected.getString("manifest_sha256"),accepted.installed.single { it.active }.hash)
-            assertEquals(PackImportStage.entries.toList(),accepted.packImportEvents.map { it.stage })
+            assertEquals(PackImportStage.entries.filter { it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST },accepted.packImportEvents.map { it.stage })
             assertTrue(accepted.packImportEvents.all { it.state==PackImportState.PASSED })
             support.context.contentResolver.openFileDescriptor(uri,"r")!!.use { }
             compose.onNodeWithTag("pack-import-details").performScrollTo().performClick()

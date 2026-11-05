@@ -1,6 +1,26 @@
 # PackRAG-MoR
 
-**This branch: experimental M5b host work, limited to product testing.** Arabic
+**Current source checkpoint — 5 November 2026.** This repository contains the
+cumulative Android application, Python runtime, pack builders, tests and research
+through the improvement workspace checkpoint. Start with the
+[checkpoint guide](docs/CURRENT_CHECKPOINT_2026-11-05.md),
+[developer import](docs/DEVELOPER_IMPORT.md), [current status](STATUS.md),
+[remaining plan](PLAN.md) and [decisions](DECISIONS.md).
+The development app installs separately as **PackRAG Improved** and supports
+explicit unsigned developer pack import with visible trust labels. The repository
+also includes experimental admission and answer profiles, the French Labour Code
+builder, host/phone measurements, model comparisons and retrieval research.
+
+The agreed current **host evaluation baseline is six evidence chunks, 2,400 prompt
+tokens and 6,000 total context tokens**. This is a measured research profile.
+Android's existing QUOTES profile and the experimental host profiles have separate
+configurations and acceptance records. General conversation without a pack and
+message history remain pending. Experimental proposals, including language-based
+retrieval routing, are documented with their actual implementation status.
+
+## Historical baseline and earlier research
+
+**Earlier experimental M5b checkpoint.** Arabic
 reference/admission contracts and separate grounded-answer-v2 output checks were
 tested on the existing nine-article fixture. The owner stopped full-corpus
 expansion. The small product check still exposes misleading explanations and
@@ -17,7 +37,7 @@ A small on-device language model supported by signed, replaceable knowledge
 packs. PackRAG retrieves applicable evidence outside the model weights, then
 generates a source-bound answer locally.
 
-**Published baseline: the full project implementation through M4 (M0–M4).**
+**Original published baseline: the full project implementation through M4 (M0–M4).**
 This is the cumulative project, not an export of only the M4 changes. It starts from
 the verified M4 checkpoint `8f0ccaa5cfac125c2ec2adf291cef3d1d7d4c3b0`.
 M5–M8, final owner knowledge packs and final release acceptance remain unfinished.

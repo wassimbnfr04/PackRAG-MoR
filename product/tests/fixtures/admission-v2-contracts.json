@@ -1,0 +1,20 @@
+{
+  "profile_id": "candidate-admission-v2",
+  "purpose": "Fixed software expectations; not measured calibration or semantic judgments",
+  "gates": [
+    {"id":"LOWER_QUALIFYING", "signals":[[false,1,2,0.4,true,0.8,0.9],[false,2,1,0.95,true,0.8,0.9]],"expected":[false,true]},
+    {"id":"REVERSED", "signals":[[false,2,1,0.95,true,0.8,0.9],[false,1,2,0.4,true,0.8,0.9]],"expected":[true,false]},
+    {"id":"BOTH_QUALIFY", "signals":[[false,1,2,0.8,true,0.8,0.9],[false,2,1,0.95,true,0.8,0.9]],"expected":[true,true]},
+    {"id":"UNCALIBRATED_NO_GUESS", "signals":[[false,1,1,1.0,false,null,null],[true,null,null,0.0,false,null,null]],"expected":[false,true]},
+    {"id":"DENSE_ONLY_BOUNDARY", "signals":[[false,null,1,0.9,true,0.8,0.9],[false,null,2,0.99,true,0.8,0.9]],"expected":[true,false]},
+    {"id":"EMPTY", "signals":[],"expected":[]}
+  ],
+  "scopes": [
+    {"id":"IRRELEVANT_REMOVED","items":[["A",["s","a"],true,[]],["B",["t","b"],false,[]]],"expected":["A"]},
+    {"id":"TRANSITIVE_CYCLE","items":[["A",["s","a"],true,[["s","b"]]],["B",["s","b"],false,[["s","c"]]],["C",["s","c"],false,[["s","a"]]],["X",["t","x"],false,[]]],"expected":["A","B","C"]},
+    {"id":"MISSING_REQUIRED","items":[["A",["s","a"],true,[["s","missing"]]]],"error":"INCOMPLETE_LEGAL_CONFLICT_EVIDENCE"},
+    {"id":"UNUSED_BAD_BUNDLE","items":[["A",["s","a"],true,[]],["X",["t","x"],false,[["t","missing"]]]],"expected":["A"]},
+    {"id":"NO_ADMITTED_ROOT","items":[["X",["s","x"],false,[["s","missing"]]]],"expected":[]},
+    {"id":"PRESERVE_POOL_ORDER","items":[["C",["s","c"],true,[]],["A",["s","a"],true,[["s","b"]]],["B",["s","b"],false,[]]],"expected":["C","A","B"]}
+  ]
+}

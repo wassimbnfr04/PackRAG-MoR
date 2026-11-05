@@ -1,0 +1,107 @@
+{
+  "questions": 80,
+  "expected_outputs": 320,
+  "retrieval_article_recall": {
+    "1": {
+      "macro": 0.6552511415525114,
+      "all_required": 42,
+      "n": 73
+    },
+    "4": {
+      "macro": 0.8561643835616438,
+      "all_required": 59,
+      "n": 73
+    },
+    "6": {
+      "macro": 0.8789954337899544,
+      "all_required": 61,
+      "n": 73
+    },
+    "16": {
+      "macro": 0.910958904109589,
+      "all_required": 64,
+      "n": 73
+    },
+    "prompt": {
+      "macro": 0.8789954337899544,
+      "all_required": 61,
+      "n": 73
+    }
+  },
+  "execution": {
+    "lfm25": {
+      "n": 80,
+      "stops": {
+        "stop": 80
+      },
+      "exact_abstentions": 0,
+      "empty": 0,
+      "invalid_citation_id": 0,
+      "answers_without_citation": 8,
+      "maximum_context": 5223,
+      "median_host_seconds": 5.960999999999331,
+      "median_decode_tps": 208.32514569846649,
+      "median_native_completion": 1211.0,
+      "median_retokenized_reasoning": 824.0,
+      "median_retokenized_final": 311.5,
+      "observed_gpu_peak_mib": 1787,
+      "observed_gpu_peak_utilization": 90
+    },
+    "qwen35": {
+      "n": 80,
+      "stops": {
+        "length": 14,
+        "stop": 66
+      },
+      "exact_abstentions": 7,
+      "empty": 0,
+      "invalid_citation_id": 0,
+      "answers_without_citation": 23,
+      "maximum_context": 5984,
+      "median_host_seconds": 22.47650000000067,
+      "median_decode_tps": 198.9347613292236,
+      "median_native_completion": 4373.5,
+      "median_retokenized_reasoning": 3975.5,
+      "median_retokenized_final": 370.5,
+      "observed_gpu_peak_mib": 1526,
+      "observed_gpu_peak_utilization": 100
+    },
+    "lfm3": {
+      "n": 80,
+      "stops": {
+        "stop": 79,
+        "length": 1
+      },
+      "exact_abstentions": 11,
+      "empty": 0,
+      "invalid_citation_id": 0,
+      "answers_without_citation": 14,
+      "maximum_context": 5946,
+      "median_host_seconds": 12.444999999999709,
+      "median_decode_tps": 253.25700843007226,
+      "median_native_completion": 3099.0,
+      "median_retokenized_reasoning": 2624.5,
+      "median_retokenized_final": 464.0,
+      "observed_gpu_peak_mib": 1261,
+      "observed_gpu_peak_utilization": 100
+    },
+    "gemma4": {
+      "n": 80,
+      "stops": {
+        "stop": 80
+      },
+      "exact_abstentions": 4,
+      "empty": 0,
+      "invalid_citation_id": 0,
+      "answers_without_citation": 2,
+      "maximum_context": 5728,
+      "median_host_seconds": 6.08600000000024,
+      "median_decode_tps": 163.33739826561595,
+      "median_native_completion": 962.5,
+      "median_retokenized_reasoning": 683.5,
+      "median_retokenized_final": 248.5,
+      "observed_gpu_peak_mib": 1718,
+      "observed_gpu_peak_utilization": 79
+    }
+  }
+}

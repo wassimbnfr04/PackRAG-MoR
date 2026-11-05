@@ -18,7 +18,11 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
-        getByName("debug") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true") }
+        getByName("debug") {
+            applicationIdSuffix = ".improved"
+            versionNameSuffix = "-improved-dev"
+            buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true")
+        }
         getByName("release") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","false") }
         create("demo") {
             initWith(getByName("release"))

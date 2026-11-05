@@ -115,7 +115,9 @@ class LlamaBackend:
                 closing = self.tokenize('</think>', add_special=False)
                 if len(closing) != 1:
                     raise RuntimeContractError('GENERATION_UNUSABLE')
-                if structured and policy.phase != 'free':
+                if type(policy).__module__ == 'product.packrag.plain_policy':
+                    decoder=None
+                elif structured and policy.phase != 'free':
                     from .structured_output import grammar
                     decoder=grammar(prompt.parts,prompt.bundles,selection=policy.phase=='select')
                 elif structured:

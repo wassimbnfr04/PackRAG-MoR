@@ -59,7 +59,7 @@ object ArchivePolicy {
         return result
     }
     private data class Entry(val name: String, val raw: ByteArray, val version: Int, val flags: Int, val method: Int, val crc: Long, val compressed: Long, val size: Long, val local: Long)
-    fun audit(file: File) {
+    fun audit(file: File, allowUnsigned: Boolean = false) {
         RandomAccessFile(file,"r").use { input ->
             val length = input.length(); require(length in 22..MAX_TRANSPORT)
             fun read(offset: Long, count: Int, end: Long = length): ByteArray {
@@ -88,8 +88,9 @@ object ArchivePolicy {
                 entries.add(Entry(path,name,version,flags,method,crc,compressed,size,u32(fixed,42)))
                 offset += 46+nl+el+cl; require(offset <= end)
             }
-            require(offset == end && entries.map { it.name }.containsAll(controls))
-            require(entries.single { it.name == "manifest.json" }.size <= 1024*1024 && entries.single { it.name == "manifest.sig" }.size == 64L)
+            require(offset == end && entries.map { it.name }.containsAll(if(allowUnsigned) setOf("manifest.json") else controls))
+            require(entries.single { it.name == "manifest.json" }.size <= 1024*1024)
+            entries.singleOrNull { it.name == "manifest.sig" }?.let { require(it.size == 64L) }
             var cursor = 0L
             for(entry in entries.sortedBy { it.local }) {
                 require(entry.local == cursor) { "Overlapping/hidden ZIP local records" }

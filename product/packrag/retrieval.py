@@ -13,7 +13,7 @@ from .query_unicode import contains_alias, word_terms
 from .temporal import iso_date
 from .validity import validity_provenance
 from .conflicts import ConflictNode, ConflictEdge, ConflictDecision, resolve_conflicts, resolved_interpretation
-from .relevance import RelevanceSignal, mark_relevance
+from .relevance import RelevanceSignal, mark_relevance, mark_relevance_v2
 from .evidence import EvidenceOrigin, capture_origin
 
 
@@ -161,7 +161,7 @@ def local_fused_limit(candidates: list[Candidate]) -> list[Candidate]:
     return [item for item in candidates if item.origin_key in admitted]
 
 
-def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray) -> tuple[list[Candidate], bool]:
+def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray, *, candidate_wise=False) -> tuple[list[Candidate], bool]:
     if vector.shape != (384,) or not np.isfinite(vector).all() or abs(float(np.linalg.norm(vector)) - 1) > .01:
         raise RuntimeContractError("Invalid query embedding")
     all_candidates = []
@@ -174,10 +174,10 @@ def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray) 
         candidates, _ = retrieve_pack(pack, query, vector, limit=False)
         all_candidates.extend(candidates)
     all_candidates.sort(key=lambda item: item.key)
-    return merge_candidates(packs, all_candidates, interpretations)
+    return merge_candidates(packs, all_candidates, interpretations, candidate_wise=candidate_wise)
 
 
-def merge_candidates(packs, all_candidates, interpretations, relevance=None):
+def merge_candidates(packs, all_candidates, interpretations, relevance=None, *, candidate_wise=False):
     """Shared conflict/cap/identity handling; old default admission unchanged."""
     nodes = [ConflictNode(item.origin_key, item.chunk["sha256_original"], item.chunk["text_sha256"],
         item.pack.manifest["domain"], item.pack.manifest["publisher"]["key_id"], item.chunk["jurisdiction"],
@@ -229,6 +229,6 @@ def merge_candidates(packs, all_candidates, interpretations, relevance=None):
         signals.append(RelevanceSignal(item.exact, item.sparse_rank, item.dense_rank, item.dense_cosine,
             calibration.get("status", "CALIBRATED") != "UNCALIBRATED", calibration["min_agreed_dense_cosine"],
             calibration["min_dense_only_cosine"]))
-    flags = mark_relevance(signals) if relevance is None else relevance(merged)
+    flags = (mark_relevance_v2(signals) if candidate_wise else mark_relevance(signals)) if relevance is None else relevance(merged)
     return [Candidate(**{**item.__dict__, "relevant": flag, "final_rank": index})
             for index, (item, flag) in enumerate(zip(merged, flags, strict=True), 1)], ambiguous

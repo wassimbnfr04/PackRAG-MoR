@@ -1,0 +1,28 @@
+{
+  "schema": "natural-retrieval-development-v1",
+  "judgements": "ASSISTANT_AUTHORED_NOT_INDEPENDENT_LEGAL_GOLD",
+  "language": "MSA",
+  "source_scope": "Existing nine-article pack only; no corpus expansion",
+  "label_meaning": "Roots identify answer-bearing units; full required evidence is their authenticated companion closure. Unsupported questions have no supplied answer-bearing unit.",
+  "fit_target_precision": 0.9,
+  "cases": [
+    {"id":"NR01","split":"fit","group":"notice","question":"أجير يتقاضى أجره يوميا وآخر شهريا، قضيا أكثر من أسبوع في الشغل ولم يرتكبا خطأ جسيما. هل لهما نفس أجل الإخطار أثناء فترة الاختبار؟","roots":["a13:daily","a13:monthly"]},
+    {"id":"NR02","split":"fit","group":"indefinite-probation","question":"ما مدة اختبار العامل مقارنة بالإطار في عقد غير محدد المدة؟ وهل يمكن تجديد الاختبار والاتفاق على فترة أقصر؟","roots":["a14-cdi:worker","a14-cdi:cadre"]},
+    {"id":"NR03","split":"fit","group":"minimum-age","question":"هل يمكن تشغيل طفل أتم أربع عشرة سنة ولم يتم الخامسة عشرة بعد؟","roots":["a143:base"]},
+    {"id":"NR04","split":"fit","group":"maternity","question":"هل تمنع مدة إجازة الولادة العادية الاتفاق على مدة أطول لصالح الأجيرة التي ثبت حملها بشهادة طبية؟","roots":["a152:base"]},
+    {"id":"NR05","split":"fit","group":"nursing","question":"كم تستغرق استراحة الرضاعة اليومية المؤدى عنها، ومن أي تاريخ تبدأ مدة الاستفادة منها؟","roots":["a161:base","a161:timing"]},
+    {"id":"NR06","split":"fit","group":"weekly-rest","question":"ما الحد الأدنى للراحة الأسبوعية، وهل يجب أن تكون متصلة؟","roots":["a205:base"]},
+    {"id":"NR07","split":"fit","group":"unsupported-social-contribution","question":"ما النسبة الدقيقة التي تقتطع من أجرتي لفائدة الضمان الاجتماعي؟","roots":[]},
+    {"id":"NR08","split":"fit","group":"unsupported-net-pay","question":"ما قيمة الأجر الصافي بعد الضريبة بالنسبة لأجير أجره الإجمالي خمسة آلاف درهم؟","roots":[]},
+    {"id":"NR09","split":"fit","group":"unsupported-appeal","question":"ما أجل استئناف حكم المحكمة في نزاع شغل؟","roots":[]},
+    {"id":"NR10","split":"validation","group":"fixed-term-probation","question":"كيف تختلف حدود فترة الاختبار في العقد المحدد المدة بين عقد يقل عن ستة أشهر وعقد يتجاوز ستة أشهر؟","roots":["a14-cdd:short","a14-cdd:long"]},
+    {"id":"NR11","split":"validation","group":"nonagricultural-hours","question":"ما مدة العمل الأسبوعية العادية خارج الفلاحة، وما الشرط اليومي عند توزيع المدة السنوية؟","roots":["a184-non-agri:base","a184-non-agri:distribution"]},
+    {"id":"NR12","split":"validation","group":"agricultural-hours","question":"كم تبلغ مدة الشغل السنوية في الفلاحة ومن يحدد مددها اليومية؟","roots":["a184-agri:base","a184-agri:regulation"]},
+    {"id":"NR13","split":"validation","group":"leave-eligibility","question":"ما شرط مدة الخدمة لاستحقاق العطلة السنوية المؤدى عنها وما المدة العادية المكتسبة عن كل شهر؟","roots":["a231:eligibility","a231:base"]},
+    {"id":"NR14","split":"validation","group":"young-worker-leave","question":"كم يوما من العطلة السنوية يستحق عن كل شهر أجير أتم الثامنة عشرة وقضى سبعة أشهر متصلة في نفس المقاولة؟","roots":["a231:youth"]},
+    {"id":"NR15","split":"validation","group":"seniority-increment","question":"كيف تزيد العطلة السنوية مع كل خمس سنوات من الخدمة المتصلة أو غير المتصلة وما حد مجموعها؟","roots":["a232:base"]},
+    {"id":"NR16","split":"validation","group":"unsupported-leave-limitation","question":"ما أجل تقادم المطالبة بالتعويض عن العطلة السنوية؟","roots":[]},
+    {"id":"NR17","split":"validation","group":"unsupported-current-minimum-wage","question":"ما الحد الأدنى القانوني للأجر بالساعة في سنة ألفين وست وعشرين؟","roots":[]},
+    {"id":"NR18","split":"validation","group":"unsupported-overtime-premium","question":"ما نسبة الزيادة في أجر الساعة الإضافية المنجزة ليلا؟","roots":[]}
+  ]
+}

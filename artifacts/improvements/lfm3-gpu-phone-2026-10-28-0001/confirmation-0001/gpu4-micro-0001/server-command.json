@@ -1,0 +1,8 @@
+{
+  "command": "echo $$; export LD_LIBRARY_PATH=/data/local/tmp/packrag-lfm3-budget-20261028-gpu-shared:/data/local/tmp/packrag-lfm3-budget-20261028; export GGML_BACKEND_PATH=/data/local/tmp/packrag-lfm3-budget-20261028-gpu-shared/libggml-vulkan.so; exec /data/local/tmp/packrag-lfm3-budget-20261028/llama-server -m /data/local/tmp/packrag-lfm3-budget-20261028/LFM3-1.7B-QAD-Q4_0.gguf -c 6144 -t 4 -tb 4 -ngl 99 --device Vulkan0 -np 1 --host 127.0.0.1 --port 32951 --jinja --reasoning on --no-warmup --perf -lv 3",
+  "threads": 4,
+  "gpu_layers_requested": 99,
+  "context": 6144,
+  "model_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+  "gpu_plugin_env": true
+}

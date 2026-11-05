@@ -1,0 +1,142 @@
+[
+  {
+    "cap": 0,
+    "prompt_tail": "ic question briefly.<turn|>\n<|turn>user\nWhat is 139 multiplied by 27?<turn|>\n<|turn>model\n",
+    "prompt_tokens_estimate": 34,
+    "reason_retokenized": 0,
+    "final": "The user wants to find the product of 139 and 27.\n\n    139 * 27\n\n    I can break this down:\n    139 * 20 = 2780\n    139 * 7 = (140 - 1) * 7 = 980 - 7 = 973\n    2780 + 973 = 3753\n\n    Alternatively:\n    139 * 27\n    139 * 20 = 2780\n    139 * 7 = 973\n    2780 + 973 = 3753\n\n    Let's verify:\n    139 * 27\n    139 * 3 = 417\n    139 * 20 = 2780\n    2780 + 417 = 3197 (Wait, calculation error in the first method)\n\n    Let's re-do the first method:\n    139 * 27\n    13",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 34,
+      "total_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish": "length",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 34,
+      "prompt_ms": 6088.366,
+      "prompt_per_token_ms": 179.0695882352941,
+      "prompt_per_second": 5.584421173102931,
+      "predicted_n": 256,
+      "predicted_ms": 2279.069,
+      "predicted_per_token_ms": 8.937525490196078,
+      "predicted_per_second": 111.88779277854248
+    },
+    "response_keys": [
+      "choices",
+      "created",
+      "model",
+      "system_fingerprint",
+      "object",
+      "usage",
+      "id",
+      "timings"
+    ],
+    "choice_keys": [
+      "finish_reason",
+      "index",
+      "message"
+    ],
+    "message_keys": [
+      "role",
+      "content"
+    ]
+  },
+  {
+    "cap": 32,
+    "prompt_tail": "ic question briefly.<turn|>\n<|turn>user\nWhat is 139 multiplied by 27?<turn|>\n<|turn>model\n",
+    "prompt_tokens_estimate": 34,
+    "reason_retokenized": 31,
+    "final": "3753",
+    "usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 34,
+      "total_tokens": 74,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 34,
+      "prompt_ms": 44.12,
+      "prompt_per_token_ms": 1.2976470588235294,
+      "prompt_per_second": 770.6255666364461,
+      "predicted_n": 40,
+      "predicted_ms": 242.56,
+      "predicted_per_token_ms": 6.21948717948718,
+      "predicted_per_second": 160.7849604221636
+    },
+    "response_keys": [
+      "choices",
+      "created",
+      "model",
+      "system_fingerprint",
+      "object",
+      "usage",
+      "id",
+      "timings"
+    ],
+    "choice_keys": [
+      "finish_reason",
+      "index",
+      "message"
+    ],
+    "message_keys": [
+      "role",
+      "content",
+      "reasoning_content"
+    ]
+  },
+  {
+    "cap": 128,
+    "prompt_tail": "ic question briefly.<turn|>\n<|turn>user\nWhat is 139 multiplied by 27?<turn|>\n<|turn>model\n",
+    "prompt_tokens_estimate": 34,
+    "reason_retokenized": 127,
+    "final": "3753",
+    "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 34,
+      "total_tokens": 170,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 34,
+      "prompt_ms": 43.991,
+      "prompt_per_token_ms": 1.2938529411764705,
+      "prompt_per_second": 772.8853629151417,
+      "predicted_n": 136,
+      "predicted_ms": 806.54,
+      "predicted_per_token_ms": 5.97437037037037,
+      "predicted_per_second": 167.38165497061522
+    },
+    "response_keys": [
+      "choices",
+      "created",
+      "model",
+      "system_fingerprint",
+      "object",
+      "usage",
+      "id",
+      "timings"
+    ],
+    "choice_keys": [
+      "finish_reason",
+      "index",
+      "message"
+    ],
+    "message_keys": [
+      "role",
+      "content",
+      "reasoning_content"
+    ]
+  }
+]

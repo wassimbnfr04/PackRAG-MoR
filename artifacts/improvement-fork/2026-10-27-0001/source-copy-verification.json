@@ -1,0 +1,2397 @@
+{
+  "files": [
+    {
+      "path": "product/README.md",
+      "sha256": "27784ebf9449131efc299432079082d8c1e3cfaad80863ffebd3e0a4d9a0e5f8"
+    },
+    {
+      "path": "product/__init__.py",
+      "sha256": "8f0da69d8cd318903b68be02935b3127c57ccdce8b5c8dbb2f7d5c8c64e92701"
+    },
+    {
+      "path": "product/android/build.gradle.kts",
+      "sha256": "ac536537453e051d7d50470886d0b422e84b1cbbb69e209f3e7fd19a419c26f5"
+    },
+    {
+      "path": "product/android/settings.gradle.kts",
+      "sha256": "7be82ca74984fa2faaf42e8e9b209d94ef4048424800127fba36a82e4d5fab3d"
+    },
+    {
+      "path": "product/config/ar-language-v1-vectors.json",
+      "sha256": "a7e7057ce6a279b913a13c056f0b234faf94b4922a2c40cded639d8ab7e4d59c"
+    },
+    {
+      "path": "product/config/asset-downloads.json",
+      "sha256": "74e84f2417eb155e8ff360e7a355874cfcb5dca046f6758e88dce17c73917f05"
+    },
+    {
+      "path": "product/config/generation-profile-grounded-answer-v1.json",
+      "sha256": "c3cb5abad44e95c52f351fe32c6b8cf66a5f41d21089d29c7c86d2aeeba3895c"
+    },
+    {
+      "path": "product/config/generation-profile-grounded-answer-v2.json",
+      "sha256": "ef5d68c353624bfc510961ff80df1e87e44e701671e4c5bfbdf0daec4fb5f38b"
+    },
+    {
+      "path": "product/config/generation-profile-quotes-research-v2.json",
+      "sha256": "6025164a15398885ba49903e77bff4cbfe6af8ac555979bceca0cb9bab826718"
+    },
+    {
+      "path": "product/config/generation-profile-quotes-v1.json",
+      "sha256": "dae71e602caa7f10e9030f4a19e21b44d513067ebccbc9ccee600b996965225d"
+    },
+    {
+      "path": "product/config/generation-profile-structured-v1.json",
+      "sha256": "d9fb1c850e501b51ffb89e844791530be49b5704202fdba17b7060dafb925644"
+    },
+    {
+      "path": "product/config/grounded-v2-shared-vectors.json",
+      "sha256": "215cac356f2ec3ae8dd56e60e7444d7b0a5d0f86a17470d6282ac01d7e714914"
+    },
+    {
+      "path": "product/config/m5-host-native-runtime.json",
+      "sha256": "18a7ec81cd8409efb5b9ab555f758f371f8d684d012981fda4363a7de680572e"
+    },
+    {
+      "path": "product/config/portable-names.json",
+      "sha256": "09e47a45a6a1c07a2446560f344f3b875333589a6237291876bca0a5dccffe8c"
+    },
+    {
+      "path": "product/config/query-unicode15.json",
+      "sha256": "3fa30da03423d95c0d9943c401d61a105969a55ec62a2c8432e2659a5f31e557"
+    },
+    {
+      "path": "product/config/release-trust.json",
+      "sha256": "2bf01e87216790babca17fd0990731cf57a3877430a9662642a0f5e0d99c87a5"
+    },
+    {
+      "path": "product/config/retrieval-profile-m5b-ar-v1.json",
+      "sha256": "7de6d04f35af7e3203700df5bfd812e4835a8c486016f1376bae91b0a3369198"
+    },
+    {
+      "path": "product/config/runtime-profile.json",
+      "sha256": "2e8fdf29ae3dcca7b6e85aa9bcc0196d182d98c341949d1a46bd779d9e39dc2d"
+    },
+    {
+      "path": "product/config/toolchain.lock.json",
+      "sha256": "f0c567c52aa550ed2ca92c104bf1e89c838ab6879d50c3f041476a86a096117c"
+    },
+    {
+      "path": "product/config/windows-toolchain-downloads.json",
+      "sha256": "dcd980fb77f560d318bdf32165caed89a3769250ae9874a468df8ba798dfac21"
+    },
+    {
+      "path": "product/licenses/Unicode15-NOTICE.md",
+      "sha256": "fca83bbc2e25602d74a421ec42addfaebf891649953862988043bd2c8488bdc3"
+    },
+    {
+      "path": "product/packrag/archive.py",
+      "sha256": "1c79aa87bcb493f619c0c72796fc75aef9bdf167cd4b3db062ca33e151b0bf28"
+    },
+    {
+      "path": "product/packrag/calibration.py",
+      "sha256": "8a758eb4580bd27de21b4eaa8a826b7632c7982f735c7d4a80fe0ac488391e53"
+    },
+    {
+      "path": "product/packrag/config.py",
+      "sha256": "4cb83f9cf0ea8b3933db5ccac5da47e086da46fc2c6df8b970d501878a687c86"
+    },
+    {
+      "path": "product/packrag/conflicts.py",
+      "sha256": "687dd085bca1d48e891cb65bf1c76c3ddce53ddc93a809ebf8c01cc3fe7adffd"
+    },
+    {
+      "path": "product/packrag/database.py",
+      "sha256": "108ce1d70ee36d8e34de3bee0b94c49eea00f38f7208c571c48fa39fdbe58164"
+    },
+    {
+      "path": "product/packrag/developer_pack.py",
+      "sha256": "870cda197a9bd835eaa0750e34412e6d6211004cfc7d0fb10765603a7748f257"
+    },
+    {
+      "path": "product/packrag/embedding.py",
+      "sha256": "008abd7797d25c716fad53ac1ae66b7a918d94f2d4b9c3d08709cb9155082c6a"
+    },
+    {
+      "path": "product/packrag/errors.py",
+      "sha256": "5f36ae5b6d1df072e9e5ceb812516491014449ff358a20699dd61d09fbecba5c"
+    },
+    {
+      "path": "product/packrag/evidence.py",
+      "sha256": "b0c027e5894d9ce60c980acbabc94be2ab5ff7f36ce7346229fe9fb1a9381264"
+    },
+    {
+      "path": "product/packrag/evidence_structure.py",
+      "sha256": "5e30ffcb1e5713bc9e169fc52530174154cd56d17a76aa464e5785dc9207ff6b"
+    },
+    {
+      "path": "product/packrag/generation_policy.py",
+      "sha256": "b7373900d73214aff9ae55b131f1ff3da9a891c5910099f83e661a9566e9a399"
+    },
+    {
+      "path": "product/packrag/generator.py",
+      "sha256": "22f5e7ad3566ec005bbd195d9566a038ec825d01591b126074f4e81920f6110a"
+    },
+    {
+      "path": "product/packrag/generator_api.py",
+      "sha256": "b46b0f22b702a16dee908ce8d14e0b2749caa68eb1dd1f88e553a84d4850b797"
+    },
+    {
+      "path": "product/packrag/grounded_policy.py",
+      "sha256": "8f300ebcace226593f1593b51d39b0284b4d0c187f4f1be877fecd06f793121f"
+    },
+    {
+      "path": "product/packrag/grounded_v2.py",
+      "sha256": "3fbe7a147f5ed27ee2e2417aef43a4d01ee53b7f4e9ace2f3fd4dacae13bc842"
+    },
+    {
+      "path": "product/packrag/grounded_validation.py",
+      "sha256": "c3281fd946e63ad03eed7dba25f7d8297774044310003ffce9b5c571ef92dca4"
+    },
+    {
+      "path": "product/packrag/json_bounds.py",
+      "sha256": "842062bb74c77e4b0e1c323bbcf59674db87d6f8a0a1566a5c72ee6b92cb7aa5"
+    },
+    {
+      "path": "product/packrag/kdx.py",
+      "sha256": "f19137a02b687c78b64b5bd15b1e44586cebb05507cd869e6651fd4c99795266"
+    },
+    {
+      "path": "product/packrag/languages.py",
+      "sha256": "9b25433e0dcf7e75ca354e91a4f13d7d7b2c1e770986b859fe03e4d5f0da935c"
+    },
+    {
+      "path": "product/packrag/manifest.py",
+      "sha256": "07bde79e3aff5a101c56001d263d765767b4638a15d052c1ce74fccc3e109b59"
+    },
+    {
+      "path": "product/packrag/normalization.py",
+      "sha256": "3149609739fc35f70e631f34a968f42ebcd640bc16809d67cc78bf87df0bbc0e"
+    },
+    {
+      "path": "product/packrag/output.py",
+      "sha256": "e0fc93715cb8015c45eaf9973dbc4688478bd14c7e601b0dd92158e33b2a83ff"
+    },
+    {
+      "path": "product/packrag/packs.py",
+      "sha256": "bba8bc6ef2fc435f52825ef9988866129b0e6dac8c6e8e1d8b63a5ab41e1cb08"
+    },
+    {
+      "path": "product/packrag/parent_evidence.py",
+      "sha256": "98c64e3a3459f8e35709f0d32424ba6400543a30b1c72fec83d226608ce0db99"
+    },
+    {
+      "path": "product/packrag/portable_names.py",
+      "sha256": "5e53dfca463ef749bf0b02653acefc44ed0e34220b974707c83e428960631647"
+    },
+    {
+      "path": "product/packrag/prompt.py",
+      "sha256": "5b7ec11bee07b0c7dcdb56d52b246fee98a68742791c01c9365eecb596839500"
+    },
+    {
+      "path": "product/packrag/quantity_provenance.py",
+      "sha256": "693dcb03fec7b2b04068b6e97b05a6307be8c2f12b4fc6e8a545cf2350b1cd86"
+    },
+    {
+      "path": "product/packrag/query_unicode.py",
+      "sha256": "fbfbb627770f9c1ccded2d94975be64e8c69d2f06414f1526d711b7426bb5fe3"
+    },
+    {
+      "path": "product/packrag/relevance.py",
+      "sha256": "1b69ef1db253bec45af0d0b62e0812c95f78e5c86130b67717a200eaa254d861"
+    },
+    {
+      "path": "product/packrag/representations.py",
+      "sha256": "09b31683b3d6e556034531dc016dcecf487e26290ae6e8cc561ec1baf492c5dd"
+    },
+    {
+      "path": "product/packrag/retrieval.py",
+      "sha256": "b465a2c4fd2049edea7d3825ce2c22f3207512dd849a14beb70c74d2def51ad2"
+    },
+    {
+      "path": "product/packrag/retrieval_m5b.py",
+      "sha256": "007f7304831708e69045875dfef7dd1de577f29b14cac09f087da022b7f3b1ed"
+    },
+    {
+      "path": "product/packrag/runtime.py",
+      "sha256": "ce6825ba675c24b58fa401da484fe1f8d4b5adf52f783a57b3a1ab89a0002d62"
+    },
+    {
+      "path": "product/packrag/selection.py",
+      "sha256": "fff53092216ce62880e991d4cebb592cba684ba153fc1f61aa2ade5838e04d7c"
+    },
+    {
+      "path": "product/packrag/source_attribution.py",
+      "sha256": "6a1aabb2f346f84edcc45f93563e5a38d084094f42b0e32357f4f330d18cc4de"
+    },
+    {
+      "path": "product/packrag/source_metadata.py",
+      "sha256": "5db08ab233c46a4da06be3ddc6f250d840fd77fe529aeb1be230d99c1731197c"
+    },
+    {
+      "path": "product/packrag/structured_output.py",
+      "sha256": "5b193eed567645cc7cf90ecf92d973e27156ceac9218178f74bd3dd5b60d3446"
+    },
+    {
+      "path": "product/packrag/structured_policy.py",
+      "sha256": "f3faeac9c57aad66790f7d4660d367ac03cc579264ea47c9903182af4f8ba193"
+    },
+    {
+      "path": "product/packrag/structured_runtime.py",
+      "sha256": "ce533f7dfdd0a21996452cef4a23b63507bb57108d8470790ba5144397dc1323"
+    },
+    {
+      "path": "product/packrag/temporal.py",
+      "sha256": "7072b7d3ba72941f3123db200da818643402adc020c88924b8e4d21930b9ed49"
+    },
+    {
+      "path": "product/packrag/trust.py",
+      "sha256": "ce151209db00aa948525c08cc0fdb2a6215c6a6780e17524068fe7c20e570bd3"
+    },
+    {
+      "path": "product/packrag/validation.py",
+      "sha256": "8e00fcb571e09bb1804fac173c2a4a241a2b6a2afc297acc83e3acf6176ccd42"
+    },
+    {
+      "path": "product/packrag/validity.py",
+      "sha256": "5b73e5f2fdc9399731bd5640db387578194589ba906bbbb4d88af0db82a6b959"
+    },
+    {
+      "path": "product/packrag/__init__.py",
+      "sha256": "4b39d1e6734b62175e3741414efb5faa4130086f89ab8eb034fb9e03cb85c0be"
+    },
+    {
+      "path": "product/tests/database-cases.json",
+      "sha256": "7f312b6f005e0a39f5a3d17b9956634ddaadffbdc01dbcb25c07a80c0fe80112"
+    },
+    {
+      "path": "product/tests/format-cases.json",
+      "sha256": "4cdd402e1baefb9aa12cc0642d3d6f71fcf0b0ddb6759853609e91b5a48fd627"
+    },
+    {
+      "path": "product/tests/grounded-validation-cases.json",
+      "sha256": "0726ff651452709e5ebca2c7c1e260955c5e5da91a48ffd8f00ce7bf11914573"
+    },
+    {
+      "path": "product/tests/manifest-cases.json",
+      "sha256": "2d1358df3f24b86262e0c53f69a6ad7b80758fe6ba6a9c1423f887ed1460d97c"
+    },
+    {
+      "path": "product/tests/query-contract-cases.json",
+      "sha256": "8d0788f423c080c1b98052aa3759ca18f84844d5b6700f982b361c5d1e94ec1f"
+    },
+    {
+      "path": "product/tests/query-unicode-cases.json",
+      "sha256": "ed67cbf05199d4de768f6080b2449b4ff2169668f7c8ce025ec4b7cb33f2273c"
+    },
+    {
+      "path": "product/tests/test_android_test_selection.py",
+      "sha256": "e28798670b4586993e1db4b390aa87a2fca8a7eed0391951877be7438aeaa68d"
+    },
+    {
+      "path": "product/tests/test_archive.py",
+      "sha256": "51bd917dac62962c53769596635b62a0700407d06405d1bce81095e51444ef62"
+    },
+    {
+      "path": "product/tests/test_conflicts.py",
+      "sha256": "8fe4a81515d2dcd6b58d2a42803e0fcdda57bb9249868393a316b5e9b65e1980"
+    },
+    {
+      "path": "product/tests/test_conflict_integration.py",
+      "sha256": "d5d511f10666dcee0862a395ef92936cc6fb611d9cd6f257032fd5f8157a18fb"
+    },
+    {
+      "path": "product/tests/test_database.py",
+      "sha256": "575d08fda95dfb78f0594a2c1ae12b055b93206872f1d7b8c9bae068e4406a98"
+    },
+    {
+      "path": "product/tests/test_data_types.py",
+      "sha256": "ca87b7c1b21b62e5454ea8bdf332e29514160b17e23d79a80dec7f99b963aa1c"
+    },
+    {
+      "path": "product/tests/test_enfr_diagnostic.py",
+      "sha256": "71619aac090c3759813fa501cd4bec5567265a751b2be420511ddb1cda99885e"
+    },
+    {
+      "path": "product/tests/test_evidence_ownership.py",
+      "sha256": "fce4a65000eda4ef503353dfb84332cac594feb5942ad5e9d5c724ed3cddc7b2"
+    },
+    {
+      "path": "product/tests/test_foundation.py",
+      "sha256": "77caf599045ad5c921c1f2bb1adf9bd1e0059abf7f648eb937960b2b7f5b3c77"
+    },
+    {
+      "path": "product/tests/test_generator_api.py",
+      "sha256": "55c56954ab59a671b38db5153f6c2e16562d99256378202730a8ba319f41c9a4"
+    },
+    {
+      "path": "product/tests/test_grounded_language_parent.py",
+      "sha256": "c36c3a0f33cd15b46a07db60258fb242479ab9d1a6e64be40c009d19873f955c"
+    },
+    {
+      "path": "product/tests/test_grounded_post_audit.py",
+      "sha256": "592fc92ca24910e5559aff43a7a5b942606979dbd8e3120b0720e13fd85d4181"
+    },
+    {
+      "path": "product/tests/test_grounded_validation.py",
+      "sha256": "a73aa5ea5cd1265b619009c7fc91a25a1f8e6d90e2aa38d32c7ca0e9d708f45c"
+    },
+    {
+      "path": "product/tests/test_labour_article_pilot.py",
+      "sha256": "526b75eb950b8627502ce66e1d99ccb8e487aab0ce8d9fe27f61571ba1df520a"
+    },
+    {
+      "path": "product/tests/test_lifecycle_fixtures.py",
+      "sha256": "3aae10b28496f39d3c26ed684d72126b774d6dfe5ac43b32b6087f5af00ac2dc"
+    },
+    {
+      "path": "product/tests/test_m5b_admission.py",
+      "sha256": "9b3293cad56b37c08931008a84f4f27c17935748abf6e525f636d14034227e32"
+    },
+    {
+      "path": "product/tests/test_m5b_ar_language.py",
+      "sha256": "8eb689983450b1692503f7fbe1056425dc434034cd1428d313263fd0cf0043a3"
+    },
+    {
+      "path": "product/tests/test_m5b_corpus.py",
+      "sha256": "7b1f563a9b81215ca4f55539af6c66d7e59b370750d1b6e3dba177486c371b85"
+    },
+    {
+      "path": "product/tests/test_m5b_grounded_v2.py",
+      "sha256": "0ed59982f05c559d20200828ef0e259cad6a073f47d8d214c0e2437021d7d38e"
+    },
+    {
+      "path": "product/tests/test_m5b_product_check.py",
+      "sha256": "91e9cdc100a9681f9c819c39cf89516d3273a7122bcf9d387f450b4e4890b7fa"
+    },
+    {
+      "path": "product/tests/test_m5_eval_contract.py",
+      "sha256": "fdd3f289bb2513fd9b666768f53b25e0fa6a480ae793111a1c43cbe41f3fa185"
+    },
+    {
+      "path": "product/tests/test_manifest.py",
+      "sha256": "8ec482e4ab5fe993424b89e9a06ef88ade65f01ef77e57a5a070ba5a7105515c"
+    },
+    {
+      "path": "product/tests/test_msa_budget_diagnostic.py",
+      "sha256": "ccfb850ca13765b0f2878e7fb62a3df0f29aab17b7750b9d54bab1aee3636909"
+    },
+    {
+      "path": "product/tests/test_plain_diagnostic.py",
+      "sha256": "b76441952cead9d5ca82ef4bbce76582cb50a48866113a29253c461c2868e780"
+    },
+    {
+      "path": "product/tests/test_prompt_serialization.py",
+      "sha256": "78d64f2897c704c09da8e6e2d167abde16f594747cc0e78585183999c1076902"
+    },
+    {
+      "path": "product/tests/test_public_evidence_boundary.py",
+      "sha256": "0ac0f70d0b5e2d4a62744cf7b4620213367bb30e0e49dbbdfa628ce092270a02"
+    },
+    {
+      "path": "product/tests/test_query_identifiers.py",
+      "sha256": "48b01e37fc743ce1fe306804cbb42a834cfd806213e37b883674401b346db36e"
+    },
+    {
+      "path": "product/tests/test_query_unicode.py",
+      "sha256": "bfb364b1a1866c5e13273c56bc0625897d50235e8702a57e4bbb6ae5ad2e2ab0"
+    },
+    {
+      "path": "product/tests/test_quote_generation.py",
+      "sha256": "3d878650d8df742dd8adacfde5b3786231dfb79b8709f7a4fff100013cac2ca2"
+    },
+    {
+      "path": "product/tests/test_release_trust.py",
+      "sha256": "cf0a999799081bf19530e133114d27fcd7b176abbca96cd51e85ef8461ce2f07"
+    },
+    {
+      "path": "product/tests/test_relevance_gate.py",
+      "sha256": "5af6b4d9b40f46876654170a3a9043e7a2f640052d00a0032812c39a264412e8"
+    },
+    {
+      "path": "product/tests/test_relevance_integration.py",
+      "sha256": "e65a91482c8a8ec0fa6a451ef85a95ea48824c9053bad10f9298de6a96766372"
+    },
+    {
+      "path": "product/tests/test_representations.py",
+      "sha256": "ee3326e0e0a2d1a21c34961f3d3eea4ae09b300657ff6adc574fa8e3991a618e"
+    },
+    {
+      "path": "product/tests/test_representation_integration.py",
+      "sha256": "60f1b1c832e81f9bd122cf0cbad73818a1aa656d2a8d73cc1d3caabdd30a157a"
+    },
+    {
+      "path": "product/tests/test_runtime_contracts.py",
+      "sha256": "8347c686c957cf4e35beda1a0b2c0df68f038583070bd1c2d554e6b773c73eb3"
+    },
+    {
+      "path": "product/tests/test_security_hardening.py",
+      "sha256": "8a3d3dcbb7e7e10fab83d56fba2367033d9cade9750eb087b18d2bc1c321e9e4"
+    },
+    {
+      "path": "product/tests/test_selection.py",
+      "sha256": "6e61776deffdba7dbea57ca8256aae065b4bf11bf163c5c3c81d2373732f0fb1"
+    },
+    {
+      "path": "product/tests/test_selection_format_reference.py",
+      "sha256": "1d47df8148d2685254bb6e147a7f6a66cf4ec06e0191f357f1de7d2add5d8953"
+    },
+    {
+      "path": "product/tests/test_selection_integration.py",
+      "sha256": "1284ac57cb0f93cfc16756774b6c5e8f58cf7de151814a852ee5816142e11066"
+    },
+    {
+      "path": "product/tests/test_source_attribution.py",
+      "sha256": "863e9d9187ab87a9bc613dd9cce749d7dc3089f5bd21cdd59722d724bcfc86f1"
+    },
+    {
+      "path": "product/tests/test_source_metadata.py",
+      "sha256": "74c3ab77650d71d63709aeaae485c9db3bd7eeeabbc396e30da358ca0c0c2afe"
+    },
+    {
+      "path": "product/tests/test_source_text.py",
+      "sha256": "1f12467bf4e6cac35695f835667e1a8e560667a6715abc465f73e67f46c398f2"
+    },
+    {
+      "path": "product/tests/test_structured_answer.py",
+      "sha256": "1302b08891ae809c7c09c6e85f4eb35b86b6236325855d5e2f48da611b27d37e"
+    },
+    {
+      "path": "product/tests/test_structured_runtime.py",
+      "sha256": "b8a425f87dc4d0c3561dc81ce5d8000963bc3988a49ba6874fc073be2c2e4300"
+    },
+    {
+      "path": "product/tests/test_validation_order.py",
+      "sha256": "09ab2f15a97dcdb218ad6b00383d2085654b96593c4e9b0935e412cfdd6a0336"
+    },
+    {
+      "path": "product/tests/test_validity.py",
+      "sha256": "fd750dbbc1682c0d27539045f197e8278e5719b7aec728231af7602ae66da83b"
+    },
+    {
+      "path": "product/tests/validity-cases.json",
+      "sha256": "f830048239784a531b3684be2f60365f06b974e1ef00b014c5f70ab9f9174b72"
+    },
+    {
+      "path": "product/android/app/build.gradle.kts",
+      "sha256": "6a96aad0f661460f15aedcf379578bde94eb98f248bfbd0ec8f4047f0d1b5290"
+    },
+    {
+      "path": "product/android/core-model/build.gradle.kts",
+      "sha256": "ca0136762abab96ccbcb991ecdafc69bb9e9d0876cb962026d6a81b4e4400796"
+    },
+    {
+      "path": "product/android/embedding-onnx/build.gradle.kts",
+      "sha256": "d5a086a57fa0c396797f350e0bd5f8dd23315078d9f9762eebc346a438ef62c0"
+    },
+    {
+      "path": "product/android/generator-api/build.gradle.kts",
+      "sha256": "5575b25fec5fb8012d8441c85204c7b4009fe82dc85972da5dfa7bfb675c3f9e"
+    },
+    {
+      "path": "product/android/generator-llama/build.gradle.kts",
+      "sha256": "c12d70dc4f786c2a6fa68e406df57b0555be3dcfec52b29abd99a4209165bf17"
+    },
+    {
+      "path": "product/android/grounded-runtime/build.gradle.kts",
+      "sha256": "59a4b548dee44e6a2016801b1191f8ab9d5ca6bcf57ade71e711c5bae650eaff"
+    },
+    {
+      "path": "product/android/kpack-registry/build.gradle.kts",
+      "sha256": "ee2baf9f88eebeb4d1273d255b67702bce3c09acf5798c08352dfff6e8aeefc5"
+    },
+    {
+      "path": "product/android/retrieval/build.gradle.kts",
+      "sha256": "d8b5b6989e2a2017eb4f9c98fa329dc877b487e9d3ce6c54696ed6d3330fde95"
+    },
+    {
+      "path": "product/android/security-crypto/build.gradle.kts",
+      "sha256": "8c8f500c5036ea5e0417d0b3598bc0d40bf93dddcf7c657bbb7f737bc9fefed4"
+    },
+    {
+      "path": "product/android/source-viewer/build.gradle.kts",
+      "sha256": "b0c3f343c2ca55162305a4f19e01032a35f68dd2f574ad7c2f57cdd0c33d9f80"
+    },
+    {
+      "path": "product/android/app/src/androidTest/AndroidManifest.xml",
+      "sha256": "0d09c8e2b464f375034a775dca64279b0ce1eaca6c98fde50499af82b6a607a6"
+    },
+    {
+      "path": "product/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "812fc4ee670c1152bf6a28b0e6ab502281f5c7a0dd4e82d41567d649790c5a26"
+    },
+    {
+      "path": "product/android/app/src/main/AndroidManifest.xml",
+      "sha256": "58b2928714afd6455915795fef5508e2f132a5bba703bd58798207ef3a6634ee"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/e2e-cases.json",
+      "sha256": "c6daba52f65add8d60d03c1993bbf1a58cd74dca1986aef13e6df0c41af713ac"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/format-cases.json",
+      "sha256": "4cdd402e1baefb9aa12cc0642d3d6f71fcf0b0ddb6759853609e91b5a48fd627"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/parity-reference.json",
+      "sha256": "3ef181453db230210e30ee9747df7a5b694e5b42fe9858eebdee4626d8a70582"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/query-contract-cases.json",
+      "sha256": "8d0788f423c080c1b98052aa3759ca18f84844d5b6700f982b361c5d1e94ec1f"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/query-unicode-cases.json",
+      "sha256": "ed67cbf05199d4de768f6080b2449b4ff2169668f7c8ce025ec4b7cb33f2273c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/schema.sql",
+      "sha256": "816915aaa719cbefe8cf827826802701149d34bf305420520fc91e48ff559b58"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/validity-cases.json",
+      "sha256": "f830048239784a531b3684be2f60365f06b974e1ef00b014c5f70ab9f9174b72"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/archive-corpus/cases.json",
+      "sha256": "78ae12a305521adc3271daa42ca092f2807ed97b9673329132d74a6b98c25033"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/asset-import-source/owner-public-baseline.json",
+      "sha256": "9a1dec6e9e6b5ca3fe2ca59ba416048da007b7f01b35ebba6d86d3b776ce9c5b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/conflict-corpus/cases.json",
+      "sha256": "054a86e751491de28d1ecdf92597e54a7fd585a8795144fb2b79096850ce8b2d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/conflict-corpus/conflict-contracts.json",
+      "sha256": "eb189860a03a6268d3ccdf2042ed94476fe320431628a6a72e9b22be14fd3c90"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/data-type-corpus/cases.json",
+      "sha256": "bb1f9f17f22abbf14ea1634f3d0c82a02e5c06bed32fc988da610ca0a42ff826"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/database-corpus/cases.json",
+      "sha256": "1860e1ca889977a0eb3f55175cf9f335f4e9a02573da99d2ccc76c056b0b4c1a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/empty-corpus/case.json",
+      "sha256": "de8ef4455525b15c7536c8e84dfa6036ddc38bb05e8e169772df1abd97c508d8"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/extension-name-corpus/cases.json",
+      "sha256": "e75e85ba61d2fa478400816fe62b7d39f00fc762f514730736ab87d48685c0d1"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/lifecycle-corpus/cases.json",
+      "sha256": "9e8ea24e4454a5ac6819ed59717dbcba520094b90f4ea32ca70e99cb9835d120"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/manifest-corpus/cases.json",
+      "sha256": "bfa718e062ba601b7f40f50d6d7ea2956fcfaccdad35d6fa69930b650a82be1b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/pack-import-corpus/safe-policy-categories.json",
+      "sha256": "b5660a6eb1dcecc98d6e783c771e3945bcad15dc4d3de3b8a6cd3ae26ac0d19d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/pack-overview-corpus/expectations.json",
+      "sha256": "b5bf33bb0e3f0dfe337f8bb242fc76f9736f19fe0a37bd5658870e5233abc793"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/pack-overview-corpus/long-presentation-values.json",
+      "sha256": "3a4c243da367b27d10781acd69b7d56e6aa522ce90e3da0ac1d4262d16a51825"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/prompt-v13-xml-corpus/prompt-reference.json",
+      "sha256": "b82d8b8e74e6f5ba80c05fa6c8e89199cc11cd120d4887c2d60120e81487d96c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/query-identifier-corpus/cases.json",
+      "sha256": "486b08e6456a84f78d73b3c555302c701332d2b5305990fd233ac1fe37621ccc"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/release-trust-corpus/cases.json",
+      "sha256": "3ee7c1b69633f8f9190ea44aa2b6d5637b58bc7fac5d51c3cdb39f50c0eb4def"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/release-trust-corpus/store-cases.json",
+      "sha256": "850e3ac95c19d20c9c4965b5c6ec8390b799310710176867ac794cc1a1bda0fc"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/relevance-corpus/cases.json",
+      "sha256": "dad61fcf915ad07506600f4d1a24228e38730cc8d0a7fc78991f60afdc20d708"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/relevance-corpus/relevance-contracts.json",
+      "sha256": "a2438d9a9c2605cec7762b0c5b8c6de1c2d630ebbe3f376724f9b4355643e518"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/relevance-reference-corpus/conflict-reference.json",
+      "sha256": "f53811c6931f39d6cb0f7236550b3f2a79b3aa1f16ccc90dbd83d28b0ed06570"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/relevance-reference-corpus/query-reference.json",
+      "sha256": "049ea1df8b0894077f2ff02a487b144c2effd56d9cb0309d01fb7178a0e9ce92"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/relevance-reference-corpus/reference-provenance.json",
+      "sha256": "d1dc2bfcb449c381c50191f4da5b98e72031debdc83e655256115e10ba88dff7"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/repair-quotation/parity.json",
+      "sha256": "c23604a51882c90383152e1e81baddd64cd138fdbd638c1d1a8f70a52ba0ef02"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/representation-corpus/cases.json",
+      "sha256": "ad47237f0f57554d2d1e3ea89fc2a87df46ca7151aec75aabfa7a7a2642b2e23"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/representation-corpus/representation-contracts.json",
+      "sha256": "52e180f5020b78a997d6406949208aa5131a05450b2a0f0b6dffa4290f169fe8"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/security-corpus/bounds-cases.json",
+      "sha256": "374bad470feb70ee1705a3f33b01f4e5a3033b5418feae3bbae6d9d37d2f96da"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/security-corpus/cases.json",
+      "sha256": "1f62d18d40c7912c7798a7f9317d6bf93c33615d7d1f84ad94bf60f06a5f3dc7"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/security-corpus/raw-vectors.json",
+      "sha256": "037701f944289bd05bd8f5246708836591d05151c82619c9a3a2480ca2fcda4c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/selection-corpus/cases.json",
+      "sha256": "e4478d775ead16501dbc626bc1c451f4157d79cb8e8decced2bc3f0f5495a75d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/selection-corpus/format-control.json",
+      "sha256": "1992e1cc5faf1df325182832bf81414f011c8e8d3a6bebf9de74e6f6ddcd493d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/selection-corpus/selection-contracts.json",
+      "sha256": "8ea4b08085ec2d6bfd3282dad0df5e59a5eef19308a4bb4aea064cada06f0c87"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/source-details-corpus/signed-row-expectations.json",
+      "sha256": "15e6e883cdad061df35882ffcb461bcda7984e62f5e460e0c5256314129e4770"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/source-metadata-corpus/cases.json",
+      "sha256": "d44bfb0de12237f86741f5dd559126ab6c4bc215763f2eca32db9ff52708d892"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/source-text-corpus/cases.json",
+      "sha256": "5bbc4576573912f9b5b07993d8688c97734aaec74808704925216872f1ac7a2a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/source-text-corpus/source-text-contracts.json",
+      "sha256": "c8c6aa701c3efa44154f2ec99ef36cfc0ac68229a511e39f9b231c806b075c54"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/validation-order-corpus/cases.json",
+      "sha256": "255e96b0b5d34481090808e745e967834c1bd5448fb52b5f1402f02f87aef58c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/assets/validity-corpus/cases.json",
+      "sha256": "67610a8ea5811d58021404ee9944a65bbf0323a5625e45940708a487db873b82"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/AtomicRegistryDeviceTest.kt",
+      "sha256": "0b1f87f5cbbd100bf69c07835c14b4539d1b37e806735f7b14d8cc07bc7f42ff"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ChatRepairUiTest.kt",
+      "sha256": "5349ff4c5f4341da2dfd76dde87195ea73d1556f498956cea01c7aa55bcd8881"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ChatWalkingUiTest.kt",
+      "sha256": "160509807a95b112cb8690bbdb094acc1bde41e2b5e7b9d56d045e657b44153e"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ChatWorkflowUiTest.kt",
+      "sha256": "c07874216368f16bd158500c0c043c3fb0830a40a84672cfd7f607c4cc8b80ca"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ConflictAssertions.kt",
+      "sha256": "7b4521e9aadc18bd34b53062a78d41c3a2f5378da98dd90d6e61e04ad51ed58b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ConflictDeviceTest.kt",
+      "sha256": "82052119af784c8ab5f77826e19f74246164cf790db9be0ab816a026b1eee81f"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ConflictRuntimeDeviceTest.kt",
+      "sha256": "435efb8d2f3179f51324f3053e5c83f9982d48f7abc5f7c36c7498d08c97aeae"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/DataTypeDeviceTest.kt",
+      "sha256": "2124a94b99ea3e0c8e5541f1decbd1d2c8f4bbc3d0830a01b5a751a6be452b3f"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/DiagnosticLifecycleDeviceTest.kt",
+      "sha256": "cb3fd5cc7a21180c56d80ae8efc3396333f70f3da8be6fe241e02c2ad48ce823"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/DiagnosticNavigationUiTest.kt",
+      "sha256": "97ecf024072bfbcf57b8237712041c8a66204e276ecec35417e188f15e2abd10"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/DiagnosticPolicyDeviceTest.kt",
+      "sha256": "ecbcd64bd3bd7320027cb5c39c29e006ef7266200c53747775c8309131ffe755"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/DiagnosticRuntimeDeviceTest.kt",
+      "sha256": "571cf1ca4215d2aa0de16c73ab19dae0f9393ba92a732253af5cb49081ab3916"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/EmbeddingParityTest.kt",
+      "sha256": "9f3964ea5365f73d98d60dd80131e9f85a5c2923f488d786b126da3286221b9e"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/EmulatorPackMetadataUiTest.kt",
+      "sha256": "3657f8be90d75f24a8a9a4f0723893b8713f7125ec336b5f942b89bed907eb4b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/EmulatorUiSmokeTest.kt",
+      "sha256": "ebc28aabcea69409c55783f85d597869bf5ad97090108019df03ef59464d69ce"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ExplicitLifecycleDeviceTest.kt",
+      "sha256": "51c9f3bc12d4705fe8518c15dcd533349ca019e42c1019d03c15388646e8b8e4"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ExtensionNameDeviceTest.kt",
+      "sha256": "9fdc8dfcb0fa0bd03491ce2af1ba0a2f47b13c17d1b1035340e64b03563cf04c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/GeneratorCancellationTest.kt",
+      "sha256": "6afb22458f7622fea81a757b001f6954845a43346d357b0563e879547f0457e0"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/GeneratorPromptParityTest.kt",
+      "sha256": "87ea9d7b29507fffaa9bfb842f6bf97da4b2b38921e14112144f61f1db6f78f8"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportAllSlotsDeviceTest.kt",
+      "sha256": "52c9c1979fd2a32fa9dde570a9f0637027c9e37a1d38362b1d1ebfa05b7f175c"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportFaultDeviceTest.kt",
+      "sha256": "c448e60ec9a2a40e4fd0b018a7617a26f0ebbb5abee6e01ca1feb591e405694a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportProcessDeathDeviceTest.kt",
+      "sha256": "f25197d80590972eae0e7d4808f30e9c7bfea0a850ac3d404004ba4413a1d11d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportTestSupport.kt",
+      "sha256": "b7656ff3337e9384b39d5c80a04507eab9d339f261648eb84ae95739af799ba2"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt",
+      "sha256": "c2250793b224d0def71f1fbdd82ef31fcbce0dcc5a5b4ca0b27684730b18f24f"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportViewModelDeviceTest.kt",
+      "sha256": "cbebb8d2adb244ef577c52ca39258d7cd24c43b76445bec0a90715ebdc395df9"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt",
+      "sha256": "548fb912a69f694c941c5101f52eb32557716871d8549ef7a648b9c25dce7282"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportWalkingDeviceTest.kt",
+      "sha256": "66df2fa8855475a298e90cd60b233d5492f9939ded99276c47e0bdef89d22883"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetPickerPreparationDeviceTest.kt",
+      "sha256": "66fb7f66f4c60720398bbfe2f865dd46bac3cd8c496514b40e040242e7dc1881"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetReadinessDeviceTest.kt",
+      "sha256": "4854151977c636931a5cd0c72c6154dd62c3530feaffdccc4b8df62e874521e2"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/LocalAssetsUiTest.kt",
+      "sha256": "a43acc7b3ce2cbdd148a1a202d6aea04878b2d948d1db9bc4c1838dad89bdbfa"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/OriginalVerificationCause.kt",
+      "sha256": "c6eb43646da1379fe17aeaeaa7c358542b37983e4aa03881e9111ca57ba77cc1"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackImportConsentTest.kt",
+      "sha256": "7de5d03463241c60750c2d9e3a215f22a9c30f5443367b7302fd43227111e9c8"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackImportEventsDeviceTest.kt",
+      "sha256": "17261db260271c2a5d3c9dd278f642e8b09fc66715392a0418cbe03596b26a23"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackImportUiTest.kt",
+      "sha256": "567ef0405c0c21af2588944345ef5d15e43d0f7ccc4753a523aaf9831853c809"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackManagementUiTest.kt",
+      "sha256": "15399013db726c7ef64b14d660bdcc7820e48a194a4cf66c1b62d5ac21210722"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackOverviewDeviceTest.kt",
+      "sha256": "655188918037b8c771952964ee7b4928c310b6f521e26d3186715cd816cc1bbf"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackOverviewLongUiTest.kt",
+      "sha256": "8fbbb0c060f98020c8f493f4a3b9abb9c279185d8e29565bc4b9c770e4256b88"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackOverviewUiTest.kt",
+      "sha256": "062e03c159c2b85b03dfd547195a15070761172987c28adce87ca45a1a237850"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/PackRetrievalParityTest.kt",
+      "sha256": "659c38992957671e36efd6265d0e53e193ef3718a4f8a817e04ab280d5673aad"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductAccessibilityUiTest.kt",
+      "sha256": "eb7db053f9c3de3459ba6abc5218a58ea5abd39106dfd365eee9917384612029"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductE2eTest.kt",
+      "sha256": "be3a3067fc21e70b9370a7515a6d3f55d58f5837bb3272bd4bb0db40648d1876"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductionPolicyDeviceTest.kt",
+      "sha256": "ad7c9755f3a7d46c105f829a61980ade1eb0959b85a592132f5058330ca3b087"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductRuntimeSmokeTest.kt",
+      "sha256": "6618805f4a9f6a38c57f8654caff5f025d9ea154492c335b98d2d2474d9de84e"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductUiE2eTest.kt",
+      "sha256": "9452ec997ba3c6a78340cb559e7a579a785c4e3f8acaacfb3eff392861936a0b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ProductUiTestSupport.kt",
+      "sha256": "e0aa1d1562a90645d8c111122575f7988e5caf3fbc2c006a199f62502a730bd5"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryControlsDeviceTest.kt",
+      "sha256": "63d6d00f3ee0d3145b7934c35debea5316b88526fd2a472415a6b3628601013b"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryControlsPolicyTest.kt",
+      "sha256": "669a172514bb9f035a9c26f38e33dda30e7e3cda50e46a9333d21f60cffd7467"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryControlsUiTest.kt",
+      "sha256": "b5695e5eb67dae6de0f16a674a3f5221fb8461b5651cbb834b249d43583f5ed3"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryIdentifierDeviceTest.kt",
+      "sha256": "4e9c9420c341110cecab91919b862703e699496e5042d6605a7bee9bbe61a2f3"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryIdentifierRuntimeDeviceTest.kt",
+      "sha256": "6e59e61e9049375ab17839152e6b52578433fc332163082639aa3b3d7450b835"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QueryUnicodeDeviceTest.kt",
+      "sha256": "57e9252b7ce4577346375b23fe7383b8920622c342007e7109c761546f9de0c1"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QuotedNativeRuntimeDeviceTest.kt",
+      "sha256": "a94e352c877a8ea810ff9c9842ec2f6cc9b66f78cbc20bdbc9556e8f86752698"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/QuotedProductionPolicyDeviceTest.kt",
+      "sha256": "b2b108034de07ba4411fb44cb9af21a2055d8b1c6d51a246287ddeb61e1d219d"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/RegistryProcessDeathDeviceTest.kt",
+      "sha256": "b2e0c8fc3e3196ff962009c3c7719f30a9472ee34b733fd3db5e9e4740cd2cc2"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ReleaseTrustCoreDeviceTest.kt",
+      "sha256": "60f75a055a775697797af434dba5f92c20fb3ecdd7cd876285b4663efd170133"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/RelevanceDeviceTest.kt",
+      "sha256": "cb93bec8cd6e37ff265e99ed5991ba192d692d53c7ba2740398b03474dd95f57"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/RepresentationDeviceTest.kt",
+      "sha256": "defd275362fa12acbacce3b91aebe1bc2d8b6c16dbb04b820394dcea6adec24a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ResidualSecurityDeviceTest.kt",
+      "sha256": "866ae152040ae767a4610384d9a7a7080f5213ccc16163b065599d0e39d5ea86"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SelectionDeviceTest.kt",
+      "sha256": "14dbc3542c59150d87d361abe34d701c2d612c6b32e8803361304325238d2b4a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsDeviceTest.kt",
+      "sha256": "172cd01e5a3f45ded44a721bf41e0511e1940977defc104cdce24ee68dbd235f"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsPolicyTest.kt",
+      "sha256": "d3376185b6561c1a58bf6d115562641cd661483b7d156fe34fe8cc3ba9b465da"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsUiTest.kt",
+      "sha256": "3f942e401fdb6e04d729b33c26b5cc81bc425fde171e9c0841ce760528c1c2cc"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceDetailsViewModelTest.kt",
+      "sha256": "78450df8282c74993ae6f9a83c154ee8f9679eb8c1ccf23085545b1e31dad7f9"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceMetadataDeviceTest.kt",
+      "sha256": "485e5a04427dd10c93e7ae758ec7b1365ce34dafb408c013311af4f8156617f6"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/SourceTextDeviceTest.kt",
+      "sha256": "65fbbaa4cc7ac672c5aa1a3fb663bd1092420f53851933ef6f742ae09d8478d6"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/StrictArchiveDeviceTest.kt",
+      "sha256": "0224596096d81205dde7b710e8411e3cc04fb2f3c5b585342a8c4ac275e88670"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/StrictDatabaseDeviceTest.kt",
+      "sha256": "3d5074dd0db42e13fbc787c744b6cbfffbf3c79b911d4c65aad334a53742370a"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/StrictManifestDeviceTest.kt",
+      "sha256": "12ae9bedb7acdb6bdb9faea4adb18076e50a42fb3086a8e59711ea12c23ac6d9"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ValidationOrderDeviceTest.kt",
+      "sha256": "5f422b6d07e38004527391c57fb8953445ac2874cae57e390c6c4b485ce0ddad"
+    },
+    {
+      "path": "product/android/app/src/androidTest/java/org/packrag/product/ValidityDeviceTest.kt",
+      "sha256": "a6ae718782808ed224065dc447366e6117fcb1a8332166e03e42951984ed0d82"
+    },
+    {
+      "path": "product/android/app/src/debug/java/org/packrag/product/AssetImportCrashProbeService.kt",
+      "sha256": "f0550e6b62e54aec6d50fa5218af83341651060cfbe32907aed022ab8fda112e"
+    },
+    {
+      "path": "product/android/app/src/debug/java/org/packrag/product/RegistryCrashProbeService.kt",
+      "sha256": "d75a7d1114fd7df558032f571599247ef7688e4cf6e7ce33e3e7705679288377"
+    },
+    {
+      "path": "product/android/app/src/main/assets/generation-profile-quotes-v1.json",
+      "sha256": "dae71e602caa7f10e9030f4a19e21b44d513067ebccbc9ccee600b996965225d"
+    },
+    {
+      "path": "product/android/app/src/main/assets/release-trust.json",
+      "sha256": "2bf01e87216790babca17fd0990731cf57a3877430a9662642a0f5e0d99c87a5"
+    },
+    {
+      "path": "product/android/app/src/main/assets/schema.sql",
+      "sha256": "816915aaa719cbefe8cf827826802701149d34bf305420520fc91e48ff559b58"
+    },
+    {
+      "path": "product/android/app/src/main/assets/toolchain.lock.json",
+      "sha256": "f0c567c52aa550ed2ca92c104bf1e89c838ab6879d50c3f041476a86a096117c"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/BlockingIo.kt",
+      "sha256": "46e325b5bbf7a3c89b0b56a98f804030f1b09968bcd9d5da8f8981bff90645e4"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ChatPresentation.kt",
+      "sha256": "494c46921e1f2d0d5ed6953b169b9ac933434c5f9a6b660a581fdee0d067df1e"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ChatScreen.kt",
+      "sha256": "abe170b06c342a8ece96f2fd450310d558d5ef43ec30423163aaeed012305d8c"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/DiagnosticPresentation.kt",
+      "sha256": "dfc0c6dcbfd7eb76c677be532fd91dd885f73935f3b3600e10b93704495d0f6b"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/DiagnosticsPanel.kt",
+      "sha256": "c84c5d5754f26fcc9e950223571b88cfbcf34f90da8470fe89b82e7411f1c880"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/LocalAssetImporter.kt",
+      "sha256": "8e3743936be2efbb402654417b8445792a8d32e6df265982b77357469e015906"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/LocalAssetLeases.kt",
+      "sha256": "00f2cac5dbc5b7a190782406e0f0e288adf57f6863a2df330cbc6adbe35700c3"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/LocalAssets.kt",
+      "sha256": "a4270b5c8c5875630952471745b2618404f6b3db75ef964464abc9be084040b9"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/LocalAssetsScreen.kt",
+      "sha256": "c7fe353f871fc63ac99946c7dc0e17e91ad6825f65d12baea299fc543f5f5715"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/LocalAssetUriSource.kt",
+      "sha256": "fa5d4efdd29f8a9e32d7456cb2f70cd18bdfe05901b436b5d079b29c09c3cb37"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/MainActivity.kt",
+      "sha256": "927ec7b319ccf6183a765594e600d4b089f3ef85c763d32c3192c1e3dbd3f670"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/PackImportScreen.kt",
+      "sha256": "d027586adab11021106973d025a88442a39ac88052baf47aff284dc7fe13f8ca"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/PackOverviewPresentation.kt",
+      "sha256": "45c775e5b105574af2aad8f446fd634fc60928937d511fa9a4cb51a509d9fb9b"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/PackOverviewScreen.kt",
+      "sha256": "6fe0ff1bab336e28274d122b891a9ce199c162c85264e8e2244ebc7b8aa3a051"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/PackRagViewModel.kt",
+      "sha256": "2273540a76c42a63b9b6736be3b34cae30adca0678d0231f5b4684985b259704"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ProductConfiguration.kt",
+      "sha256": "c09ecda5aaf9a9dc38adeb95690b6995eca737c38b0fc4252d463bd0ec36de43"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ProductLayout.kt",
+      "sha256": "8f1c60aa68b33df1156efc23e6a4d03b981482f569d76b3774b0d853b58dacda"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ProductSession.kt",
+      "sha256": "64556b3a4575c0c2749a67762fb0fddaf1b0bca508fe6a7c9a4f1f32b10c3905"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/QueryPresentation.kt",
+      "sha256": "2fd1e7cf349a369de75d5784c3a88a78dd50867812503fcbe6c1448f88c131ec"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/ResultNavigation.kt",
+      "sha256": "2423efd1ec7f34dc4b25b1a8225f6134d0931048e3795a6ec76f3bbb23e2cd4a"
+    },
+    {
+      "path": "product/android/app/src/main/java/org/packrag/product/SafeOperationErrors.kt",
+      "sha256": "969e8f255de80e8629d4c6ce926b84758a2399eda5d2b0633c3990e133ced45d"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/BlockingIoTest.kt",
+      "sha256": "fb0bb8b9da38ee681e28e20e69755f1cc09c02dd93e49b73edf2c9a9bc774f97"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/ChatPresentationTest.kt",
+      "sha256": "7d0a0115054e98289e451845479f57bd9b64817c1aa453d079b3b66602b25c8d"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/DiagnosticPresentationTest.kt",
+      "sha256": "15f719c71e82ee1b93c8a3225f744642c0be4da6690d04f520e1a34c210fee82"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/LocalAssetImporterTest.kt",
+      "sha256": "8944ddb5c32a1dd57075080cd28b607fe30d89f5b94ffb2224f7eb21f32b845c"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/LocalAssetsTest.kt",
+      "sha256": "c1a9d3c2a1ea273774a3af9817437525c6570834e3e9a65d0f54f35d1c4d4e7c"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/PackOverviewPresentationTest.kt",
+      "sha256": "391073c1cd7b10f7fe63acac43120f2c42ccf068dc67a2f4c10c0d09ec07536b"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/ProductLayoutTest.kt",
+      "sha256": "dd1363e4cd9c9356b66932462db6ab79242b395b77ad930a839c8e99c96ef4a1"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/QueryPresentationTest.kt",
+      "sha256": "d6a07b002e453b91d6ae29ccad6d0b91ade937333fbaf4438c8000a7b75af8e4"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/ResultNavigationTest.kt",
+      "sha256": "2e408fa2b452a5d1ac2ff90c61417cc2f9d91a987cd6a7875f8e3cbc5f35f302"
+    },
+    {
+      "path": "product/android/app/src/test/java/org/packrag/product/SafeOperationErrorsTest.kt",
+      "sha256": "174e03f42c59bba924161a90a6be90e9e30257cb36d250a99a4846c7ea49f43b"
+    },
+    {
+      "path": "product/android/core-model/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/Conflicts.kt",
+      "sha256": "e79db005204fdeb66d784840cc89ad6857f75c6832c46d9cb77d3fb7f8616bd1"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/Contracts.kt",
+      "sha256": "653b91a8c4a7cd4f7c21c0b24832f220037b7ad82dece50d5ff301ceabdca0e2"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/EvidenceSelection.kt",
+      "sha256": "7fdd987098ab503b9379be7b42d0eb6a00a168da18044b5a689de6baf92e4fa7"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/FrozenEvidence.kt",
+      "sha256": "3baa5750c056f45c0d8314526fa5637f129c75c772e6de5f45849f96620ff758"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/GeneratorRepresentation.kt",
+      "sha256": "c2696c14a67ffb64767886370960e769471199b964d9aa71f0eaa3d16d93dcab"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/LanguageTags.kt",
+      "sha256": "ae99d88bf030d88714442e1bc08c246f5d5b0ade6510ef4ac63594d44b1b773b"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/PackOverview.kt",
+      "sha256": "1cdeb9799f392501d039a5b8ee39168963665e125019642a99dc90ccf8db289b"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/PortableNames.kt",
+      "sha256": "2a634c5424d86230d0b315eb1ced0f5bc5c2e71330e35fa84bdd3d6a048bb4af"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/QueryUnicode.kt",
+      "sha256": "c34a897d7bbcda3134b627ee4b608f1614172834fb5f7f4bb544b0442d228985"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/QueryUnicodeData.kt",
+      "sha256": "c1a29f068c08b1e6392dcab98b5e928055dbaf6c031da59320878664b542b550"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/RelevanceGate.kt",
+      "sha256": "08248de2e03f01a5ded011eae41ce48ad9f0bb02ba9c3c9a04fd992674f42938"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/RetrievalContracts.kt",
+      "sha256": "ab38bd274c9f3700ba26cbefb12cff60b7e22dba1d0e4c7bc147b2cb789c7cd8"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/SourceDetails.kt",
+      "sha256": "02aae609c464f8fd7648bf4f2f9fc0b3f963c1e93f837c94faf00dd226361f98"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/SourceText.kt",
+      "sha256": "c15229199cca9e66fb3317ea6edaa07e1910bbdabb1c1de21bfca38c10800e78"
+    },
+    {
+      "path": "product/android/core-model/src/main/java/org/packrag/model/TemporalDates.kt",
+      "sha256": "e17df478fafca4316d066d7d19f55e50015a1c552a344d265631d4b472db432b"
+    },
+    {
+      "path": "product/android/core-model/src/test/resources/validity-cases.json",
+      "sha256": "f830048239784a531b3684be2f60365f06b974e1ef00b014c5f70ab9f9174b72"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/ConflictContractTest.kt",
+      "sha256": "8057772df665c610eba2b9c7f121dba91e86f12ed8ab0f5039c2aa9b7efa8150"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/EligibilityTest.kt",
+      "sha256": "7fe7db0038b28ee9dd85aca2dcae401f18830d39c2d410126f4a653c99116f45"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/EvidenceSelectionTest.kt",
+      "sha256": "894b4bb6ee982ae3856ec48657f5743d9803709f28a3f74b43bc9115ac1ed024"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/FormatContractsTest.kt",
+      "sha256": "443781a897883dfcc1f8163a398b6cd82c56887e5105d234b38f3f189f806399"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/FrozenEvidenceTest.kt",
+      "sha256": "4846fbd0d463ac8258d70ea616fd5265abbd33d39e73436c51654cbacf04cdf8"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/GeneratorRepresentationTest.kt",
+      "sha256": "71929aa11b60c22b1f2d4a0ad945cd1e5660aa7985be6fad2a8db76c165cc218"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/PortableNamesTest.kt",
+      "sha256": "1a127d94b666948ff62c568e008eee94c1d68b7a3995144dca3fc6f5b2c99624"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/QueryContractTest.kt",
+      "sha256": "c7c1b842dcd36568cef7601cc637041206285e95619e53c85ed053a3b63184cd"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/QueryUnicodeTest.kt",
+      "sha256": "dc5cc68e9ed051082c44587712900cde8e966cc2ecc49bcc59be8024a6c55f20"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/RelevanceGateTest.kt",
+      "sha256": "783ef7de84d0f266fb2767dcf160a6aba093a64f626557abb14d490a4970cbe9"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/SourceMetadataTest.kt",
+      "sha256": "1e98304e11a5c78c8889f701619845092995becb48b0f2398e857dbb3e10cc6a"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/SourceTextTest.kt",
+      "sha256": "667a6ecd9cf7a6f0c5ea7f7a6d68fbc2c9f719d27c5ae657a271f02a5d37ad28"
+    },
+    {
+      "path": "product/android/core-model/src/test/java/org/packrag/model/ValidityContractTest.kt",
+      "sha256": "63550ff0e515e0ee07917408be55c2114f81f23be01e9fb1ae0d115d11a02625"
+    },
+    {
+      "path": "product/android/embedding-onnx/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/embedding-onnx/src/main/java/org/packrag/embedding/GraniteEncoder.kt",
+      "sha256": "c8ce0831d711d98a2e78a109caf66275d64e14c37c45c682ee9bceea2ab64f26"
+    },
+    {
+      "path": "product/android/embedding-onnx/src/main/java/org/packrag/embedding/GraniteTokenizer.kt",
+      "sha256": "61f62b4a61c57f28f4e8329c48ce64af27b97a3cce5b51d62fb5a3364ba1c792"
+    },
+    {
+      "path": "product/android/embedding-onnx/src/test/java/org/packrag/embedding/TokenizerParityTest.kt",
+      "sha256": "893731e0dc015ee4f98281244eedb4ce17bc6b8b290eaf7b4a7a437f28904fe2"
+    },
+    {
+      "path": "product/android/generator-api/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/generator-api/src/main/java/org/packrag/generator/GenerationPolicy.kt",
+      "sha256": "9288640e9325aa139b3b7cc5020a248c26c4815e2055dc38e301978a94e317fc"
+    },
+    {
+      "path": "product/android/generator-api/src/main/java/org/packrag/generator/GeneratorBackend.kt",
+      "sha256": "64c56ed199d6115697d05e9e24630c61239bc076d32152bdfb1357a6a16f3d1b"
+    },
+    {
+      "path": "product/android/generator-api/src/test/resources/quote-protocol-parity-v1.json",
+      "sha256": "1ed47888e8e05a4cf555aa3d9d1e1b8c37656ffeabc71e4c12bcc9be77c66593"
+    },
+    {
+      "path": "product/android/generator-api/src/test/java/org/packrag/generator/GenerationPolicyContractTest.kt",
+      "sha256": "c5ceed407a4806f6117ada02fef201adc0547f06ab2b0997e7f07d697529d44d"
+    },
+    {
+      "path": "product/android/generator-api/src/test/java/org/packrag/generator/GeneratorIdentityTest.kt",
+      "sha256": "82a6f98f55abadef6427b3a2572cebaf2971ac9a6ccb4d25438ed5c566dff504"
+    },
+    {
+      "path": "product/android/generator-llama/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/generator-llama/src/main/cpp/generator_jni.cpp",
+      "sha256": "5c52db9f39060230bff04040cfd7d868d53af2716396f739fe6c66237539c451"
+    },
+    {
+      "path": "product/android/generator-llama/src/main/java/org/packrag/generator/LlamaGenerator.kt",
+      "sha256": "f9ae6bb3c7fc1a72cbe9feccf8acb223a6dbfc8625997c886125ad809ab0d50e"
+    },
+    {
+      "path": "product/android/generator-llama/src/test/java/org/packrag/generator/NativeEmissionContractTest.kt",
+      "sha256": "74bec14436894f84a6cd9cc8f7d56214d06043e284db91407d776e8b79c167c8"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/main/java/org/packrag/runtime/Diagnostics.kt",
+      "sha256": "107fe8fa8d55beb4c822f7f91c984ebf904d1b7510f2cabe142f7a14c560a35b"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/main/java/org/packrag/runtime/OutputValidator.kt",
+      "sha256": "e068b98c52aa9e305957ddba28b05213d9b036fbce54008006cdfc9a2ace21a4"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/main/java/org/packrag/runtime/PackRag.kt",
+      "sha256": "e073719e22e2d6215ad1d70dc8fc257a0f4f34ff4a4109b20de6e906e474cb55"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/main/java/org/packrag/runtime/Prompt.kt",
+      "sha256": "0c027987d2ead59c258c56333bac1bbcc9c1ffbc23b65a3237064c082ec688d2"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/test/java/org/packrag/runtime/DiagnosticsOwnershipTest.kt",
+      "sha256": "92507a2f6e1ed481f4674f4828be5c852428692714d6a117e24acf4e3cc27344"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/test/java/org/packrag/runtime/OutputContractTest.kt",
+      "sha256": "8c38272377424b7f3a68326c170c4c7b06850c807b16c5adb3a1055aed996e3e"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/test/java/org/packrag/runtime/PreparedOwnershipTest.kt",
+      "sha256": "7d228592fb2897e05728e57fcd1cc11baa4e071f6dd85d861ba5c5a2f8701b02"
+    },
+    {
+      "path": "product/android/grounded-runtime/src/test/java/org/packrag/runtime/QuotedOutputContractTest.kt",
+      "sha256": "2e79b8d08d8bdc74ff92b416378376513897d48fbed213146d3eef409ef763e0"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/ActivePack.kt",
+      "sha256": "30b0167eae20bf001ba98b645f2ab430d2b2f068f6f8dbb8e598e06aa7086754"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/ArchivePolicy.kt",
+      "sha256": "d44cc469adebe3f04c7702034d89f28d180f9364dcf9b69af9c0be3157b381ff"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/DatabaseMetadata.kt",
+      "sha256": "ab9bf84e06ecdaecf95f099c490be0dc7d0d9cb67b2c1dc4fc33206f3d587f1d"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/DurableFiles.kt",
+      "sha256": "fdc2006c4196428201a17c405fefb40450def8e70dc9221ccae64ef4aa78021b"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/KdxFormat.kt",
+      "sha256": "aa6a9634f54376839060c13d9b4cf8be5ddf9838297edba55e5da5acc0b4a88d"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/ManifestSchema.kt",
+      "sha256": "87a1db13c251a384d07bdb7bbb31b256e36937375383efc0abf846712625778c"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/PackDetailsReader.kt",
+      "sha256": "efefc705c705d4f835f6b707bed9a2770e15916c7aa5af688c14366dc8738b7c"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/PackImportEvents.kt",
+      "sha256": "cc0040c4108f234c15d06be4516c7d02f2708446ca04a6603799e4bc9bf86064"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/PackOverviewReader.kt",
+      "sha256": "d576c82851e1480ec4a0fc44f24be1c6c89179e34d582ec801673d7acd748232"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt",
+      "sha256": "944c5a7bf7bd5462b7bf783262a4cc354445c5becd939cd2af5e438229b13713"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt",
+      "sha256": "6621f97754e2bc77cfb7cd6f7e17d924fddc163157d62102784f489a87f28e48"
+    },
+    {
+      "path": "product/android/kpack-registry/src/main/java/org/packrag/packs/VersionPolicy.kt",
+      "sha256": "2a459a2e0661795605558fb5d56c68632ee3ddec01e3cf427c56c0611c24417b"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/ArchivePolicyTest.kt",
+      "sha256": "88872f16e6289b8945fbc31cfb4b98d4de8cfb8a1502f4b92f3369e337636ced"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/DataTypeContractTest.kt",
+      "sha256": "4f5540ada5b129fce1b93c7022b4bb3c0147a9ff6f623ec5097af22985946974"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/KdxFormatContractTest.kt",
+      "sha256": "b342edd0f7de78ed12e3a28da0a17b24a60a258b6bc1b2c4e3b8efb06306923a"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/PackImportObservationTest.kt",
+      "sha256": "e42b36ee21f9e45ccc219c209574cbd6d6509d957cbc89d0684e4bfe957b1324"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/StrictManifestTest.kt",
+      "sha256": "9cf2b14d55f0e72dd35e250aa8b9ebb55d80259ac6b7b2e019baa30f9b6b5782"
+    },
+    {
+      "path": "product/android/kpack-registry/src/test/java/org/packrag/packs/VersionPolicyTest.kt",
+      "sha256": "f8742a6ec127eb3fee2e14b693388060c283df2f5fc6b67ba9a128eeca39c569"
+    },
+    {
+      "path": "product/android/retrieval/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/retrieval/src/main/java/org/packrag/retrieval/Retrieval.kt",
+      "sha256": "8aeb625812dbf33c40b48e07c7236a6390ea54a5871f8d625e71be1f94e7bad0"
+    },
+    {
+      "path": "product/android/security-crypto/src/main/AndroidManifest.xml",
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+    },
+    {
+      "path": "product/android/security-crypto/src/main/java/org/packrag/crypto/ApprovedPublishers.kt",
+      "sha256": "914eb5a574328d084b841597590837140974de7c992319b24ce1441db982517b"
+    },
+    {
+      "path": "product/android/security-crypto/src/main/java/org/packrag/crypto/JsonBounds.kt",
+      "sha256": "ceaf089a76e1837d2ea9f85d3597d2e6fea3506f855ec61f69eaffdd7d922115"
+    },
+    {
+      "path": "product/android/security-crypto/src/main/java/org/packrag/crypto/RawManifestVerifier.kt",
+      "sha256": "50e12ffe169c1ee557350b1b83af1dfb301263ae333a362a6d8729752af0180b"
+    },
+    {
+      "path": "product/android/security-crypto/src/test/java/org/packrag/crypto/ApprovedPublishersContractTest.kt",
+      "sha256": "0fc1b8602e34a95c0bfeede4bd59e006bedfd8bd7868c742e127b16543ab1eb3"
+    },
+    {
+      "path": "product/android/security-crypto/src/test/java/org/packrag/crypto/JsonSecurityContractTest.kt",
+      "sha256": "6a7d49600b61a2d9855819009b99123960e8333daf6f8246c8df71dc3ce7940b"
+    },
+    {
+      "path": "product/android/security-crypto/src/test/java/org/packrag/crypto/ManifestContractTest.kt",
+      "sha256": "9b822e71efdb9999120fbf2a7b92e405acf36cded0bcfb81f7194e76941f90d9"
+    },
+    {
+      "path": "product/android/source-viewer/src/main/java/org/packrag/sources/SourcePresentation.kt",
+      "sha256": "04be4007d01a354d4832eb6d8099667810c95fba5b24a177af44008d9e68d9b6"
+    },
+    {
+      "path": "product/android/source-viewer/src/main/java/org/packrag/sources/SourceScreens.kt",
+      "sha256": "48ae0e6c6ef15a309daf5714452d5d3f8c75e5013dab122e6d39048532632107"
+    },
+    {
+      "path": "product/android/source-viewer/src/test/java/org/packrag/sources/SourcePresentationTest.kt",
+      "sha256": "1a8e1194ece75d514c072a763951a845041a7ce771a43a9deeb44202ccccc2a2"
+    },
+    {
+      "path": "product/packrag/lang/ar.py",
+      "sha256": "a341df4254cd543dfa4303c15b2c048110a710923f84ca226ac223cf526103fe"
+    },
+    {
+      "path": "product/packrag/lang/ar_quantity.py",
+      "sha256": "fd39a8ada33a755852c112e2d85d1c31956994b755893b94f769928720911865"
+    },
+    {
+      "path": "product/packrag/lang/__init__.py",
+      "sha256": "63ce5e497e493aa54fa266ca52da1ca36269e2ece8998734479f1e45b251b75b"
+    },
+    {
+      "path": "product/tests/fixtures/conflict-contracts.json",
+      "sha256": "eb189860a03a6268d3ccdf2042ed94476fe320431628a6a72e9b22be14fd3c90"
+    },
+    {
+      "path": "product/tests/fixtures/relevance-contracts.json",
+      "sha256": "a2438d9a9c2605cec7762b0c5b8c6de1c2d630ebbe3f376724f9b4355643e518"
+    },
+    {
+      "path": "product/tests/fixtures/representation-contracts.json",
+      "sha256": "52e180f5020b78a997d6406949208aa5131a05450b2a0f0b6dffa4290f169fe8"
+    },
+    {
+      "path": "product/tests/fixtures/selection-contracts.json",
+      "sha256": "8ea4b08085ec2d6bfd3282dad0df5e59a5eef19308a4bb4aea064cada06f0c87"
+    },
+    {
+      "path": "product/tests/fixtures/source-text-contracts.json",
+      "sha256": "c8c6aa701c3efa44154f2ec99ef36cfc0ac68229a511e39f9b231c806b075c54"
+    },
+    {
+      "path": "scripts/acquire_android.py",
+      "sha256": "0d028f7fdd6cdda630556302838b65f1f9a817f9d3f9c065e943accde1bda40a"
+    },
+    {
+      "path": "scripts/acquire_models.py",
+      "sha256": "99c0d32cb0506f447131706e780d2de055db541e4afb07db1b763d9579393ba0"
+    },
+    {
+      "path": "scripts/acquire_tooling.py",
+      "sha256": "f1b95b699ca8fb56e46ba6e1d9ede3dc0cbec5793ad4769e787d7a53935c3274"
+    },
+    {
+      "path": "scripts/answer_quality_audit.py",
+      "sha256": "ceb459688344b2fa3ba35dd57edd2056a26414ffc8644b7e9003770bee087ad8"
+    },
+    {
+      "path": "scripts/answer_quality_enfr.py",
+      "sha256": "d2e89094c5f4a6d7ee8604ee0c54f526634aa2a3c936a8fdc416dc49a9829faa"
+    },
+    {
+      "path": "scripts/answer_quality_enfr_report.py",
+      "sha256": "4bdba235bc886ed8f80098fa0d8b56aaff25a229e2317c323d54769488f5b4b4"
+    },
+    {
+      "path": "scripts/answer_quality_eval.py",
+      "sha256": "8ac9468105fd29be8e79db6ee476c5505647717fd10473102e1e0abcd10b212e"
+    },
+    {
+      "path": "scripts/answer_quality_guard.py",
+      "sha256": "5ad6660476fe57e0602830fd44ccbb5ff73650d1dc875599ae31336cab3ef914"
+    },
+    {
+      "path": "scripts/answer_quality_msa.py",
+      "sha256": "570cae0abadab04c63622d928a6b9690f329167e552f4eef066c490538859c1c"
+    },
+    {
+      "path": "scripts/answer_quality_msa_report.py",
+      "sha256": "f81011d11253c1b20c8dd52739ab39839a3131b47f9febbe247624bd356faa7e"
+    },
+    {
+      "path": "scripts/answer_quality_plain.py",
+      "sha256": "b17c54eb65c555425e33b6d636c033de91f55c75896e56e07e2493660b0da973"
+    },
+    {
+      "path": "scripts/answer_quality_plain_audit.py",
+      "sha256": "c662e3571f417f11fbb47bb0468bcfd05c11e0afa791b17b8243130629170731"
+    },
+    {
+      "path": "scripts/answer_quality_prepare.py",
+      "sha256": "31035c5a4ea2c60fe64a1ae960f88b3ce39221acd7ea1f816ca28bdf6e9ac94a"
+    },
+    {
+      "path": "scripts/answer_quality_replay.py",
+      "sha256": "671ba174f296653d4d708f299ad6fc7d60cf821b6a9978692b6e170bf3c73bef"
+    },
+    {
+      "path": "scripts/answer_quality_report.py",
+      "sha256": "0700a692b63facae29736bf2265dcff750f7af4d9d7a65eae137597fe0fd2487"
+    },
+    {
+      "path": "scripts/bootstrap_packrag.py",
+      "sha256": "4ee6c430c029099a5d851cdf88ad35033d6f46cf482543c2006f3f4081ef9c91"
+    },
+    {
+      "path": "scripts/build_android.ps1",
+      "sha256": "8f4fecec646470272638229ebb4d1e5bf15bf55346f0a405ce9832e90acde93b"
+    },
+    {
+      "path": "scripts/build_android_portable.ps1",
+      "sha256": "ba8989a16a78b136a0af7ca2230c65347d23294d9710b9e0a6b20b53fd8b152f"
+    },
+    {
+      "path": "scripts/extract_architecture_v13.ps1",
+      "sha256": "bef2c07c94c5d8208cbca6f7a3b7b49a67bcdf4d3257f613af9b7e6b023e4b04"
+    },
+    {
+      "path": "scripts/finalize_week1.py",
+      "sha256": "fcad54b2a1224fbadac71801ac4083b66cb28fecac3e5a326ba2e4a0d794e42e"
+    },
+    {
+      "path": "scripts/freeze_g0.py",
+      "sha256": "06c1ce3cada8bf67f39b684a11a50648bdc25658fd2ca67c649d040352507a33"
+    },
+    {
+      "path": "scripts/install_android_sdk.py",
+      "sha256": "4ab19aaeca545fd9823dbc4e7c1681b56a1e33bf187322e642f7bfdc38e5d7da"
+    },
+    {
+      "path": "scripts/inventory.ps1",
+      "sha256": "5ad897d0479945605812bdd51c6705b167ac5d5ae906cc6d471e5e63e6ed7c1d"
+    },
+    {
+      "path": "scripts/labour_code_fixture.py",
+      "sha256": "bf5453a86107f1b9cec4a10ffd6559a7fb51aad81f50c42eb57211e6d3f78267"
+    },
+    {
+      "path": "scripts/labour_code_host_pilot.py",
+      "sha256": "18c2c9fd0a3890decb28c90bff645212995e68b1b40dcfd1063821b1ea2c0650"
+    },
+    {
+      "path": "scripts/labour_provided_context_diagnostic.py",
+      "sha256": "81a06965e93c2770607ac7ff968680287205c9ed82710b493d4f60e50c4a2b90"
+    },
+    {
+      "path": "scripts/m5b_admission_smoke.py",
+      "sha256": "7d79e31f843311428c08e98cea2dc4361d7bf283802b81879895ad45e2bc986c"
+    },
+    {
+      "path": "scripts/m5b_answer_smoke.py",
+      "sha256": "4f922de3b61c1b0cd791aae8e27a98a6c1cde9087718fad82fe98ed4a3043ad7"
+    },
+    {
+      "path": "scripts/m5b_calibrate.py",
+      "sha256": "35126a0a311ce50a5d1d4073994be8d8f98f1c819a22c48ee9c46be756c5ad4d"
+    },
+    {
+      "path": "scripts/m5b_capture_sources.py",
+      "sha256": "8e826f2c134a4323197c8324b9a345f7fa580391f2fa6c2f033b378359dd582b"
+    },
+    {
+      "path": "scripts/m5b_corpus_variants.py",
+      "sha256": "16dc516298b3f3863990f70b4018e4a291a1b4e75e27c0efbe0e3eaddf1e9068"
+    },
+    {
+      "path": "scripts/m5b_labour_corpus.py",
+      "sha256": "72c7751a650293b6a79b0fbe20990ffbb25794eaf89006e3322270d49ef6a2d3"
+    },
+    {
+      "path": "scripts/m5b_product_check.py",
+      "sha256": "9d1412b7a7403a52dd8a4b5edf5c7373b49c8a719d5e65b8020fe3f4fa966521"
+    },
+    {
+      "path": "scripts/m5b_protect.py",
+      "sha256": "4a7f752f8d7871eeb47cd4819163aacef30ca165bd7dafc5dc2bed351b36728f"
+    },
+    {
+      "path": "scripts/m5b_revalidate_small.py",
+      "sha256": "9f4b4aa4e529bf98fe83cfe907edae8166aa3618f2d85bef239cf53b6b6edc33"
+    },
+    {
+      "path": "scripts/m5b_small_report.py",
+      "sha256": "d2fc8303a839b1dbcd2bb9db513243a12a24368b95d96b25d17c1b3182b386b1"
+    },
+    {
+      "path": "scripts/m5b_visual_workbench.py",
+      "sha256": "2b3b6db0eb44143c190d5f2a7cdccde7de277b5adb4e2970ac681fce31b3370a"
+    },
+    {
+      "path": "scripts/m5_grounded_eval.py",
+      "sha256": "cf81f040afa0fb6583a54614bd86cf3f25e36b92232ac99a5a7e8e187edaf192"
+    },
+    {
+      "path": "scripts/m5_grounded_smoke.py",
+      "sha256": "508ca7c740cdce650f384efc18f785c2e812b10df32675e93f0d734b04a284f6"
+    },
+    {
+      "path": "scripts/m5_host_runtime.py",
+      "sha256": "5564f9b2a250289b4f92c91a7d85194205215e8788e8e0495a3b84bef52f1417"
+    },
+    {
+      "path": "scripts/m5_synthetic_cases.py",
+      "sha256": "9a7a50f5cd7721a2a237eb98b3c0b27f190da4958b8619c64a45c34ab904d0a7"
+    },
+    {
+      "path": "scripts/m5_synthetic_pack.py",
+      "sha256": "6cdf81cec381927a4c8395d761a1409dd1cb5db1bae419cb322760327c379ec4"
+    },
+    {
+      "path": "scripts/mirror_kotlin_compiler.py",
+      "sha256": "b9e74d1adbe3b1afa29ffd866446dca1618c43167da66acd52c5f1f81dcfc596"
+    },
+    {
+      "path": "scripts/repair_local_sdk_metadata.py",
+      "sha256": "68ce6493681124870a4774c2f91c63cd01e91804d8870d052ff2c0db094e4675"
+    },
+    {
+      "path": "scripts/revalidate_grounded_host_finals.py",
+      "sha256": "90fd682c318facb6542c5888b756170302abd159cab38ec6ac52b99de3548375"
+    },
+    {
+      "path": "scripts/summarize_grounded_host.py",
+      "sha256": "01486d6d3aae90c2d47affeab0c435a68c8da3187813016b12401d996ea7c51c"
+    },
+    {
+      "path": "scripts/v13_acquire_granite.py",
+      "sha256": "63c072cc9bf1fa0fcce1df884ebc3ac0b44241058d349601049d91ec4d713087"
+    },
+    {
+      "path": "scripts/v13_android_e2e_fixtures.py",
+      "sha256": "48c580042aa3e610ef0ff6bc4de6e44415ccc98c7ed3d007eb9d055ea006762b"
+    },
+    {
+      "path": "scripts/v13_android_parity_inputs.py",
+      "sha256": "72fd7e8230b23618beac4caecaa9b01b010ec387dd4ba5f2c9514f04618587bf"
+    },
+    {
+      "path": "scripts/v13_android_source_identity.py",
+      "sha256": "456d6fc50e31c01ec5f04a9ce112c714d7453fc59671d6218aa950d7f3265310"
+    },
+    {
+      "path": "scripts/v13_architecture_audit.py",
+      "sha256": "873b72e1dd8c12b21d49dad72eaf6eda8dbcf67aa632e04487dc29935f92c60b"
+    },
+    {
+      "path": "scripts/v13_archive_fixtures.py",
+      "sha256": "162cef3705db5937cf139f41013c1d8bc4d44321f02f0f2367fcd7913d8daa01"
+    },
+    {
+      "path": "scripts/v13_build_android.ps1",
+      "sha256": "fa5c8ee9bc2ef3df49d7700073d8e361c79f6ae58191a8e81ae8776d69710eb4"
+    },
+    {
+      "path": "scripts/v13_collect_phone_results.py",
+      "sha256": "20bb67975c866eac44a20f80e2947f04781d0f5184d7a92fba8f442945ccee08"
+    },
+    {
+      "path": "scripts/v13_conflict_fixtures.py",
+      "sha256": "dd18dcdca40b9805fb368501a31e8e3c44af6862d4fada57c2f319d058a5056b"
+    },
+    {
+      "path": "scripts/v13_conflict_smoke.py",
+      "sha256": "618ef73ae116b3721a9efd5f9ba2617ec2661363b59809ee1f3295da88068954"
+    },
+    {
+      "path": "scripts/v13_database_fixtures.py",
+      "sha256": "6cd0bd8495db4f30714026847d69e8043556e8c6e1405bd19b827595d7fb099c"
+    },
+    {
+      "path": "scripts/v13_data_type_fixtures.py",
+      "sha256": "b5b19be7c9e0acbbfd84ba46dc049e94475b9b7663292f51789882455c299ad1"
+    },
+    {
+      "path": "scripts/v13_embedding_parity.py",
+      "sha256": "81c560f93954e235cbd7c95f56e3d0c19bde1b2c3143ee4ae61b2162e950c8a6"
+    },
+    {
+      "path": "scripts/v13_empty_fixture.py",
+      "sha256": "9f18756d1d517a10d61e1e8252f2f24b4257046a1f84b2308d3e2206bf532ede"
+    },
+    {
+      "path": "scripts/v13_existing_walking_smoke.py",
+      "sha256": "cbfe4215276c06faa4dbe477ec3fe793048443cd5c2243f2f2962d3a537a6209"
+    },
+    {
+      "path": "scripts/v13_extend_tokenizer_parity.py",
+      "sha256": "6f7f066913cf524f69459928adea24d90b47682ab0b03a4af1be5696e3d1b991"
+    },
+    {
+      "path": "scripts/v13_extension_name_fixtures.py",
+      "sha256": "212abccf8c510ee857397e3679c6e886ddb9f4f7a7ea5f4d01328d720b4b9bae"
+    },
+    {
+      "path": "scripts/v13_install_phone_assets.py",
+      "sha256": "cf89d7d5ae8b54e09435f8b07fee9a76e44d579996c37bc2fc2ab7ff348a1f92"
+    },
+    {
+      "path": "scripts/v13_lifecycle_fixtures.py",
+      "sha256": "8b032678793a3e45b4bbb4df70c1b93cf10b81318a90a55dc000305a490dd520"
+    },
+    {
+      "path": "scripts/v13_manifest_fixtures.py",
+      "sha256": "3ec06173e003aa92253d6fd2b32a371a9ce3db3b2e716d63dfad6cb8738b2098"
+    },
+    {
+      "path": "scripts/v13_phone_compute_snapshot.py",
+      "sha256": "1150137710974a9b0db7df421ea77484940acaa6f36e2e09d339ab66251150e5"
+    },
+    {
+      "path": "scripts/v13_phone_inventory.py",
+      "sha256": "eea34e362cb228d238b5c1a894571f6081e45694d4ac23d296e4597f51b5ecd7"
+    },
+    {
+      "path": "scripts/v13_pin_assets.py",
+      "sha256": "2e31c1ed73655c4b15cc9b2f21a9dae907eed7d406278449bf0c793fc4424ab1"
+    },
+    {
+      "path": "scripts/v13_portable_names.py",
+      "sha256": "1529bfe05cbc198945f0723b19949484bdb6d64cbe6ae82afe6a9eca5f80bfc1"
+    },
+    {
+      "path": "scripts/v13_publisher_setup.py",
+      "sha256": "87a10e9ef7469d6d560b49173ecc3eb76291b0b1c81ea9faa57da4e603766f52"
+    },
+    {
+      "path": "scripts/v13_query_identifier_fixtures.py",
+      "sha256": "083c8ffaa14b1aebab7fddbb8b1a471899f2bf6129b79120bf993d4f98a47a83"
+    },
+    {
+      "path": "scripts/v13_query_unicode.py",
+      "sha256": "4b9603b34879645177c733a139534e64a7c17b68f8184a03c14bdaa27cad609d"
+    },
+    {
+      "path": "scripts/v13_release_trust_fixtures.py",
+      "sha256": "9747218804cb68ccefd5b45588eae80c5db8bac0b5313840449e0ade4ecfa09d"
+    },
+    {
+      "path": "scripts/v13_relevance_fixtures.py",
+      "sha256": "ce93e218ed3bb6e333c6e5eeaad46d4bacaf21e8a0750d7c8085b6522ddfadae"
+    },
+    {
+      "path": "scripts/v13_relevance_references.py",
+      "sha256": "9d7665910acdd9e9cdf5bed7388667a97d367df3f1a6670c84775b8eae68c7d6"
+    },
+    {
+      "path": "scripts/v13_relevance_smoke.py",
+      "sha256": "45c75a66eb1ba332b43e7e8341fabce9a81a298d12a2214c1c0e97a99f5ced33"
+    },
+    {
+      "path": "scripts/v13_repair_skills.py",
+      "sha256": "3ef991b5ba5d5e6a1089f9eb3147f71199179337fc4607ab5880c250342132e9"
+    },
+    {
+      "path": "scripts/v13_representation_fixtures.py",
+      "sha256": "a2075433d956462e31d9c143dfd01c737a39dac7e7499075ae41c4402bcc3cb6"
+    },
+    {
+      "path": "scripts/v13_representation_smoke.py",
+      "sha256": "caad75f300d280ce2410fe269c739dc5db6b013794cfd049b587c12e1b8ceaa3"
+    },
+    {
+      "path": "scripts/v13_result_manifest.py",
+      "sha256": "2a9d08cfd5c45dc03a9bd7ccf5174fe63400f5d9409f5404b55ad3c8488b87d9"
+    },
+    {
+      "path": "scripts/v13_security_fixtures.py",
+      "sha256": "37b6a3efd82d9bdcb0925210a0528efaca78a4ffe11aa0fff3ac337c29582913"
+    },
+    {
+      "path": "scripts/v13_selection_fixtures.py",
+      "sha256": "39a10da77b5bc2db4cbea613e5055038f209a291d12bdf534bec42847387ee40"
+    },
+    {
+      "path": "scripts/v13_selection_format_reference.py",
+      "sha256": "fe96472330c4cd552eaaf3dac092273b241f66f8b39d371c6816aadaaae59cea"
+    },
+    {
+      "path": "scripts/v13_selection_iteration.py",
+      "sha256": "937ff7c54b30f6b5ac9aa8d1ae186ab9b086bba9cb9e0af71a75a200c6ea370e"
+    },
+    {
+      "path": "scripts/v13_selection_smoke.py",
+      "sha256": "dc4adedcb99333c2d78e7ec1985d8e6127a7049ba9300c6f7b89d6ddb5f9e94f"
+    },
+    {
+      "path": "scripts/v13_smoke.py",
+      "sha256": "7cb3e9c0c205456bb49e1896b58b834d330cd954a1f192d508a47e27439f66cb"
+    },
+    {
+      "path": "scripts/v13_source_metadata_fixtures.py",
+      "sha256": "e86b8e166d99ff6e0e4f77026707fd422d9be1db9d706290fa52fe1e976080a6"
+    },
+    {
+      "path": "scripts/v13_source_text_fixtures.py",
+      "sha256": "a16302a9c723f3f13cedac174aed1a6495be376c406d07a71a80dad1cfe242e4"
+    },
+    {
+      "path": "scripts/v13_source_text_smoke.py",
+      "sha256": "e6c91a12b8d9a0dd0e8ee165ed044949ffa65877e64a0fee3355302cb3915ead"
+    },
+    {
+      "path": "scripts/v13_test_android.py",
+      "sha256": "8827e72c9eb28a1f19d7bcfbcff2244f7f1ecffb4132d29fc10a57ca13133946"
+    },
+    {
+      "path": "scripts/v13_validation_order_fixtures.py",
+      "sha256": "c91c04682371792254fda4e30af48b2f86ec082fac7a61cd5d13333561dbbb0a"
+    },
+    {
+      "path": "scripts/v13_validity_fixtures.py",
+      "sha256": "d47e5fe61f7326ab1add8085a4d4b1ec637c3ee44b10f6e7e7ae3d5564767a84"
+    },
+    {
+      "path": "scripts/v13_xml_prompt_fixtures.py",
+      "sha256": "616c6f10dfd98381b20d173226400e95b9151c8134645b2597667a4131184442"
+    },
+    {
+      "path": "scripts/verify_m4_snapshot.py",
+      "sha256": "ea4893ef7409e0a19e346c14a25a1b132e8abad986e9057b14b29631132a08ae"
+    },
+    {
+      "path": "scripts/bootstrap-sdk-metadata/build-tools-37_0_0.xml",
+      "sha256": "0f36363741c375980157914aa823efce38aedb2e578a5b89355a9127d83642a9"
+    },
+    {
+      "path": "scripts/bootstrap-sdk-metadata/cmake-3_31_1.xml",
+      "sha256": "7c4e8dd64a4681b59fc5c1d57819c41b67ed95616c7a4b79f0cb1e9b7105ee41"
+    },
+    {
+      "path": "scripts/bootstrap-sdk-metadata/ndk-30_0_16248370.xml",
+      "sha256": "24d66243672215e0dd7c0f43ef32ead5d0cf35234fe9270b7f92db6634d6dc52"
+    },
+    {
+      "path": "scripts/bootstrap-sdk-metadata/platform-tools.xml",
+      "sha256": "5cc8d2f28e44f701d784b4cb31c8fcb5b3a67272856fd8851543b50a879efc8c"
+    },
+    {
+      "path": "scripts/bootstrap-sdk-metadata/platforms-android-37_0.xml",
+      "sha256": "e9072305d20c5b8fa70a7970a4dbe6920cbb15ba7d30c360eaaa27fcd927a1f9"
+    },
+    {
+      "path": "scripts/fixtures/answer_quality_enfr_v1.json",
+      "sha256": "d5dfdd95f7d14355d83b81669961c5f5f7e28530c7b126d0e07bfb04725930e1"
+    },
+    {
+      "path": "kpack_builder/build.py",
+      "sha256": "ee2b8870dfb198d058e727b9d923326f24c038ef79245404f8dcbcd1efe32a39"
+    },
+    {
+      "path": "kpack_builder/cli.py",
+      "sha256": "d443dfad0ef707160f84ceb20c73355169f46e7e10d39f7f06fb33a1658d7a95"
+    },
+    {
+      "path": "kpack_builder/core.py",
+      "sha256": "1211d51690102d6adb445e72dc22df717bd904f48c5a0049716ecaadeafaf2ad"
+    },
+    {
+      "path": "kpack_builder/research.py",
+      "sha256": "60a9ce834ea0251b288d75c3039de30f132ffd6fc4278b8bce99d208ab5dbac5"
+    },
+    {
+      "path": "kpack_builder/schema.sql",
+      "sha256": "816915aaa719cbefe8cf827826802701149d34bf305420520fc91e48ff559b58"
+    },
+    {
+      "path": "kpack_builder/__init__.py",
+      "sha256": "be2407766302fb101e24dbd19a3b228ceda56da511beab5beb20d1ad22f287e5"
+    },
+    {
+      "path": "docs/architecture-compliance-matrix.md",
+      "sha256": "f1c9f88a6b013c174ecf0ee2c98c15fcbec038b025b5a673d0c9786de9ef926f"
+    },
+    {
+      "path": "docs/GETTING_STARTED_M4.md",
+      "sha256": "66bfba8a3e1afc3ffdec369ab6d020c0f18a717d3d32a857dee90e03549f0019"
+    },
+    {
+      "path": "docs/implementation_notes.md",
+      "sha256": "a5479aa08f217e3c6b5794e66820d0b25d1fa2520ac31df84cfce89ea8bdc1b9"
+    },
+    {
+      "path": "docs/SIGNING_IDENTITIES.md",
+      "sha256": "04ea4da3fa09e8a93fd2cbe658a85b073ae63014c013307e41b2b0d827997a41"
+    },
+    {
+      "path": "docs/THIRD_PARTY_AND_MODEL_NOTES.md",
+      "sha256": "c009b79fc8a80a0f917200a5999e4f23ec29dbf0adea124766e99ce32d3ae039"
+    },
+    {
+      "path": "docs/week1_report.md",
+      "sha256": "95df45d535133fdd73fc9bb7f9830bb53291c657743f9635f3c0ff980560eb67"
+    },
+    {
+      "path": "docs/adr/0001-fallback-acceptance.md",
+      "sha256": "acbbdb92e6c409d824568cb2ab6b90a8a585825a60077a0b280743156f331cee"
+    },
+    {
+      "path": "docs/adr/ADR-001-v13-lfm25-product-generator.md",
+      "sha256": "cb2bbedf1c0042390285f1b1b1f01b08187fa7aa4bdd941b11d0d5ae277dd73e"
+    },
+    {
+      "path": "docs/adr/ADR-002-v13-conflict-scope.md",
+      "sha256": "aeb1519e9607f3dc12a73ad8f4904642bd48a8d0eda7740181f8f9781534ebf0"
+    },
+    {
+      "path": "docs/adr/ADR-003-v13-session-chat-presentation.md",
+      "sha256": "b9eb73626e4623d750c1b44f2e964797594432af60cbfd12a935ea3b5a8d9b6e"
+    },
+    {
+      "path": "docs/adr/ADR-004-bounded-answer-format-experiment.md",
+      "sha256": "7fce4bbd05315ad3c108245e247101906116b94a30ab9cba42dee2c63243f2d9"
+    },
+    {
+      "path": "docs/adr/ADR-005-versioned-guide-runtime.md",
+      "sha256": "ba258ab03f991589fb3ac32ba246c9af928f1036a0cf5ce2d54c9924d4c646af"
+    },
+    {
+      "path": "docs/adr/ADR-006-guide-context-budget-experiment.md",
+      "sha256": "3d3896830a56544250a7c4e3f3af17f89bc06cc5053e5a65f52b80a79d84455b"
+    },
+    {
+      "path": "docs/adr/ADR-007-literal-evidence-decoder-experiment.md",
+      "sha256": "a2a255443704cb15fea6df95eb8b76222e81d54999868d56d36cb399bcb88b20"
+    },
+    {
+      "path": "docs/adr/ADR-008-debug-native-emulator-abi.md",
+      "sha256": "714be0f1f83e27618154aa2ad179bfb62ac76c2c8c58916ef3987989f67ade0e"
+    },
+    {
+      "path": "docs/adr/ADR-009-pack-agnostic-assistant-and-optional-knowledge.md",
+      "sha256": "866e32b86a470a0c243ca8423906fff46a5f1c1bc8b0c19a6f3a90a3a0f3d4ba"
+    },
+    {
+      "path": "docs/adr/ADR-010-grounded-answer-and-language.md",
+      "sha256": "98483505307fae694e3f3deda71f6c56ad85f82c50d37723a1df5c2885380926"
+    },
+    {
+      "path": "docs/adr/ADR-011-m5b-host-arabic-retrieval.md",
+      "sha256": "8130565f35258dce5d1885ac454f6c1a74daab76394b3ee942589486578e020f"
+    },
+    {
+      "path": "docs/adr/ADR-012-bounded-grounded-contract-v2.md",
+      "sha256": "37e025bf8af66f5d729353c97a98e6d266b5c485c5b6e9ba10f10deecc6e568f"
+    },
+    {
+      "path": "docs/adr/ADR-013-small-pack-answer-quality.md",
+      "sha256": "88de5310ebc560ea8dead458e6ebd5414c4b2aa1c60ecae3cca00ea3c7379e39"
+    },
+    {
+      "path": "docs/adr/ADR-014-msa-reasoning-budget-diagnostic.md",
+      "sha256": "4ce2e788dc2590335f8fb64c02f4e2073514eaff302190af9ffb5351c450d9fa"
+    },
+    {
+      "path": "docs/adr/ADR-015-english-french-generator-comparison.md",
+      "sha256": "f4e58b8a2b44f59e349ec42f6d98a7fbab4d5ca5f4a62d96ed4370666159c72a"
+    },
+    {
+      "path": "docs/m5/ANDROID_DEFERRED_RUNBOOK.md",
+      "sha256": "89e5e2e1484ca80e1154cf1f7f54208cd3e9ea896618aeee7e60087e3bd146a9"
+    },
+    {
+      "path": "docs/m5/ANSWER_QUALITY_RESULTS.md",
+      "sha256": "25c447ceffb03728053e2c2fb57ca7c93e497802a3b7555a28fe3ea616101317"
+    },
+    {
+      "path": "docs/m5/ANSWER_QUALITY_RUNBOOK.md",
+      "sha256": "635e106c1038ea31c0028baae85f8c2223d7f9cd20430adc5f100b2a0f5e0a74"
+    },
+    {
+      "path": "docs/m5/ASSISTANT_SEMANTIC_REVIEW.md",
+      "sha256": "078f7851fd53237021e5799dd70e38a61ebd8b1fb3f12d799c4b48ce3dcb246b"
+    },
+    {
+      "path": "docs/m5/ENGLISH_FRENCH_GENERATOR_RESULTS.md",
+      "sha256": "85573e8743a3a6e29d727214bf26ce0af87b5549f3c84e68fa7f8bb99cf2e0be"
+    },
+    {
+      "path": "docs/m5/HOST_REPRODUCTION.md",
+      "sha256": "fd41251b8a2b25ce1266babdbb8a302eff7f3df383dd12675d9e0c0ce87f6f6e"
+    },
+    {
+      "path": "docs/m5/LABOUR_CODE_PILOT_RESULTS.md",
+      "sha256": "a24c1c7bf29d224e4087b04dbc784d9802421d5ccc4f5a3b434a5ea22b51bf02"
+    },
+    {
+      "path": "docs/m5/M5A_DESIGN_NOTE.md",
+      "sha256": "1f83885c886be5ae48ed20dca16ffe009ddf89c4d2c41af485948c3c9dbbb9b3"
+    },
+    {
+      "path": "docs/m5/M5A_RESULTS.md",
+      "sha256": "3dced88fa2494a4ab1c31d79fc210153211989bf546a686bd6f7b0f78551b8df"
+    },
+    {
+      "path": "docs/m5/M5B_DESIGN_NOTE.md",
+      "sha256": "565cc5e6ebf633e201155b070b8b053a0c9221feca116d6aa8c4b3f406817bd0"
+    },
+    {
+      "path": "docs/m5/M5B_RESULTS.md",
+      "sha256": "6b17885a70eccca4b229e1a60b415e07d8f7988386ae6d5a3781be1c4bc64e61"
+    },
+    {
+      "path": "docs/m5/MSA_REASONING_BUDGET_RESULTS.md",
+      "sha256": "efc1e86293cb648b2fa2b9e76914e0bd5430f66ccc85e0349b35f75ecb8f996a"
+    },
+    {
+      "path": "docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md",
+      "sha256": "e326abce9e226120a404b13ea35e18e79bb26e369b36295cb03de8b8c26488c7"
+    },
+    {
+      "path": "docs/m5/REVIEW_NOTES.md",
+      "sha256": "f8c1cf178b7546c2c13afcc351ef41db3881473a24f83832c0834691b280c5a0"
+    },
+    {
+      "path": "docs/publication/ACCEPTED_SOURCE_COMPARISON.json",
+      "sha256": "63ebddc0a989f505a1a31426c4373748ae6d65c60ade0d4378deb9b5027966bc"
+    },
+    {
+      "path": "docs/publication/checkpoint-verification-0001.json",
+      "sha256": "0b94912f7c5915b5d5aacf3b17d49439bc7bc9a44bb5f2f7a1973a0e4a6ea534"
+    },
+    {
+      "path": "docs/publication/closure-0001.json",
+      "sha256": "7c84000377ebb3b1241a68c4a3a4727331ec9b61e3374cc28666c9709d9819cd"
+    },
+    {
+      "path": "docs/publication/distribution-python-regression.xml",
+      "sha256": "45f73a6a3860affbe1daefd2f42b1354abd82f38e7882fb34bf13e10f3442b4e"
+    },
+    {
+      "path": "docs/publication/DISTRIBUTION_VERIFICATION.json",
+      "sha256": "c4eaae7fd3b94e2ad2dc082e482b076f114789d15411c29db5a09a1e485d5f36"
+    },
+    {
+      "path": "docs/publication/M4_DEVELOPMENT_APK.json",
+      "sha256": "38c41212e9ee2797797f6035fdd3a21ca4365cda871832414770a592197a74be"
+    },
+    {
+      "path": "docs/publication/M4_DISTRIBUTION_REPAIR.md",
+      "sha256": "001b0cd4d3ddbe52d6994d119a59a8504c4b21d3ae9f4ad8a1e4802ad52430b6"
+    },
+    {
+      "path": "docs/publication/M4_SNAPSHOT_MANIFEST.json",
+      "sha256": "27f2cbbaed04cdb54a50fd934349905b0ac1be7aa22d210a0a493c0ef2d3c7f9"
+    },
+    {
+      "path": "docs/publication/publication-regression-0001.xml",
+      "sha256": "20153be0befb9fe4368708737e14c4fe4b7bbb2203ecfe99e315c29a27bd93a9"
+    },
+    {
+      "path": "docs/publication/PUBLICATION_REGRESSION.json",
+      "sha256": "624174c4a203269ddea36bca867aeaa895265afc761940f4a0399e8530018588"
+    },
+    {
+      "path": "docs/publication/README.md",
+      "sha256": "aae372cadea67c4171e829768506260cbb13e4d17e6cfb3075b96e37e0e736f6"
+    },
+    {
+      "path": "docs/publication/SOURCE_CLEANLINESS_REVIEW.json",
+      "sha256": "fdcfd88f25e9e8111cc4a18ddf8ec30da8137e15dc2ea93bd27994e1ddcf9570"
+    },
+    {
+      "path": "docs/v1.3/FINAL_DELIVERY_PLAN.md",
+      "sha256": "a58126f6094340d4c8d6f502eb7ddad5123004f3329013d448498522fd9779c8"
+    },
+    {
+      "path": "docs/v1.3/FULL_DOCUMENTATION_WORKING.md",
+      "sha256": "1af9d976baaf342125d7f87c7f40c110039182a2bd7c8756dc938ff2e9a2678d"
+    },
+    {
+      "path": "docs/v1.3/M1_WALKING_SKELETON.md",
+      "sha256": "e4b2153c0f4bf25f923ef0d9b35b103ef60d535b5ce53d2439e609ddab2d7e17"
+    },
+    {
+      "path": "docs/v1.3/M2_ANDROID_INCREMENT_LOG.md",
+      "sha256": "53c4ed1e90951636da57dcbee26cbad801e32cbc9e8416854e4143d0eba647c0"
+    },
+    {
+      "path": "docs/v1.3/M3_REQUIREMENT_REVIEW.json",
+      "sha256": "e7be1b2989fdd0f4bfc4f23f00c2cd7a5f9faa861c002a0b6724c8a3a3956449"
+    },
+    {
+      "path": "docs/v1.3/M3_SECURITY_AUDIT.md",
+      "sha256": "71b55ea3d4daf0dc581ad511e37bf807860443e675d7ab16cc50f29e020c53c4"
+    },
+    {
+      "path": "docs/v1.3/M3_SECURITY_LIFECYCLE_LOG.md",
+      "sha256": "9c018e276671987fb8987dc7b94db58f38731e2c9bdc21de855f8255cad22bea"
+    },
+    {
+      "path": "docs/v1.3/M4B1_UNICODE_METHODS.md",
+      "sha256": "cf89b50fe5f276d6fd005b29b207ffc1fa07834957b2198c39fd194ab83c27cb"
+    },
+    {
+      "path": "docs/v1.3/M4B2_PREPARATION.md",
+      "sha256": "ff1964c5017c49dac12c9258227c9652daa5edd93b85ffe0ac2a8fdd9356fa63"
+    },
+    {
+      "path": "docs/v1.3/M4B2_QUERY_IDENTIFIER_METHODS.md",
+      "sha256": "1f582acd99a22968d3c9a1391d8a091e0d19444b6cdbb60a6b576e4d0a2fa757"
+    },
+    {
+      "path": "docs/v1.3/M4C1_VALIDITY_METHODS.md",
+      "sha256": "c0c0af064063554235a6255efbb576a0c6ca30964119403f7ab68f96486d65cd"
+    },
+    {
+      "path": "docs/v1.3/M4C2a_SOURCE_METADATA_METHODS.md",
+      "sha256": "90e6c0ffd6f90bc4e04d9b4de83bbb0892d854f8f1f1d404d6539c9438bbf7f9"
+    },
+    {
+      "path": "docs/v1.3/M4C2b_CONFLICT_METHODS.md",
+      "sha256": "9ba73a7b529bf2ec3d5b01628df5e0a75ccf2aeb3dacadc13bcfe849b7448ece"
+    },
+    {
+      "path": "docs/v1.3/M4C2_DESIGN_AUDIT.md",
+      "sha256": "8729d80b6e2d4dde1b1c7bbda7aa132f3994cfd29114d844fbb90b8ac2dd98e7"
+    },
+    {
+      "path": "docs/v1.3/M4C_VALIDITY_CONFLICT_PLAN.md",
+      "sha256": "090eee2d3d800e856e6b03757310b82a221163193180a881941e0c174f128d84"
+    },
+    {
+      "path": "docs/v1.3/M4D1_RELEVANCE_METHODS.md",
+      "sha256": "01ee6d02569bb5b33ac61ba5f93d0c3f961aba3d3245830817a1e8764b460ff9"
+    },
+    {
+      "path": "docs/v1.3/M4D2_REPRESENTATION_AUDIT.md",
+      "sha256": "03e21692919bb5f3898ee1b512bc114eb9df4f5e4551ec1406ebfd79f3959b29"
+    },
+    {
+      "path": "docs/v1.3/M4D2_REPRESENTATION_METHODS.md",
+      "sha256": "41e186ceed23d5344a09678028086fd5469976fc2849cf58cdd56c8cb1acbd32"
+    },
+    {
+      "path": "docs/v1.3/M4D3_METHODS.md",
+      "sha256": "8d364335924d6bb0e27f612e0d5004ea8ee39e097fa89ff32c1a5bf5882811fe"
+    },
+    {
+      "path": "docs/v1.3/M4D3_SELECTION_FREEZE_AUDIT.md",
+      "sha256": "7f720eea9bd66b948117517d6ada3835de2420498a73a86702a065f7ce211f80"
+    },
+    {
+      "path": "docs/v1.3/M4D_EVIDENCE_PREPARATION.md",
+      "sha256": "4a136df54ddfbe9b4baaf8a1cd3f577ce5d48c168731585f45376e45bb7bd6e2"
+    },
+    {
+      "path": "docs/v1.3/M4E1_METHODS.md",
+      "sha256": "66e9e6d5a1368359db1151f281290def04b82529b108645a2814c31fbac93dda"
+    },
+    {
+      "path": "docs/v1.3/M4E2_EVIDENCE_INDEX.md",
+      "sha256": "0010bd1cd82560c21e9da3739ada7364f971b3f065465d5b2ad737331d24b326"
+    },
+    {
+      "path": "docs/v1.3/M4E2_METHODS.md",
+      "sha256": "29c26c4651ae716b33581fdac22e3afbab2d71d4d3659ccd4f04544853e0a974"
+    },
+    {
+      "path": "docs/v1.3/M4E2_SOURCE_PREPARATION.md",
+      "sha256": "702bf3c6ca7d2504b3c91aa4785ed8388a53235d2451b3967015da93d05598ca"
+    },
+    {
+      "path": "docs/v1.3/M4E3_DIAGNOSTICS_PREPARATION.md",
+      "sha256": "ab9ddf9bdc97352f0c509203dcc74282bc61621dc035f8716e41b1abf0786080"
+    },
+    {
+      "path": "docs/v1.3/M4E3_EVIDENCE_INDEX.md",
+      "sha256": "87acd79b18300141d37ef4dd1be4802ddeaf4ad20e8268ea1c8ddfbe5b80e22e"
+    },
+    {
+      "path": "docs/v1.3/M4E3_LIFECYCLE_CONTROLS.md",
+      "sha256": "b965ed6d358902fe8f96af11ad2af67d4a667cbeefc0b46d4884019dfa38d30c"
+    },
+    {
+      "path": "docs/v1.3/M4E3_METHODS.md",
+      "sha256": "a3cad87e21e781b834801cd3708032d73b321a53fc5d4a09be54aad529487d7d"
+    },
+    {
+      "path": "docs/v1.3/M4E_UI_PREPARATION.md",
+      "sha256": "811eaf07ce48fc83d6626f25d81609bc32168699f429691623f3e023550d60ee"
+    },
+    {
+      "path": "docs/v1.3/M4F1_ASSET_CONTRACT.md",
+      "sha256": "14b464ff4cf080b11917134fe92bda03b4daba34f2a45439aa0b7ecd205d63b9"
+    },
+    {
+      "path": "docs/v1.3/M4F1_DEVICE_VALIDATION.md",
+      "sha256": "9d54a8fdb5ce67ab212d623c90a141764a7598e01a91189b872814043041cb73"
+    },
+    {
+      "path": "docs/v1.3/M4F1_EVIDENCE_INDEX.md",
+      "sha256": "3a356d205da4b87346d13032d47ebd8d2fd099c9ca1b11ea761342b7bb10af63"
+    },
+    {
+      "path": "docs/v1.3/M4F2_ADJACENT_REGRESSION_METHODS.md",
+      "sha256": "70290f22bece71a2da35e69dcad200764356b0ce66ca6bc0b4353e4389b19cce"
+    },
+    {
+      "path": "docs/v1.3/M4F2_ALL_SLOT_METHODS.md",
+      "sha256": "c1df30c5f79ae7ba04a3d499293a5f4aaef1fd51e709701d1e77c414f162e2d5"
+    },
+    {
+      "path": "docs/v1.3/M4F2_API_ITERATION.md",
+      "sha256": "973a0e80ab5d12af67776cf52c5b97ce33e976d4b9aeaf14380b2b06762476b4"
+    },
+    {
+      "path": "docs/v1.3/M4F2_CLOSURE_METHODS.md",
+      "sha256": "3beeaef59aa5df3bd2c5f613c05ce6fbd05bdd4a24dc3e07a8ed5c0a21cf3a83"
+    },
+    {
+      "path": "docs/v1.3/M4F2_EVIDENCE_INDEX.md",
+      "sha256": "0956aac8d0c3aa22b6da1efe02101056bd7f2068956146fd10e715cd9c0c54de"
+    },
+    {
+      "path": "docs/v1.3/M4F2_FINAL_IMPORT_REGRESSION_PREPARATION.md",
+      "sha256": "1b1c297dd2489847765227f481a237d6f38423f6aa858a603173a8a014b5ecab"
+    },
+    {
+      "path": "docs/v1.3/M4F2_FOREGROUND_REGRESSION_PREPARATION.md",
+      "sha256": "5caea3d242f7af681f26bc9789d3b9d368bde5b4f6a63c2f0e7add25666864c6"
+    },
+    {
+      "path": "docs/v1.3/M4F2_IMPORT_ACCEPTANCE_PREPARATION.md",
+      "sha256": "219c41e8d86c4db988718fdb14b64051321cb04856bdf98088955c18fe1ea830"
+    },
+    {
+      "path": "docs/v1.3/M4F2_METHODS.md",
+      "sha256": "4230274140b317be9e9844551d48e97ab9c355bc97e2a9a90d6821050090dc2d"
+    },
+    {
+      "path": "docs/v1.3/M4F2_REMAINING_VALIDATION.md",
+      "sha256": "5ae9af7dcaf95af9b2922e1c271b88953a205e74fcce7da4a2adbbcbfa522e8e"
+    },
+    {
+      "path": "docs/v1.3/M4F2_RESTART_AND_ALL_SLOT_PREPARATION.md",
+      "sha256": "cf3db15c29075d06cf193bdf960ca3c81d42548e7094d843521ee374e8e28ddb"
+    },
+    {
+      "path": "docs/v1.3/M4F2_SYSTEM_PICKER_METHODS.md",
+      "sha256": "9fe4bd57faf8a672de04bf169a9b98b0b6b63cfd3084e8388fb73de5ef2644e3"
+    },
+    {
+      "path": "docs/v1.3/M4F2_VIEWMODEL_AND_PICKER_METHODS.md",
+      "sha256": "053ad74018237a19387e474e06418d0df24d6ec684517d7e7e502052db3f527a"
+    },
+    {
+      "path": "docs/v1.3/M4F3A_CURRENT_RESULTS.md",
+      "sha256": "3f3ab0b6fd74c5d7d0624a1b615fd15d0a68738ee57389ac3b4273fdca6e8ca2"
+    },
+    {
+      "path": "docs/v1.3/M4F3A_PACK_OVERVIEW_METHODS.md",
+      "sha256": "9aa8bde8a6ea12a0c080c8c17a9d562443f1ccf0a04e2cf7510190405b90deab"
+    },
+    {
+      "path": "docs/v1.3/M4F3A_RUNBOOK.md",
+      "sha256": "39de019dbdcff140d6078227f8771f1c893af72cba7f00e531ed6a81d0e46db5"
+    },
+    {
+      "path": "docs/v1.3/M4F3_ACCEPTANCE_PREPARATION.md",
+      "sha256": "f72f364a864578f2ef88c10359fc4f6d2023575a6d2846e69d20653a36739c38"
+    },
+    {
+      "path": "docs/v1.3/M4F_ASSET_READINESS_PREPARATION.md",
+      "sha256": "79193907762a9ce4a82eca914d866c469b1b353d800c2cba3c05c5fb3e88de6c"
+    },
+    {
+      "path": "docs/v1.3/M4_CHAT_AND_REPAIR_PLAN.md",
+      "sha256": "fe621bde31e94360954b2b384a7dd3a218e17e383f4563a261977ea391942ed4"
+    },
+    {
+      "path": "docs/v1.3/M4_CHAT_REPAIR_RESULTS.md",
+      "sha256": "3fd13cec65f1bc88bd0f0c5385d4339c18319769789e0a767b5d99594d9fa537"
+    },
+    {
+      "path": "docs/v1.3/M4_FINAL_GATE_MATRIX.md",
+      "sha256": "81690a220ad14a05cf23c9c174afca2b7f23433f94d5e6a4f4da398794435edc"
+    },
+    {
+      "path": "docs/v1.3/M4_GUIDE_REVISION_INTEGRATION_PLAN.md",
+      "sha256": "12132eb37b0cea36b3767e5ad636613145c71a36b2d4cf81bcda177dbbe53987"
+    },
+    {
+      "path": "docs/v1.3/M4_IMPLEMENTATION_LOG.md",
+      "sha256": "2d414dce329b820f4b7fc8347f5506b47193b83b454da6065c016b2f9c6771f8"
+    },
+    {
+      "path": "docs/v1.3/M4_INCREMENT_PLAN.md",
+      "sha256": "df7ce2168d6fb07dc50fc2d5a246dd000ef8c65481ae27b751fcd8dbf4df7863"
+    },
+    {
+      "path": "docs/v1.3/M4_REPRODUCTION_AND_ACCEPTANCE.md",
+      "sha256": "4d71bc28f521fecb671a549fd7469b6be925bc0f4f2e3cf23e4a631b70f470a1"
+    },
+    {
+      "path": "docs/v1.3/PUBLISHER_CUSTODY.md",
+      "sha256": "fc468b50c178c88a20016f8be3c26d4813785cbad166f4f247f882250e86f22c"
+    },
+    {
+      "path": "docs/v1.3/supplemental-requirements.json",
+      "sha256": "5344a3941473bd6b738e0cd777c35921496b974b6c7d6e9b49e86eb884b96532"
+    },
+    {
+      "path": "docs/publication/original-checkpoint-docs/README.md",
+      "sha256": "1f2e11d963d856e40271c0ee76f72c906c8cfdef6e622c8e95678f1e72f07b94"
+    },
+    {
+      "path": "docs/publication/original-checkpoint-docs/STATUS.md",
+      "sha256": "114d1bcc9cbbf5405b862247aef4d236b7f05948e5e1b8a8124106ea2d26b8cc"
+    },
+    {
+      "path": "tests/test_distribution_bootstrap.py",
+      "sha256": "98bb2a8330bf5b0c7444ed367b316d1beb18722a21c4ae61d1336d73568b6350"
+    },
+    {
+      "path": "tests/test_g0_freeze.py",
+      "sha256": "61a1b74daa3dbcefbbaa12143c83079449905f25608b27f80127ce77372d32a8"
+    },
+    {
+      "path": "tests/test_kpack_security.py",
+      "sha256": "1bcbb4866f49f684b59cadd2f581841b63426aa508e9bc236e5ce61723a089c5"
+    },
+    {
+      "path": "tests/test_output_validation.py",
+      "sha256": "c30238fcede60169ab1566b8c2a96db67f5a57f59c6c4aead29a3f80d2e17a64"
+    },
+    {
+      "path": "tests/signature_vector/expected.json",
+      "sha256": "2421550ad386774ebe630900f31a090483dd17ac8f05fdf7c5203ebdd166dd3f"
+    },
+    {
+      "path": "tests/signature_vector/manifest.json",
+      "sha256": "4a5c81b87449e007674c88fa5b9e0fe6b5a6fbed1c23e03158b12c2fc4251216"
+    },
+    {
+      "path": "tests/signature_vector/README.md",
+      "sha256": "406da746a8488c265330220ee7b478a595bbc25c1ebde80fdd77a18dc6fedaf5"
+    }
+  ],
+  "mismatches": []
+}

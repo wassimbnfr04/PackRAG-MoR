@@ -1530,3 +1530,34 @@ Arabic answer has an unasked malformed summary. Preserve every actual final and
 source, with independent review blank.1540host regressions pass. Other architecture/
 general-chat/history work remains held. Any new experiment needs a new scoped
 owner request rather than automatic budget escalation after natural wrong answers.
+
+## 2026-11-03 coverage selection experiment
+
+Coverage v3 is an opt-in host profile. For coordinated French topics, it ranks the existing retrieval pool with a blend of each topic embedding and the full question embedding. The four-chunk limit and the existing verified dependency expansion apply. The dismissal case selected Article 350 instead of Article 52 and yielded an automatically accepted answer that manual review found misleading. This candidate failed the quality gate. The experiment evidence is in artifacts/labour-pack/host-coverage-2026-11-03-0001.
+
+The 24-question host comparison supports retaining the 1,536 output ceiling for the next experiment. The four-chunk and 256-reasoning bundle serves as the lower-cost comparison. Widening retrieval and reasoning together improved evidence coverage and still failed manual review on the paired hard questions. The six-source grammar extension exists only in the benchmark harness.
+
+The candidate answer prompt asks the model to follow the user's language independently of the pack's source language. The tested wording failed the host smoke and remains experimental.
+## Cross-domain retrieval experiments, 4 November 2026
+
+Judge changes to the shared retriever by their behavior across knowledge types. Keep pack authoring and runtime policy decisions separate. The first host replay used generic candidate-depth, fusion and lexical novelty variations over Labour Code, two repair guides and a software reference fixture. No variant demonstrated a cross-domain gain. Keep the current production ranker and treat the replay as diagnostic evidence. The next shared decision is gated on exact source-span coverage in the actual prompt, not a law-only score or a raw candidate-list improvement. See `artifacts/improvements/cross-domain-retrieval-2026-11-04-0001/RESULTS.md`.
+
+The 27-question host query wording comparison favored cheap terminology expansion over a separate LFM2.5 call. Keep the original query and original alias semantics, and use any added wording as a search-only signal. The terminology result is a development candidate because the vocabulary and test set were co-authored. Keep automatic model rewriting out of the default given its net-zero coverage and language and scope drift. The report is `artifacts/improvements/query-rewrite-2026-11-04-0001/RESULTS.md`.
+
+Keep the existing ranker and selector after the 142-question host benchmark. Word overlap with an explicit second request recovered two synthetic repair prompts and displaced a required Labour Code provision on a request that referred back to the first sentence. Complete packing and wrong-scope contamination are separate measures. Admission on uncalibrated packs and shortlist quality are also reported separately. The same caps fit the full required evidence for all 14 cases that lost support after the shortlist in the diagnostic. No runtime policy or pack format was changed. See `artifacts/improvements/multipart-retrieval-benchmark-2026-11-04-0001/RESULTS.md`.
+
+Prefer testing pre-ranking scope eligibility and conditional atomic source bundles while retaining hybrid discovery. The synthetic probe shows that late filtering leaves eligible results behind and eager attachments can make a simple lookup fail. The three-case Labour Code probe shows that a single valid reference can displace another required clause unless the complete applicable set is protected. These are development probes, with pack metadata and intent correctness still conditional. Shared policy and schema decisions await independently reviewed results and owner review. See `artifacts/improvements/evidence-contract-research-2026-11-04-0001/RESEARCH.md`.
+
+The owner corrected the evaluation baseline on 5 November 2026. Six chunks, 2,400 prefill and 6,000 context remain the agreed host configuration. The four-chunk diagnostic was an incorrectly chosen older comparison and cannot define the current baseline. Replaying the exact latest 80 law prompts and all 142 existing cases gives 107/124 complete prompts and 31/41 multi-evidence complete prompts. The selector's old law regression disappears at six, while scope filtering still removes synthetic wrong-device evidence. Record budgets alongside every subsequent result and preserve older outputs with their actual settings. See `artifacts/improvements/six-chunk-baseline-correction-2026-11-05-0001/RESULTS.md`.
+
+Treat language-aware dense retrieval as a comparison candidate, with separate exact-identifier support and a calibrated admission contract. Cross-language BM25 can add incidental ranks, but an empty branch has no effect and useful shared terms can help. The saved five-case English cohort ties dense and hybrid complete@6 and cannot establish a policy. Compare translation and bilingual lexical support as alternatives and distinguish same-language multilingual benchmarks from actual cross-language retrieval. Research is in `artifacts/improvements/cross-language-retrieval-research-2026-11-05-0001/RESEARCH.md`.
+
+Publish the current cumulative source to the existing GitHub repository following
+the owner's 5 November instruction. Preserve inherited history and all current
+Kotlin, Java, native, Python and builder source. Add lightweight evidence with
+its actual experimental scope. Keep external weights, private signing custody,
+new caches and large rebuildable databases outside the publication. Retain the
+Gradle wrapper, pinned llama.cpp submodule and checksum-based setup helpers.
+The exported-source regression uses Python UTF-8 mode on Windows and verifies
+1,646 tests. No new APK or physical-device acceptance is implied by this source
+checkpoint.

@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "scope_probe.py": "9f7b4a60b92325170b33548fb8c645ecfc3b0df4d26c662947a271dcea31640e",
+    "repair-stress.kpack": "d9919b6ea2d7eabf1c153b3272c77723e2f058789cecbe50b6c7204219e43073",
+    "repair-stress-public-key.raw": "e33683b039ce289893d8a11d506a3dd5871dee44438b3dffde53bfae05b31fd4",
+    "repair_stress-cases.json": "e804407b87148e2c7c3c58d5f8f9a417e78a1165da694ead0b9998c857b24c35",
+    "frozen.json": "8eeb13121f8ea04b8d1c51f1d3cee6f31a97cf592c011255670ff73385871541"
+  },
+  "controls": {
+    "SC-01": [
+      "How do I verify the Vela P40R after service?",
+      [
+        "Vela P40R"
+      ],
+      "MATCHED"
+    ],
+    "SC-02": [
+      "How do I verify the Vela P40RX after service?",
+      [],
+      "UNKNOWN"
+    ],
+    "SC-03": [
+      "What cartridge fits the Noro P41 alongside the Vela P40?",
+      [
+        "Vela P40"
+      ],
+      "MIXED_UNKNOWN"
+    ],
+    "SC-04": [
+      "How can I clean the P40 cover?",
+      [],
+      "UNSPECIFIED"
+    ],
+    "SC-05": [
+      "For a Noro P40R and a Vela P40, show both startup checks.",
+      [
+        "Noro P40R",
+        "Vela P40"
+      ],
+      "MATCHED"
+    ],
+    "SC-06": [
+      "How do I clean a pump cover?",
+      [],
+      "UNSPECIFIED"
+    ]
+  },
+  "namespace": "\\b(?:vela|noro) p[0-9]+[a-z]*\\b",
+  "completions": 0
+}

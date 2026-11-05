@@ -1,0 +1,453 @@
+{
+  "state": "NO_ELIGIBLE_GENERATOR_REPRESENTATION",
+  "answer": null,
+  "citations": [],
+  "sources": [],
+  "query": {
+    "raw": "How do I inspect Cobalt-Q?",
+    "as_of": "2026-10-27",
+    "jurisdiction": null,
+    "current_law": false,
+    "normalized": "how do i inspect cobalt-q?"
+  },
+  "active_packs": [
+    [
+      "org.packrag.m5.i2-arabic",
+      "0.1.0",
+      "3a9d3c37cd8206d8fb779e87e4d1237b6f52919514cce1a8563eb11136cc90c3"
+    ],
+    [
+      "org.packrag.m5.i2-english",
+      "0.1.0",
+      "ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac"
+    ]
+  ],
+  "generator": {
+    "backend": "llama.cpp-windows-cpu-research",
+    "generation_profile_id": "mobile-v1-quotes-v1",
+    "llama_cpp_commit": "19e28a27702117d8f2eb16b825b9a308111f67d9",
+    "model_sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03",
+    "quantization": "QAD-Q4_0",
+    "reasoning_budget_tokens": null,
+    "research_only": true,
+    "runtime_binary_sha256": "85f3a187114b08f8c97e6718cc5e166f43cd5ebb04c754f6e818605e62a225bd",
+    "template_sha256": "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"
+  },
+  "embedding_revision": "c61e626a6255c490879d0af885078b61929d51f6",
+  "timings": {
+    "embedding_ms": 15.735700000050201,
+    "retrieval_ms": 2.292000000124972,
+    "end_to_end_ms": 20.560400000022128
+  },
+  "candidates": [
+    {
+      "pack_id": "org.packrag.m5.i2-english",
+      "chunk_id": "0072517ee4459095b012a21f",
+      "exact": true,
+      "sparse_rank": 1,
+      "dense_rank": 1,
+      "dense_cosine": 0.9280592203140259,
+      "rrf": 0.03278688524590164,
+      "relevant": true,
+      "origins": [
+        [
+          "org.packrag.m5.i2-english",
+          "0.1.0",
+          "ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac"
+        ]
+      ],
+      "fused_rank": 1,
+      "origin_records": [
+        {
+          "identity": [
+            "org.packrag.m5.i2-english",
+            "0.1.0",
+            "ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac"
+          ],
+          "chunk": {
+            "article": null,
+            "authority_rank": null,
+            "canonical_text": "Disconnect Cobalt-Q power before inspection.",
+            "canonical_uri": null,
+            "character_end": null,
+            "character_start": null,
+            "chunk_id": "0072517ee4459095b012a21f",
+            "dense_row": 0,
+            "document_version": null,
+            "effective_from": null,
+            "effective_until_excl": null,
+            "issued_at": null,
+            "jurisdiction": null,
+            "language": "en",
+            "legal_status": "n/a",
+            "license": "CC0-1.0",
+            "locator": "pump",
+            "notes": null,
+            "page_end": null,
+            "page_start": null,
+            "parent_section_id": null,
+            "publisher": "PackRAG SYNTHETIC development only",
+            "redistribution_allowed": 1,
+            "retrieved_at": "2026-10-24",
+            "rowid": 1,
+            "search_text": "Disconnect Cobalt-Q power before inspection.",
+            "section": "pump",
+            "sha256_original": "d75162379ec70aad83a252b9a15103c9048816d42921e851371c3617bc731947",
+            "snapshot_path": null,
+            "source_from": null,
+            "source_id": "pump",
+            "source_title": "Cobalt-Q inspection",
+            "source_type": "synthetic",
+            "source_until": null,
+            "text_sha256": "d75162379ec70aad83a252b9a15103c9048816d42921e851371c3617bc731947",
+            "title": "Cobalt-Q inspection"
+          },
+          "source_metadata": {
+            "article": null,
+            "authority_rank": null,
+            "document_version": null,
+            "issued_at": null,
+            "publisher_key_id": "ed25519:21e5dcf9227977aed8db2acc916d08708d19c6302d4e0e402c9d51c6b75049b0",
+            "relations": []
+          },
+          "source_attribution": {
+            "canonical_uri": null,
+            "retrieved_at": "2026-10-24",
+            "license": "CC0-1.0",
+            "redistribution_allowed": true,
+            "source_type": "synthetic",
+            "snapshot_path": null,
+            "notes": null
+          },
+          "derived_texts": [],
+          "exact": true,
+          "sparse_rank": 1,
+          "dense_rank": 1,
+          "cosine": 0.9280592203140259,
+          "rrf": 0.03278688524590164,
+          "calibration": {
+            "dataset_sha256": null,
+            "method": "candidate-relevance-v1.3",
+            "min_agreed_dense_cosine": null,
+            "min_dense_only_cosine": null,
+            "precision": null,
+            "recall": null,
+            "status": "UNCALIBRATED"
+          },
+          "conflicts": []
+        }
+      ],
+      "conflicts": [],
+      "validity": {
+        "source_from": null,
+        "source_until_excl": null,
+        "chunk_from": null,
+        "chunk_until_excl": null,
+        "effective_from": null,
+        "effective_until_excl": null,
+        "source_start_unknown": true,
+        "source_end_unknown": true,
+        "chunk_start_inherits": true,
+        "chunk_end_inherits": true,
+        "empty_intersection": false,
+        "jurisdiction": null,
+        "legal_status": "n/a"
+      },
+      "source_metadata": {
+        "authority_rank": null,
+        "document_version": null,
+        "issued_at": null,
+        "article": null,
+        "publisher_key_id": "ed25519:21e5dcf9227977aed8db2acc916d08708d19c6302d4e0e402c9d51c6b75049b0",
+        "relations": []
+      },
+      "source_attribution": {
+        "canonical_uri": null,
+        "retrieved_at": "2026-10-24",
+        "license": "CC0-1.0",
+        "redistribution_allowed": true,
+        "source_type": "synthetic",
+        "snapshot_path": null,
+        "notes": null
+      }
+    },
+    {
+      "pack_id": "org.packrag.m5.i2-arabic",
+      "chunk_id": "0f2f110b8a1b1b8363e679fd",
+      "exact": false,
+      "sparse_rank": null,
+      "dense_rank": 1,
+      "dense_cosine": 0.6954163908958435,
+      "rrf": 0.01639344262295082,
+      "relevant": false,
+      "origins": [
+        [
+          "org.packrag.m5.i2-arabic",
+          "0.1.0",
+          "3a9d3c37cd8206d8fb779e87e4d1237b6f52919514cce1a8563eb11136cc90c3"
+        ]
+      ],
+      "fused_rank": 2,
+      "origin_records": [
+        {
+          "identity": [
+            "org.packrag.m5.i2-arabic",
+            "0.1.0",
+            "3a9d3c37cd8206d8fb779e87e4d1237b6f52919514cce1a8563eb11136cc90c3"
+          ],
+          "chunk": {
+            "article": null,
+            "authority_rank": null,
+            "canonical_text": "تحتاج الشتلات إلى تربة رطبة.",
+            "canonical_uri": null,
+            "character_end": null,
+            "character_start": null,
+            "chunk_id": "0f2f110b8a1b1b8363e679fd",
+            "dense_row": 0,
+            "document_version": null,
+            "effective_from": null,
+            "effective_until_excl": null,
+            "issued_at": null,
+            "jurisdiction": null,
+            "language": "ar",
+            "legal_status": "n/a",
+            "license": "CC0-1.0",
+            "locator": "garden-ar",
+            "notes": null,
+            "page_end": null,
+            "page_start": null,
+            "parent_section_id": null,
+            "publisher": "PackRAG SYNTHETIC development only",
+            "redistribution_allowed": 1,
+            "retrieved_at": "2026-10-24",
+            "rowid": 1,
+            "search_text": "تحتاج الشتلات إلى تربة رطبة.",
+            "section": "garden-ar",
+            "sha256_original": "13a3be1fd07fdcda2be28a5f2b5a2a68d99690f0f5d5e750d51f344b5dfc052c",
+            "snapshot_path": null,
+            "source_from": null,
+            "source_id": "garden-ar",
+            "source_title": "حديقة",
+            "source_type": "synthetic",
+            "source_until": null,
+            "text_sha256": "13a3be1fd07fdcda2be28a5f2b5a2a68d99690f0f5d5e750d51f344b5dfc052c",
+            "title": "حديقة"
+          },
+          "source_metadata": {
+            "article": null,
+            "authority_rank": null,
+            "document_version": null,
+            "issued_at": null,
+            "publisher_key_id": "ed25519:d824a744a58c0b62da256487756d1760caa754205dd6558dd04f595da10695d9",
+            "relations": []
+          },
+          "source_attribution": {
+            "canonical_uri": null,
+            "retrieved_at": "2026-10-24",
+            "license": "CC0-1.0",
+            "redistribution_allowed": true,
+            "source_type": "synthetic",
+            "snapshot_path": null,
+            "notes": null
+          },
+          "derived_texts": [],
+          "exact": false,
+          "sparse_rank": null,
+          "dense_rank": 1,
+          "cosine": 0.6954163908958435,
+          "rrf": 0.01639344262295082,
+          "calibration": {
+            "dataset_sha256": null,
+            "method": "candidate-relevance-v1.3",
+            "min_agreed_dense_cosine": null,
+            "min_dense_only_cosine": null,
+            "precision": null,
+            "recall": null,
+            "status": "UNCALIBRATED"
+          },
+          "conflicts": []
+        }
+      ],
+      "conflicts": [],
+      "validity": {
+        "source_from": null,
+        "source_until_excl": null,
+        "chunk_from": null,
+        "chunk_until_excl": null,
+        "effective_from": null,
+        "effective_until_excl": null,
+        "source_start_unknown": true,
+        "source_end_unknown": true,
+        "chunk_start_inherits": true,
+        "chunk_end_inherits": true,
+        "empty_intersection": false,
+        "jurisdiction": null,
+        "legal_status": "n/a"
+      },
+      "source_metadata": {
+        "authority_rank": null,
+        "document_version": null,
+        "issued_at": null,
+        "article": null,
+        "publisher_key_id": "ed25519:d824a744a58c0b62da256487756d1760caa754205dd6558dd04f595da10695d9",
+        "relations": []
+      },
+      "source_attribution": {
+        "canonical_uri": null,
+        "retrieved_at": "2026-10-24",
+        "license": "CC0-1.0",
+        "redistribution_allowed": true,
+        "source_type": "synthetic",
+        "snapshot_path": null,
+        "notes": null
+      }
+    },
+    {
+      "pack_id": "org.packrag.m5.i2-english",
+      "chunk_id": "f388faadd47f1103b269fe1a",
+      "exact": false,
+      "sparse_rank": null,
+      "dense_rank": 2,
+      "dense_cosine": 0.67275071144104,
+      "rrf": 0.016129032258064516,
+      "relevant": false,
+      "origins": [
+        [
+          "org.packrag.m5.i2-english",
+          "0.1.0",
+          "ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac"
+        ]
+      ],
+      "fused_rank": 3,
+      "origin_records": [
+        {
+          "identity": [
+            "org.packrag.m5.i2-english",
+            "0.1.0",
+            "ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac"
+          ],
+          "chunk": {
+            "article": null,
+            "authority_rank": null,
+            "canonical_text": "Garden seedlings need moist soil.",
+            "canonical_uri": null,
+            "character_end": null,
+            "character_start": null,
+            "chunk_id": "f388faadd47f1103b269fe1a",
+            "dense_row": 1,
+            "document_version": null,
+            "effective_from": null,
+            "effective_until_excl": null,
+            "issued_at": null,
+            "jurisdiction": null,
+            "language": "en",
+            "legal_status": "n/a",
+            "license": "CC0-1.0",
+            "locator": "garden",
+            "notes": null,
+            "page_end": null,
+            "page_start": null,
+            "parent_section_id": null,
+            "publisher": "PackRAG SYNTHETIC development only",
+            "redistribution_allowed": 1,
+            "retrieved_at": "2026-10-24",
+            "rowid": 2,
+            "search_text": "Garden seedlings need moist soil.",
+            "section": "garden",
+            "sha256_original": "7656f49522b8ad3bce4839728170090570596398578015e9f464f572423bec77",
+            "snapshot_path": null,
+            "source_from": null,
+            "source_id": "garden",
+            "source_title": "Garden seedlings",
+            "source_type": "synthetic",
+            "source_until": null,
+            "text_sha256": "7656f49522b8ad3bce4839728170090570596398578015e9f464f572423bec77",
+            "title": "Garden seedlings"
+          },
+          "source_metadata": {
+            "article": null,
+            "authority_rank": null,
+            "document_version": null,
+            "issued_at": null,
+            "publisher_key_id": "ed25519:21e5dcf9227977aed8db2acc916d08708d19c6302d4e0e402c9d51c6b75049b0",
+            "relations": []
+          },
+          "source_attribution": {
+            "canonical_uri": null,
+            "retrieved_at": "2026-10-24",
+            "license": "CC0-1.0",
+            "redistribution_allowed": true,
+            "source_type": "synthetic",
+            "snapshot_path": null,
+            "notes": null
+          },
+          "derived_texts": [],
+          "exact": false,
+          "sparse_rank": null,
+          "dense_rank": 2,
+          "cosine": 0.67275071144104,
+          "rrf": 0.016129032258064516,
+          "calibration": {
+            "dataset_sha256": null,
+            "method": "candidate-relevance-v1.3",
+            "min_agreed_dense_cosine": null,
+            "min_dense_only_cosine": null,
+            "precision": null,
+            "recall": null,
+            "status": "UNCALIBRATED"
+          },
+          "conflicts": []
+        }
+      ],
+      "conflicts": [],
+      "validity": {
+        "source_from": null,
+        "source_until_excl": null,
+        "chunk_from": null,
+        "chunk_until_excl": null,
+        "effective_from": null,
+        "effective_until_excl": null,
+        "source_start_unknown": true,
+        "source_end_unknown": true,
+        "chunk_start_inherits": true,
+        "chunk_end_inherits": true,
+        "empty_intersection": false,
+        "jurisdiction": null,
+        "legal_status": "n/a"
+      },
+      "source_metadata": {
+        "authority_rank": null,
+        "document_version": null,
+        "issued_at": null,
+        "article": null,
+        "publisher_key_id": "ed25519:21e5dcf9227977aed8db2acc916d08708d19c6302d4e0e402c9d51c6b75049b0",
+        "relations": []
+      },
+      "source_attribution": {
+        "canonical_uri": null,
+        "retrieved_at": "2026-10-24",
+        "license": "CC0-1.0",
+        "redistribution_allowed": true,
+        "source_type": "synthetic",
+        "snapshot_path": null,
+        "notes": null
+      }
+    }
+  ],
+  "selected": [],
+  "warnings": [],
+  "admission_profile": "candidate-admission-v1",
+  "admission_scope": {
+    "roots": [
+      "org.packrag.m5.i2-english@0.1.0:ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac#0072517ee4459095b012a21f"
+    ],
+    "required_companions": [
+      "org.packrag.m5.i2-arabic@0.1.0:3a9d3c37cd8206d8fb779e87e4d1237b6f52919514cce1a8563eb11136cc90c3#0f2f110b8a1b1b8363e679fd",
+      "org.packrag.m5.i2-english@0.1.0:ed94959085e5fa931b3cf98c596e0c6c0244bc87fbabb51141387e9983fc2eac#f388faadd47f1103b269fe1a"
+    ],
+    "excluded": []
+  },
+  "case": "legacy-mixed",
+  "native_calls": 0,
+  "publisher_authenticated": true
+}

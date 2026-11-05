@@ -11,6 +11,7 @@ import org.packrag.generator.GeneratorBackend
 import org.packrag.generator.GenerationPolicy
 import org.packrag.model.Answer
 import org.packrag.model.Query
+import org.packrag.model.AdmissionProfile
 import org.packrag.packs.PackRegistry
 import org.packrag.packs.PackVerifier
 import org.packrag.runtime.PackRag
@@ -22,6 +23,8 @@ import java.util.concurrent.atomic.AtomicLong
 /** Shared actual session for the interactive product and its device integration tests. */
 class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>, developerMode: Boolean,
     private val generationPolicy:GenerationPolicy=GenerationPolicy.BASELINE,
+    allowUnsignedDevelopment: Boolean = false,
+    private val admissionProfile:AdmissionProfile=AdmissionProfile.LEGACY,
     private val executionObserver:(String)->Unit = {}) : Closeable {
     private val files = context.filesDir
     private val resolver=context.contentResolver
@@ -44,7 +47,7 @@ class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>
             && e.getString("onnx/model.onnx")==LocalAssetSlot.ENCODER.expectedSha256) { "LOCAL_ASSET_CONFIGURATION_INVALID" }
         BlockingIo.run { LocalAssetImporter(modelRoot,::syncLocalAssetDirectory).reconcileIfPresent() }
     }
-    val registry = PackRegistry(registryRoot, PackVerifier(keys, lock.getJSONObject("embedder").getJSONObject("pack_profile"), schema, developerMode))
+    val registry = PackRegistry(registryRoot, PackVerifier(keys, lock.getJSONObject("embedder").getJSONObject("pack_profile"), schema, developerMode,allowUnsignedDevelopment))
     private var encoder: GraniteEncoder? = null
     @Volatile private var generator: GeneratorBackend? = null
     @Volatile private var runtime: PackRag? = null
@@ -103,7 +106,7 @@ class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>
             val hashes = lock.getJSONObject("embedder").getJSONObject("asset_sha256")
             if (encoder == null) encoder = io("ENCODER_CONSTRUCTOR") { GraniteEncoder(File(files, "models/granite"), hashes.getString("tokenizer.json"), hashes.getString("onnx/model.onnx")) }
             if (generator == null) generator = io("GENERATOR_CONSTRUCTOR") { LlamaGenerator(File(files, "models/LFM2.5-2.6B-QAD-Q4_0.gguf"), File(files, "models/chat_template.jinja"),generationPolicy=generationPolicy) }
-            runtime = PackRag(registry, encoder!!, generator!!) { pack,terms -> io("SQLITE_SPARSE") { pack.sparse(terms) } }
+            runtime = PackRag(registry, encoder!!, generator!!,admissionProfile) { pack,terms -> io("SQLITE_SPARSE") { pack.sparse(terms) } }
             initialization = (System.nanoTime() - start) / 1e6
             } catch(failure:Exception){releaseModels();throw failure}
             finally { if(runtime==null && generator==null && encoder==null){modelReadLease?.close();modelReadLease=null} }

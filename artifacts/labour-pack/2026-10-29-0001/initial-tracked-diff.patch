@@ -1,0 +1,2354 @@
+diff --git a/DECISIONS.md b/DECISIONS.md
+index eacf923..7321ce4 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -1,5 +1,244 @@
+ # Implementation decisions
+ 
++## Coverage-v2 outcome — 2026-10-29
++
++- Preserve the failed v2experiment, do not promote.1573tests passed;141actual
++  contexts on47questions made0native completions;78old focus/v1contexts reproduced.
++  Full-question-plus-focus inputs merge the information needs in observed rankings:
++  both inputs repeatedly choose the same article/guide. Selected complete coverage
++  French14/19(v1=17/19), repair15/16(v1=14/16). Raw Recall@4remains100%on35supported
++  tiny-fixture cases. Precision/less context is insufficient when required sources
++  disappear. No generator failure or answer acceptance judgment is claimed.
++- Action splitting and explicit-two-group fallback help repair cases, including
++  RX02/RX03/RX04/SR02. New SR03still fails; no blanket generalization. No phone,
++  model, budget, default or owner-pack change.
++- Stop and report rather than apply another heuristic. A cheaper compound-only
++  whole-query group-selection ablation is proposed, NOT IMPLEMENTED, and requires
++  owner discussion. Keep answer generation disabled as authorized for this stage.
++
++## Owner authorization for bounded v2 — 2026-10-29
++
++- Owner said GO AHEAD after the plain explanation of the FX04/RX04/RX02 defects
++  and proposed three-part repair. ADR-029 adds an opt-in version; no v1 overwrite.
++- Full-question-plus-focus inputs contain question text only; explicit compound
++  fallback uses at most two actual retrieved groups. These are testable heuristics,
++  not semantic guarantees or calibrated admission. Keep all budgets/call limits.
++- Freeze8new developer cases before scores; preserve39seen regression cases and
++  all old raw records. Completion requests remain forbidden, including on success.
++
++## Context gate outcome — 2026-10-29
++
++- Preserve the first ADR-028 implementation as experimental, not a quality pass.
++  1559software regressions passed;117actual context/tokenizer measurements made
++  ZERO native completions. Recall@4=100%on tiny supported fixtures does not imply
++  complete selected evidence. French compound coverage3/4vsfocus1/4; repair2/3
++  with a different missed case. All prompts fit unchanged budgets.
++- Manually inspected FX04/RX04actual question parts and canonical prompt evidence:
++  FX04isolated seniority clause selects minimum-hiring-age143instead of232;
++  RX04whole-question fallback supplies only the tube guide. RX02loses the object
++  of `remove` in a needless action split. No LFM output exists to blame or reject.
++- Stop real generation and further selection repair here. Proposed scope-preserving
++  part embedding and bounded explicit-compound fallback are in the report, NOT
++  APPLIED; consult owner as requested before changing that policy. No new model,
++  reranker, budget increase, Android change or historical evidence rewrite.
++
++## Owner requirements and approved bounded plan — 2026-10-29
++
++- ADR-028 is authorized as described to the owner: bounded host coverage/dependency
++  changes, one generator call, no new model/reranker, unchanged French budgets.
++- Each generated final must receive manual source-based review before experimental
++  acceptance/rejection. Preserve runtime contract outcome separately and retain
++  rejected final-only text safely. No answer-string matching or hidden reasoning.
++- Evaluate Recall@4 explicitly, precision, MRR, all-required/context coverage after
++  token budgeting, negatives, cost and latency; distinguish labels/review provenance.
++- Diagnose hallucinations by stage and explain the proposed fix BEFORE applying it.
++  Further major architecture/default/model/budget changes require owner consultation.
++- First milestone uses no real answer generations. A failed context gate stops
++  progression to answer generation; do not silently increase budgets or drop parts.
++
++## Retrieval assessment — 2026-10-28
++
++- Keep LFM2.5 as the provisional French baseline; no new model or app switch.
++- A focused one-article pilot is insufficient evidence of general retrieval
++  quality. Actual57-query audit found raw top3 complete for4/4 compound French
++  questions but focused context complete for1/4; repair compound3/3 vs2/3.
++  Preserve the historical0.025 filter, but do not treat it as a qualified general
++  selector. The defect is demonstrated pre-token selection loss, not a new
++  generator failure. Full report: docs/RETRIEVAL_SCOPE_ASSESSMENT_2026-10-28.md.
++- Source completeness must cover independent requested topics AND pack-declared
++  dependencies; links alone do not solve compound questions. Existing closure
++  does not fetch missing retrieved-pool members. Dependency recovery and new
++  selection policy remain proposals requiring an ADR before implementation.
++- Only an audit harness/results/docs were added: zero generation, no corpus/pack
++  edits, no final prompt/answer quality claim.22 relevant contracts passed;
++ 36 historical rankings/scores and protected source hashes verified unchanged.
++  Existing broader architecture/no-pack/history hold remains in effect.
++
++## Improvement fork decisions — 2026-10-27
++
++- 2026-10-28 checkpoint: actual focused French pilot core correctness4/4, strict
++  whole-answer adequacy3/4; FR12's extra authority explanation omits consultation.
++  Treat it as an open completeness defect, not a full pass. FR14 gives the correct
++  increment/cap and missing-deadline answer; its rejection was a nonfactual heading.
++- ADR-023 versions plain French V2: finite non-claim labels may omit citations,
++  arbitrary/factual headings may not. Numeric support is bound to each paragraph's
++  cited sources. Preserve text verbatim and separate final validation from reasoning
++  removal, without manufacturing delimiters. Five saved-source/final replays use
++  zero native calls; only FR14's contract state changes. First broad semantic failure
++  and FR12's defect remain. Explicitly record French locale in new V2 metadata.
++- All1,512 host tests pass after final metadata/validation edits; no Android default
++  was switched. Four focused calls used3,147 output tokens,2,553 in the reasoning
++  partition (about81%); measure that policy cost separately from phone hardware.
++  No latency/memory/phone conclusion follows from four host calls alone.
++- Native milestone allocation is exhausted at5calls. Continue independent ADR-009
++  general-chat/no-pack/history work while retaining the grounded skeleton; genuine
++  model-only comparison and fresh/unsupported/repair quality gates remain required.
++- ADB-only backend comparison: forced LIBUSB had no transports; one native
++  LIBADBUSB daemon now sees an offline transport without a serial. Windows reports
++  WinUSB/Microsoft driver and present Samsung interfaces; read/write failures precede
++  app inference. No driver reset or network change. This remains a device gate,
++  not evidence about app RAM/permissions or a whole-goal blocker while host work can
++  progress. Do not repeatedly launch installs against this unusable transport.
++
++- 2026-10-28: first integrated French answer was materially wrong despite a correct
++  rank-one maternity source and passing numeric/citation contracts. It combined
++  annual leave with maternity as an alternative benefit. Stop the remaining broad
++  pilot; preserve all raw evidence. Do not attribute that failure to missed retrieval
++  or hide it behind ANSWER_ACCEPTED. Reasoning also hit its1,024 budget and is not
++  an isolated causal variable; the focused repair leaves generation settings fixed.
++- ADR-022 focused V2 uses actual retrieved cosine scores, a fixed development window
++  of0.025, at most3roots, and mandatory companion closure. Existing admitted/exact
++  roots survive. This replaces indiscriminate uncalibrated roots only in a new
++  opt-in profile; V1 and older paths remain reproducible. Replay is seen development,
++  not independent calibration:36 positive-context articles become15 while12/12
++  requirements remain. Four out-of-topic questions still admit context. No semantic
++  or release claim follows. Require full regression and one source-reviewed repeat
++  before the other three integrated cases, each separately reviewed.
++
++- ADR-022 host code passes all 1,498 repository tests. Development ranked context
++  is an explicit opt-in rather than a hidden metadata rewrite or automatic release
++  relaxation. Record original gate flags separately. Keep required companions
++  atomic through selection; generic over-budget groups report INPUT_TOO_LONG.
++- Plain French grounded output is a separate experimental identity: no generated
++  ANSWER/QUOTES/JSON grammar; retain actual source IDs, complete-emission/control
++  checks and quantity provenance. French word/decimal/fraction/unit parsing is
++  opt-in and retains English/digit/currency support for multilingual evidence.
++  Tests explicitly demonstrate that numeric presence cannot prove a claim follows
++  from the source. Source-based review is still necessary.
++- Native evaluation calls the real PackRAG.answer with a question only. A recording
++  wrapper accounts for calls and reads the actual selected prompt afterward; it
++  does not alter retrieval, source text, token IDs or generated output. Begin with
++  one smoke; require source review before the other three pilot cases.
++
++- Owner requires evaluator questions only: evidence must come through the actual
++  PackRAG retriever and selection path. No direct context-injection/gold-passage
++  pilot is run. ADR-022 implements a versioned development path to address the
++  observed UNCALI barrier, with mandatory companion and integrity checks retained.
++- French source is now located at `../Code_du_travail_Maroc_FR/articles`. The
++  selected nine files match supplied hashes; preserve CRLF bytes as canonical.
++  The JSON metadata comparison tolerates only CRLF versus LF transport convention.
++  Five preservation/format tests and actual Granite fixture creation pass. Keep
++  full original articles (max262 encoder tokens), no inferred semantic labels,
++  false synthetic/CC0 attribution, translation or full/final-owner-pack creation.
++- 18 natural French retrieval probes: all 12 supported required articles rank first,
++  yet UNCALI rejects all. Treat this as a demonstrated query-admission restriction,
++  not poor dense recall or evidence of phone speed. Topical relevance and claim
++  answerability remain separate, especially missing deadlines in leave excerpts.
++
++- Owner explicitly removed the need to force MSA after collecting the French
++  Moroccan Labour Code. Prioritize French questions/answers and actual French
++  source ingestion/evaluation. Stop new Arabic tuning; retain its diagnostics as
++  historical evidence. Neither French fluency nor translated-source results prove
++  retrieval, source fidelity or phone readiness on the owner's actual corpus.
++- Natural MSA measurement completed before that steering: all required groups are
++  in the first three fused candidates, but validation admission precision is 60%.
++  A fit-only projected calibration reaches 83.3%, below the 90% target, so it is
++  not installed. The fitter's `DEVELOPMENT_CALIBRATED` status denotes a training
++  fit, not validation approval; callers must inspect both. No pack metadata or
++  threshold was rewritten. No Arabic calibration is transferred to French.
++
++- ADRs 019/020 completed: verified the approved Qwen download and twelve bounded
++  host calls, including greedy, thinking and complete-source-layout contrasts.
++  Reject promotion: repeated qualifier/quantity reversals and invented deadlines
++  remain. Exact finals and source-based review are in the comparison report.
++  Template text-render parity and tokenizer special boundaries were checked; do
++  not attribute failure to an unobserved template bug or call format acceptance
++  semantic correctness. No fresh evaluation or further weight download follows.
++- Complete-unit layout changes whitespace only and requires all canonical words,
++  verified spans and qualifications to remain. Its two controls failed, so it stays
++  an experimental helper, outside the product runtime. Do not silently prune units
++  to obtain a better-looking result or overwrite historical experiments.
++- Continue retrieval-only diagnosis independently of generator failure. Separately
++  measure ranking, admission and source-group completeness; correct rank-one hits
++  blocked by UNCALI are an admission/authoring issue, not a dense-retrieval miss.
++
++- ADR-019: after the owner explicitly approved the download, acquire the pinned
++  1,280,835,840-byte Qwen3.5-2B Q4_K_M artifact for a controlled host comparison.
++  Verify the upstream LFS hash. Download no vision projector and make no automatic
++  app-model switch. First establish source-faithful MSA answers, then measure phone
++  costs. Published multilingual/model scores are not PackRAG acceptance evidence.
++
++- ADR-017 versions the new admission path as `candidate-admission-v2`. Evaluate
++  every candidate with its own unchanged thresholds and scope prompt input to
++  admitted roots plus explicit conflict-companion closure. No guessed semantics,
++  threshold relaxation, or automatic declaration of answer correctness.
++- Enable this path explicitly in the improvement development app; retain legacy
++  callables so existing frozen baselines and regressions remain reproducible.
++  Record the active admission profile in query diagnostics.
++- Required companions may remain individually non-relevant; they are included
++  because of a declared relationship. Missing required members and unresolved
++  admitted conflicts must still stop generation. Unused candidates cannot impose
++  rendering requirements on a valid unrelated question.
++- Measure changed admission precision: prior top-only calibration cannot establish
++  precision for candidate-wise admission. Scope improvements do not repair the
++  generator's demonstrated MSA qualification errors by themselves.
++- Actual I2 tiny real-embedding probes distinguish raw retrieval from admission:
++  the expected passages ranked first for two natural questions, but UNCALI policy
++  blocked them. Address this with measured natural-query admission/authoring work,
++  rather than presenting a dense-retrieval miss or admitting every hit by default.
++- ADR-018 tests the official LFM sampling guidance on four seen MSA failures with
++  unchanged evidence and budgets. The earlier greedy runs and their call ceilings
++  remain immutable. Verify native echoed sampler settings and review every final;
++  no semantic score is inferred from EOS or formatting.
++- Current phone install attempts failed before instrumentation because USB vanished.
++  Keep those logs, verify a fresh device handle before retrying, and continue the
++  independent host work rather than treating phone absence as a whole-goal blocker.
++
++- Work only in `PackRAG-Improved-2026-10-27`; preserve the existing similarly named
++  folder and the authoritative pre-fork checkout. Hash-check copied source/evidence.
++- Keep import. No predefined download catalog following the owner's revised choice.
++- ADR-016 removes the publisher-signature prerequisite only for explicit unsigned
++  developer import. Existing signed packs remain authenticated, without a fallback
++  for bad signatures. Release/demo policies stay signed-only.
++- Unsigned packs have no publisher-authenticity guarantee. Retained manifest hashes
++  detect inconsistent bytes, not malicious replacement of both manifest and payload.
++  Never describe this as a content-truth or semantic-quality check.
++- Keep format limits, safe paths, payload/database/index validation and immutable
++  version identities. A new `--version` in the preparation command supports developer
++  iterations without overwriting a source identity already used in past answers.
++- Fork debug application ID is `org.packrag.product.improved`; app label is
++  `PackRAG Improved`. It can coexist with the original; no original app-data migration.
++- Temporary test files stay under the new checkout. Record failed attempts, repair
++  their cause and rerun rather than deleting failures or weakening assertions.
++- Keep the frozen evidence representation small; importer trust checks belong at
++  the import boundary. No model/inference changes are part of I1.
++- Give the instrumentation providers their own fork namespace and URI grants to
++  `BuildConfig.APPLICATION_ID`, so installing tests does not conflict with the
++  original application's test providers. Signed-path event expectations exclude
++  the alternative unsigned-manifest stage rather than requiring both branches.
++- Preserve failed test/build logs. Retry only the sandbox-denied distribution
++  module after the other 1,406 cases passed; do not repeat full model evaluations
++  for an import-policy change. Physical import lifecycle acceptance used zero
++  model calls and an isolated temporary registry in the separate app.
++- Keep generator quality, optional-pack conversation and admission repairs marked
++  as remaining work; unsigned import does not promote those capabilities.
++- Add exactly one actual Granite/LFM host smoke after the import/regression gates,
++  with a fresh synthetic repair instruction and no retries or prompt tuning. Record
++  the question, sources, settings, final answer and actual token partitions, but not
++  private reasoning. It passed; do not infer phone performance or general expertise.
++
++## Preserved pre-fork decisions
++
+ English/French result,25October2026:20calls complete/56cumulative, no interim
+ tuning. Fully adequate supported English5/8,French6/8; French requested core
+ facts8/8but two citations lack the required passage support. Keep semantic
+@@ -1139,3 +1378,64 @@ Root policy stays immutable while per-prompt SELECT/EXPLAIN policies apply the
+ pinned native reasoning controls. Shared per-request audit ceiling38includes
+ failed completion requests. Every pilot case waits for source-based assistant
+ review before that candidate continues. Independent review remains separate.
++
++# 2026-10-28: LFM3 comparison scope
++
++Owner requested testing LFM3 before further architecture work, including Arabic.
++Use an isolated official QAD-Q4_0 artifact/runtime and a matched LFM2 host control;
++no app model change. Existing French and Arabic development packs remain separate
++source snapshots. Real retrieval supplies the evidence; it is frozen before
++generation to isolate model behavior. Retain old runs unchanged. See ADR-024.
++
++## 2026-10-28: LFM3, budgets and measured phone backend outcome
++
++ADRs024/025/026 record scoped experiments only. Native budget-probe failure belongs
++to the NEW b11960 raw API adapter; it does not invalidate the old19e28runtime's
++separately verified budget behavior. Initial FR01final was lost by recorder guard,
++declared unscorable and never reconstructed/retried. New final-only capture precedes
++guards. Thinking OFF uses the official unedited template flag; actual trace reopening
++is recorded rather than pretending the flag always works. Natural thinking uses
++verified TOTAL limits; do not claim a separately enforced reasoning cap.
++
++Use measured CPU4 as the native long-decode research candidate on this SM-S908B.
++CPU8 and partial12GPU were slower. Same-commit Vulkan/shared-C++ plugin loads and
++places25/25layers on GPU; GPU improves prefill but loses decode in both measured
++pairs. Preserve failed static-plugin/shader attempts and exact dependency hashes.
++No root, governor/thermal bypass, app permission or network change. No claimed
++100%utilization or proven memory-bandwidth/thermal microarchitectural attribution.
++
++Owner confirmed phone use ONLY during final long NR14. Its latency/thermal changes
++are contended, not a basis for single-cause inference. Initial short probes were
++untouched. Two additional authorized warm untouched confirmations completed within
++180seconds, separate ledger. Keep every original result and this clarification.
++
++Larger total4096budget executes within observed RAM but the long phone Arabic case
++still exhausts without a final; host Arabic also has material errors after natural
++completion. Do not promote LFM3 or change APK/model/runtime defaults from these
++development cases. Final profile is research-only, quality-gate-failed. Stop further
++inference after32requests across the explicit ledgers and discuss the documented
++answers/sources with the owner. Other architecture/history work remains held.
++
++## 2026-10-28: Owner-authorized larger-budget answer-quality reaudit (ADR-027)
++
++The owner explicitly requested another quality test after budget/hardware work.
++Use4096total/context6144, natural thinkingON and unchanged model/template/sampler.
++Rerun actual retrieval/selection for all12seen questions and require exact source/
++message identity before generation. Reuse2exact-condition host results, make10new
++calls. Do not silently count reused observations as fresh or regenerate failures.
++
++Paired completions improve4/11to9/11, but completed semantic mistakes persist.
++All4previously completed answers are byte-identical; NR02was already wrong below
++the old cap. Source judgment is manual and post-generation, not target-string
++matching. Report rule-level adequacy separately from strict whole-answer support,
++citation FORMAT and quantity/provenance contracts. Mark ambiguous Arabic language
++and minor qualifier judgments explicitly for independent review.
++
++FR01passes known-citation and quantity checks despite wrong trial waiting-period/
++shorter-CDI claims. Do not equate contract acceptance with truthful explanation.
++Promotion fails; no app default change or further dependent fresh/Android gate.
++Both unsupported requests identify absent limitation-period evidence, but the
++Arabic answer has an unasked malformed summary. Preserve every actual final and
++source, with independent review blank.1540host regressions pass. Other architecture/
++general-chat/history work remains held. Any new experiment needs a new scoped
++owner request rather than automatic budget escalation after natural wrong answers.
+diff --git a/PLAN.md b/PLAN.md
+index 3837d85..0cb6018 100644
+--- a/PLAN.md
++++ b/PLAN.md
+@@ -1,5 +1,209 @@
+ # PackRAG-MoR v1.3 implementation plan
+ 
++## Current result: ADR-029 experiment complete, context gate FAILED
++
++1573software tests pass;141native-tokenizer contexts complete,0native answers.
++V2improves some repair cases but regresses French coverage:14/19vs v1=17/19;
++repair15/16vs14/16.78historical contexts/budgets unchanged. Raw Recall@4=100%on
++the35supported development cases does not overcome six post-selection omissions.
++Report: docs/COVERAGE_V2_RESULTS_2026-10-29.md. STOP generation/promotion and further
++unapproved policy changes. Discuss the documented cheaper compound-group ablation
++before implementing it; do not auto-tune context concatenation or raise budgets.
++
++## Approved ADR-029 scope (completed measurement)
++
++Implement separate coverage-v2 within the approved three repairs. Gate on relevant
++unit/interface/integration tests and host regressions, then47actual French/repair
++questions (39seen+8frozen new developer cases), native tokenizer only. Compare
++focus/v1/v2 at unchanged budgets; measure Recall@4, precision, MRR/nDCG, complete
++post-budget coverage, negatives, extra context and cost. Preserve v1 unchanged.
++No native answers or Android even on success; report before any further policy fix.
++
++## Current outcome: ADR-028 context gate FAILED, 2026-10-29
++
++Code/contracts/1559regressions passed;117actual native-tokenizer context runs
++completed without generation. All fit budgets but FX04/RX04required sources are
++still lost; RX02over-splits a single procedure. Report and unimplemented proposed
++repair: docs/COVERAGE_CONTEXT_GATE_2026-10-29.md. STOP dependent real inference,
++Android/default promotion and blind tuning. Consult owner on preserving original
++question scope and bounded compound fallback before applying the next revision.
++
++## Approved bounded scope and acceptance: ADR-028
++
++1. Version bounded question-part coverage and verified dependency fetch; preserve
++   old profiles. Acceptance: <=2 extra embeddings, existing pool only for semantic
++   roots, bounded declared closure, no fabricated ranks, unchanged token limits.
++2. Relevant parser/format/dependency/adjacent runtime and historical regressions.
++3. Actual retrieval + native-tokenizer context gate, no native completions. Report
++   Recall@4/Precision@4/MRR/all-required coverage, pre/post-budget context metrics,
++   negative context admission, encoder calls/tokens/host timings.57 earlier cases
++   are seen regression data, not fresh independent accuracy.
++4. Only if context gate passes, freeze a small real LFM2.5 stage and manually read
++   each actual final/source set before the next experimental outcome judgment.
++   Runtime rejection is not semantic rejection; contract acceptance is not truth.
++On hallucination or coverage failure: stop dependent progression, trace the stage,
++report the proposed fix to owner BEFORE applying it. Consult before further major
++architecture/model/default/budget decisions. No automatic tuning/model sweep.
++
++## Latest scoped outcome: retrieval assessment complete, 2026-10-28
++
++57 actual retrieval queries and22 relevant contract tests completed with0generator
++calls and no product edits. Compound French required-source coverage drops from
++4/4 at raw top3 to1/4 after focused admission; compound repair3/3 to2/3. Do not
++promote the fixed0.025 focus margin as a general solution. Full method/limits:
++docs/RETRIEVAL_SCOPE_ASSESSMENT_2026-10-28.md. Preserve prior model-quality findings.
++
++Proposed next implementation, pending owner direction and an ADR: generic
++question-part evidence coverage, verified dependency fetching beyond the retrieved
++pool, budget-aware complete bundles and measured admission/negative handling.
++Acceptance must cover compound law AND fragmented repair, required-evidence recall
++and all-required coverage before/after final token selection, precision, negatives,
++token/latency cost, then a bounded LFM2.5 end-to-end quality gate. No fixed topK or
++threshold is accepted from these nine new developer probes. General chat/history,
++final packs, Android and publication are outside this assessment and remain held.
++
++## Completed scoped outcome: ADR-027 complete, semantic gate FAILED
++
++4096quality batch complete:12cases/10newcalls/2reused, actual retrieval/context
++identity verified; paired completion4/11to9/11. Four of10supported questions have
++clear correct complete rules;3meet strict whole-answer semantic review. FR01is
++materially wrong despite passing format/quantity contracts. More budget alone is
++not sufficient for promotion.1540host regressions pass. All native jobs finished.
++Final report: docs/LFM3_HIGH_BUDGET_QUALITY_RESULTS_2026-10-28.md.
++
++Next: owner discussion of published actual answers/sources and remaining defects.
++No automatic further inference, app model switch, architecture/history resume or
++final pack development. Existing broader implementation remains held as requested.
++
++## Historical plan:4096answer-quality reassessment (ADR-027)
++
++12seen cases,2exact-profile results reused,10new host calls. First reverify actual
++retrieval/selection and all frozen source/message identities. Then one fixed
++thinkingON/model/sampler/4096profile; no promotion or recursive retries. Acceptance
++for experiment completion: every actual final or unfinished outcome published with
++questions/sources/costs; separate semantic correctness, coverage, qualification and
++citation-format judgments;11paired2048baselines plus unpairedFR01 disclosed; reuse
++and all failures explicit; no private reasoning persisted; independent review blank.
++No further phone/architecture/general-chat work is implied.
++
++## Current scoped experiment outcome (2026-10-28)
++
++ADRs024–026 experiments COMPLETE, quality/promotion gate FAILED. All native tests
++finished. Final report: docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md.
++Evidence includes21initial requests,4higher-budget,5hardware probes and2separately
++approved untouched confirmations. The long Arabic phone run was contended by user
++activity; other short comparisons were untouched per owner. No raw result changed.
++CPU4 is fastest observed decode; Vulkan is available and25/25layer placement works
++but slower measured decode. Larger budgets fit RAM yet do not establish correct,
++complete Arabic answers or interactive comfort. Experimental profile saved; app
++defaults/pins unchanged.1532host regressions and2window contracts pass.
++
++Next action is OWNER DISCUSSION of results, not another automatic model sweep.
++All previously held no-pack/history/architecture implementation remains held;
++final pack authoring remains the owner's. Below plans are historical/deferred.
++
++## Latest owner-authorized experiment extension (2026-10-28)
++
++Original LFM3/official-thinking-off diagnostic completed21attempts; material source
++errors block promotion and the three remaining baseline calls were not spent.
++ADR-025 higher-budget host2calls and phone2calls completed; all reachedEOS but source
++errors remain. Phone2048/4096 caps both emitted1323tokens,~90s,~2.1GiB peakRSS;
++Android thermal status3 after both. No6144 tier was needed for host exhaustion.
++ADR-026 now measures CPU/GPU native capability at owner request: shared Vulkan
++plugin loads and detects Xclipse920; CPU4 reference complete, CPU8/GPU comparisons
++in progress with cooldown gates. Acceptance: actual offload proof, finite/valid
++native emissions, measured throughput/memory/thermal, no unsupported GPU% claims,
++all failed attempts retained, reports and relevant host regressions complete.
++This is native research, not app integration or a model/default switch. Preserve
++all held architecture/general-chat work and final owner-pack ownership.
++
++## Immediate owner-requested diagnostic — 2026-10-28
++
++ADR-024 takes precedence over held no-pack/history implementation. Test LFM3 on
++host for French completeness and MSA capability; keep product defaults unchanged.
++Acceptance for completing the experiment (not promoting a model): verified model
++and isolated runtime identities; official-template parity; frozen questions and
++actual retrieval/atomic selection without gold context; bounded native calls with
++verified budgets; all actual finals and sources published for review; separate
++correctness/completeness/citation judgments; costs, failures and limitations reported.
++Relevant harness/adjacent tests must pass before inference. No recursive prompt
++tuning, Android work, corpus expansion or publication. A model failing quality
++can still yield a completed, honestly failed experiment.
++
++## Active improvement plan — 2026-10-27
++
++2026-10-28 checkpoint: French focused development path and versioned plain V2
++validation pass all1,512 host regressions. The five-call native allocation completed
++through the actual retriever: one broad material failure, four focused answers with
++4/4correct requested core and3/4strict whole-answer adequacy. FR12's extra qualifier
++omission remains; FR14's layout rejection is fixed by saved-final revalidation only.
++Do not repeat the exhausted pilot, inject gold context or claim a full quality pass.
++
++Next independent product work: ADR-009 host no-pack/general conversation and real
++bounded history, preserving the verified grounded path. This is also necessary for
++genuine model-only controls rather than forcing the baseline to abstain. Keep the
++French completeness issue open and require the frozen new-question/unsupported
++development gate plus repair scenarios before any quality/default promotion.
++French Android contract/runtime/UI port, retrieval/companion coverage, actual phone
++latency/memory/throughput and final integration acceptance all remain. ADB transport
++currently fails before app inference; continue host work without pretending that
++hardware performance or the full app is verified. Final owner packs remain excluded.
++
++**Owner scope update:** French becomes the primary question/answer language using
++the collected French Labour Code. Stop new MSA-focused inference, tuning and
++calibration. Located `../Code_du_travail_Maroc_FR/articles`; source capture, complete
++nine-article development fixture and French ranking/admission measurement are done.
++Owner requires the real retriever to supply evidence: no evaluator-provided/gold
++context bypass. Next ADR-022: unit/contract/integration/regression gates for opt-in
++development admission and plain French grounded output; a natural-question smoke
++must enter PackRAG.answer. Then source-review the bounded failure-category pilot;
++only a passing profile continues to fresh quality evaluation. Compare grounded answers
++with matched model-only controls. Reuse previous French diagnosis as context, not
++as a French-corpus retrieval or independent quality result. Final owner pack
++authoring/full-corpus expansion, model downloads, publication and Android promotion
++are not implied. Preserve source/general-chat/domain-neutral goals.
++
++I1 (completed with the bounded acceptance below): explicit unsigned developer import and easy preparation/validation
++commands. Acceptance: unsigned import reaches retrieval and accepted cited output
++with test doubles; unsigned release import/bad signatures/corrupt payloads/unsafe
++archives/incompatible profiles reject; existing adjacent regressions pass; Kotlin
++tests and APK build pass; device import/reopen either measured or honestly pending.
++Document all security changes and keep a separate application ID and original copy.
++
++I2 (current; ADR-017) depends on I1: correct admission and isolate unrelated packs,
++preserving required companions. Gate: shared Python/Kotlin candidate-wise relevance
++and closure vectors, actual-format reproduction of both contamination failures,
++required-conflict rejection, regression checks, actual Granite/LFM host smoke,
++Android build and short retrieval/prompt parity. Record prompt/evidence cost and
++actual latency. Do not infer measured calibration or phone speed from software tests.
++Remaining within I2: measure natural-query recall/admission precision with actual
++embeddings; mixed schema capability handling and missing-companion recovery require
++separate implementation/acceptance rather than an unsupported completion claim.
++
++I2A software/native host gates passed (1,428 regressions, 103 Kotlin tests, two real
++LFM calls); the prepared Android parity test awaits a stable USB connection. I2B
++must address uncalibrated natural questions and mixed schema/language capability.
++Independent generator diagnostics ADRs 018–020 are complete: four new LFM sampling
++calls and twelve Qwen comparison calls, all preserved. Neither tested model/profile
++passes the required source-fidelity gate. Fresh inference and model promotion stay
++held; do not repeat these calls as a substitute for a demonstrated general repair.
++The 18-question natural MSA ranking/admission measurement has completed without
++generation. Raw root/group Recall@3 is complete on this tiny fixture, but admission
++and projected refitting fail validation. No threshold/profile promotion. This is
++now historical diagnostic context; next language-specific measurement is French.
++I3 depends on those contracts: optional-pack assistant, provenance and bounded chat
++history with separate retrieval/generation budgets (ADR-009).
++I4: fresh, source-reviewed French/repair quality and matched controls; no promotion from
++formatting checks. I5: minimal necessary Android parity, usability and lifecycle
++acceptance of the validated path. Final owner pack content is excluded.
++
++Overall success requires source-faithful useful answers, measured retrieval quality
++and useful actual-device latency/memory. No current narrow milestone proves that
++whole objective. Stop progression on a failing current gate. Detailed evidence:
++`docs/IMPROVEMENT_WORK.md`. No catalog feature or publication is authorized here.
++
++## Preserved pre-fork plan/history
++
+ L1–L4complete:20English/French calls,56cumulative, full1,400tests green. English
+ 5/8fully adequate supported; French6/8with8/8requested core content correct and
+ two citation-binding failures. Both unsupported facts refused but F09fakeS1
+diff --git a/README.md b/README.md
+index 6859e57..ac56e2f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,15 @@
+ # PackRAG-MoR
+ 
++**Local improvement fork — 27 October 2026.** This copy preserves the original
++checkout and adds explicit unsigned developer import with honest trust labels.
++Start with [developer import](docs/DEVELOPER_IMPORT.md), [current status](STATUS.md),
++[remaining plan](PLAN.md), [decisions](DECISIONS.md) and the
++[architecture review](docs/ARCHITECTURE_REVIEW_2026-10-27.md).
++The debug APK installs separately as **PackRAG Improved**. This has not been
++published, and it does not promote the experimental answerer or add chat memory.
++
++## Preserved baseline/research overview
++
+ **This branch: experimental M5b host work, limited to product testing.** Arabic
+ reference/admission contracts and separate grounded-answer-v2 output checks were
+ tested on the existing nine-article fixture. The owner stopped full-corpus
+diff --git a/STATUS.md b/STATUS.md
+index b44c389..4bf7eb0 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,5 +1,436 @@
+ # PackRAG implementation through M4
+ 
++## Current checkpoint: coverage-v2 test COMPLETE, context gate FAILED (2026-10-29)
++
++ADR-029approved repair implemented separately.1573host regressions pass;141actual
++tokenizer/context runs over47questions(39seen+8new development) completed with0
++native answers.78old focus/v1contexts and budgets reproduced exactly. Raw Recall@4
++100%on35supported tiny-fixture questions; v2complete selected coverage14/19French
++vs v1=17/19, and15/16repair vs v1=14/16. V2misses FX01/02/03/04,SFR01,SR03;
++both scoped inputs repeatedly select the same source. All prompts fit budgets.
++Repair action handling/fallback help selected cases but v2is NOT promoted.
++
++Report: docs/COVERAGE_V2_RESULTS_2026-10-29.md. Evidence:
++artifacts/improvements/coverage-context-v2-2026-10-29-0001/. No phone/model/default
++changes. Stop here: no generation or further policy repair. Proposed cheaper
++explicit-compound group allocation without part embeddings is documented but NOT
++APPLIED; discuss with owner first. Every future actual answer requires manual
++source review, with runtime contract outcome distinct from semantic judgment.
++
++## Approved v2 experiment scope (completed)
++
++Owner approved after clarification: preserve full question scope in part inputs,
++avoid shared-action splitting and test bounded explicit-compound two-group fallback.
++ADR-029 versions the change; v1 and old evidence remain reproducible. Freeze8new
++developer questions before scores and use39earlier French/repair questions as
++regressions. Fixed budgets, <=2extra embeddings,0native completions, no Android,
++new models or publication. First contracts/regressions, then actual tokenizer gate.
++Manual answer review and consultation before further policy repairs remain binding.
++
++## Current checkpoint: bounded coverage context gate FAILED, 2026-10-29
++
++ADR-028 experimental host code implemented;1559host tests pass. Actual117context
++runs over39seen French/repair questions used pinned native tokenizer and ZERO
++native completions; all117fit existing budgets. Recall@4 is100% on the small
++supported fixtures; complete post-budget coverage remains incomplete: French
++compound3/4(new) vs1/4(focus); repair2/3both, with a regression swap. FX04loses
++the annual-leave subject during part scoring and selects143instead of232; RX04
++misses the second procedure. RX02also over-splits a shared-object action although
++source coverage happens to pass. These are selection/parser defects, not observed
++generator hallucinations. No answer exists to accept/refuse or review in this run.
++
++Report: docs/COVERAGE_CONTEXT_GATE_2026-10-29.md. Evidence:
++artifacts/improvements/coverage-context-2026-10-29-0001/. Gate failed: STOP real
++generation and phone/default promotion. Proposed context-preserving part inputs,
++safer action splitting and a bounded explicit-multi-request fallback are described
++but NOT APPLIED. Next: owner consultation on that repair before further changes.
++
++## Approved milestone requirements, 2026-10-29
++
++Implement ADR-028 in the existing improvement copy, preserving historical profiles
++and evidence. Owner requires manual source review of EVERY generated answer before
++experimental acceptance/rejection, Recall@4 plus other retrieval metrics, causal
++diagnosis and discussion of any hallucination fix BEFORE applying it, and prior
++consultation for further major architecture/default/model/budget changes.
++Start with unit/contracts/integration and retrieval plus actual prompt budgeting;
++zero native completions until the context gate passes. Existing generation policy
++and limits stay frozen. No Android changes or current phone request. Broader
++general-chat/history and final knowledge packs remain held. No new answer exists
++yet to review; previous raw outputs and manual judgments remain immutable.
++
++## Latest scoped assessment: retrieval/selection, 2026-10-28
++
++Owner requested assessing retrieval beyond one-evidence law questions, including
++repair. Completed57 actual host retrieval queries, ZERO generator/phone calls.
++36 historical law rankings/scores reproduced. New compound French queries:
++complete raw top3 coverage4/4, focused admission1/4; compound repair3/3 vs2/3.
++The fixed0.025 UNCALI focus rule discards requested subtopics after retrieval
++finds them. Earlier single-article/whole-guide successes do not qualify it as a
++general retrieval fix.22 relevant existing contracts pass; product code unchanged.
++Report: docs/RETRIEVAL_SCOPE_ASSESSMENT_2026-10-28.md.
++Evidence: artifacts/improvements/retrieval-scope-2026-10-28-0002/.
++First attempt0001 failed on sandbox temp permissions before querying; retained.
++LFM2.5 remains provisional French baseline; no model/default promotion. Assessment
++ends before final prompt token selection. Broader architecture/no-pack/history
++work remains held. Next: discuss the documented coverage-preserving selection
++and dependency-recovery proposal; no unrequested architecture implementation.
++
++## Completed generation checkpoint:4096quality reassessment (2026-10-28)
++
++ADR-027 completed12seen questions (French5supported+1negative,MSA5+1):10newhost
++completions and2immutable exact-profile4096records reused. Actual retriever/selection
++rerun for all12; source/message hashes exactly matched before inference. No live
++owned native generation/test remains.1540host regressions pass;22focused contracts
++passed before inference. Phone was not used by this reassessment and remains free.
++
++Matched completion4/11->9/11; full4096cohort10/12finished. Clear correct complete
++requested rules4/10supported(2French,2Arabic); strict whole-answer semantic adequacy
++3/10(1French,2Arabic).3material errors,1ambiguous/conflicting,2unfinished among
++supported. Both negatives identify missing limitation-period information; Arabic
++negative adds a poor unasked factual summary. Four already-completed2048answers
++remain byte-identical, including wrongNR02. FR01passes BOTH reference/quantity
++contracts yet is materially wrong. This is a FAILEDpromotion gate, not a fix.
++
++Report: `docs/LFM3_HIGH_BUDGET_QUALITY_RESULTS_2026-10-28.md`.
++All exact Q/A/sources and machine records:
++`artifacts/improvements/lfm3-quality-4096-2026-10-28-0001/`.
++See ACTUAL_ANSWERS_AND_SOURCES.md,summary.json,assistant-source-review.json and
++independent-review.csv. Source review is assistant-only, not independent legal gold.
++
++No app/model/pin/sampling/corpus changes or further phone calls. Earlier phone-use
++clarification remains: ONLY longNR14contended; original micros/confirmation untouched.
++Next: report findings to owner; do not start another model/budget sweep, Android
++promotion, final-pack work or held no-pack/history/architecture implementation.
++All following subsections are historical checkpoints, not live-job instructions.
++
++## Historical checkpoint: owner-requested4096quality reassessment
++
++Owner now explicitly requested testing answer quality again with the larger budget.
++ADR-027: host-only,12existing French/MSA questions (5supported+1negative each).
++Reuse immutable exact-profile4096FR12/NR14records;10new completions maximum. Rerun
++actual Granite/retrieval/admission/atomic selection for all12 and require exact
++source/message identity BEFORE generation. Same model/runtime/sampler, natural
++thinkingON,4096total/context6144, unchanged input/evidence limits. No Android,
++download, corpus expansion, app change or automatic further budget/sampling sweep.
++Artifacts: `artifacts/improvements/lfm3-quality-4096-2026-10-28-0001/`.
++Next: validate harness, execute frozen diagnostic batch, review every final against
++actual sources and compare completion/correctness/completeness/citations separately.
++All prior experiments remain complete/immutable; phone released. Other architecture
++and general-chat/history work remains held. This supersedes the prior stop-on-discussion
++only for this explicitly authorized quality diagnostic.
++
++## Historical checkpoint: initial LFM3/phone experiments complete
++
++All requested scoped experiments finished; NO owned native generation/device test
++remains running. Phone was released after the approved confirmation. All older
++subsections below are retained historical checkpoints, NOT instructions to relaunch.
++
++Final report: `docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md`.
++Final manifest/profile: `artifacts/improvements/lfm3-gpu-phone-2026-10-28-0001/`
++`FINAL_EXPERIMENT_SUMMARY.json` and `experimental-native-phone-profile.json`.
++32LLM requests across4ledgers (including1lost/unscorable initial final and1failed
++native budget probe); all retained. No LFM2controls or conditional6144host calls.
++
++CPU4decode15.959and16.467tok/s; CPU8=8.164; fullGPU=13.990and10.548; partial12=7.995.
++Vulkan plugin works: Xclipse920 and25/25layer placement confirmed. GPU improves
++prefill; CPU4 is the observed long-decode candidate, not a global optimum. Warm
++untouched confirmation2calls both completed within180s, thermal2before/after.
++No utilization% or isolated hardware bottleneck claim. User confirmed ONLY the
++long Arabic test had other phone use; initial short comparisons were untouched.
++
++4096configured/actual output fits observed RAM (~2.15GiB processpeak). Final phone
++NR14used4096tokens without reasoning close/final; wall387.19s is CONTENDED and must
++not be used as an idle-phone benchmark or single-cause thermal claim. Host4096
++finishes the two cases but Arabic source fidelity still fails. Official thinking
++OFF reduces exhaustion yet introduces/retains material source errors. NO LFM3
++promotion, no APK/default/pin change. Final native profile is research-only and
++explicitly quality-gate-failed. Actual answers/source reviews and failure logs exist.
++
++Validation:1532host regressions pass;2additional bounded-window contracts pass.
++Next: discuss findings with owner. General-chat/history, broader architecture work,
++final owner packs and publication remain held. Do not continue inference/tuning
++from an earlier plan or treat experimental hardware access as product acceptance.
++
++## Historical checkpoint: higher budgets and CPU/GPU phone performance
++
++2026-10-28: original LFM3 experiment finished21attempts (19scorable, one lost final,
++one failed budget probe). Default thinking exhausted7/11; official thinking-off
++reached EOS8/8 but French2/2 still emitted reasoning closers and material source
++errors remain. All actual finals/recovered finals/sources and source-based assistant
++review are in `artifacts/improvements/lfm3-2026-10-28-0001/ACTUAL_ANSWERS_FOR_REVIEW.md`.
++Three planned LFM2 controls were NOT RUN after quality failure; no promotion.
++
++Owner then authorized higher thinking budgets and physical phone (ADR-025), then
++effective CPU/GPU utilization (ADR-026). New budget outputs:
++`artifacts/improvements/lfm3-budget-phone-2026-10-28-0001/`.
++Host4096total output/context6144 finishes FR12(2538tokens,81.31s) and NR14(3136,85.89s).
++FR12 requested core/consultation correct; NR14 still materially wrong (18years
++misread as over20, incorrect1.5day rate). No6144-output tier needed: neither hit4096.
++
++Samsung R3CT908DHHR online. Official LFM3 weights/runtime hashes verified on device.
++Native CPU4threads FR12 finishes at2048cap in92.58s and4096cap in89.94s, both1323
++emitted/1122reasoning. Same final contains unsupported weekly administrative/
++negotiation claim: higher capacity did not fix it. Native only, not APK/full RAG.
++Peak RSS about2.11/2.15GiB, minimum MemAvailable2.70/3.05GiB respectively.
++Both ended Android thermal status3(severe); cooldown observed status1. No root,
++driver, RAM Plus, governor, USB configuration or mobile-data changes.
++
++Official CPU archive exposes no GPU backend. Isolated same-commit Vulkan plugin
++initially failed dlopen on bad_function_call vtable. Shared-C++ repair compiled with
++no-undefined linking, after a retained transient shader-compile failure and lower-
++parallelism build retry. Device plugin/runtime hashes verified; plugin now detects
++Vulkan0 Samsung Xclipse920 (reported8256MiB unified budget; not extra discrete RAM).
++GPU artifacts: `artifacts/improvements/lfm3-gpu-phone-2026-10-28-0001/`.
++Four short probes finished: CPU4=15.959tok/s, CPU8=8.164, GPUfull+CPU4=13.990,
++GPUpartial12+CPU4=7.995. All256tokens, same real-retrieved FR12 prompt, context6144.
++GPUfull improves prefill(103.14vs60.55tokens/s) but loses decode throughput; CPU4
++is the measured long-answer candidate. These are single warm-phone probes, not a
++claim of global optimality or100%utilization. Cooldown gates prevented two launches
++before inference; those are not native-call retries. Main host regressions1532pass.
++GPU loader-only verbose proof completed with ZEROquestions/completions: Vulkan0,
++25/25layers assigned GPU, actual993.13MiB model buffer. No GPU utilization% measured.
++The final CPU4 Arabic NR14/4096 phone validation is RUNNING; process/log in
++`cpu4-full-NR14-0001`, exec session56914. Do not launch a duplicate or another
++microbenchmark. This is the final allocated native generation in this experiment.
++Owner clarified phone USE DURING THIS LONG NR14run: its latency/slowdown/thermal
++attribution are CONFOUNDED. Earlier short CPU/GPU comparisons were untouched per
++owner. Thermal3 is an observation, not an isolated inference cause. Owner explicitly
++authorized a NEW announced~3minute untouched CPU4/GPU4 confirmation after the current
++run finishes/cools. Exactly2short calls in separate confirmation-0001 ledger; no
++long repeat, no reset of the original four-probe allocation. Do not announce/start
++the window until prepared. Full report draft:
++`docs/LFM3_COMPLETENESS_AND_PHONE_RESULTS_2026-10-28.md`.
++Next: wait for final answer, review; cool, announce authorized window, confirm two
++short configurations; finalize evidence/decision/state and report back.
++Finish reports and preserve every failure/output. No phone driver/power changes.
++App/product defaults unchanged;
++general-chat/history and all other architecture implementation remain held.
++
++## Historical checkpoint: initial LFM3 diagnostic — 2026-10-28
++
++Official ~1.05GB LFM3 QAD-Q4_0 hash is verified; isolated b11960 loads it and
++matches official-template rendering. Initial61 focused/1522 full regressions pass.
++First FR01 completion was lost by an overly strict recorder echo guard: UNSCORABLE,
++not a model failure. The subsequent zero-budget control FAILED; raw API ignores
++generation_prompt needed to arm the old reasoning-cap mechanism. Preserve both
++attempts and every log. Repaired recorder retains final-only captures before guards;
++63 focused checks pass. Final protocol is in UNCAPPED_PROTOCOL.md, freeze-0003.
++
++Natural thinking (no separate reasoning cap), total2048, input1024/context3072;
++same runtime/sampler/messages and real retriever-selected evidence for both models.
++FR01 excluded from BOTH scorable batches:11paired cases, French4supported/1negative,
++MSA5supported/1negative. Total allocation24 includes lost attempt and failed probe.
++LFM3 scorable batch is running before matched LFM2; do not launch duplicate native
++jobs from this note. Check owned process/session and ledger. General-chat/history
++and other architecture work remain held; app/product defaults unchanged.
++Artifacts: `artifacts/improvements/lfm3-2026-10-28-0001/`.
++Next: finish bounded LFM3 then controls, source-review all actual answers and report.
++
++## Current improvement fork — 2026-10-27
++
++**Latest verified checkpoint, 2026-10-28:** all **1,512 host regressions pass**
++(`regression-0005.xml`). Five questions-only integrated French native calls finished:
++one broad-context material failure, then four focused cases. Focused requested core
++is correct4/4; strict whole-answer adequacy3/4. FR12's extra daily-authority clause
++omits the consultation qualification; keep that defect open. FR14's correct partial
++answer was rejected solely for a non-claim heading. Versioned plain French V2 fixes
++that layout check and strengthens per-paragraph number/citation binding. Saved-final
++replay accepts the unchanged FR14 text; it is not a new model result or a repair of
++FR12's content. Older profiles and all original outcomes remain preserved.
++
++Full report: `docs/FRENCH_INTEGRATED_RESULTS_2026-10-28.md`. Actual questions,
++answers, selected canonical sources and independent review worksheet:
++`artifacts/improvements/french-integrated-2026-10-27-0001/ACTUAL_ANSWERS_FOR_REVIEW.md`.
++Model-only controls, fresh-answer quality, real conversation history/no-pack chat,
++French Android capability and physical performance remain incomplete. No milestone
++or product promotion from4seen cases; assistant review is not independent approval.
++No native evaluation call or test from this milestone remains live. The five-call
++native allocation is exhausted; do not repeat it from a stale log. No Qwen switch.
++
++Current ADB backend is native LIBADBUSB, forced with ADB_LIBUSB=0 for that daemon.
++Windows sees the Samsung/WinUSB interface; ADB reports `(no serial number) offline`.
++A daemon-only comparison replaced the previous forced LIBUSB/empty list. No ADB
++clients or phone tests were live; no driver/USB/mobile-data settings changed. This
++blocks device acceptance, not independent host work. Transport observations are in
++`artifacts/improvements/phone-transport-2026-10-28-0001/`.
++
++**Latest owner steering:** French Moroccan Labour Code material has been collected;
++stop forcing MSA. Primary next evaluation is French questions and French answers
++against the owner's French source. MSA/Darija are not release requirements now.
++Owner source supplied: `../Code_du_travail_Maroc_FR/articles`. Use only a small
++development subset; the owner retains final-pack authoring. Do not guess an edition,
++translate Arabic evidence and call it the owner's French corpus, or expand it all.
++Historical MSA/French results remain immutable.
++Earlier French LFM diagnostics found 6/8 fully adequate supported answers (8/8
++requested core points), but used assistant translations and did not measure French
++retrieval. They are development evidence, not a product quality pass.
++
++F1 French fixture passed five preservation/transport tests. Nine original articles
++are checksum/body-verified, with complete canonical bytes retained (including CRLF).
++A first capture correctly rejected the LF/CRLF comparison mismatch; compare only
++line endings against JSON while keeping original evidence bytes. Real Granite
++maximum input 262 tokens, no clipping; local fixture 35,827 bytes, no native calls.
++French retrieval on 18 frozen natural questions ranks every required article first
++for all 12 supported questions. Current UNCALI admission rejects all twelve.
++Evidence: `french-source-2026-10-27-0001/local-0002`,
++`french-retrieval-2026-10-27-0001`. These tiny development results do not prove scale.
++
++Owner explicitly rejected supplying context manually. Next (ADR-022): repair the
++integrated development path, then submit questions only to PackRAG.answer. No direct
++generator context-injection comparison was run. Implement/validate opt-in ranked
++development admission and plain French grounded output before native testing.
++
++ADR-022 implementation now passes the whole host regression gate: **1,498 tests**.
++New development admission uses real retrieval order (up to three roots), keeps
++declared parent/requires/annotation/conflict companions atomic, and rejects missing
++required evidence. It needs explicit constructor opt-in; release/legacy defaults
++are unchanged. Plain French profile removes generated output protocol/grammar,
++retains citations/quantity/truncation checks, and opts into French word/unit parsing
++without changing historical parser defaults. Numeric contracts still do not prove
++that, for example, a leave cap is a deadline.
++
++The first full regression had 1,497 passes and one new failure: an oversized generic
++required group was reported as a legal conflict. Repaired only the new development
++classification to INPUT_TOO_LONG, preserving atomic rejection; rerun passed all
++1,498. Earlier focused sandbox run had 48 passes and nine temp-permission setup
++errors; full unrestricted rerun covers those contracts. All failed logs retained.
++Questions-only real LFM smoke launched in
++`artifacts/improvements/french-integrated-2026-10-27-0001/smoke-0001`.
++Do not launch a retry from a stale log or claim the semantic gate until its exact
++result is inspected. ADB inventory is currently empty; no Android code/default was
++changed by this host milestone.
++
++**Historical checkpoint before the focused repeat:** broad ranked smoke finished and FAILED source
++review despite `ANSWER_ACCEPTED`. It mixed annual leave into the maternity benefit.
++Actual retrieval's first hit was correct. All three dependent pilot questions were
++stopped; the owned native server closed. Record: `smoke-review-0001.json` plus exact
++final, source text, selection, original gate flags, token partitions and timings.
++Do not treat source-ID/quantity acceptance as semantic truth.
++
++Versioned repair `development-focused-context-v2` filters uncalibrated roots by a
++fixed 0.025 dense-score window, preserving already admitted/exact roots and all
++required companions. No gold evidence or expected IDs enter runtime. Replay on the
++same eighteen seen queries retains all twelve supported source requirements while
++reducing positive scopes from36 articles to15. Out-of-topic admission remains four
++of four; this is a focus repair, not absolute relevance calibration. Sixty-one
++focused contracts passed. Whole regression rerun is in progress (`regression-0003`);
++only after it passes is one integrated FR02 repair smoke allowed. The three other
++cases then require individual source-review gates. No native job is currently live.
++
++**Current goal:** improve answer quality, retrieval performance and actual phone
++performance. I1 import is complete; I2/French integrated host improvements are
++implemented and under native validation. General-chat/history, broader quality and
++actual Android performance still remain; no overall completion is claimed.
++
++**I2 in progress (ADR-017):** candidate-wise relevance and focused prompt scope are
++implemented in the host and Kotlin development paths. Only relevant roots and
++their declared conflict companions reach representation selection. Baseline
++callables remain reproducible; the improved development app explicitly selects
++`candidate-admission-v2`. New shared vectors and actual-format integrations are
++under validation; no quality/performance promotion is claimed yet. Evidence:
++`artifacts/improvements/i2-2026-10-27-0001/`.
++
++I2 host gates now pass: 156 focused tests, 21 expanded admission/conflict cases,
++then all 1,428 regression cases. Kotlin/JVM 103/103; offline APKs built. Actual
++Granite/LFM host comparison used two calls: legacy English 459 prompt tokens/two
++selected chunks; adding the unrelated Arabic pack caused the recorded rendering
++failure with no generation; focused mixed-pack path selected only the relevant
++chunk, 426 prompt tokens and a correct cited inspection instruction. Single-run
++host walls about 12.002s versus 8.700s; these are not controlled speed estimates.
++
++Two natural-question probes ranked the correct passage first but admitted nothing
++because the synthetic packs are UNCALIBRATED. That is the next admission/authoring
++bottleneck, not missing dense recall on these tiny probes. No threshold was silently
++relaxed. Mixed-schema capability handling remains pending.
++
++Phone parity is prepared but **not run**: connection dropped during APK installation.
++Two retry observations reported device not found/empty device list, including after
++the owner's reconnect reply. No current test is assumed running from a stale log.
++Continue independent host quality work; actual-device speed remains unverified.
++
++Independent LFM sampling pilot (ADR-018) completed four seen MSA calls. It did not
++pass source-fidelity review; only the sector comparison was substantively adequate.
++Exact outputs and limitations: `docs/SAMPLING_QUALITY_REVIEW_2026-10-27.md`.
++
++The owner-approved Qwen3.5-2B Q4_K_M download is complete: 1,280,835,840 bytes with
++the upstream SHA-256 verified. Twelve host comparisons (vendor direct four,
++greedy direct four, bounded thinking two, complete-unit layout two) completed.
++Greedy improves fluency, but repeated scope/quantity errors and invented missing
++facts fail the gate. Thinking exhausted both total budgets; spacing alone failed.
++Do not switch the app model or run the fresh evaluation. Twenty-one focused
++layout/comparison contracts passed; these are not semantic acceptance. Full record:
++`docs/GENERATOR_COMPARISON_REVIEW_2026-10-27.md` (ADRs 019/020).
++
++No native model job remains running. Windows observes Samsung USB interfaces but
++the unrestricted ADB inventory is still empty after native/libusb observations;
++do not claim a stable device connection or launch instrumentation against a stale
++handle. No driver reset, network isolation or mobile-data change was performed.
++
++Completed before the French steering: 18 natural MSA retrieval-only probes on the
++existing 9-article/11-chunk pack, no generation. All supported root/companion groups
++occur within the first three fused hits. Existing validation admission precision
++is 6/10 (60%), with one unsupported question admitted. A fit-only projected refit
++reaches 5/6 (83.3%) validation precision, below the declared 90% target; do not
++install it. This separates strong tiny-pack recall from weak admission/completeness.
++Six metric contracts pass. French work must remeasure this on French data rather
++than transfer Arabic thresholds. Evidence: `i2-natural-2026-10-27-0001/run-0001`.
++The preceding product-only regression suite passed 1,388 cases; this count is a
++different test selection from the earlier 1,428 whole-repository I2 gate.
++
++Next gate: repair any contract failure, run actual host contamination/isolation
++smokes and short Android parity, then measure natural-query retrieval and tackle
++the generator's condition/qualifier failures. Import work alone is not the goal.
++
++Working directory: `PackRAG-Improved-2026-10-27`; branch
++`codex/developer-import-improvements`. Original `PackRAG-M4-GitHub` is preserved.
++Copy verification compared 20,806 files with zero mismatches; a separate 598-file
++source/document check also matched. Regenerable build/cache directories were omitted.
++
++Completed milestone I1: easier developer import (ADR-016). Host unsigned opt-in,
++preparation CLI, Android unsigned-manifest policy, persistent trust label and a
++separate development application ID are implemented and I1 acceptance passed.
++Signed-only defaults remain on the host API and release/demo Android policy.
++Invalid present signatures do not fall back to unsigned mode. Archive, payload,
++SQLite/index and compatibility validation remain required.
++
++Host attempt 1: 16 passed, 12 setup errors from sandbox temporary-directory access.
++Attempt 2: 27 passed, one test-helper failure: it tried to read importer audit
++metadata from the deliberately reduced immutable evidence snapshot. Repair that
++assertion at the importer boundary; do not weaken the evidence snapshot.
++Attempt 3: all 28 focused host tests passed. Full host suite: 1,406 passed and one
++sandbox hard-link permission failure; the affected distribution module passed all
++17 tests outside the sandbox (including that failed case). Kotlin/JVM: 101 passed,
++zero failures/errors/skips. Offline debug and instrumentation APK build passed.
++The first Gradle attempt could not connect to its daemon inside the sandbox; the
++same build succeeded outside it. Failed logs remain preserved.
++
++Samsung `SM_S908B`: isolated `UnsignedDeveloperImportDeviceTest` passed in about
++2.023 seconds. Actual Android import, database/index validation, overview, registry
++reopen, deactivate/reactivate, unsigned trust persistence, signed-only rejection and
++unknown-signer rejection passed. The original app was not replaced. No model calls,
++UI picker navigation or new generator-quality claim. CLI example prepare/validate
++also passed after setting a workspace TEMP path (initial sandbox attempt failed).
++
++Final I1 smoke: one actual Granite + pinned LFM Windows-host call on a freshly
++built unsigned synthetic pack passed. Question: "What must I do before inspecting
++Cobalt-Q?" Answer: "1. Disconnect Cobalt-Q from power before inspection. [S1]".
++EOS, no truncation; 152 generated tokens (135 reasoning, 17 final/terminal), about
++11.532 seconds end-to-end after model setup. Exact question/evidence/settings/final
++are in `native-smoke-0001/`; private reasoning is not saved. This verifies the
++import-to-answer path, not general repair competence, MSA quality or phone latency.
++Final summary: `artifacts/improvement-fork/2026-10-27-0001/validation-summary-final.json`.
++The final packaged APK hashes match the APKs tested on the Samsung. Original
++preservation check: 20,806 files, zero mismatches; original Git changes remain the
++two pre-existing user document edits and the earlier architecture-audit artifacts.
++
++Following I1: I2 admission/pack isolation; see the current entry above.
++Architecture findings, limits and repair order: `docs/ARCHITECTURE_REVIEW_2026-10-27.md`.
++
++Details: `docs/IMPROVEMENT_WORK.md`, ADR-016 and
++`artifacts/improvement-fork/2026-10-27-0001/`.
++
++## Preserved pre-fork history (not current execution instructions)
++
+ ENGLISH/FRENCH MEASUREMENT COMPLETE,25October2026:20new calls/56cumulative in
+ this answer-quality series,10per language. Same questions/source identities,
+ matched nonofficial development translations and native1024/2048settings.
+diff --git a/docs/m5/M5A_RESULTS.md b/docs/m5/M5A_RESULTS.md
+index 7504e0c..5775174 100644
+--- a/docs/m5/M5A_RESULTS.md
++++ b/docs/m5/M5A_RESULTS.md
+@@ -83,7 +83,7 @@ Human review CSV has 221 sentence/quote rows; judgement/reviewer cells all blank
+ - Design/failed-pilot journey: [M5A_DESIGN_NOTE.md](M5A_DESIGN_NOTE.md), [ADR-010](../adr/ADR-010-grounded-answer-and-language.md).
+ - Frozen signed packs/questions/rubrics: `artifacts/m5/grounded-dev-synthetic-0001/`.
+ - Original final-only model records, category summary, token counts and blank human-review CSV: `artifacts/m5/grounded-host-eval-0001/`.
+-- Post-audit validation and one actual runtime smoke: `artifacts/m5/post-audit-revalidation-0001/`.
++- Post-audit validation and one actual runtime sHOmoke: `artifacts/m5/post-audit-revalidation-0001/`.
+ - Final regression: `artifacts/m5/post-audit-regression-0001/`; earlier failures/passes retained at their original M5 locations.
+ - Android prerequisites and later acceptance: [ANDROID_DEFERRED_RUNBOOK.md](ANDROID_DEFERRED_RUNBOOK.md).
+ 
+diff --git a/docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md b/docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md
+index 90287d5..5f98152 100644
+--- a/docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md
++++ b/docs/m5/PLAIN_INTERFACE_DIAGNOSTIC_RESULTS.md
+@@ -61,7 +61,7 @@ All4use only known source IDs, but known IDs do not establish claim support.
+ Under the original question premise P01is provisionally adequate with a scope
+ warning. None is a fully clean source-faithful output across every added claim.
+ These are raw diagnostic judgments, not product acceptance counts. Do not
+-compare a diagnostic completion flag with A/B's contract acceptance as if they
++compare a diagnostic completion flag with A/B's contract acceptance as if theyC
+ were the same measure.
+ 
+ P04is the clearest localization result: the full favourable-provision passage
+diff --git a/product/android/app/build.gradle.kts b/product/android/app/build.gradle.kts
+index 349a990..ae2d312 100644
+--- a/product/android/app/build.gradle.kts
++++ b/product/android/app/build.gradle.kts
+@@ -18,7 +18,11 @@ android {
+     }
+     buildFeatures { compose = true; buildConfig = true }
+     buildTypes {
+-        getByName("debug") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true") }
++        getByName("debug") {
++            applicationIdSuffix = ".improved"
++            versionNameSuffix = "-improved-dev"
++            buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true")
++        }
+         getByName("release") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","false") }
+         create("demo") {
+             initWith(getByName("release"))
+diff --git a/product/android/app/src/androidTest/AndroidManifest.xml b/product/android/app/src/androidTest/AndroidManifest.xml
+index 41e04eb..e9a5302 100644
+--- a/product/android/app/src/androidTest/AndroidManifest.xml
++++ b/product/android/app/src/androidTest/AndroidManifest.xml
+@@ -2,10 +2,10 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     <application>
+         <provider android:name="org.packrag.product.AssetFixtureProvider"
+-            android:authorities="org.packrag.product.test.asset-fixtures"
++            android:authorities="org.packrag.product.improved.test.asset-fixtures"
+             android:exported="false" android:grantUriPermissions="true" />
+         <provider android:name="org.packrag.product.AssetFixtureDocumentsProvider"
+-            android:authorities="org.packrag.product.test.asset-documents"
++            android:authorities="org.packrag.product.improved.test.asset-documents"
+             android:exported="true" android:grantUriPermissions="true"
+             android:permission="android.permission.MANAGE_DOCUMENTS">
+             <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER" /></intent-filter>
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureDocumentsProvider.java b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureDocumentsProvider.java
+index 9873a1e..875368a 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureDocumentsProvider.java
++++ b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureDocumentsProvider.java
+@@ -17,7 +17,7 @@ import org.json.JSONObject;
+ 
+ /** Test APK only: actual system-picker grants. MANAGE_DOCUMENTS protects every document. */
+ public final class AssetFixtureDocumentsProvider extends DocumentsProvider {
+-    private static final String AUTHORITY="org.packrag.product.test.asset-documents";
++    private static final String AUTHORITY="org.packrag.product.improved.test.asset-documents";
+     private static final String[] IDS={"full-template","corrupt","blocked-pipe","signed-kpack","invalid-kpack"};
+     private final AtomicInteger opens=new AtomicInteger();
+     private static final String[] ROOT_COLUMNS={DocumentsContract.Root.COLUMN_ROOT_ID,DocumentsContract.Root.COLUMN_DOCUMENT_ID,
+@@ -91,7 +91,7 @@ public final class AssetFixtureDocumentsProvider extends DocumentsProvider {
+         long identity=Binder.clearCallingIdentity();
+         try {
+             ParcelFileDescriptor descriptor=("signed-kpack".equals(id) || "invalid-kpack".equals(id))?packDescriptor(id):
+-                getContext().getContentResolver().openFileDescriptor(Uri.parse("content://org.packrag.product.test.asset-fixtures/"+id),"r",signal);
++                getContext().getContentResolver().openFileDescriptor(Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/"+id),"r",signal);
+             if(descriptor==null)throw new FileNotFoundException("Test document unavailable");
+             try {
+                 JSONObject audit=new JSONObject().put("opens",opens.incrementAndGet()).put("last_document_id",id).put("calling_uid",caller)
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureGrantReceiver.java b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureGrantReceiver.java
+index 79c14f6..edab94a 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureGrantReceiver.java
++++ b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureGrantReceiver.java
+@@ -9,20 +9,20 @@ import android.net.Uri;
+ public final class AssetFixtureGrantReceiver extends BroadcastReceiver {
+     @Override public void onReceive(Context context,Intent intent) {
+         if("org.packrag.product.test.GRANT_FULL_ASSETS".equals(intent.getAction())) {
+-            for(String name:AssetFixtureProvider.FULL_ASSETS)context.grantUriPermission("org.packrag.product",Uri.parse("content://org.packrag.product.test.asset-fixtures/"+name),Intent.FLAG_GRANT_READ_URI_PERMISSION);
++            for(String name:AssetFixtureProvider.FULL_ASSETS)context.grantUriPermission(BuildConfig.APPLICATION_ID,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/"+name),Intent.FLAG_GRANT_READ_URI_PERMISSION);
+             setResultCode(1);setResultData("NARROW_FULL_ASSET_READS_GRANTED");return;
+         }
+         if("org.packrag.product.test.GRANT_CASES".equals(intent.getAction()) || "org.packrag.product.test.REVOKE_CASES".equals(intent.getAction())) {
+             boolean revoke="org.packrag.product.test.REVOKE_CASES".equals(intent.getAction());
+             for(String name:AssetFixtureProvider.GRANTED) {
+-                Uri uri=Uri.parse("content://org.packrag.product.test.asset-fixtures/"+name);
+-                if(revoke)context.revokeUriPermission("org.packrag.product",uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+-                else context.grantUriPermission("org.packrag.product",uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
++                Uri uri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/"+name);
++                if(revoke)context.revokeUriPermission(BuildConfig.APPLICATION_ID,uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
++                else context.grantUriPermission(BuildConfig.APPLICATION_ID,uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+             }
+             setResultCode(1);setResultData(revoke?"FIXTURE_READS_REVOKED":"NARROW_FIXTURE_READS_GRANTED");return;
+         }
+         if(!"org.packrag.product.test.GRANT_TEMPLATE".equals(intent.getAction())){setResultCode(2);return;}
+-        context.grantUriPermission("org.packrag.product",Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid"),Intent.FLAG_GRANT_READ_URI_PERMISSION);
++        context.grantUriPermission(BuildConfig.APPLICATION_ID,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid"),Intent.FLAG_GRANT_READ_URI_PERMISSION);
+         setResultCode(1);setResultData("NARROW_TEMPLATE_READ_GRANTED");
+     }
+ }
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureProvider.java b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureProvider.java
+index 9d8a69b..c343bfd 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureProvider.java
++++ b/product/android/app/src/androidTest/java/org/packrag/product/AssetFixtureProvider.java
+@@ -44,7 +44,7 @@ public final class AssetFixtureProvider extends ContentProvider {
+     private final Set<String> fixtures=new HashSet<>(Arrays.asList(GRANTED));
+     @Override public boolean onCreate(){return true;}
+     private void allowed(Uri uri) {
+-        if(!"content".equals(uri.getScheme()) || !"org.packrag.product.test.asset-fixtures".equals(uri.getAuthority())
++        if(!"content".equals(uri.getScheme()) || !"org.packrag.product.improved.test.asset-fixtures".equals(uri.getAuthority())
+             || uri.getPath()==null || (!fixtures.contains(uri.getPath().substring(1)) && !Arrays.asList(FULL_ASSETS).contains(uri.getPath().substring(1)) && !"/no-grant".equals(uri.getPath())) || uri.getQuery()!=null || uri.getFragment()!=null)
+             throw new IllegalArgumentException("Unknown fixture");
+     }
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/ChatWorkflowUiTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/ChatWorkflowUiTest.kt
+index ed8581d..35264a4 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/ChatWorkflowUiTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/ChatWorkflowUiTest.kt
+@@ -117,7 +117,7 @@ class ChatWorkflowUiTest {
+         val expected=support.instrument.context.assets.open("pack-overview-corpus/expectations.json").bufferedReader().use {
+             JSONObject(it.readText()).getJSONObject("fixtures").getJSONObject("release-trust-corpus/calibration-schema-only.kpack")
+         }
+-        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","signed-kpack")
++        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","signed-kpack")
+         // Instrumentation executes under the target UID; a real picker selection must supply this grant.
+         support.context.revokeUriPermission(uri,android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+         assertThrows(SecurityException::class.java) { support.context.contentResolver.openFileDescriptor(uri,"r")?.close() }
+@@ -161,7 +161,7 @@ class ChatWorkflowUiTest {
+             select("Signed synthetic test pack.kpack")
+             val accepted=model.state.value;assertNull(accepted.answer);assertEquals(1,accepted.packs.size)
+             assertEquals(expected.getString("manifest_sha256"),accepted.installed.single { it.active }.hash)
+-            assertEquals(PackImportStage.entries.toList(),accepted.packImportEvents.map { it.stage })
++            assertEquals(PackImportStage.entries.filter { it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST },accepted.packImportEvents.map { it.stage })
+             assertTrue(accepted.packImportEvents.all { it.state==PackImportState.PASSED })
+             support.context.contentResolver.openFileDescriptor(uri,"r")!!.use { }
+             compose.onNodeWithTag("pack-import-details").performScrollTo().performClick()
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportAllSlotsDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportAllSlotsDeviceTest.kt
+index d9e63b4..debbc72 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportAllSlotsDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportAllSlotsDeviceTest.kt
+@@ -67,7 +67,7 @@ class LocalAssetImportAllSlotsDeviceTest {
+             val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.GRANT_FULL_ASSETS")
+             val grant=android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}
+             assertTrue(grant.contains("result=1") && grant.contains("NARROW_FULL_ASSET_READS_GRANTED"))
+-            val auditUri=Uri.parse("content://org.packrag.product.test.asset-fixtures/full-template")
++            val auditUri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-template")
+             val initial=provider(auditUri);assertNotEquals(android.os.Process.myUid(),initial.getInt("provider_uid"))
+             passed("initially-missing-private-model-root-and-separate-uid-four-narrow-grants")
+             ProductSession(PrivateContext(context,root),File(root,"registry"),ProductConfiguration.keys(context),BuildConfig.ALLOW_DEVELOPMENT_PACKS).use { session ->
+@@ -75,7 +75,7 @@ class LocalAssetImportAllSlotsDeviceTest {
+                 for(slot in LocalAssetSlot.entries) {
+                     progress("IMPORT_${slot.name}");val stages=mutableListOf<LocalAssetImportStage>();var callbacks=0;var copied=0L
+                     val start=System.nanoTime();val prior=provider(auditUri)
+-                    val uri=Uri.parse("content://org.packrag.product.test.asset-fixtures/full-${slot.name.lowercase()}")
++                    val uri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-${slot.name.lowercase()}")
+                     val result=session.importLocalAsset(slot,uri){event ->
+                         assertEquals(slot,event.slot);assertEquals(slot.expectedBytes,event.expectedBytes)
+                         assertTrue(event.copiedBytes in copied..slot.expectedBytes);copied=event.copiedBytes;callbacks++
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportFaultDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportFaultDeviceTest.kt
+index 9daf8c6..e51e188 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportFaultDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportFaultDeviceTest.kt
+@@ -32,7 +32,7 @@ class LocalAssetImportFaultDeviceTest {
+     private val instrument get()=InstrumentationRegistry.getInstrumentation()
+     private val context get()=instrument.targetContext
+     private class PrivateContext(base:Context,private val root:File):ContextWrapper(base){override fun getFilesDir()=root}
+-    private fun uri(name:String)=Uri.parse("content://org.packrag.product.test.asset-fixtures/$name")
++    private fun uri(name:String)=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/$name")
+     private fun broadcast(action:String):String {
+         val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.$action")
+         val out=android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportProcessDeathDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportProcessDeathDeviceTest.kt
+index e675757..c68354a 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportProcessDeathDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportProcessDeathDeviceTest.kt
+@@ -69,7 +69,7 @@ class LocalAssetImportProcessDeathDeviceTest {
+         val envelope=JSONObject().put("status","RUNNING").put("test_id",id).put("cases",cases)
+         fun progress(state:String){File(context.filesDir,"m4-local-asset-import-process-death-progress.json").writeText(envelope.put("status",state).put("current_point",point).toString(2),Charsets.UTF_8)}
+         fun session()=ProductSession(PrivateContext(context,root),File(root,"registry"),ProductConfiguration.keys(context),true)
+-        val uri=android.net.Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid")
++        val uri=android.net.Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid")
+         try {
+             progress("RUNNING");File(root,"owned-probe-v1").outputStream().use{it.write("PackRAG F2 crash root v1\n".toByteArray(Charsets.US_ASCII));it.fd.sync()}
+             syncLocalAssetDirectory(root.toPath())
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportTestSupport.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportTestSupport.kt
+index 9351cb4..b3b40b1 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportTestSupport.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportTestSupport.kt
+@@ -43,7 +43,7 @@ internal object LocalAssetImportTestSupport {
+         val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.$action")
+         return ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}.also{assertTrue(it.contains("result=1"))}
+     }
+-    fun provider():JSONObject=context.contentResolver.query(Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid"),null,null,null,null)!!.use { cursor ->
++    fun provider():JSONObject=context.contentResolver.query(Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid"),null,null,null,null)!!.use { cursor ->
+         assertTrue(cursor.moveToFirst());JSONObject().apply{for(name in listOf("opens","closes","close_errors","provider_uid","opening_attempts","opening_cancelled","pipe_opens","pipe_writers_closed"))put(name,cursor.getInt(cursor.getColumnIndexOrThrow(name)))}
+     }
+     fun documentPickerPackage():String {
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt
+index f31fec3..ac7b863 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportUiDeviceTest.kt
+@@ -71,12 +71,12 @@ class LocalAssetImportUiDeviceTest {
+         fun snapshot(name:String){val bitmap=requireNotNull(instrument.uiAutomation.takeScreenshot());val file=File(context.filesDir,name)
+             try{file.outputStream().use{assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))}}finally{bitmap.recycle()}
+             images.put(name,JSONObject().put("sha256",Crypto.fileHash(file)).put("bytes",file.length()))}
+-        val document=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","full-template")
++        val document=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","full-template")
+         try {
+             progress("BACKGROUND_PREPARATION");assertTrue(android.os.StatFs(root.absolutePath).availableBytes>=LocalAssetSlot.entries.sumOf{it.expectedBytes}+64L*1024*1024)
+             envelope.put("grant_full_for_background_setup_only",support.grant("GRANT_FULL_ASSETS"))
+             ProductSession(app,registry,ProductConfiguration.keys(context),true).use { session ->
+-                for(slot in LocalAssetSlot.entries)session.importLocalAsset(slot,Uri.parse("content://org.packrag.product.test.asset-fixtures/full-${slot.name.lowercase()}"))
++                for(slot in LocalAssetSlot.entries)session.importLocalAsset(slot,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-${slot.name.lowercase()}"))
+                 val pack=File(root,"input.kpack");instrument.context.assets.open("walking-skeleton.kpack").use{source->pack.outputStream().use{source.copyTo(it)}}
+                 assertEquals("19da286b9f0860c312dc8d14ce0ee8681bf12ca092a7b8a12171fd86abe02c7f",Crypto.fileHash(pack));session.registry.activate(pack)
+             }
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportViewModelDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportViewModelDeviceTest.kt
+index 423b774..657dca5 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportViewModelDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportViewModelDeviceTest.kt
+@@ -27,7 +27,7 @@ class LocalAssetImportViewModelDeviceTest {
+         fun waitUntil(timeoutMs:Long=600_000,condition:()->Boolean){val end=System.nanoTime()+timeoutMs*1_000_000;while(!condition() && System.nanoTime()<end)android.os.SystemClock.sleep(10);assertTrue(condition())}
+         fun ready(timeoutMs:Long=600_000){waitUntil(timeoutMs){!model.state.value.busy};assertNotEquals("RUNTIME_ERROR",model.state.value.answer?.state);assertNull(model.state.value.localAssetImport)}
+         fun passed(id:String){cases.put(JSONObject().put("id",id).put("passed",true))}
+-        fun uri(name:String)=Uri.parse("content://org.packrag.product.test.asset-fixtures/$name")
++        fun uri(name:String)=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/$name")
+         try {
+             progress("PREPARING");assertTrue(android.os.StatFs(root.absolutePath).availableBytes>=LocalAssetSlot.entries.sumOf{it.expectedBytes}+64L*1024*1024)
+             envelope.put("grant_full",support.grant("GRANT_FULL_ASSETS")).put("grant_faults",support.grant("GRANT_CASES"))
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt
+index 96a4bf8..4f6f9e6 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportVisualDeviceTest.kt
+@@ -80,7 +80,7 @@ class LocalAssetImportVisualDeviceTest {
+         try {
+             report("PREPARING");support.grant("GRANT_CASES")
+             ProductSession(app,registry,ProductConfiguration.keys(context),true).use{
+-                it.importLocalAsset(LocalAssetSlot.TEMPLATE,Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid"))
++                it.importLocalAsset(LocalAssetSlot.TEMPLATE,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid"))
+                 assertNull(it.generatorLoadAndVerificationMs)
+             }
+             // No Compose Activity exists yet; wait for the real ViewModel without a UI-idle dependency.
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportWalkingDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportWalkingDeviceTest.kt
+index 1ffe151..1120852 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportWalkingDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetImportWalkingDeviceTest.kt
+@@ -27,7 +27,7 @@ import org.packrag.runtime.RuntimeTrace
+ class LocalAssetImportWalkingDeviceTest {
+     private val instrumentation get()=InstrumentationRegistry.getInstrumentation()
+     private val context get()=instrumentation.targetContext
+-    private val uri=Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid")
++    private val uri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid")
+     private val query=Query("What is the maximum continuous operating temperature of the Aster-9?","2027-01-01",null,true)
+     private class PrivateContext(base:Context,private val root:File):ContextWrapper(base){override fun getFilesDir()=root}
+     private fun guards():Map<String,String> {
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetPickerPreparationDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetPickerPreparationDeviceTest.kt
+index 5d7337b..3a99804 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetPickerPreparationDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/LocalAssetPickerPreparationDeviceTest.kt
+@@ -19,7 +19,7 @@ class LocalAssetPickerPreparationDeviceTest {
+         val intent=Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+         val target=context.packageManager.resolveActivity(intent,PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+         val shell=support.documentPickerPackage();assertNotEquals(context.packageName,shell)
+-        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","full-template")
++        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","full-template")
+         assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission("android.permission.MANAGE_DOCUMENTS"))
+         assertEquals(PackageManager.PERMISSION_DENIED,context.checkUriPermission(uri,Process.myPid(),Process.myUid(),Intent.FLAG_GRANT_READ_URI_PERMISSION))
+         assertThrows(SecurityException::class.java){context.contentResolver.openFileDescriptor(uri,"r")?.close()}
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/PackImportEventsDeviceTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/PackImportEventsDeviceTest.kt
+index a393e1a..ff665c5 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/PackImportEventsDeviceTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/PackImportEventsDeviceTest.kt
+@@ -55,7 +55,7 @@ class PackImportEventsDeviceTest {
+                 assertEquals(expected().getString("manifest_sha256"),Crypto.fileHash(File(pack.root,"manifest.json")))
+                 assertEquals(listOf("SNAPSHOT_COPY","ARCHIVE_AUDIT","SIGNATURE_AUTHENTICATION","MANIFEST_PROFILE_POLICY","PAYLOAD_INTEGRITY","DATABASE_INDEX","REGISTRY_COMMIT"),
+                     events.filter { it.state==PackImportState.STARTED }.map { it.stage.name })
+-                for(stage in PackImportStage.entries.filter { it!=PackImportStage.SELECTED_DOCUMENT_COPY })
++                for(stage in PackImportStage.entries.filter { it!=PackImportStage.SELECTED_DOCUMENT_COPY && it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST })
+                     assertEquals(1,events.count { it.stage==stage && it.state==PackImportState.PASSED })
+                 val copy=events.single { it.stage==PackImportStage.SNAPSHOT_COPY && it.state==PackImportState.PASSED }
+                 val payload=events.single { it.stage==PackImportStage.PAYLOAD_INTEGRITY && it.state==PackImportState.PASSED }
+@@ -104,7 +104,7 @@ class PackImportEventsDeviceTest {
+             instrument.runOnMainSync { model=PackRagViewModel(context.applicationContext as Application,registry);store.put("test",model) };ready()
+             instrument.runOnMainSync { model.importPack(Uri.fromFile(input)) };ready()
+             val accepted=model.state.value
+-            assertEquals(PackImportStage.entries.toList(),accepted.packImportEvents.map { it.stage })
++            assertEquals(PackImportStage.entries.filter { it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST },accepted.packImportEvents.map { it.stage })
+             assertTrue(accepted.packImportEvents.all { it.state==PackImportState.PASSED });assertEquals(1,accepted.packs.size)
+             assertNull(accepted.answer);assertNull(accepted.trace);assertNull(accepted.submission)
+             input.writeBytes(byteArrayOf(1,2,3));instrument.runOnMainSync { model.importPack(Uri.fromFile(input)) };ready()
+diff --git a/product/android/app/src/androidTest/java/org/packrag/product/PackImportUiTest.kt b/product/android/app/src/androidTest/java/org/packrag/product/PackImportUiTest.kt
+index a2ce394..90057ed 100644
+--- a/product/android/app/src/androidTest/java/org/packrag/product/PackImportUiTest.kt
++++ b/product/android/app/src/androidTest/java/org/packrag/product/PackImportUiTest.kt
+@@ -24,7 +24,7 @@ class PackImportUiTest {
+         val expected=support.instrument.context.assets.open("pack-overview-corpus/expectations.json").bufferedReader().use {
+             JSONObject(it.readText()).getJSONObject("fixtures").getJSONObject("release-trust-corpus/calibration-schema-only.kpack")
+         }
+-        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","signed-kpack")
++        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","signed-kpack")
+         // Instrumentation executes under the target UID; a real picker selection must supply this grant.
+         support.context.revokeUriPermission(uri,android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+         assertThrows(SecurityException::class.java) { support.context.contentResolver.openFileDescriptor(uri,"r")?.close() }
+@@ -68,7 +68,7 @@ class PackImportUiTest {
+             select("Signed synthetic test pack.kpack")
+             val accepted=model.state.value;assertNull(accepted.answer);assertEquals(1,accepted.packs.size)
+             assertEquals(expected.getString("manifest_sha256"),accepted.installed.single { it.active }.hash)
+-            assertEquals(PackImportStage.entries.toList(),accepted.packImportEvents.map { it.stage })
++            assertEquals(PackImportStage.entries.filter { it!=PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST },accepted.packImportEvents.map { it.stage })
+             assertTrue(accepted.packImportEvents.all { it.state==PackImportState.PASSED })
+             support.context.contentResolver.openFileDescriptor(uri,"r")!!.use { }
+             compose.onNodeWithTag("pack-import-SNAPSHOT_COPY").performScrollTo().assertTextContains("Completed",substring=true)
+diff --git a/product/android/app/src/main/AndroidManifest.xml b/product/android/app/src/main/AndroidManifest.xml
+index c676dd6..f6dd8cf 100644
+--- a/product/android/app/src/main/AndroidManifest.xml
++++ b/product/android/app/src/main/AndroidManifest.xml
+@@ -1,6 +1,6 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+-    <application android:label="PackRAG" android:allowBackup="false" android:supportsRtl="true">
++    <application android:label="PackRAG Improved" android:allowBackup="false" android:supportsRtl="true">
+         <activity android:name=".MainActivity" android:exported="true">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+diff --git a/product/android/app/src/main/java/org/packrag/product/ChatScreen.kt b/product/android/app/src/main/java/org/packrag/product/ChatScreen.kt
+index d7784a1..a461706 100644
+--- a/product/android/app/src/main/java/org/packrag/product/ChatScreen.kt
++++ b/product/android/app/src/main/java/org/packrag/product/ChatScreen.kt
+@@ -69,7 +69,7 @@ import org.packrag.model.SourceRecord
+                 Column(Modifier.heightIn(max=240.dp).verticalScroll(rememberScrollState()).padding(12.dp)) {
+                     Text("Your local assistant",style=MaterialTheme.typography.titleMedium)
+                     ProductButton(onClick={menu=false;onAssets()},enabled=!state.busy,modifier=Modifier.testTag("local-assets-open")){Text("Local model & files")}
+-                    ProductButton(onClick={menu=false;onImport()},enabled=!state.busy,modifier=Modifier.testTag("menu-import-kpack")){Text("Import signed knowledge pack")}
++                    ProductButton(onClick={menu=false;onImport()},enabled=!state.busy,modifier=Modifier.testTag("menu-import-kpack")){Text("Import knowledge pack")}
+                     ProductButton(onClick=onDiagnostics,modifier=Modifier.testTag("diagnostics-toggle")){Text(if(diagnosticsEnabled) "Hide diagnostics" else "Show diagnostics")}
+                     ActivePackChips(state.installed,state.busy){menu=false;onInspect(it)}
+                     Text("This app processes your question locally.",fontSize=12.sp,modifier=Modifier.testTag("local-processing"))
+@@ -145,7 +145,7 @@ import org.packrag.model.SourceRecord
+                         }
+                     }
+                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+-                        IconButton(onClick=onImport,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("import-kpack").semantics{contentDescription="Import signed knowledge pack"}){ChatIcon("plus")}
++                        IconButton(onClick=onImport,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("import-kpack").semantics{contentDescription="Import knowledge pack"}){ChatIcon("plus")}
+                         TextButton(onClick={controls=!controls},modifier=Modifier.heightIn(min=48.dp).testTag("query-controls-toggle")){Text(if(controls) "Close filters" else "Filters")}
+                         Spacer(Modifier.weight(1f))
+                         if(state.busy && state.submission!=null) IconButton(onClick=onCancel,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("query-cancel").semantics{contentDescription="Cancel"}){ChatIcon("stop")}
+diff --git a/product/android/app/src/main/java/org/packrag/product/DiagnosticPresentation.kt b/product/android/app/src/main/java/org/packrag/product/DiagnosticPresentation.kt
+index 5e39383..08544c5 100644
+--- a/product/android/app/src/main/java/org/packrag/product/DiagnosticPresentation.kt
++++ b/product/android/app/src/main/java/org/packrag/product/DiagnosticPresentation.kt
+@@ -20,6 +20,7 @@ fun diagnosticLines(trace:RuntimeTrace):List<DiagnosticLine> {
+         trace.answer.state=="NO_ACTIVE_PACK" -> "Not reached";else -> "Unknown" }
+     return listOf(
+         DiagnosticLine("Completed outcome",trace.answer.state),DiagnosticLine("Generation in this query",generated),
++        DiagnosticLine("Evidence admission profile",data?.admissionProfileId ?: "Not reached"),
+         DiagnosticLine("Prefill tokens",measuredCount(trace.prefillTokens)),DiagnosticLine("Evidence tokens",measuredCount(trace.evidenceTokens)),
+         DiagnosticLine("Emitted tokens (includes terminal)",measuredCount(trace.emittedTokens)),
+         DiagnosticLine("Reasoning emission (through closing marker)",measuredCount(trace.reasoningTokens)),
+diff --git a/product/android/app/src/main/java/org/packrag/product/MainActivity.kt b/product/android/app/src/main/java/org/packrag/product/MainActivity.kt
+index 9af6e30..79d9768 100644
+--- a/product/android/app/src/main/java/org/packrag/product/MainActivity.kt
++++ b/product/android/app/src/main/java/org/packrag/product/MainActivity.kt
+@@ -164,6 +164,7 @@ class MainActivity : ComponentActivity() {
+                             if(state.installed.isEmpty()) Text("No installed versions.")
+                             state.installed.forEach { pack ->
+                                 Text(pack.tag, style = MaterialTheme.typography.titleMedium)
++                                if(pack.trust=="DEVELOPMENT_UNSIGNED") Text("Unsigned developer pack · publisher NOT authenticated")
+                                 InstalledPackOverview(pack,LocalDate.now().toString())
+                                 if(authenticatedOverview(pack)==null)Text("Requested manifest SHA256: ${pack.hash}")
+                                 Text("Newest previously installed: ${pack.newest}")
+diff --git a/product/android/app/src/main/java/org/packrag/product/PackImportScreen.kt b/product/android/app/src/main/java/org/packrag/product/PackImportScreen.kt
+index f03779c..1ce5147 100644
+--- a/product/android/app/src/main/java/org/packrag/product/PackImportScreen.kt
++++ b/product/android/app/src/main/java/org/packrag/product/PackImportScreen.kt
+@@ -17,6 +17,7 @@ fun packImportStageLabel(stage:PackImportStage):String = when(stage) {
+     PackImportStage.SNAPSHOT_COPY->"Private verification copy (transport bytes)"
+     PackImportStage.ARCHIVE_AUDIT->"Archive safety audit"
+     PackImportStage.SIGNATURE_AUTHENTICATION->"Signature and signed-manifest authentication"
++    PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST->"Unsigned developer manifest (publisher NOT authenticated)"
+     PackImportStage.MANIFEST_PROFILE_POLICY->"Manifest, profile and policy validation"
+     PackImportStage.PAYLOAD_INTEGRITY->"Payload verification (uncompressed bytes)"
+     PackImportStage.DATABASE_INDEX->"Knowledge database and dense index validation"
+diff --git a/product/android/app/src/main/java/org/packrag/product/PackOverviewPresentation.kt b/product/android/app/src/main/java/org/packrag/product/PackOverviewPresentation.kt
+index 9ec291d..14e744b 100644
+--- a/product/android/app/src/main/java/org/packrag/product/PackOverviewPresentation.kt
++++ b/product/android/app/src/main/java/org/packrag/product/PackOverviewPresentation.kt
+@@ -14,7 +14,7 @@ fun packOverviewLines(row:PackRow,deviceDate:String):List<String> {
+     return listOf("Name: ${overview.name}","Publisher: ${overview.publisherName}","Publisher public key ID: ${overview.publisherKeyId}",
+         "Version: ${overview.identity.version}","Manifest SHA256: ${overview.identity.manifestSha256}",
+         "Update check due: ${overview.updateCheckAfter} · device date: $deviceDate · ${if(due) "advisory due; evidence remains subject to normal validation" else "not due"}",
+-        "Manifest bytes (signed JSON): ${overview.manifestBytes}","Payload bytes (uncompressed): ${overview.payloadBytes}",
++        "Manifest bytes (${if(row.trust=="DEVELOPMENT_UNSIGNED") "unsigned developer JSON" else "signed JSON"}): ${overview.manifestBytes}","Payload bytes (uncompressed): ${overview.payloadBytes}",
+         "Transport bytes (KPack archive): ${overview.transportBytes}")
+ }
+ 
+@@ -24,6 +24,7 @@ fun packVerificationLabel(row:PackRow):String {
+ }
+ 
+ fun storedPackTrustLabel(trust:String):String=when(trust) {
++    "DEVELOPMENT_UNSIGNED"->"Unsigned developer pack: publisher NOT authenticated; content format and hashes checked."
+     "VERIFIED"->"Stored install trust: verified; activation always rechecks content."
+     "UNTRUSTED"->"Stored install trust: previously failed verification; activation rechecks content."
+     else->"Stored install trust: unavailable."
+diff --git a/product/android/app/src/main/java/org/packrag/product/PackRagViewModel.kt b/product/android/app/src/main/java/org/packrag/product/PackRagViewModel.kt
+index 82dd76c..2eedd1b 100644
+--- a/product/android/app/src/main/java/org/packrag/product/PackRagViewModel.kt
++++ b/product/android/app/src/main/java/org/packrag/product/PackRagViewModel.kt
+@@ -67,7 +67,8 @@ class PackRagViewModel(application: Application, private val registryRoot: File
+             val app = getApplication<Application>()
+             val policy=GenerationPolicy.quotes(app.assets.open("generation-profile-quotes-v1.json").use{it.readBytes()})
+             session = ProductSession(app, registryRoot, ProductConfiguration.keys(app), developerMode = BuildConfig.ALLOW_DEVELOPMENT_PACKS,
+-                generationPolicy=policy)
++                generationPolicy=policy,allowUnsignedDevelopment=BuildConfig.ALLOW_DEVELOPMENT_PACKS,
++                admissionProfile=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) org.packrag.model.AdmissionProfile.FOCUSED else org.packrag.model.AdmissionProfile.LEGACY)
+         }
+         return session!!
+     }
+@@ -211,7 +212,7 @@ class PackRagViewModel(application: Application, private val registryRoot: File
+         mutable.update { current -> if(ticket!=epoch || !current.busy) current
+             else current.copy(packImportEvents=ownedList(current.packImportEvents.filterNot { it.stage==event.stage }+event)) }
+     }
+-    fun importPack(uri: Uri) { launchAction("Verifying signed KPack…",packImport=true) { ticket ->
++    fun importPack(uri: Uri) { launchAction("Checking knowledge pack…",packImport=true) { ticket ->
+         clearPending()
+         val app = getApplication<Application>()
+         val transport = File(app.cacheDir, "import-${UUID.randomUUID()}.kpack")
+diff --git a/product/android/app/src/main/java/org/packrag/product/ProductConfiguration.kt b/product/android/app/src/main/java/org/packrag/product/ProductConfiguration.kt
+index 738cac4..e2002c5 100644
+--- a/product/android/app/src/main/java/org/packrag/product/ProductConfiguration.kt
++++ b/product/android/app/src/main/java/org/packrag/product/ProductConfiguration.kt
+@@ -26,5 +26,5 @@ object ProductConfiguration {
+         require(UUID.fromString(testId).toString()==testId)
+         return File(context.filesDir,"ui-tests/$testId").also { require(it.canonicalPath.startsWith(File(context.filesDir,"ui-tests").canonicalPath+File.separator)) }
+     }
+-    fun readyMessage() = if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) "Ready. Developer pack mode." else "Ready."
++    fun readyMessage() = if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) "Developer mode: unsigned packs allowed; publisher identity is not guaranteed." else "Ready."
+ }
+diff --git a/product/android/app/src/main/java/org/packrag/product/ProductSession.kt b/product/android/app/src/main/java/org/packrag/product/ProductSession.kt
+index dd05e86..9146fd1 100644
+--- a/product/android/app/src/main/java/org/packrag/product/ProductSession.kt
++++ b/product/android/app/src/main/java/org/packrag/product/ProductSession.kt
+@@ -11,6 +11,7 @@ import org.packrag.generator.GeneratorBackend
+ import org.packrag.generator.GenerationPolicy
+ import org.packrag.model.Answer
+ import org.packrag.model.Query
++import org.packrag.model.AdmissionProfile
+ import org.packrag.packs.PackRegistry
+ import org.packrag.packs.PackVerifier
+ import org.packrag.runtime.PackRag
+@@ -22,6 +23,8 @@ import java.util.concurrent.atomic.AtomicLong
+ /** Shared actual session for the interactive product and its device integration tests. */
+ class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>, developerMode: Boolean,
+     private val generationPolicy:GenerationPolicy=GenerationPolicy.BASELINE,
++    allowUnsignedDevelopment: Boolean = false,
++    private val admissionProfile:AdmissionProfile=AdmissionProfile.LEGACY,
+     private val executionObserver:(String)->Unit = {}) : Closeable {
+     private val files = context.filesDir
+     private val resolver=context.contentResolver
+@@ -44,7 +47,7 @@ class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>
+             && e.getString("onnx/model.onnx")==LocalAssetSlot.ENCODER.expectedSha256) { "LOCAL_ASSET_CONFIGURATION_INVALID" }
+         BlockingIo.run { LocalAssetImporter(modelRoot,::syncLocalAssetDirectory).reconcileIfPresent() }
+     }
+-    val registry = PackRegistry(registryRoot, PackVerifier(keys, lock.getJSONObject("embedder").getJSONObject("pack_profile"), schema, developerMode))
++    val registry = PackRegistry(registryRoot, PackVerifier(keys, lock.getJSONObject("embedder").getJSONObject("pack_profile"), schema, developerMode,allowUnsignedDevelopment))
+     private var encoder: GraniteEncoder? = null
+     @Volatile private var generator: GeneratorBackend? = null
+     @Volatile private var runtime: PackRag? = null
+@@ -103,7 +106,7 @@ class ProductSession(context: Context, registryRoot: File, keys: List<ByteArray>
+             val hashes = lock.getJSONObject("embedder").getJSONObject("asset_sha256")
+             if (encoder == null) encoder = io("ENCODER_CONSTRUCTOR") { GraniteEncoder(File(files, "models/granite"), hashes.getString("tokenizer.json"), hashes.getString("onnx/model.onnx")) }
+             if (generator == null) generator = io("GENERATOR_CONSTRUCTOR") { LlamaGenerator(File(files, "models/LFM2.5-2.6B-QAD-Q4_0.gguf"), File(files, "models/chat_template.jinja"),generationPolicy=generationPolicy) }
+-            runtime = PackRag(registry, encoder!!, generator!!) { pack,terms -> io("SQLITE_SPARSE") { pack.sparse(terms) } }
++            runtime = PackRag(registry, encoder!!, generator!!,admissionProfile) { pack,terms -> io("SQLITE_SPARSE") { pack.sparse(terms) } }
+             initialization = (System.nanoTime() - start) / 1e6
+             } catch(failure:Exception){releaseModels();throw failure}
+             finally { if(runtime==null && generator==null && encoder==null){modelReadLease?.close();modelReadLease=null} }
+diff --git a/product/android/app/src/main/java/org/packrag/product/SafeOperationErrors.kt b/product/android/app/src/main/java/org/packrag/product/SafeOperationErrors.kt
+index 59f6990..b6bc789 100644
+--- a/product/android/app/src/main/java/org/packrag/product/SafeOperationErrors.kt
++++ b/product/android/app/src/main/java/org/packrag/product/SafeOperationErrors.kt
+@@ -9,7 +9,7 @@ fun safeOperationFailure(error:Throwable):String = when(error) {
+         PackImportFailure.DOCUMENT_READ_FAILED -> "DOCUMENT_READ_FAILED: The selected file could not be copied. Choose it again."
+         PackImportFailure.SNAPSHOT_COPY_FAILED -> "SNAPSHOT_COPY_FAILED: The private verification copy could not be saved."
+         PackImportFailure.ARCHIVE_REJECTED -> "ARCHIVE_REJECTED: The archive failed safety or format checks."
+-        PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED -> "SIGNATURE_OR_MANIFEST_REJECTED: Signature or signed-manifest checks failed."
++        PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED -> "SIGNATURE_OR_MANIFEST_REJECTED: Signature or manifest checks failed."
+         PackImportFailure.MANIFEST_PROFILE_REJECTED -> "MANIFEST_PROFILE_REJECTED: The signed manifest, profile or compatibility is invalid."
+         PackImportFailure.POLICY_REJECTED -> "POLICY_REJECTED: Uncalibrated pack requires developer mode."
+         PackImportFailure.PAYLOAD_REJECTED -> "PAYLOAD_REJECTED: Declared payload sizes, hashes or archive membership failed verification."
+diff --git a/product/android/core-model/src/main/java/org/packrag/model/RelevanceGate.kt b/product/android/core-model/src/main/java/org/packrag/model/RelevanceGate.kt
+index 4e392b0..a4018ac 100644
+--- a/product/android/core-model/src/main/java/org/packrag/model/RelevanceGate.kt
++++ b/product/android/core-model/src/main/java/org/packrag/model/RelevanceGate.kt
+@@ -5,6 +5,8 @@ data class RelevanceSignal(val exact:Boolean,val sparseRank:Int?,val denseRank:I
+     val calibrated:Boolean,val agreedThreshold:Double?,val denseOnlyThreshold:Double?)
+ 
+ object RelevanceGate {
++    /** Same thresholds for each candidate; legacy order-sensitive gate remains reproducible. */
++    fun markAll(signals:List<RelevanceSignal>):List<Boolean> = signals.map { mark(listOf(it)).single() }
+     fun mark(signals:List<RelevanceSignal>):List<Boolean> {
+         val marked=signals.map { it.exact }.toMutableList()
+         val top=signals.indexOfFirst { !it.exact }
+diff --git a/product/android/grounded-runtime/src/main/java/org/packrag/runtime/Diagnostics.kt b/product/android/grounded-runtime/src/main/java/org/packrag/runtime/Diagnostics.kt
+index c9e7ac8..3d624d8 100644
+--- a/product/android/grounded-runtime/src/main/java/org/packrag/runtime/Diagnostics.kt
++++ b/product/android/grounded-runtime/src/main/java/org/packrag/runtime/Diagnostics.kt
+@@ -20,7 +20,8 @@ fun candidateDiagnostic(value:Candidate)=CandidateDiagnostic(value.originKey,val
+ 
+ /** Null pool means retrieval did not return; an empty returned pool remains empty. */
+ class QueryDiagnostics(val context:GenerationContext,candidates:List<CandidateDiagnostic>?,val embeddingMs:Double?,
+-    val retrievalMs:Double?,val admissionMs:Double?,val generationCalled:Boolean) {
++    val retrievalMs:Double?,val admissionMs:Double?,val generationCalled:Boolean,
++    val admissionProfileId:String="candidate-admission-v1") {
+     val candidates=candidates?.let(::ownedList)
+ }
+ 
+diff --git a/product/android/grounded-runtime/src/main/java/org/packrag/runtime/PackRag.kt b/product/android/grounded-runtime/src/main/java/org/packrag/runtime/PackRag.kt
+index 9e266fa..271fca6 100644
+--- a/product/android/grounded-runtime/src/main/java/org/packrag/runtime/PackRag.kt
++++ b/product/android/grounded-runtime/src/main/java/org/packrag/runtime/PackRag.kt
+@@ -11,6 +11,8 @@ import org.packrag.model.validityProvenance
+ import org.packrag.model.sourceMetadata
+ import org.packrag.model.SelectionPlan
+ import org.packrag.model.FrozenEvidence
++import org.packrag.model.AdmissionProfile
++import org.packrag.model.AdmissionScopeFailure
+ import org.packrag.packs.PackRegistry
+ import org.packrag.retrieval.Retrieval
+ import java.util.concurrent.atomic.AtomicLong
+@@ -24,6 +26,7 @@ data class RuntimeTrace(val answer: Answer, val selected: List<String>, val pref
+     val diagnostics:QueryDiagnostics?=null,val session:SessionDiagnostics?=null)
+ 
+ class PackRag(private val registry: PackRegistry, private val encoder: GraniteEncoder, private val generator: GeneratorBackend,
++    private val admissionProfile:AdmissionProfile=AdmissionProfile.LEGACY,
+     private val sparseLookup:(org.packrag.packs.ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) }) {
+     private val cancellation = AtomicLong(0)
+     @Synchronized fun ask(query: Query, cancelled: () -> Boolean = { false }): RuntimeTrace = registry.withSnapshot { packs -> askFrozen(query,packs,cancelled) }
+@@ -36,7 +39,7 @@ class PackRag(private val registry: PackRegistry, private val encoder: GraniteEn
+         var candidates:List<CandidateDiagnostic>?=null
+         var embeddingMs:Double?=null;var retrievalMs:Double?=null;var admissionMs:Double?=null
+         var generationCalled=false
+-        fun diagnostic()=context?.let { QueryDiagnostics(it,candidates,embeddingMs,retrievalMs,admissionMs,generationCalled) }
++        fun diagnostic()=context?.let { QueryDiagnostics(it,candidates,embeddingMs,retrievalMs,admissionMs,generationCalled,admissionProfile.id) }
+         try {
+             val identities=packs.map { PackIdentity(it.id,it.version,it.manifestHash) }
+             val manifests=packs.map { it.manifest.toString() }
+@@ -45,14 +48,19 @@ class PackRag(private val registry: PackRegistry, private val encoder: GraniteEn
+             context=GenerationContext(query,identities,FrozenProfile.from(generationPolicy),generatorIdentity,manifests)
+             val embeddingStart=System.nanoTime();val vector=encoder.encode(query.normalized)
+             embeddingMs=(System.nanoTime()-embeddingStart)/1e6
+-            val retrievalStart=System.nanoTime();val retrieved = Retrieval.retrieve(packs, query, vector,sparseLookup)
++            val retrievalStart=System.nanoTime();val retrieved = Retrieval.retrieve(packs, query, vector,sparseLookup,
++                candidateWise=admissionProfile==AdmissionProfile.FOCUSED)
+             retrievalMs=(System.nanoTime()-retrievalStart)/1e6
+             candidates=retrieved.candidates.map(::candidateDiagnostic)
+             if (ticket != cancellation.get() || cancelled()) return RuntimeTrace(Answer("CANCELLED"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
+             if (retrieved.ambiguous) return RuntimeTrace(Answer("IDENTIFIER_AMBIGUOUS"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
+             if (retrieved.candidates.none { it.relevant }) return RuntimeTrace(Answer("NO_RELEVANT_EVIDENCE"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
+             val admissionStart=System.nanoTime()
+-            val prepared = try { Prompt.prepare(query, packs, retrieved.candidates, generator,generationPolicy) }
++            val prepared = try {
++                val scoped=if(admissionProfile==AdmissionProfile.FOCUSED) try { Retrieval.admittedCandidates(retrieved.candidates) }
++                    catch(failure:AdmissionScopeFailure) { throw AdmissionFailure(failure.state) } else retrieved.candidates
++                Prompt.prepare(query, packs, scoped, generator,generationPolicy)
++            }
+                 finally { admissionMs=(System.nanoTime()-admissionStart)/1e6 }
+             if(prepared.evidence.any { !eligible(it.chunk,prepared.context.query) }) throw AdmissionFailure("EVIDENCE_NO_LONGER_ELIGIBLE")
+             if(prepared.evidence.none { it.relevant }) throw AdmissionFailure("NO_RELEVANT_EVIDENCE")
+diff --git a/product/android/kpack-registry/src/main/java/org/packrag/packs/ArchivePolicy.kt b/product/android/kpack-registry/src/main/java/org/packrag/packs/ArchivePolicy.kt
+index 77d8eee..e6a1ec4 100644
+--- a/product/android/kpack-registry/src/main/java/org/packrag/packs/ArchivePolicy.kt
++++ b/product/android/kpack-registry/src/main/java/org/packrag/packs/ArchivePolicy.kt
+@@ -59,7 +59,7 @@ object ArchivePolicy {
+         return result
+     }
+     private data class Entry(val name: String, val raw: ByteArray, val version: Int, val flags: Int, val method: Int, val crc: Long, val compressed: Long, val size: Long, val local: Long)
+-    fun audit(file: File) {
++    fun audit(file: File, allowUnsigned: Boolean = false) {
+         RandomAccessFile(file,"r").use { input ->
+             val length = input.length(); require(length in 22..MAX_TRANSPORT)
+             fun read(offset: Long, count: Int, end: Long = length): ByteArray {
+@@ -88,8 +88,9 @@ object ArchivePolicy {
+                 entries.add(Entry(path,name,version,flags,method,crc,compressed,size,u32(fixed,42)))
+                 offset += 46+nl+el+cl; require(offset <= end)
+             }
+-            require(offset == end && entries.map { it.name }.containsAll(controls))
+-            require(entries.single { it.name == "manifest.json" }.size <= 1024*1024 && entries.single { it.name == "manifest.sig" }.size == 64L)
++            require(offset == end && entries.map { it.name }.containsAll(if(allowUnsigned) setOf("manifest.json") else controls))
++            require(entries.single { it.name == "manifest.json" }.size <= 1024*1024)
++            entries.singleOrNull { it.name == "manifest.sig" }?.let { require(it.size == 64L) }
+             var cursor = 0L
+             for(entry in entries.sortedBy { it.local }) {
+                 require(entry.local == cursor) { "Overlapping/hidden ZIP local records" }
+diff --git a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackImportEvents.kt b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackImportEvents.kt
+index 1e09b49..7bf4e2a 100644
+--- a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackImportEvents.kt
++++ b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackImportEvents.kt
+@@ -2,7 +2,7 @@ package org.packrag.packs
+ 
+ /** Observed operations, in separate byte domains; never an estimated overall percentage. */
+ enum class PackImportStage {
+-    SELECTED_DOCUMENT_COPY, SNAPSHOT_COPY, ARCHIVE_AUDIT, SIGNATURE_AUTHENTICATION,
++    SELECTED_DOCUMENT_COPY, SNAPSHOT_COPY, ARCHIVE_AUDIT, SIGNATURE_AUTHENTICATION, UNSIGNED_DEVELOPMENT_MANIFEST,
+     MANIFEST_PROFILE_POLICY, PAYLOAD_INTEGRITY, DATABASE_INDEX, REGISTRY_COMMIT
+ }
+ enum class PackImportState { STARTED, PROGRESS, PASSED, REJECTED, AWAITING_CONSENT, COMMITTED, RECOVERY_REQUIRED }
+@@ -46,6 +46,7 @@ class PackImportObservation(private val observer:(PackImportEvent)->Unit={}) {
+                 PackImportStage.SNAPSHOT_COPY->PackImportFailure.SNAPSHOT_COPY_FAILED
+                 PackImportStage.ARCHIVE_AUDIT->PackImportFailure.ARCHIVE_REJECTED
+                 PackImportStage.SIGNATURE_AUTHENTICATION->PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED
++                PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST->PackImportFailure.SIGNATURE_OR_MANIFEST_REJECTED
+                 PackImportStage.MANIFEST_PROFILE_POLICY->PackImportFailure.MANIFEST_PROFILE_REJECTED
+                 PackImportStage.PAYLOAD_INTEGRITY->PackImportFailure.PAYLOAD_REJECTED
+                 PackImportStage.DATABASE_INDEX->PackImportFailure.DATABASE_INDEX_REJECTED
+diff --git a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt
+index 5ff37d6..b0d08df 100644
+--- a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt
++++ b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackRegistry.kt
+@@ -76,14 +76,14 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
+                         verifier.stage(File(original,"transport.kpack"),stage)
+                         DurableFiles.tree(stage); target.parentFile!!.mkdirs(); DurableFiles.directory(packs); DurableFiles.rename(stage,target); fault("migration_after_rename")
+                         transaction {
+-                            putVersion(id,version,hash,relative(target),"VERIFIED")
++                            putVersion(id,version,hash,relative(target),trustBasis(target))
+                             putActive(id,version,hash,relative(target)); rememberNewest(id,version)
+                         }
+                         deleteOwned(original)
+                     } else transaction {
+                         val existing = versionRecord(id,version)
+                         require(existing == null || (existing.manifestHash == hash && existing.path == relative(target))) { "Registry version identity mismatch" }
+-                        putVersion(id,version,hash,relative(target),"VERIFIED"); rememberNewest(id,version)
++                        putVersion(id,version,hash,relative(target),trustBasis(target)); rememberNewest(id,version)
+                         statement("INSERT OR REPLACE INTO last_active VALUES(?,?)",id,version)
+                     }
+                     active[id] = ActivePack(target,manifest)
+@@ -115,7 +115,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
+             DurableFiles.rename(stage,destination); target = destination; fault("after_rename")
+             accepted = ActivePack(destination,manifest)
+             transaction {
+-                putVersion(id,version,hash,relative(destination),"VERIFIED"); fault("after_version_insert")
++                putVersion(id,version,hash,relative(destination),trustBasis(destination)); fault("after_version_insert")
+                 rememberPrevious(id,version)
+                 putActive(id,version,hash,relative(destination)); rememberNewest(id,version); fault("after_active_write")
+                 fault("before_commit")
+@@ -192,7 +192,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
+         try {
+             transaction {
+                 rememberPrevious(id,version)
+-                putVersion(id,version,record.manifestHash,record.path,"VERIFIED"); putActive(id,version,record.manifestHash,record.path)
++                putVersion(id,version,record.manifestHash,record.path,trustBasis(original)); putActive(id,version,record.manifestHash,record.path)
+                 fault("reactivate_before_commit")
+             }
+             committed = true; fault("reactivate_after_commit"); active.remove(id)?.close(); active[id] = accepted
+@@ -237,14 +237,16 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
+                 require(manifest.getString("pack_id") == id && manifest.getString("version") == version && Crypto.fileHash(File(checked,"manifest.json")) == hash) { "Installed identity mismatch" }
+             }
+             PackImportObservation().checked(PackImportStage.PAYLOAD_INTEGRITY) {
+-            val expected = mutableSetOf("transport.kpack","manifest.json","manifest.sig")
++            val controls = mutableSetOf("transport.kpack","manifest.json")
++            if(File(checked,"manifest.sig").exists()) controls.add("manifest.sig")
++            val expected = controls.toMutableSet()
+             val declared = manifest.getJSONArray("files")
+             for(index in 0 until declared.length()) {
+                 val file = declared.getJSONObject(index); val name = file.getString("path"); expected.add(name)
+                 val payload = File(original,name)
+                 require(!Files.isSymbolicLink(payload.toPath()) && payload.isFile && payload.length() == file.getLong("bytes") && Crypto.fileHash(payload) == file.getString("sha256")) { "Installed payload hash/length mismatch: $name" }
+             }
+-            for(name in listOf("manifest.json","manifest.sig","transport.kpack")) require(Crypto.fileHash(File(original,name)) == Crypto.fileHash(File(checked,name))) { "Installed control/transport mismatch: $name" }
++            for(name in controls) require(Crypto.fileHash(File(original,name)) == Crypto.fileHash(File(checked,name))) { "Installed control/transport mismatch: $name" }
+             Files.walk(original.toPath()).use { paths ->
+                 val files = paths.iterator().asSequence().toList()
+                 require(files.none { Files.isSymbolicLink(it) })
+@@ -254,6 +256,7 @@ class PackRegistry(private val root: File, private val verifier: PackVerifier,
+             return block(checked,manifest)
+         } finally { if(checked.exists()) deleteOwned(checked) }
+     }
++    private fun trustBasis(directory: File) = if(File(directory,"manifest.sig").isFile) "VERIFIED" else "DEVELOPMENT_UNSIGNED"
+     private fun location(id: String,version: String): File {
+         require(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)+").matches(id) && id.toByteArray().size <= 255)
+         PackVersion.parse(version); require(version.toByteArray().size <= 255)
+diff --git a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt
+index 2313dbf..12a4d73 100644
+--- a/product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt
++++ b/product/android/kpack-registry/src/main/java/org/packrag/packs/PackVerifier.kt
+@@ -22,7 +22,9 @@ internal fun execute(db: SQLiteConnection, sql: String) { db.prepare(sql).use {
+ 
+ /** Format validation for M2 activation. Full hostile-format/lifecycle audit is M3. */
+ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfile: JSONObject,
+-                   private val schema: String, private val developerMode: Boolean) {
++                   private val schema: String, private val developerMode: Boolean,
++                   private val allowUnsignedDevelopment: Boolean = false) {
++    init { require(!allowUnsignedDevelopment || developerMode) { "Unsigned import requires developer mode" } }
+     fun stage(archive: File, directory: File, observer:(PackImportEvent)->Unit={}): JSONObject {
+         val observation=PackImportObservation(observer)
+         require(!directory.exists() && directory.mkdirs())
+@@ -39,12 +41,19 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
+                 target.fd.sync()
+             } }
+             }
+-            observation.checked(PackImportStage.ARCHIVE_AUDIT) { ArchivePolicy.audit(snapshot) }
++            observation.checked(PackImportStage.ARCHIVE_AUDIT) { ArchivePolicy.audit(snapshot,allowUnsignedDevelopment) }
+             ZipFile(snapshot).use { zip ->
+-                lateinit var raw:ByteArray;lateinit var signature:ByteArray
+-                val manifest = observation.checked(PackImportStage.SIGNATURE_AUTHENTICATION) {
+-                    raw=read(zip,"manifest.json",1024L*1024);signature=read(zip,"manifest.sig",64)
+-                    Crypto.verify(raw,signature,keys)
++                lateinit var raw:ByteArray;var signature:ByteArray?=null
++                val signed=zip.getEntry("manifest.sig")!=null
++                val manifest = observation.checked(if(signed) PackImportStage.SIGNATURE_AUTHENTICATION else PackImportStage.UNSIGNED_DEVELOPMENT_MANIFEST) {
++                    raw=read(zip,"manifest.json",1024L*1024)
++                    if(signed) {
++                        signature=read(zip,"manifest.sig",64)
++                        Crypto.verify(raw,signature!!,keys)
++                    } else {
++                        require(allowUnsignedDevelopment) { "Unsigned developer import is disabled" }
++                        Crypto.parseUnsigned(raw)
++                    }
+                 }
+                 observation.checked(PackImportStage.MANIFEST_PROFILE_POLICY) {
+                 ManifestSchema.validate(manifest, expectedProfile, developerMode)
+@@ -96,7 +105,7 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
+                 }
+                 require(ordered == ordered.sortedWith(PortableNames.order) && ordered.map(PortableNames::fold).distinct().size == ordered.size)
+                 require(declared.containsAll(setOf("knowledge.sqlite", "dense.kdx")))
+-                require(zip.entries().asSequence().map { it.name }.toSet() == declared + ArchivePolicy.controls)
++                require(zip.entries().asSequence().map { it.name }.toSet() == declared + if(signed) ArchivePolicy.controls else setOf("manifest.json"))
+                 }
+                 observation.checked(PackImportStage.DATABASE_INDEX) {
+                 val original = File(directory, "knowledge.sqlite")
+@@ -107,7 +116,7 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
+                 require(mappingHash == Crypto.sha256(Crypto.canonical(JSONArray(ids).toString()))) { "KDX profile/mapping hash mismatch" }
+                 }
+                 File(directory, "manifest.json").writeBytes(raw)
+-                File(directory, "manifest.sig").writeBytes(signature)
++                signature?.let { File(directory, "manifest.sig").writeBytes(it) }
+                 return manifest
+             }
+         } catch (error: Throwable) {
+diff --git a/product/android/retrieval/src/main/java/org/packrag/retrieval/Retrieval.kt b/product/android/retrieval/src/main/java/org/packrag/retrieval/Retrieval.kt
+index 95e0c2c..13a4585 100644
+--- a/product/android/retrieval/src/main/java/org/packrag/retrieval/Retrieval.kt
++++ b/product/android/retrieval/src/main/java/org/packrag/retrieval/Retrieval.kt
+@@ -22,6 +22,8 @@ import org.packrag.model.EvidenceOrigin
+ import org.packrag.model.CalibrationSnapshot
+ import org.packrag.model.sourceMetadata
+ import org.packrag.model.ownedOrigin
++import org.packrag.model.AdmissionItem
++import org.packrag.model.EvidenceAdmission
+ 
+ data class Candidate(val pack: ActivePack, override val chunk: Chunk, val exact: Boolean,
+     val sparseRank: Int?, val denseRank: Int?, val cosine: Double, val rrf: Double,
+@@ -45,11 +47,17 @@ data class Candidate(val pack: ActivePack, override val chunk: Chunk, val exact:
+ data class RetrievalResult(val candidates: List<Candidate>, val ambiguous: Boolean)
+ 
+ object Retrieval {
++    fun admittedCandidates(candidates:List<Candidate>):List<Candidate> {
++        val keys=EvidenceAdmission.focusedKeys(candidates.map { item -> AdmissionItem(item.originKey,
++            item.chunk.originalSha256 to item.chunk.textSha256,item.relevant,item.conflicts.flatMap { it.required }.distinct()) }).toSet()
++        return candidates.filter { it.originKey in keys }
++    }
+     private val order = compareBy<Candidate> { if (it.exact) 0 else 1 }.thenByDescending { it.rrf }
+         .thenByDescending { it.exact }.thenByDescending { it.cosine }.thenBy { it.pack.id }.thenBy { it.chunk.id }
+ 
+     fun retrieve(packs: List<ActivePack>, query: Query, vector: FloatArray,
+-        sparseLookup:(ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) }): RetrievalResult {
++        sparseLookup:(ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) },
++        candidateWise:Boolean = false): RetrievalResult {
+         require(vector.size == 384 && vector.all { it.isFinite() })
+         require(abs(sqrt(vector.sumOf { it.toDouble() * it }) - 1) <= .01)
+         val interpretations=linkedMapOf<String,MutableSet<String>>()
+@@ -126,12 +134,13 @@ object Retrieval {
+                 originRecords=prior.originRecords+candidate.originRecords)
+         }
+         val merged=dedup.values.take(32)
+-        val flags=RelevanceGate.mark(merged.map { item ->
++        val signals=merged.map { item ->
+             val calibration=item.pack.manifest.getJSONObject("calibration")
+             val calibrated=calibration.optString("status","CALIBRATED")!="UNCALIBRATED"
+             RelevanceSignal(item.exact,item.sparseRank,item.denseRank,item.cosine,calibrated,
+                 if(calibrated) calibration.getDouble("min_agreed_dense_cosine") else null,
+-                if(calibrated) calibration.getDouble("min_dense_only_cosine") else null) })
++                if(calibrated) calibration.getDouble("min_dense_only_cosine") else null) }
++        val flags=if(candidateWise) RelevanceGate.markAll(signals) else RelevanceGate.mark(signals)
+         return RetrievalResult(merged.zip(flags).mapIndexed { index,(item,flag) -> item.copy(relevant=flag,finalRank=index+1) }, ambiguous)
+     }
+ }
+diff --git a/product/android/security-crypto/src/main/java/org/packrag/crypto/RawManifestVerifier.kt b/product/android/security-crypto/src/main/java/org/packrag/crypto/RawManifestVerifier.kt
+index 19b15a1..f070dc6 100644
+--- a/product/android/security-crypto/src/main/java/org/packrag/crypto/RawManifestVerifier.kt
++++ b/product/android/security-crypto/src/main/java/org/packrag/crypto/RawManifestVerifier.kt
+@@ -21,6 +21,14 @@ object RawManifestVerifier {
+     fun canonical(json: String): ByteArray = JsonCanonicalizer(json).encodedUTF8
+     fun keyId(key: ByteArray): String = "ed25519:" + sha256(key)
+ 
++    /** Developer-only caller policy is enforced by PackVerifier. No identity authentication. */
++    fun parseUnsigned(raw: ByteArray): JSONObject {
++        require(raw.size in 1..1024 * 1024)
++        JsonBounds.check(raw)
++        require(canonical(raw.toString(Charsets.UTF_8)).contentEquals(raw)) { "Noncanonical unsigned manifest" }
++        return JSONObject(raw.toString(Charsets.UTF_8))
++    }
++
+     fun verify(raw: ByteArray, signature: ByteArray, pinned: List<ByteArray>): JSONObject {
+         require(raw.size in 1..1024 * 1024 && signature.size == 64)
+         require(pinned.size in 1..8 && pinned.all { it.size == 32 })
+diff --git a/product/android/source-viewer/src/main/java/org/packrag/sources/SourceScreens.kt b/product/android/source-viewer/src/main/java/org/packrag/sources/SourceScreens.kt
+index 565c1fb..994bd9f 100644
+--- a/product/android/source-viewer/src/main/java/org/packrag/sources/SourceScreens.kt
++++ b/product/android/source-viewer/src/main/java/org/packrag/sources/SourceScreens.kt
+@@ -24,10 +24,10 @@ import java.util.Locale
+ @Composable fun SourceScreen(value:SourceRecord) {
+     Text(value.title,style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
+     Text("Captured evidence provenance",modifier=Modifier.testTag("source-details"))
+-    Text("Publisher authentication, signed source assertions and answer grounding are separate. Output/citation-format checks do not establish semantic entailment or completeness. Declared license/reviewer fields are not independent approval.")
++    Text("Publisher authentication, source assertions and answer grounding are separate. Unsigned developer packs do not authenticate the publisher. Output/citation-format checks do not establish semantic entailment or completeness. Declared license/reviewer fields are not independent approval.")
+     Lines(sourceLines(value))
+     Text(if(value.attribution?.snapshotPath!=null) "The packaged original snapshot's hash was verified at admission. This screen displays captured text, without opening a file or network link."
+-        else "No original snapshot was packaged. The original hash is a signed assertion; an external original document was not checked by this screen.")
++        else "No original snapshot was packaged. The original hash is a pack assertion; an external original document was not checked by this screen.")
+     Text("Canonical text",style=MaterialTheme.typography.titleMedium)
+     Canonical(value.canonicalText,value.canonicalLanguage,"source-canonical-text")
+     val rendering=value.generatorRepresentation
+@@ -49,7 +49,7 @@ import java.util.Locale
+             Text("This origin's canonical bytes and language match the primary record above.")
+         else Canonical(origin.chunk.canonicalText,origin.chunk.language,"source-origin-$index")
+         origin.derived.forEach { derived ->
+-            Text("Available signed derivation: ${derived.language} · ${derived.derivationMethod} · ${derived.textSha256}; source ${unknown(derived.derivationSource)}; reviewer assertion ${unknown(derived.reviewerId)}; reviewed ${unknown(derived.reviewedAt)}. Availability does not mean it was selected for generation.")
++            Text("Available pack derivation: ${derived.language} · ${derived.derivationMethod} · ${derived.textSha256}; source ${unknown(derived.derivationSource)}; reviewer assertion ${unknown(derived.reviewerId)}; reviewed ${unknown(derived.reviewedAt)}. Availability does not mean it was selected for generation.")
+         }
+     }
+ }
+@@ -57,7 +57,7 @@ import java.util.Locale
+ @Composable fun PackDetailsScreen(value:PackDetails) {
+     Text(value.name,style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
+     Text("Installed content freshly verified",modifier=Modifier.testTag("pack-details-verified"))
+-    Text("Viewing these details does not activate a version. Signature verification authenticates publisher content; source licenses, calibration and review metadata remain signed assertions.")
++    Text("Viewing these details does not activate a version. Signed packs authenticate publisher content; unsigned developer packs do not. Source licenses, calibration and review metadata remain pack assertions.")
+     Text("${value.identity.packId}@${value.identity.version} · ${value.identity.manifestSha256}")
+     Text("Publisher: ${value.publisherName} · signing key: ${value.publisherKeyId}")
+     Text("Domain: ${value.domain} · languages: ${value.languages.joinToString()} · jurisdictions: ${value.jurisdictions.joinToString().ifEmpty { "None declared" }}")
+diff --git a/product/packrag/archive.py b/product/packrag/archive.py
+index 8c17a21..fc5b27a 100644
+--- a/product/packrag/archive.py
++++ b/product/packrag/archive.py
+@@ -60,7 +60,7 @@ def _extras(data, name):
+     return fields
+ 
+ 
+-def audit_archive(path: Path):
++def audit_archive(path: Path, *, allow_unsigned=False):
+     with path.open("rb") as stream:
+         length = path.stat().st_size
+         require(22 <= length <= MAX_TRANSPORT, "Invalid ZIP transport size")
+@@ -95,8 +95,11 @@ def audit_archive(path: Path):
+             records.append(dict(name=decoded, raw=name, flags=flags, method=method, crc=crc, compressed=compressed, size=size, local=local, version=version))
+             offset += 46 + nl + el + cl; require(offset <= end, "Central record overflow")
+         require(offset == end, "Trailing central records")
+-        names = {r["name"] for r in records}; require(CONTROL <= names, "Missing controls")
+-        require(next(r["size"] for r in records if r["name"] == "manifest.json") <= 1024*1024 and next(r["size"] for r in records if r["name"] == "manifest.sig") == 64, "Invalid control sizes")
++        names = {r["name"] for r in records}
++        require(({"manifest.json"} if allow_unsigned else CONTROL) <= names, "Missing controls")
++        require(next(r["size"] for r in records if r["name"] == "manifest.json") <= 1024*1024, "Invalid control sizes")
++        if "manifest.sig" in names:
++            require(next(r["size"] for r in records if r["name"] == "manifest.sig") == 64, "Invalid control sizes")
+         cursor = 0
+         for r in sorted(records, key=lambda r: r["local"]):
+             require(r["local"] == cursor, "Overlapping/hidden ZIP local records")
+diff --git a/product/packrag/generator.py b/product/packrag/generator.py
+index 34b0704..c9d4f72 100644
+--- a/product/packrag/generator.py
++++ b/product/packrag/generator.py
+@@ -115,7 +115,9 @@ class LlamaBackend:
+                 closing = self.tokenize('</think>', add_special=False)
+                 if len(closing) != 1:
+                     raise RuntimeContractError('GENERATION_UNUSABLE')
+-                if structured and policy.phase != 'free':
++                if type(policy).__module__ == 'product.packrag.plain_policy':
++                    decoder=None
++                elif structured and policy.phase != 'free':
+                     from .structured_output import grammar
+                     decoder=grammar(prompt.parts,prompt.bundles,selection=policy.phase=='select')
+                 elif structured:
+diff --git a/product/packrag/grounded_policy.py b/product/packrag/grounded_policy.py
+index 9a3a28d..363c35e 100644
+--- a/product/packrag/grounded_policy.py
++++ b/product/packrag/grounded_policy.py
+@@ -37,6 +37,9 @@ GROUNDED_CAPPED = replace(GROUNDED, reasoning_budget_tokens=256)
+ def is_grounded(policy):
+     if policy in (GROUNDED, GROUNDED_OFF, GROUNDED_CAPPED):
+         return True
++    if type(policy).__module__ == __name__.rsplit('.',1)[0]+'.plain_policy':
++        from .plain_policy import is_plain
++        return is_plain(policy)
+     # Legacy profiles do not depend on new optional research configuration.
+     if type(policy).__module__ == __name__.rsplit('.',1)[0]+'.structured_policy':
+         from .structured_policy import is_structured
+diff --git a/product/packrag/output.py b/product/packrag/output.py
+index 79740e0..8b4ffa1 100644
+--- a/product/packrag/output.py
++++ b/product/packrag/output.py
+@@ -13,11 +13,21 @@ class ValidatedOutput:
+     reason: str | None = None
+ 
+ 
+-def validate_output(buffer: str, supplied: set[str], *, truncated: bool = False) -> ValidatedOutput:
++def validate_output(buffer: str, supplied: set[str], *, truncated: bool = False,nonclaim_paragraph=None) -> ValidatedOutput:
+     if truncated or buffer.count("</think>") != 1:
+         return ValidatedOutput("GENERATION_UNUSABLE", None, reason="unfinished_reasoning_or_truncated")
+     final = buffer.split("</think>", 1)[1].strip()
+-    if not final or "<think>" in final or "<|" in final:
++    return validate_final(final,supplied,nonclaim_paragraph=nonclaim_paragraph)
++
++
++def validate_final(final: str,supplied: set[str],*,truncated=False,nonclaim_paragraph=None) -> ValidatedOutput:
++    """Validate an already separated final, without inventing a reasoning token.
++
++    Production callers must separately establish their model's emission contract.
++    The LFM buffer entry point above still requires one real closing delimiter.
++    """
++    if truncated:return ValidatedOutput('GENERATION_UNUSABLE',None,reason='unfinished_reasoning_or_truncated')
++    if not final or any(tag in final for tag in ('<think>','</think>','<|')):
+         return ValidatedOutput("GENERATION_UNUSABLE", None, reason="empty_or_malformed_final")
+     if final == "INSUFFICIENT_EVIDENCE":
+         return ValidatedOutput("INSUFFICIENT_EVIDENCE", None)
+@@ -29,6 +39,7 @@ def validate_output(buffer: str, supplied: set[str], *, truncated: bool = False)
+         return ValidatedOutput("OUTPUT_REJECTED", None, reason="malformed_citation")
+     # Conservative structural rule: each nonempty paragraph must contain a supplied
+     # citation. No automated assertion of semantic entailment or support is made.
+-    if any(not re.search(r"\[S[1-9]\d*\]", paragraph) for paragraph in re.split(r"\n\s*\n", final)):
++    if any(not re.search(r"\[S[1-9]\d*\]", paragraph) and not (nonclaim_paragraph is not None and nonclaim_paragraph(paragraph))
++           for paragraph in re.split(r"\n\s*\n", final)):
+         return ValidatedOutput("OUTPUT_REJECTED", None, reason="uncited_paragraph")
+     return ValidatedOutput("ANSWER_ACCEPTED", final, ids)
+diff --git a/product/packrag/packs.py b/product/packrag/packs.py
+index 4c66ce7..a5c59fe 100644
+--- a/product/packrag/packs.py
++++ b/product/packrag/packs.py
+@@ -20,7 +20,8 @@ from .evidence import own
+ 
+ 
+ class VerifiedPack:
+-    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False):
++    def __init__(self, path: Path, pinned: list[bytes], *, developer_mode: bool = False,
++                 allow_unsigned_development: bool = False):
+         self._directory = tempfile.TemporaryDirectory(prefix="packrag-verified-")
+         self.root = Path(self._directory.name)
+         try:
+@@ -33,7 +34,8 @@ class VerifiedPack:
+                     if copied > 513 * 1024 * 1024:
+                         raise PackError("Transport exceeds bounded import size")
+                     target.write(data)
+-            self.audit = validate_product(snapshot, pinned, developer_mode=developer_mode)
++            self.audit = validate_product(snapshot, pinned, developer_mode=developer_mode,
++                                          allow_unsigned_development=allow_unsigned_development)
+             self.manifest = self.audit["manifest"]
+             if canonical(self.manifest["embedding_profile"]) != canonical(embedding_profile()):
+                 raise PackError("Pack is incompatible with pinned v1.3 embedding profile")
+diff --git a/product/packrag/prompt.py b/product/packrag/prompt.py
+index 3f88db0..bbeaf18 100644
+--- a/product/packrag/prompt.py
++++ b/product/packrag/prompt.py
+@@ -88,7 +88,17 @@ def user_message(query: Query, identities: tuple[tuple[str, str, str], ...], can
+             f"<VERIFIED_EVIDENCE>\n{evidence_block(candidates,representations,grounded=grounded)}\n</VERIFIED_EVIDENCE>")
+ 
+ 
+-def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, generation_policy=BASELINE) -> PreparedPrompt:
++def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, generation_policy=BASELINE,*,required_by_origin=None,selection_order=None) -> PreparedPrompt:
++    # Own declared development-context companion requirements before tokenizer
++    # callbacks. This argument never supplies source text or retrieval candidates.
++    required_by_origin={} if required_by_origin is None else {k:tuple(tuple(p) for p in v) for k,v in required_by_origin.items()}
++    positions=None
++    if selection_order is not None:
++        selection_order=tuple(selection_order)
++        if (len(selection_order)!=len(candidates) or len(set(selection_order))!=len(selection_order)
++            or set(selection_order)!={c.origin_key for c in candidates}):
++            raise RuntimeContractError('INVALID_SELECTION_ORDER')
++        positions={key:i for i,key in enumerate(selection_order,1)}
+     context=(freeze_context(query,identities,tokenizer) if generation_policy==BASELINE
+              else freeze_context(query,identities,tokenizer,generation_policy.runtime_profile(PROFILE)))
+     system=system_for_evidence(generation_policy,SYSTEM,candidates)
+@@ -120,17 +130,24 @@ def prepare(query: Query, identities, candidates: list[Candidate], tokenizer, ge
+             validity=validity_provenance(row), metadata=source_metadata(item.pack,row),
+             conflicts=[asdict(value) for value in item.conflicts],
+             exact=item.exact,relevant=item.relevant),sort_keys=True,ensure_ascii=False,separators=(',',':'))
+-        rows.append(SelectionItem(item.origin_key,item.final_rank if item.final_rank is not None else index,
++        rows.append(SelectionItem(item.origin_key,positions[item.origin_key] if positions is not None else item.final_rank if item.final_rank is not None else index,
+             (row['sha256_original'],row['text_sha256']),row['sha256_original'],
+             (0 if item.exact else 1,item.rrf,int(item.exact),item.dense_cosine),(redundancy,),
+-            tuple(dict.fromkeys(pair for conflict in item.conflicts for pair in conflict.required)),
++            tuple(dict.fromkeys(tuple(pair for conflict in item.conflicts for pair in conflict.required)+required_by_origin.get(item.origin_key,()))),
+             all(conflict.resolved for conflict in item.conflicts)))
+     def measure(keys):
+         trial=[by_key[key] for key in keys]
+         return (len(tokenizer.tokenize(evidence_block(trial,representations,grounded=grounded),add_special=False)),
+                 len(tokenizer.render_tokens(system,user_message(query,identities,trial,representations,grounded=grounded))))
+-    selection=select(tuple(rows),chunk_cap=profile['max_evidence_chunks'],evidence_cap=available,
+-        prefill_cap=profile['prefill_tokens_cap'],measure=measure)
++    try:
++        selection=select(tuple(rows),chunk_cap=profile['max_evidence_chunks'],evidence_cap=available,
++            prefill_cap=profile['prefill_tokens_cap'],measure=measure)
++    except SelectionFailure as error:
++        # Generic development requirements reuse atomic selection without
++        # reporting a legal conflict when a complete group exceeds its budget.
++        if any(required_by_origin.values()) and any(d.reason in ('MANDATORY_CHUNK_CAP','MANDATORY_TOKEN_CAP') for d in error.selection.decisions):
++            raise SelectionFailure('INPUT_TOO_LONG',replace(error.selection,admission='INPUT_TOO_LONG')) from error
++        raise
+     selected=[by_key[key] for key in selection.keys]
+     if not selected:
+         raise SelectionFailure('INPUT_TOO_LONG',replace(selection,keys=(),sources=(),admission='INPUT_TOO_LONG'))
+diff --git a/product/packrag/quantity_provenance.py b/product/packrag/quantity_provenance.py
+index e511982..a8933dd 100644
+--- a/product/packrag/quantity_provenance.py
++++ b/product/packrag/quantity_provenance.py
+@@ -18,8 +18,16 @@ _EXPR=re.compile(r'(?<![\w.])(?P<a>'+_N+r')\s*(?P<op>[+*×÷/−-])\s*(?P<b>'+_N
+ _REVERSE=re.compile(r'(?<![\w.])(?P<r>'+_N+r')\s*=\s*(?P<a>'+_N+r')\s*(?P<op>[+*×÷/−-])\s*(?P<b>'+_N+r')(?![\w.])')
+ 
+ 
+-def quantities(text):
+-    if script_language(text)=='ar':
++def quantities(text,*,language=None):
++    if language=='fr':
++        from .lang.fr_quantity import quantities as french_quantities
++        # Keep legacy digit/currency and English-source units for multilingual
++        # evidence. The longer French span wins decimal/fraction overlaps.
++        pool=sorted((*french_quantities(text),*quantities(text)),key=lambda q:(q.start,-(q.end-q.start)))
++        result=[]
++        for q in pool:
++            if not any(q.start<other.end and other.start<q.end for other in result):result.append(q)
++    elif script_language(text)=='ar':
+         result=list(arabic_quantities(text))
+     else:
+         chars=[];offsets=[]
+@@ -46,12 +54,19 @@ def _references(text):
+     return ()
+ 
+ 
+-def facts(text):
++def facts(text,*,language=None):
+     refs=_references(text)
+-    return tuple(q for q in quantities(text) if not any(r.start<=q.start and q.end<=r.end for r in refs))
++    return tuple(q for q in quantities(text,language=language) if not any(r.start<=q.start and q.end<=r.end for r in refs))
+ 
+ 
+-def user_relation(text,q):
++def user_relation(text,q,*,language=None):
++    if language=='fr':
++        before=text[max(0,q.start-80):q.start].lower()
++        if re.search(r'(?:document|texte|extrait|source|citation).*(?:dit|indique|prévoit|stipule|affirme)',before):return None
++        if re.search(r"(?:j'ai|vous avez|vous indiquez avoir|âgé[e]? de|âge (?:est|de)|salarié[e]? a)(?: exactement)?\s*$",before) and q.unit=='year':return 'age'
++        if re.search(r"(?:j'ai travaillé|vous avez travaillé|vous indiquez|vous déclarez)(?: pendant)?\s*$",before):return 'work-duration'
++        if re.search(r'(?:salarié|salariée|je |vous ).*',before) and q.unit in ('day','month','year') and re.search(r'(?:service|travail)',text[q.end:q.end+60],re.I):return 'work-duration'
++        return None
+     before=orthographic(text[max(0,q.start-55):q.start])
+     if re.search(r'(?:تقول الوثيقة|في النص التالي|النص التالي|اقتباس|document says|following text|quote)',before):
+         return None
+@@ -62,7 +77,13 @@ def user_relation(text,q):
+     return None
+ 
+ 
+-def _rate(text,q):
++def _rate(text,q,*,language=None):
++    if language=='fr':
++        found=re.search(r'\bpar\s+(mois|an|année|jour|heure|semaine)\b',text[q.end:q.end+60],re.I)
++        if found:
++            from .lang.fr_quantity import UNITS
++            return UNITS[found[1].lower()]
++        return None
+     suffix=orthographic(text[q.end:q.end+100])
+     pattern=r'(?:عن\s+كل|لكل|per|each)\s+(?:ال)?(شهر|سنة|عام|يوم|ساعة|month|year|day|hour)'
+     found=re.search(pattern,suffix)
+@@ -86,11 +107,11 @@ def _derived_unit(a,b,op):
+     return None,False
+ 
+ 
+-def validate_quantities(prose,cited_text,question):
++def validate_quantities(prose,cited_text,question,*,language=None):
+     """Return (reason or None, provenance ledger); never repairs a claim."""
+     try:
+-        source=facts(cited_text);user=[q for q in facts(question) if user_relation(question,q)]
+-        answer=facts(prose)
++        source=facts(cited_text,language=language);user=[q for q in facts(question,language=language) if user_relation(question,q,language=language)]
++        answer=facts(prose,language=language)
+         source_refs={(r.kind,r.identifier) for r in _references(cited_text)}
+         if any((r.kind,r.identifier) not in source_refs for r in _references(prose)):
+             return 'reference_not_in_cited_units',()
+@@ -99,7 +120,7 @@ def validate_quantities(prose,cited_text,question):
+     if any(q.ambiguous for q in (*source,*answer)):
+         return 'ambiguous_quantity',()
+     ledger=[];covered=set()
+-    available=[dict(value=q.value,unit=q.unit,denominator_unit=_rate(cited_text,q),origin='SOURCE',text=q.text) for q in source]
++    available=[dict(value=q.value,unit=q.unit,denominator_unit=_rate(cited_text,q,language=language),origin='SOURCE',text=q.text) for q in source]
+     available += [dict(value=q.value,unit=q.unit,denominator_unit=None,origin='USER',text=q.text) for q in user]
+     normalized=numeric_form(prose)
+     expressions=list(_EXPR.finditer(normalized))+list(_REVERSE.finditer(normalized))
+@@ -130,7 +151,7 @@ def validate_quantities(prose,cited_text,question):
+         if i in covered:continue
+         if any(q.value==s.value and q.unit==s.unit for s in source):
+             origin='SOURCE'
+-        elif user_relation(prose,q) and any(q.value==u.value and q.unit==u.unit and user_relation(prose,q)==user_relation(question,u) for u in user):
++        elif user_relation(prose,q,language=language) and any(q.value==u.value and q.unit==u.unit and user_relation(prose,q,language=language)==user_relation(question,u,language=language) for u in user):
+             origin='USER'
+         else:return 'quantity_not_supported_with_unit_or_user_attribution',tuple(ledger)
+         ledger.append(dict(origin=origin,numerator=q.numerator,denominator=q.denominator,unit=q.unit,start=q.start,end=q.end,text=q.text))
+diff --git a/product/packrag/relevance.py b/product/packrag/relevance.py
+index 20e133a..ef30f23 100644
+--- a/product/packrag/relevance.py
++++ b/product/packrag/relevance.py
+@@ -30,3 +30,8 @@ def mark_relevance(signals: list[RelevanceSignal]) -> tuple[bool, ...]:
+                 or item.dense_rank == 1 and item.dense_score >= item.dense_only_threshold
+             )
+     return tuple(marked)
++
++
++def mark_relevance_v2(signals: list[RelevanceSignal]) -> tuple[bool, ...]:
++    """Apply the same declared thresholds independently to every candidate."""
++    return tuple(mark_relevance([item])[0] for item in signals)
+diff --git a/product/packrag/retrieval.py b/product/packrag/retrieval.py
+index f519945..71f1429 100644
+--- a/product/packrag/retrieval.py
++++ b/product/packrag/retrieval.py
+@@ -13,7 +13,7 @@ from .query_unicode import contains_alias, word_terms
+ from .temporal import iso_date
+ from .validity import validity_provenance
+ from .conflicts import ConflictNode, ConflictEdge, ConflictDecision, resolve_conflicts, resolved_interpretation
+-from .relevance import RelevanceSignal, mark_relevance
++from .relevance import RelevanceSignal, mark_relevance, mark_relevance_v2
+ from .evidence import EvidenceOrigin, capture_origin
+ 
+ 
+@@ -161,7 +161,7 @@ def local_fused_limit(candidates: list[Candidate]) -> list[Candidate]:
+     return [item for item in candidates if item.origin_key in admitted]
+ 
+ 
+-def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray) -> tuple[list[Candidate], bool]:
++def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray, *, candidate_wise=False) -> tuple[list[Candidate], bool]:
+     if vector.shape != (384,) or not np.isfinite(vector).all() or abs(float(np.linalg.norm(vector)) - 1) > .01:
+         raise RuntimeContractError("Invalid query embedding")
+     all_candidates = []
+@@ -174,10 +174,10 @@ def retrieve(packs: tuple[VerifiedPack, ...], query: Query, vector: np.ndarray)
+         candidates, _ = retrieve_pack(pack, query, vector, limit=False)
+         all_candidates.extend(candidates)
+     all_candidates.sort(key=lambda item: item.key)
+-    return merge_candidates(packs, all_candidates, interpretations)
++    return merge_candidates(packs, all_candidates, interpretations, candidate_wise=candidate_wise)
+ 
+ 
+-def merge_candidates(packs, all_candidates, interpretations, relevance=None):
++def merge_candidates(packs, all_candidates, interpretations, relevance=None, *, candidate_wise=False):
+     """Shared conflict/cap/identity handling; old default admission unchanged."""
+     nodes = [ConflictNode(item.origin_key, item.chunk["sha256_original"], item.chunk["text_sha256"],
+         item.pack.manifest["domain"], item.pack.manifest["publisher"]["key_id"], item.chunk["jurisdiction"],
+@@ -229,6 +229,6 @@ def merge_candidates(packs, all_candidates, interpretations, relevance=None):
+         signals.append(RelevanceSignal(item.exact, item.sparse_rank, item.dense_rank, item.dense_cosine,
+             calibration.get("status", "CALIBRATED") != "UNCALIBRATED", calibration["min_agreed_dense_cosine"],
+             calibration["min_dense_only_cosine"]))
+-    flags = mark_relevance(signals) if relevance is None else relevance(merged)
++    flags = (mark_relevance_v2(signals) if candidate_wise else mark_relevance(signals)) if relevance is None else relevance(merged)
+     return [Candidate(**{**item.__dict__, "relevant": flag, "final_rank": index})
+             for index, (item, flag) in enumerate(zip(merged, flags, strict=True), 1)], ambiguous
+diff --git a/product/packrag/runtime.py b/product/packrag/runtime.py
+index dc0c973..e18b62a 100644
+--- a/product/packrag/runtime.py
++++ b/product/packrag/runtime.py
+@@ -17,10 +17,12 @@ from .generation_policy import BASELINE, QUOTES, quote_units, matches_quote_unit
+ from .output import ValidatedOutput
+ from .grounded_policy import GROUNDED, grounded_units, is_grounded
+ from .grounded_validation import validate_grounded
++from .admission import AdmissionProfile, DEVELOPMENT_PROFILES, COVERAGE_PROFILES, focused_candidates
+ 
+ 
+ class PackRAG:
+-    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE, *, retrieval_policy=None):
++    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE, *, retrieval_policy=None,
++                 admission_profile=AdmissionProfile.LEGACY,allow_development_context=False):
+         self.registry, self.encoder, self.generator = registry, encoder, generator
+         if generation_policy not in (BASELINE, QUOTES) and not is_grounded(generation_policy):
+             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+@@ -30,6 +32,16 @@ class PackRAG:
+             if type(retrieval_policy) is not RetrievalPolicy:
+                 raise RuntimeContractError('UNSUPPORTED_RETRIEVAL_PROFILE')
+         self.retrieval_policy = retrieval_policy
++        if type(admission_profile) is not AdmissionProfile:
++            raise RuntimeContractError('UNSUPPORTED_ADMISSION_PROFILE')
++        self.admission_profile = admission_profile
++        if admission_profile in COVERAGE_PROFILES and retrieval_policy is not None:
++            raise RuntimeContractError('UNSUPPORTED_COVERAGE_RETRIEVAL_PROFILE')
++        if admission_profile in COVERAGE_PROFILES and type(generation_policy).__module__ == 'product.packrag.structured_policy':
++            raise RuntimeContractError('COVERAGE_REQUIRES_SINGLE_CALL_POLICY')
++        if type(allow_development_context) is not bool or (admission_profile in DEVELOPMENT_PROFILES)!=allow_development_context:
++            raise RuntimeContractError('EXPLICIT_DEVELOPMENT_CONTEXT_OPT_IN_REQUIRED')
++        self.allow_development_context=allow_development_context
+ 
+     def answer(self, query: Query) -> dict:
+         started = time.perf_counter()
+@@ -39,6 +51,8 @@ class PackRAG:
+         manifests=tuple(own(pack.manifest) for pack in packs)
+         policy=self.generation_policy
+         retrieval_policy=self.retrieval_policy
++        admission_profile=self.admission_profile
++        development_context_opt_in=self.allow_development_context
+         initial_baseline=own(PROFILE)
+         initial_profile=own(policy.runtime_profile(PROFILE))
+         initial_generator=own(self.generator.metadata)
+@@ -47,6 +61,7 @@ class PackRAG:
+                              "current_law": query.current_law, "normalized": query.normalized}, active_packs=[list(pack.identity) for pack in packs],
+                       generator=export(initial_generator), embedding_revision=LOCK["embedder"]["revision"],
+                       timings={}, candidates=[], selected=[], warnings=[])
++        result['admission_profile'] = admission_profile.value
+         for pack in packs:
+             if query.as_of >= pack.manifest["freshness"]["update_check_after"]:
+                 result["warnings"].append({"pack_id": pack.identity[0], "reason": "freshness_advisory"})
+@@ -65,7 +80,7 @@ class PackRAG:
+             result["timings"]["embedding_ms"] = (time.perf_counter() - phase) * 1000
+             phase = time.perf_counter()
+             if retrieval_policy is None:
+-                candidates, ambiguous = retrieve(packs, query, vector)
++                candidates, ambiguous = retrieve(packs, query, vector, candidate_wise=admission_profile is AdmissionProfile.FOCUSED or admission_profile in DEVELOPMENT_PROFILES)
+             else:
+                 from .retrieval_m5b import retrieve as retrieve_research
+                 candidates, ambiguous = retrieve_research(packs,query,vector,retrieval_policy)
+@@ -73,6 +88,19 @@ class PackRAG:
+                     method=retrieval_policy.method,calibration_statuses=[p.manifest['calibration']['status'] for p in packs],
+                     development_only=True)
+             result["timings"]["retrieval_ms"] = (time.perf_counter() - phase) * 1000
++            required_by_origin=None
++            if admission_profile in DEVELOPMENT_PROFILES:
++                if not development_context_opt_in:raise RuntimeContractError('EXPLICIT_DEVELOPMENT_CONTEXT_OPT_IN_REQUIRED')
++                if admission_profile in COVERAGE_PROFILES:
++                    from .coverage_context import coverage_context
++                    phase=time.perf_counter()
++                    candidates,required_by_origin,result['development_context']=coverage_context(candidates,query,self.encoder,vector,packs,
++                        revision='v2' if admission_profile is AdmissionProfile.DEVELOPMENT_COVERAGE_V2 else 'v1')
++                    result['timings']['coverage_ms']=(time.perf_counter()-phase)*1000
++                else:
++                    from .admission import development_context
++                    candidates,required_by_origin,result['development_context']=development_context(candidates,query,
++                        dense_margin=.025 if admission_profile is AdmissionProfile.DEVELOPMENT_FOCUSED else None)
+             result["candidates"] = [dict(pack_id=item.pack.identity[0], chunk_id=item.chunk["chunk_id"],
+                                           exact=item.exact, sparse_rank=item.sparse_rank, dense_rank=item.dense_rank,
+                                           dense_cosine=item.dense_cosine, rrf=item.rrf, relevant=item.relevant,
+@@ -89,18 +117,29 @@ class PackRAG:
+                 return result
+             # The new admission profile supplies only positively admitted rows
+             # to selection. Historical profiles retain their exact old pool.
+-            generation_candidates = candidates if retrieval_policy is None else [c for c in candidates if c.relevant]
++            generation_candidates = (candidates if admission_profile in DEVELOPMENT_PROFILES else
++                                     focused_candidates(candidates) if admission_profile is AdmissionProfile.FOCUSED
++                                     else candidates if retrieval_policy is None else [c for c in candidates if c.relevant])
++            result['admission_scope'] = dict(roots=[c.origin_key for c in generation_candidates if c.relevant],
++                required_companions=[c.origin_key for c in generation_candidates if not c.relevant] if admission_profile is AdmissionProfile.FOCUSED or admission_profile in DEVELOPMENT_PROFILES else [],
++                legacy_unadmitted=[c.origin_key for c in generation_candidates if not c.relevant] if admission_profile is AdmissionProfile.LEGACY else [],
++                excluded=(result['development_context']['excluded'] if admission_profile in DEVELOPMENT_PROFILES
++                          else [c.origin_key for c in candidates if c not in generation_candidates]))
+             if type(policy).__module__ == 'product.packrag.structured_policy':
+                 if identities!=tuple(p.identity for p in self.registry.snapshot()) or manifests!=tuple(own(p.manifest) for p in packs):
+                     raise RuntimeContractError('ACTIVE_PACK_CHANGED')
+                 if own(self.generator.metadata)!=initial_generator or self.generation_policy!=policy:
+                     raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+-                if self.retrieval_policy!=retrieval_policy or own(PROFILE)!=initial_baseline:
++                if self.retrieval_policy!=retrieval_policy or self.admission_profile is not admission_profile or self.allow_development_context is not development_context_opt_in or own(PROFILE)!=initial_baseline:
+                     raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
+                 from .structured_runtime import answer
+                 return answer(self,query,packs,[c for c in generation_candidates if c.relevant],result)
+-            prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
+-                      else prepare(query, identities, generation_candidates, self.generator,policy))
++            if admission_profile in DEVELOPMENT_PROFILES:
++                kwargs={'selection_order':result['development_context']['selection_order']} if admission_profile in COVERAGE_PROFILES else {}
++                prompt=prepare(query,identities,generation_candidates,self.generator,policy,required_by_origin=required_by_origin,**kwargs)
++            else:
++                prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
++                          else prepare(query, identities, generation_candidates, self.generator,policy))
+             # Final gate operates on selected evidence and frozen pack identity, not
+             # discarded candidate relevance. No semantic sufficiency claim is made.
+             if identities != tuple(pack.identity for pack in self.registry.snapshot()):
+@@ -109,9 +148,9 @@ class PackRAG:
+                 raise RuntimeContractError('ACTIVE_PACK_CHANGED')
+             if prompt.context.identities!=identities or prompt.context.query!=query:
+                 raise RuntimeContractError('ADMISSION_CONTEXT_CHANGED')
+-            if prompt.context.profile!=initial_profile or own(PROFILE)!=initial_baseline or prompt.generation_policy!=policy or self.generation_policy!=policy:
++            if prompt.context.profile!=initial_profile or own(PROFILE)!=initial_baseline or prompt.generation_policy!=policy or self.generation_policy!=policy or self.admission_profile is not admission_profile:
+                 raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
+-            if self.retrieval_policy != retrieval_policy:
++            if self.retrieval_policy != retrieval_policy or self.allow_development_context is not development_context_opt_in:
+                 raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
+             if prompt.context.generator!=initial_generator or own(self.generator.metadata)!=initial_generator:
+                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
+@@ -144,7 +183,10 @@ class PackRAG:
+             generated = self.generator.generate(prompt)
+             if is_grounded(policy):
+                 units=grounded_units(item.text for item in prompt.representations)
+-                if policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
++                if type(policy).__module__ == 'product.packrag.plain_policy':
++                    from .plain_policy import validate_plain
++                    output=validate_plain(generated.buffer,prompt.representations,query.raw,truncated=generated.truncated,policy=policy)
++                elif policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
+                     from .grounded_v2 import validate
+                     output=validate(generated.buffer,units,query.raw,truncated=generated.truncated,policy=policy)
+                 else:
+diff --git a/product/packrag/validation.py b/product/packrag/validation.py
+index 1ba5834..31a70cb 100644
+--- a/product/packrag/validation.py
++++ b/product/packrag/validation.py
+@@ -44,14 +44,37 @@ def authenticate_manifest(raw, signature, pinned, developer_mode):
+     return manifest
+ 
+ 
+-def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False):
++def parse_unsigned_manifest(raw):
++    """Format checks only. No publisher authentication or factual endorsement."""
+     try:
+-        records = audit_archive(path)
++        require(0 < len(raw) <= MAX_MANIFEST, "Invalid manifest size")
++        bounded_structure(raw)
++        manifest = json.loads(raw.decode("utf-8", errors="strict"))
++        require(canonical(manifest) == raw, "Noncanonical unsigned manifest")
++        return manifest
++    except (ValueError, TypeError, UnicodeError) as error:
++        if isinstance(error, PackError): raise
++        raise PackError("Invalid unsigned manifest: " + str(error)) from error
++
++
++def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False,
++                     allow_unsigned_development=False):
++    require(not allow_unsigned_development or developer_mode,
++            "Unsigned import requires explicit developer mode")
++    try:
++        records = audit_archive(path, allow_unsigned=allow_unsigned_development)
+         with zipfile.ZipFile(path) as archive:
+             require([(i.filename, i.CRC, i.compress_size, i.file_size, i.header_offset) for i in archive.infolist()] == [(r['name'], r['crc'], r['compressed'], r['size'], r['local']) for r in records], "ZIP library interpretation mismatch")
+             raw = bounded_read(archive, "manifest.json", MAX_MANIFEST)
+-            manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
+-            require({i.filename for i in archive.infolist()} == CONTROL | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
++            signed = "manifest.sig" in archive.namelist()
++            if signed:
++                manifest = authenticate_manifest(raw, bounded_read(archive, "manifest.sig", 64), pinned, developer_mode)
++            else:
++                require(allow_unsigned_development, "Unsigned developer import is disabled")
++                manifest = parse_unsigned_manifest(raw)
++                validate_manifest(manifest, embedding_profile(), developer_mode)
++            controls = CONTROL if signed else {"manifest.json"}
++            require({i.filename for i in archive.infolist()} == controls | {f["path"] for f in manifest["files"]}, "Undeclared/missing payload")
+             with tempfile.TemporaryDirectory(prefix="packrag-validation-") as temporary:
+                 stage = Path(temporary)
+                 for file in manifest["files"]:
+@@ -63,6 +86,8 @@ def validate_product(path: Path, pinned: list[bytes], *, developer_mode=False):
+                 mapping_hash=inspect_kdx(stage/'dense.kdx',manifest['embedding_profile'],manifest['counts']['chunks'])
+                 ids = validate_database(stage / "knowledge.sqlite", manifest, developer_mode=developer_mode)
+                 verify_mapping(mapping_hash,ids)
+-            return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path))
++            return dict(status="PASS", manifest=manifest, manifest_sha256=sha(raw), archive_transport_sha256=file_sha(path),
++                        publisher_authenticated=signed,
++                        trust_basis="PINNED_SIGNATURE" if signed else "DEVELOPMENT_UNSIGNED")
+     except (sqlite3.DatabaseError, zipfile.BadZipFile, KeyError, OSError, struct.error) as error:
+         raise PackError(str(error)) from error

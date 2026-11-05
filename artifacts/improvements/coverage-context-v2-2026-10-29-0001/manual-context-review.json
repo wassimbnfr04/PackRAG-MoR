@@ -1,0 +1,112 @@
+[
+  {
+    "case": "FX01",
+    "raw_record_sha256": "62a1d26f7b272496ff6a3c22d6da75d77d535946365b1c168e0276adea6ad356",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Both scoped inputs select work-hours184; actual prompt lacks weekly-rest205.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "FX02",
+    "raw_record_sha256": "8bb198eed5a3675fcdcec186db9141c67850b568a4d7a2192ed9ad786c6841e3",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Both scoped inputs select breastfeeding161; actual prompt lacks maternity152.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "FX03",
+    "raw_record_sha256": "7f08353a59033824e032ff106dff35557f6f4d9aaffa5bb1565f13c03853c591",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Both scoped inputs select notice13; actual prompt lacks probation duration/renewal14.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "FX04",
+    "raw_record_sha256": "8ca5da93cd8d0213860cc8515493b47e7798dd14eb78e23b10842c08bfc9b8c1",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Both scoped inputs select annual-base231; actual prompt lacks seniority232. Prior unrelated143is removed but completeness still fails.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "SFR01",
+    "raw_record_sha256": "37c028aaa3ac2cda520682cb61ab060b4038196e4cba6429a72f9945bbbe987e",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "New development question: both inputs select231; required seniority/cap232is absent.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "RX02",
+    "raw_record_sha256": "bb608e361861d6de948fadc3a77c99254e4a614217e3d474eceddad9d59d7f12",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Action phrase stays intact in v2and actual context contains tube guide. Bounded source-coverage pass, not generated answer quality.",
+    "required_source_coverage": true,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "RX03",
+    "raw_record_sha256": "6e9a4da30985c023813d42cffdd217a349fc57f362bb71933e178b1152d20ea9",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Explicit two-group fallback retains both requested guides within actual prefill962.",
+    "required_source_coverage": true,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "RX04",
+    "raw_record_sha256": "8cf453c6d25adcecc5517d76b081f5fd3479bd2cfcc20ae7f12e93aef70887c8",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Explicit two-group fallback retains both requested guides; prior v1missing fan is repaired on this case.",
+    "required_source_coverage": true,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "SR01",
+    "raw_record_sha256": "0b30c2fa701438f51169b4c1b7bed0bec3e0289644863f6a7d627fa12572d090",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "Shared remove/reinstall connector action stays intact; selected fan guide is the documented procedure.",
+    "required_source_coverage": true,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "SR02",
+    "raw_record_sha256": "47a35ea8db657918e7be302f033f34b89ab8f06ba0e5c7d3952cd1d0ecbf1202",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "New development question: explicit for-both fallback retains both guides. Two-document fixture is a strong limitation.",
+    "required_source_coverage": true,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  },
+  {
+    "case": "SR03",
+    "raw_record_sha256": "42160d991c0b323cec3d1bf91c3f52f2a166a58ee24f1cb3db496c0752c38be1",
+    "reviewer": "ASSISTANT_MANUAL_CONTEXT_REVIEW_NOT_INDEPENDENT",
+    "note": "New development question: both scoped inputs select fan guide; cycle inspection guide absent.",
+    "required_source_coverage": false,
+    "native_answer_exists": false,
+    "generator_error_claimed": false,
+    "further_policy_fix_applied": false
+  }
+]

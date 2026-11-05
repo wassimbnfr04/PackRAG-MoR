@@ -80,7 +80,7 @@ class LocalAssetImportVisualDeviceTest {
         try {
             report("PREPARING");support.grant("GRANT_CASES")
             ProductSession(app,registry,ProductConfiguration.keys(context),true).use{
-                it.importLocalAsset(LocalAssetSlot.TEMPLATE,Uri.parse("content://org.packrag.product.test.asset-fixtures/template-valid"))
+                it.importLocalAsset(LocalAssetSlot.TEMPLATE,Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/template-valid"))
                 assertNull(it.generatorLoadAndVerificationMs)
             }
             // No Compose Activity exists yet; wait for the real ViewModel without a UI-idle dependency.

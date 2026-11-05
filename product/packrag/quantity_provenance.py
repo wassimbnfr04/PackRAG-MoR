@@ -18,8 +18,16 @@ _EXPR=re.compile(r'(?<![\w.])(?P<a>'+_N+r')\s*(?P<op>[+*×÷/−-])\s*(?P<b>'+_N
 _REVERSE=re.compile(r'(?<![\w.])(?P<r>'+_N+r')\s*=\s*(?P<a>'+_N+r')\s*(?P<op>[+*×÷/−-])\s*(?P<b>'+_N+r')(?![\w.])')
 
 
-def quantities(text):
-    if script_language(text)=='ar':
+def quantities(text,*,language=None):
+    if language=='fr':
+        from .lang.fr_quantity import quantities as french_quantities
+        # Keep legacy digit/currency and English-source units for multilingual
+        # evidence. The longer French span wins decimal/fraction overlaps.
+        pool=sorted((*french_quantities(text),*quantities(text)),key=lambda q:(q.start,-(q.end-q.start)))
+        result=[]
+        for q in pool:
+            if not any(q.start<other.end and other.start<q.end for other in result):result.append(q)
+    elif script_language(text)=='ar':
         result=list(arabic_quantities(text))
     else:
         chars=[];offsets=[]
@@ -46,12 +54,19 @@ def _references(text):
     return ()
 
 
-def facts(text):
+def facts(text,*,language=None):
     refs=_references(text)
-    return tuple(q for q in quantities(text) if not any(r.start<=q.start and q.end<=r.end for r in refs))
+    return tuple(q for q in quantities(text,language=language) if not any(r.start<=q.start and q.end<=r.end for r in refs))
 
 
-def user_relation(text,q):
+def user_relation(text,q,*,language=None):
+    if language=='fr':
+        before=text[max(0,q.start-80):q.start].lower()
+        if re.search(r'(?:document|texte|extrait|source|citation).*(?:dit|indique|prévoit|stipule|affirme)',before):return None
+        if re.search(r"(?:j'ai|vous avez|vous indiquez avoir|âgé[e]? de|âge (?:est|de)|salarié[e]? a)(?: exactement)?\s*$",before) and q.unit=='year':return 'age'
+        if re.search(r"(?:j'ai travaillé|vous avez travaillé|vous indiquez|vous déclarez)(?: pendant)?\s*$",before):return 'work-duration'
+        if re.search(r'(?:salarié|salariée|je |vous ).*',before) and q.unit in ('day','month','year') and re.search(r'(?:service|travail)',text[q.end:q.end+60],re.I):return 'work-duration'
+        return None
     before=orthographic(text[max(0,q.start-55):q.start])
     if re.search(r'(?:تقول الوثيقة|في النص التالي|النص التالي|اقتباس|document says|following text|quote)',before):
         return None
@@ -62,7 +77,13 @@ def user_relation(text,q):
     return None
 
 
-def _rate(text,q):
+def _rate(text,q,*,language=None):
+    if language=='fr':
+        found=re.search(r'\bpar\s+(mois|an|année|jour|heure|semaine)\b',text[q.end:q.end+60],re.I)
+        if found:
+            from .lang.fr_quantity import UNITS
+            return UNITS[found[1].lower()]
+        return None
     suffix=orthographic(text[q.end:q.end+100])
     pattern=r'(?:عن\s+كل|لكل|per|each)\s+(?:ال)?(شهر|سنة|عام|يوم|ساعة|month|year|day|hour)'
     found=re.search(pattern,suffix)
@@ -86,11 +107,11 @@ def _derived_unit(a,b,op):
     return None,False
 
 
-def validate_quantities(prose,cited_text,question):
+def validate_quantities(prose,cited_text,question,*,language=None):
     """Return (reason or None, provenance ledger); never repairs a claim."""
     try:
-        source=facts(cited_text);user=[q for q in facts(question) if user_relation(question,q)]
-        answer=facts(prose)
+        source=facts(cited_text,language=language);user=[q for q in facts(question,language=language) if user_relation(question,q,language=language)]
+        answer=facts(prose,language=language)
         source_refs={(r.kind,r.identifier) for r in _references(cited_text)}
         if any((r.kind,r.identifier) not in source_refs for r in _references(prose)):
             return 'reference_not_in_cited_units',()
@@ -99,7 +120,7 @@ def validate_quantities(prose,cited_text,question):
     if any(q.ambiguous for q in (*source,*answer)):
         return 'ambiguous_quantity',()
     ledger=[];covered=set()
-    available=[dict(value=q.value,unit=q.unit,denominator_unit=_rate(cited_text,q),origin='SOURCE',text=q.text) for q in source]
+    available=[dict(value=q.value,unit=q.unit,denominator_unit=_rate(cited_text,q,language=language),origin='SOURCE',text=q.text) for q in source]
     available += [dict(value=q.value,unit=q.unit,denominator_unit=None,origin='USER',text=q.text) for q in user]
     normalized=numeric_form(prose)
     expressions=list(_EXPR.finditer(normalized))+list(_REVERSE.finditer(normalized))
@@ -130,7 +151,7 @@ def validate_quantities(prose,cited_text,question):
         if i in covered:continue
         if any(q.value==s.value and q.unit==s.unit for s in source):
             origin='SOURCE'
-        elif user_relation(prose,q) and any(q.value==u.value and q.unit==u.unit and user_relation(prose,q)==user_relation(question,u) for u in user):
+        elif user_relation(prose,q,language=language) and any(q.value==u.value and q.unit==u.unit and user_relation(prose,q,language=language)==user_relation(question,u,language=language) for u in user):
             origin='USER'
         else:return 'quantity_not_supported_with_unit_or_user_attribution',tuple(ledger)
         ledger.append(dict(origin=origin,numerator=q.numerator,denominator=q.denominator,unit=q.unit,start=q.start,end=q.end,text=q.text))

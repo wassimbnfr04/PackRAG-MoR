@@ -67,7 +67,7 @@ class LocalAssetImportAllSlotsDeviceTest {
             val descriptor=instrument.uiAutomation.executeShellCommand("am broadcast --user 0 -n org.packrag.product.test/org.packrag.product.AssetFixtureGrantReceiver -a org.packrag.product.test.GRANT_FULL_ASSETS")
             val grant=android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use{it.readText()}
             assertTrue(grant.contains("result=1") && grant.contains("NARROW_FULL_ASSET_READS_GRANTED"))
-            val auditUri=Uri.parse("content://org.packrag.product.test.asset-fixtures/full-template")
+            val auditUri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-template")
             val initial=provider(auditUri);assertNotEquals(android.os.Process.myUid(),initial.getInt("provider_uid"))
             passed("initially-missing-private-model-root-and-separate-uid-four-narrow-grants")
             ProductSession(PrivateContext(context,root),File(root,"registry"),ProductConfiguration.keys(context),BuildConfig.ALLOW_DEVELOPMENT_PACKS).use { session ->
@@ -75,7 +75,7 @@ class LocalAssetImportAllSlotsDeviceTest {
                 for(slot in LocalAssetSlot.entries) {
                     progress("IMPORT_${slot.name}");val stages=mutableListOf<LocalAssetImportStage>();var callbacks=0;var copied=0L
                     val start=System.nanoTime();val prior=provider(auditUri)
-                    val uri=Uri.parse("content://org.packrag.product.test.asset-fixtures/full-${slot.name.lowercase()}")
+                    val uri=Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/full-${slot.name.lowercase()}")
                     val result=session.importLocalAsset(slot,uri){event ->
                         assertEquals(slot,event.slot);assertEquals(slot.expectedBytes,event.expectedBytes)
                         assertTrue(event.copiedBytes in copied..slot.expectedBytes);copied=event.copiedBytes;callbacks++

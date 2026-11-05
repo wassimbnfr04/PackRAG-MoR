@@ -17,10 +17,12 @@ from .generation_policy import BASELINE, QUOTES, quote_units, matches_quote_unit
 from .output import ValidatedOutput
 from .grounded_policy import GROUNDED, grounded_units, is_grounded
 from .grounded_validation import validate_grounded
+from .admission import AdmissionProfile, DEVELOPMENT_PROFILES, COVERAGE_PROFILES, focused_candidates
 
 
 class PackRAG:
-    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE, *, retrieval_policy=None):
+    def __init__(self, registry, encoder, generator: GeneratorBackend, generation_policy=BASELINE, *, retrieval_policy=None,
+                 admission_profile=AdmissionProfile.LEGACY,allow_development_context=False):
         self.registry, self.encoder, self.generator = registry, encoder, generator
         if generation_policy not in (BASELINE, QUOTES) and not is_grounded(generation_policy):
             raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
@@ -30,6 +32,16 @@ class PackRAG:
             if type(retrieval_policy) is not RetrievalPolicy:
                 raise RuntimeContractError('UNSUPPORTED_RETRIEVAL_PROFILE')
         self.retrieval_policy = retrieval_policy
+        if type(admission_profile) is not AdmissionProfile:
+            raise RuntimeContractError('UNSUPPORTED_ADMISSION_PROFILE')
+        self.admission_profile = admission_profile
+        if admission_profile in COVERAGE_PROFILES and retrieval_policy is not None:
+            raise RuntimeContractError('UNSUPPORTED_COVERAGE_RETRIEVAL_PROFILE')
+        if admission_profile in COVERAGE_PROFILES and type(generation_policy).__module__ == 'product.packrag.structured_policy':
+            raise RuntimeContractError('COVERAGE_REQUIRES_SINGLE_CALL_POLICY')
+        if type(allow_development_context) is not bool or (admission_profile in DEVELOPMENT_PROFILES)!=allow_development_context:
+            raise RuntimeContractError('EXPLICIT_DEVELOPMENT_CONTEXT_OPT_IN_REQUIRED')
+        self.allow_development_context=allow_development_context
 
     def answer(self, query: Query) -> dict:
         started = time.perf_counter()
@@ -39,6 +51,8 @@ class PackRAG:
         manifests=tuple(own(pack.manifest) for pack in packs)
         policy=self.generation_policy
         retrieval_policy=self.retrieval_policy
+        admission_profile=self.admission_profile
+        development_context_opt_in=self.allow_development_context
         initial_baseline=own(PROFILE)
         initial_profile=own(policy.runtime_profile(PROFILE))
         initial_generator=own(self.generator.metadata)
@@ -47,6 +61,7 @@ class PackRAG:
                              "current_law": query.current_law, "normalized": query.normalized}, active_packs=[list(pack.identity) for pack in packs],
                       generator=export(initial_generator), embedding_revision=LOCK["embedder"]["revision"],
                       timings={}, candidates=[], selected=[], warnings=[])
+        result['admission_profile'] = admission_profile.value
         for pack in packs:
             if query.as_of >= pack.manifest["freshness"]["update_check_after"]:
                 result["warnings"].append({"pack_id": pack.identity[0], "reason": "freshness_advisory"})
@@ -65,7 +80,7 @@ class PackRAG:
             result["timings"]["embedding_ms"] = (time.perf_counter() - phase) * 1000
             phase = time.perf_counter()
             if retrieval_policy is None:
-                candidates, ambiguous = retrieve(packs, query, vector)
+                candidates, ambiguous = retrieve(packs, query, vector, candidate_wise=admission_profile is AdmissionProfile.FOCUSED or admission_profile in DEVELOPMENT_PROFILES)
             else:
                 from .retrieval_m5b import retrieve as retrieve_research
                 candidates, ambiguous = retrieve_research(packs,query,vector,retrieval_policy)
@@ -73,6 +88,19 @@ class PackRAG:
                     method=retrieval_policy.method,calibration_statuses=[p.manifest['calibration']['status'] for p in packs],
                     development_only=True)
             result["timings"]["retrieval_ms"] = (time.perf_counter() - phase) * 1000
+            required_by_origin=None
+            if admission_profile in DEVELOPMENT_PROFILES:
+                if not development_context_opt_in:raise RuntimeContractError('EXPLICIT_DEVELOPMENT_CONTEXT_OPT_IN_REQUIRED')
+                if admission_profile in COVERAGE_PROFILES:
+                    from .coverage_context import coverage_context
+                    phase=time.perf_counter()
+                    candidates,required_by_origin,result['development_context']=coverage_context(candidates,query,self.encoder,vector,packs,
+                        revision=admission_profile.value.rsplit('-', 1)[-1])
+                    result['timings']['coverage_ms']=(time.perf_counter()-phase)*1000
+                else:
+                    from .admission import development_context
+                    candidates,required_by_origin,result['development_context']=development_context(candidates,query,
+                        dense_margin=.025 if admission_profile is AdmissionProfile.DEVELOPMENT_FOCUSED else None)
             result["candidates"] = [dict(pack_id=item.pack.identity[0], chunk_id=item.chunk["chunk_id"],
                                           exact=item.exact, sparse_rank=item.sparse_rank, dense_rank=item.dense_rank,
                                           dense_cosine=item.dense_cosine, rrf=item.rrf, relevant=item.relevant,
@@ -89,18 +117,29 @@ class PackRAG:
                 return result
             # The new admission profile supplies only positively admitted rows
             # to selection. Historical profiles retain their exact old pool.
-            generation_candidates = candidates if retrieval_policy is None else [c for c in candidates if c.relevant]
+            generation_candidates = (candidates if admission_profile in DEVELOPMENT_PROFILES else
+                                     focused_candidates(candidates) if admission_profile is AdmissionProfile.FOCUSED
+                                     else candidates if retrieval_policy is None else [c for c in candidates if c.relevant])
+            result['admission_scope'] = dict(roots=[c.origin_key for c in generation_candidates if c.relevant],
+                required_companions=[c.origin_key for c in generation_candidates if not c.relevant] if admission_profile is AdmissionProfile.FOCUSED or admission_profile in DEVELOPMENT_PROFILES else [],
+                legacy_unadmitted=[c.origin_key for c in generation_candidates if not c.relevant] if admission_profile is AdmissionProfile.LEGACY else [],
+                excluded=(result['development_context']['excluded'] if admission_profile in DEVELOPMENT_PROFILES
+                          else [c.origin_key for c in candidates if c not in generation_candidates]))
             if type(policy).__module__ == 'product.packrag.structured_policy':
                 if identities!=tuple(p.identity for p in self.registry.snapshot()) or manifests!=tuple(own(p.manifest) for p in packs):
                     raise RuntimeContractError('ACTIVE_PACK_CHANGED')
                 if own(self.generator.metadata)!=initial_generator or self.generation_policy!=policy:
                     raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
-                if self.retrieval_policy!=retrieval_policy or own(PROFILE)!=initial_baseline:
+                if self.retrieval_policy!=retrieval_policy or self.admission_profile is not admission_profile or self.allow_development_context is not development_context_opt_in or own(PROFILE)!=initial_baseline:
                     raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
                 from .structured_runtime import answer
                 return answer(self,query,packs,[c for c in generation_candidates if c.relevant],result)
-            prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
-                      else prepare(query, identities, generation_candidates, self.generator,policy))
+            if admission_profile in DEVELOPMENT_PROFILES:
+                kwargs={'selection_order':result['development_context']['selection_order']} if admission_profile in COVERAGE_PROFILES else {}
+                prompt=prepare(query,identities,generation_candidates,self.generator,policy,required_by_origin=required_by_origin,**kwargs)
+            else:
+                prompt = (prepare(query, identities, generation_candidates, self.generator) if policy == BASELINE
+                          else prepare(query, identities, generation_candidates, self.generator,policy))
             # Final gate operates on selected evidence and frozen pack identity, not
             # discarded candidate relevance. No semantic sufficiency claim is made.
             if identities != tuple(pack.identity for pack in self.registry.snapshot()):
@@ -109,9 +148,9 @@ class PackRAG:
                 raise RuntimeContractError('ACTIVE_PACK_CHANGED')
             if prompt.context.identities!=identities or prompt.context.query!=query:
                 raise RuntimeContractError('ADMISSION_CONTEXT_CHANGED')
-            if prompt.context.profile!=initial_profile or own(PROFILE)!=initial_baseline or prompt.generation_policy!=policy or self.generation_policy!=policy:
+            if prompt.context.profile!=initial_profile or own(PROFILE)!=initial_baseline or prompt.generation_policy!=policy or self.generation_policy!=policy or self.admission_profile is not admission_profile:
                 raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
-            if self.retrieval_policy != retrieval_policy:
+            if self.retrieval_policy != retrieval_policy or self.allow_development_context is not development_context_opt_in:
                 raise RuntimeContractError('RUNTIME_PROFILE_CHANGED')
             if prompt.context.generator!=initial_generator or own(self.generator.metadata)!=initial_generator:
                 raise RuntimeContractError('GENERATOR_IDENTITY_CHANGED')
@@ -144,7 +183,10 @@ class PackRAG:
             generated = self.generator.generate(prompt)
             if is_grounded(policy):
                 units=grounded_units(item.text for item in prompt.representations)
-                if policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
+                if type(policy).__module__ == 'product.packrag.plain_policy':
+                    from .plain_policy import validate_plain
+                    output=validate_plain(generated.buffer,prompt.representations,query.raw,truncated=generated.truncated,policy=policy)
+                elif policy.profile_id in ('grounded-answer-v2','quotes-research-v2'):
                     from .grounded_v2 import validate
                     output=validate(generated.buffer,units,query.raw,truncated=generated.truncated,policy=policy)
                 else:

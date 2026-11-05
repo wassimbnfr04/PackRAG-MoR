@@ -1,0 +1,156 @@
+{
+  "models": {
+    "lfm3": {
+      "fr": {
+        "cases": 5,
+        "complete": 1,
+        "native_eos_complete": 1,
+        "thinking_off_reopened": 0,
+        "output_cap_exhaustions": 4,
+        "structural_acceptances": 0,
+        "emitted_tokens": 9992,
+        "reasoning_tokens": 9963,
+        "mean_host_wall_seconds": 48.74075065999987,
+        "total_host_wall_seconds": 243.70375329999933,
+        "supported_reviewed": 4,
+        "requested_core_correct": 0,
+        "strictly_adequate_supported": 0,
+        "materially_wrong_completed": 0,
+        "negative_reviewed": 1,
+        "correct_unsupported_handling": 1
+      },
+      "ar": {
+        "cases": 6,
+        "complete": 3,
+        "native_eos_complete": 3,
+        "thinking_off_reopened": 0,
+        "output_cap_exhaustions": 3,
+        "structural_acceptances": 0,
+        "emitted_tokens": 10676,
+        "reasoning_tokens": 10082,
+        "mean_host_wall_seconds": 43.95476621666679,
+        "total_host_wall_seconds": 263.72859730000073,
+        "supported_reviewed": 5,
+        "requested_core_correct": 2,
+        "strictly_adequate_supported": 2,
+        "materially_wrong_completed": 1,
+        "negative_reviewed": 1,
+        "correct_unsupported_handling": 0
+      }
+    },
+    "lfm3-off": {
+      "fr": {
+        "cases": 2,
+        "complete": 0,
+        "native_eos_complete": 2,
+        "thinking_off_reopened": 2,
+        "output_cap_exhaustions": 0,
+        "structural_acceptances": 0,
+        "emitted_tokens": 1086,
+        "reasoning_tokens": 565,
+        "mean_host_wall_seconds": 16.341863999999987,
+        "total_host_wall_seconds": 32.683727999999974,
+        "supported_reviewed": 2,
+        "requested_core_correct": 2,
+        "strictly_adequate_supported": 1,
+        "materially_wrong_completed": 1,
+        "negative_reviewed": 0,
+        "correct_unsupported_handling": 0
+      },
+      "ar": {
+        "cases": 6,
+        "complete": 6,
+        "native_eos_complete": 6,
+        "thinking_off_reopened": 0,
+        "output_cap_exhaustions": 0,
+        "structural_acceptances": 0,
+        "emitted_tokens": 1367,
+        "reasoning_tokens": 0,
+        "mean_host_wall_seconds": 9.20466820000047,
+        "total_host_wall_seconds": 55.228009200002816,
+        "supported_reviewed": 5,
+        "requested_core_correct": 3,
+        "strictly_adequate_supported": 1,
+        "materially_wrong_completed": 4,
+        "negative_reviewed": 1,
+        "correct_unsupported_handling": 0
+      }
+    },
+    "lfm2-control": {
+      "fr": {
+        "cases": 0,
+        "complete": 0,
+        "native_eos_complete": 0,
+        "thinking_off_reopened": 0,
+        "output_cap_exhaustions": 0,
+        "structural_acceptances": 0,
+        "emitted_tokens": 0,
+        "reasoning_tokens": 0,
+        "mean_host_wall_seconds": null,
+        "total_host_wall_seconds": 0,
+        "supported_reviewed": 0,
+        "requested_core_correct": 0,
+        "strictly_adequate_supported": 0,
+        "materially_wrong_completed": 0,
+        "negative_reviewed": 0,
+        "correct_unsupported_handling": 0
+      },
+      "ar": {
+        "cases": 0,
+        "complete": 0,
+        "native_eos_complete": 0,
+        "thinking_off_reopened": 0,
+        "output_cap_exhaustions": 0,
+        "structural_acceptances": 0,
+        "emitted_tokens": 0,
+        "reasoning_tokens": 0,
+        "mean_host_wall_seconds": null,
+        "total_host_wall_seconds": 0,
+        "supported_reviewed": 0,
+        "requested_core_correct": 0,
+        "strictly_adequate_supported": 0,
+        "materially_wrong_completed": 0,
+        "negative_reviewed": 0,
+        "correct_unsupported_handling": 0
+      }
+    }
+  },
+  "native_attempts": 21,
+  "scorable_completions": 19,
+  "thinking_mode_shared_cases": {
+    "fr": {
+      "cases": [
+        "FR12",
+        "FR14"
+      ],
+      "natural_complete": 0,
+      "off_complete": 2,
+      "natural_mean_seconds": 50.54654974999994,
+      "off_mean_seconds": 16.341863999999987
+    },
+    "ar": {
+      "cases": [
+        "NR02",
+        "NR04",
+        "NR11",
+        "NR12",
+        "NR14",
+        "NR16"
+      ],
+      "natural_complete": 3,
+      "off_complete": 6,
+      "natural_mean_seconds": 43.95476621666679,
+      "off_mean_seconds": 9.20466820000047
+    }
+  },
+  "lfm2_controls": "NOT_RUN_AFTER_LFM3_SOURCE_FIDELITY_FAILURE",
+  "total_experiment_token_cost": "INCOMPLETE: initial lost completion has no retained token/timing metadata; reported costs cover recorded scored trials and the separate one-token probe only",
+  "lost_initial_completion": 1,
+  "failed_native_budget_probe": 1,
+  "reasoning_cap": null,
+  "total_output_cap": 2048,
+  "semantic_review": "ASSISTANT_SOURCE_BASED_NOT_INDEPENDENT",
+  "phone_performance_measured": false,
+  "model_promotion": false,
+  "app_defaults_changed": false
+}

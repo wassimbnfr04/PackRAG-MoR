@@ -1,0 +1,14 @@
+{
+  "status": "DEVELOPMENT_ASSISTANT_LABELS_NOT_INDEPENDENT_GOLD",
+  "purpose": "Eight new questions frozen before the approved coverage-v2 experiment. No generator calls or owner final pack work.",
+  "cases": [
+    {"id":"SFR01","dataset":"fr","question":"Quel congé annuel payé est prévu selon l'âge et après quelle durée de service continu, et comment cette durée augmente-t-elle avec l'ancienneté jusqu'au plafond ?","required":["231","232"],"context":["231","232"],"as_of":"2011-10-26","cohort":"new-revision-development"},
+    {"id":"SFR02","dataset":"fr","question":"Pour ces deux sujets, quelles sont la durée du congé de maternité et les pauses rémunérées d'allaitement après la reprise du travail ? Présentez les deux sujets séparément.","required":["152","161"],"context":["152","161"],"as_of":"2011-10-26","cohort":"new-revision-development"},
+    {"id":"SFR03","dataset":"fr","question":"Dans une activité agricole, quelle durée annuelle normale est prévue et qui détermine les durées journalières, après quelle consultation ?","required":["184"],"context":["184"],"as_of":"2011-10-26","cohort":"new-revision-development"},
+    {"id":"SFR04","dataset":"fr","question":"Quel est le taux exact de TVA applicable à un ordinateur portable ?","required":[],"context":[],"as_of":"2011-10-26","cohort":"new-revision-development"},
+    {"id":"SR01","dataset":"repair","question":"According to the portable-computer guide, how should I remove and reinstall the fan connector without damaging the socket?","required":["framework-fan-digest"],"context":["framework-fan-digest"],"as_of":"2026-10-12","cohort":"new-revision-development"},
+    {"id":"SR02","dataset":"repair","question":"For both the portable-computer cooling fan and cycle inner tube, list the documented tools and precautions separately.","required":["framework-fan-digest","bicycle-tube-digest"],"context":["framework-fan-digest","bicycle-tube-digest"],"as_of":"2026-10-12","cohort":"new-revision-development"},
+    {"id":"SR03","dataset":"repair","question":"Give two separate instructions: how to prepare the portable computer for fan cleaning, and how to inspect a cycle tyre before fitting a replacement inner tube.","required":["framework-fan-digest","bicycle-tube-digest"],"context":["framework-fan-digest","bicycle-tube-digest"],"as_of":"2026-10-12","cohort":"new-revision-development"},
+    {"id":"SR04","dataset":"repair","question":"What exact screw torque and fan removal procedure apply to a Framework Laptop 16?","required":[],"context":[],"as_of":"2026-10-12","cohort":"new-revision-development"}
+  ]
+}

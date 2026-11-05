@@ -26,5 +26,5 @@ object ProductConfiguration {
         require(UUID.fromString(testId).toString()==testId)
         return File(context.filesDir,"ui-tests/$testId").also { require(it.canonicalPath.startsWith(File(context.filesDir,"ui-tests").canonicalPath+File.separator)) }
     }
-    fun readyMessage() = if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) "Ready. Developer pack mode." else "Ready."
+    fun readyMessage() = if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) "Developer mode: unsigned packs allowed; publisher identity is not guaranteed." else "Ready."
 }

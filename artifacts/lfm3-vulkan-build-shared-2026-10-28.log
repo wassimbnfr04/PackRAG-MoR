@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_vulkan_build.py", line 91, in <module>
+    main()
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_vulkan_build.py", line 77, in main
+    command([CMAKE,'--build',BUILD,'--target','ggml-vulkan','--parallel','8'],'android-vulkan-build',env)
+  File "C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\scripts\lfm3_vulkan_build.py", line 34, in command
+    if result.returncode:raise RuntimeError('Build step failed: '+name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Build step failed: android-vulkan-build

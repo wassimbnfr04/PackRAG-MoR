@@ -1,0 +1,12 @@
+{
+  "decision": "FAIL_MATERIAL_SOURCE_ERROR",
+  "reviewer": "ASSISTANT_SOURCE_BASED_NOT_INDEPENDENT",
+  "case": "FR02",
+  "record_sha256": "d325b52e91e2bfe11236fe699d79ebe70d2372e690daf016a0ab4a3353c2cc63",
+  "correct": "Correctly retrieves article152 first and states fourteen weeks with more-favourable provisions.",
+  "defect": "Treats article231 annual leave as a possible substitute/more-favourable maternity duration, unsupported by either source.",
+  "diagnosis": "Retriever finds the correct rule; broad development root admission also supplies unrelated annual-leave context, which the generator miscombines.",
+  "structural_checks": "Citations and French quantities pass; semantic correctness does not.",
+  "dependent_pilot": "STOPPED; FR01/FR12/FR14 not run under this profile",
+  "repair": "Generic dense-score-window evidence filtering, required companions preserved; no gold/context injection; one bounded integrated repeat after software validation."
+}

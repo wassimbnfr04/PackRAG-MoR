@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "SW-01",
+    "cohort": "software",
+    "question": "How can I install a prebuilt llama.cpp with the standard Windows package manager?",
+    "requirements": [
+      [
+        "27e38933d9cc3c487c977081"
+      ]
+    ],
+    "previous_four": [
+      "27e38933d9cc3c487c977081",
+      "c212dbb4736772965720ec40",
+      "e6eccf51e672dec284fa7197",
+      "9294c36334199ce764b15e25"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "27e38933d9cc3c487c977081",
+          "c212dbb4736772965720ec40",
+          "e6eccf51e672dec284fa7197",
+          "b11f37d17e6310fafb73603e",
+          "bd56dd30f7f99911dee76d2b"
+        ],
+        "prompt_tokens": 691,
+        "prompt_sha256": "3832767a5846d7f970c249e44ec8513fdcc4f23aa93d31374a2e4b6cddc030cb",
+        "output_cap": 5293,
+        "evidence": [
+          {
+            "id": "27e38933d9cc3c487c977081",
+            "text": "```sh\nwinget install llama.cpp\n```\n\nThe package is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/issues/8188"
+          },
+          {
+            "id": "c212dbb4736772965720ec40",
+            "text": "| Install via | Windows | Mac  | Linux |\n|-------------|---------|------|-------|\n| conda-forge | ✅      | ✅   | ✅   |\n| Winget      | ✅      |      |      |\n| Homebrew    |         | ✅   | ✅   |\n| MacPorts    |         | ✅   |      |\n| Nix         |         | ✅   | ✅   |"
+          },
+          {
+            "id": "e6eccf51e672dec284fa7197",
+            "text": "```sh\nnix profile install nixpkgs#llama-cpp\n```\n\nFor flake enabled installs.\n\nOr\n\n```sh\nnix-env --file '<nixpkgs>' --install --attr llama-cpp\n```\n\nFor non-flake enabled installs.\n\nThis expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164)."
+          },
+          {
+            "id": "b11f37d17e6310fafb73603e",
+            "text": "conda-forge provides builds for:\n - CUDA (Windows and Linux)\n - Vulkan (Windows and Linux)\n - Apple Metal (macOS)\n\n```sh\nconda install -c conda-forge llama.cpp\n```\n\n```sh\nmamba install -c conda-forge llama.cpp\n```\n\n```sh\n# Project-local installation\npixi add llama.cpp\n\n# Global installation\npixi global install llama.cpp\n```\n\nThis distribution is managed on [`conda-forge/llama.cpp-feedstock`](https://github.com/conda-forge/llama.cpp-feedstock/).\n\nShall you have any problems, please open an issue on [its issue tracker](https://github.com/conda-forge/llama.cpp-feedstock/issues)."
+          },
+          {
+            "id": "bd56dd30f7f99911dee76d2b",
+            "text": "```sh\nsudo port install llama.cpp\n```\n\nSee also: https://ports.macports.org/port/llama.cpp/details/"
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 146,
+        "prompt_sha256": "b36a950a2332a69bad7cd7e436149b07a92f12fbb658aadd4f26ee9716483f0f",
+        "output_cap": 5838,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "27e38933d9cc3c487c977081",
+          "c212dbb4736772965720ec40",
+          "e6eccf51e672dec284fa7197",
+          "b11f37d17e6310fafb73603e",
+          "bd56dd30f7f99911dee76d2b"
+        ],
+        "prompt_tokens": 691,
+        "prompt_sha256": "3832767a5846d7f970c249e44ec8513fdcc4f23aa93d31374a2e4b6cddc030cb",
+        "output_cap": 5293,
+        "evidence": [
+          {
+            "id": "27e38933d9cc3c487c977081",
+            "text": "```sh\nwinget install llama.cpp\n```\n\nThe package is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/issues/8188"
+          },
+          {
+            "id": "c212dbb4736772965720ec40",
+            "text": "| Install via | Windows | Mac  | Linux |\n|-------------|---------|------|-------|\n| conda-forge | ✅      | ✅   | ✅   |\n| Winget      | ✅      |      |      |\n| Homebrew    |         | ✅   | ✅   |\n| MacPorts    |         | ✅   |      |\n| Nix         |         | ✅   | ✅   |"
+          },
+          {
+            "id": "e6eccf51e672dec284fa7197",
+            "text": "```sh\nnix profile install nixpkgs#llama-cpp\n```\n\nFor flake enabled installs.\n\nOr\n\n```sh\nnix-env --file '<nixpkgs>' --install --attr llama-cpp\n```\n\nFor non-flake enabled installs.\n\nThis expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164)."
+          },
+          {
+            "id": "b11f37d17e6310fafb73603e",
+            "text": "conda-forge provides builds for:\n - CUDA (Windows and Linux)\n - Vulkan (Windows and Linux)\n - Apple Metal (macOS)\n\n```sh\nconda install -c conda-forge llama.cpp\n```\n\n```sh\nmamba install -c conda-forge llama.cpp\n```\n\n```sh\n# Project-local installation\npixi add llama.cpp\n\n# Global installation\npixi global install llama.cpp\n```\n\nThis distribution is managed on [`conda-forge/llama.cpp-feedstock`](https://github.com/conda-forge/llama.cpp-feedstock/).\n\nShall you have any problems, please open an issue on [its issue tracker](https://github.com/conda-forge/llama.cpp-feedstock/issues)."
+          },
+          {
+            "id": "bd56dd30f7f99911dee76d2b",
+            "text": "```sh\nsudo port install llama.cpp\n```\n\nSee also: https://ports.macports.org/port/llama.cpp/details/"
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 0,
+      "selector_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-02",
+    "cohort": "software",
+    "question": "What command installs llama.cpp through Homebrew?",
+    "requirements": [
+      [
+        "f9b5ba9d46019d19151f1509"
+      ]
+    ],
+    "previous_four": [
+      "c212dbb4736772965720ec40",
+      "f9b5ba9d46019d19151f1509",
+      "e6eccf51e672dec284fa7197",
+      "bd56dd30f7f99911dee76d2b"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "c212dbb4736772965720ec40",
+          "f9b5ba9d46019d19151f1509",
+          "e6eccf51e672dec284fa7197",
+          "bd56dd30f7f99911dee76d2b",
+          "27e38933d9cc3c487c977081"
+        ],
+        "prompt_tokens": 569,
+        "prompt_sha256": "8421959221703c31174790fffeb83b480471906d2845fb8b44c5693675d8d317",
+        "output_cap": 5415,
+        "evidence": [
+          {
+            "id": "c212dbb4736772965720ec40",
+            "text": "| Install via | Windows | Mac  | Linux |\n|-------------|---------|------|-------|\n| conda-forge | ✅      | ✅   | ✅   |\n| Winget      | ✅      |      |      |\n| Homebrew    |         | ✅   | ✅   |\n| MacPorts    |         | ✅   |      |\n| Nix         |         | ✅   | ✅   |"
+          },
+          {
+            "id": "f9b5ba9d46019d19151f1509",
+            "text": "```sh\nbrew install llama.cpp\n```\n\nThe formula is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/discussions/7668"
+          },
+          {
+            "id": "e6eccf51e672dec284fa7197",
+            "text": "```sh\nnix profile install nixpkgs#llama-cpp\n```\n\nFor flake enabled installs.\n\nOr\n\n```sh\nnix-env --file '<nixpkgs>' --install --attr llama-cpp\n```\n\nFor non-flake enabled installs.\n\nThis expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164)."
+          },
+          {
+            "id": "bd56dd30f7f99911dee76d2b",
+            "text": "```sh\nsudo port install llama.cpp\n```\n\nSee also: https://ports.macports.org/port/llama.cpp/details/"
+          },
+          {
+            "id": "27e38933d9cc3c487c977081",
+            "text": "```sh\nwinget install llama.cpp\n```\n\nThe package is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/issues/8188"
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 141,
+        "prompt_sha256": "c635a56a2346a4477e523d7aeb284a2c30907421ef531d094beefe1532ab05a0",
+        "output_cap": 5843,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "c212dbb4736772965720ec40",
+          "f9b5ba9d46019d19151f1509",
+          "e6eccf51e672dec284fa7197",
+          "bd56dd30f7f99911dee76d2b",
+          "27e38933d9cc3c487c977081"
+        ],
+        "prompt_tokens": 569,
+        "prompt_sha256": "8421959221703c31174790fffeb83b480471906d2845fb8b44c5693675d8d317",
+        "output_cap": 5415,
+        "evidence": [
+          {
+            "id": "c212dbb4736772965720ec40",
+            "text": "| Install via | Windows | Mac  | Linux |\n|-------------|---------|------|-------|\n| conda-forge | ✅      | ✅   | ✅   |\n| Winget      | ✅      |      |      |\n| Homebrew    |         | ✅   | ✅   |\n| MacPorts    |         | ✅   |      |\n| Nix         |         | ✅   | ✅   |"
+          },
+          {
+            "id": "f9b5ba9d46019d19151f1509",
+            "text": "```sh\nbrew install llama.cpp\n```\n\nThe formula is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/discussions/7668"
+          },
+          {
+            "id": "e6eccf51e672dec284fa7197",
+            "text": "```sh\nnix profile install nixpkgs#llama-cpp\n```\n\nFor flake enabled installs.\n\nOr\n\n```sh\nnix-env --file '<nixpkgs>' --install --attr llama-cpp\n```\n\nFor non-flake enabled installs.\n\nThis expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164)."
+          },
+          {
+            "id": "bd56dd30f7f99911dee76d2b",
+            "text": "```sh\nsudo port install llama.cpp\n```\n\nSee also: https://ports.macports.org/port/llama.cpp/details/"
+          },
+          {
+            "id": "27e38933d9cc3c487c977081",
+            "text": "```sh\nwinget install llama.cpp\n```\n\nThe package is automatically updated with new `llama.cpp` releases. More info: https://github.com/ggml-org/llama.cpp/issues/8188"
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 0,
+      "selector_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-03",
+    "cohort": "software",
+    "question": "What is the CUDA configuration flag for a local OpenBLAS build on a CPU-only machine?",
+    "requirements": [],
+    "previous_four": [
+      "8684b0021969bff97b30b212",
+      "723f6ee1b8d9554070914a66",
+      "e1bd908fa15c45d358fb0da3"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 150,
+        "prompt_sha256": "605077316a677f25094ef71227e286995de02f11e00990ffafd14f2bd88e894c",
+        "output_cap": 5834,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 150,
+        "prompt_sha256": "605077316a677f25094ef71227e286995de02f11e00990ffafd14f2bd88e894c",
+        "output_cap": 5834,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 150,
+        "prompt_sha256": "605077316a677f25094ef71227e286995de02f11e00990ffafd14f2bd88e894c",
+        "output_cap": 5834,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": null,
+    "recall6": null
+  },
+  {
+    "id": "SW-04",
+    "cohort": "software",
+    "question": "How can I configure a CPU-only build to use OpenBLAS?",
+    "requirements": [
+      [
+        "8684b0021969bff97b30b212"
+      ]
+    ],
+    "previous_four": [
+      "8684b0021969bff97b30b212",
+      "fbe2d63a856dd50f3f1a7e5b",
+      "45fce29f7be5e729695edd5f",
+      "8168df419e5c102cad974ec2"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 144,
+        "prompt_sha256": "0a8ab0eeb08bfb73902cb95b7989df1b0cd2cdb7e4f10d237497916def0ec5c5",
+        "output_cap": 5840,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 144,
+        "prompt_sha256": "0a8ab0eeb08bfb73902cb95b7989df1b0cd2cdb7e4f10d237497916def0ec5c5",
+        "output_cap": 5840,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 144,
+        "prompt_sha256": "0a8ab0eeb08bfb73902cb95b7989df1b0cd2cdb7e4f10d237497916def0ec5c5",
+        "output_cap": 5840,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-05",
+    "cohort": "software",
+    "question": "How can I target two different NVIDIA compute capabilities in one CMake build?",
+    "requirements": [
+      [
+        "35b4da26641cef771ba41129"
+      ]
+    ],
+    "previous_four": [
+      "95983c11bd1455440f3f0bff",
+      "35b4da26641cef771ba41129",
+      "8a1905325c8b5204dbed751d",
+      "6c5a389e21f9078866865d90"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 147,
+        "prompt_sha256": "890b804bcc48b71988bb87bf147a13c219db8014d8ecb21a251c3afee21fa16b",
+        "output_cap": 5837,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 147,
+        "prompt_sha256": "890b804bcc48b71988bb87bf147a13c219db8014d8ecb21a251c3afee21fa16b",
+        "output_cap": 5837,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 147,
+        "prompt_sha256": "890b804bcc48b71988bb87bf147a13c219db8014d8ecb21a251c3afee21fa16b",
+        "output_cap": 5837,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-06",
+    "cohort": "software",
+    "question": "In pipeline parallel mode, which card owns each layer’s cache?",
+    "requirements": [
+      [
+        "22c940786f921db031768f09"
+      ]
+    ],
+    "previous_four": [
+      "2bd5af9d9fc8fd70900024a4",
+      "22c940786f921db031768f09",
+      "35bb4459b998886fc69e3a6f",
+      "900039f2200b94e7e0091217"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 143,
+        "prompt_sha256": "fc95334544a065eeaa1aab81f415ec7812a8a32ba1da4bb6067861fd01131a01",
+        "output_cap": 5841,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 143,
+        "prompt_sha256": "fc95334544a065eeaa1aab81f415ec7812a8a32ba1da4bb6067861fd01131a01",
+        "output_cap": 5841,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 143,
+        "prompt_sha256": "fc95334544a065eeaa1aab81f415ec7812a8a32ba1da4bb6067861fd01131a01",
+        "output_cap": 5841,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-07",
+    "cohort": "software",
+    "question": "Which single-GPU selection flag should I use, and how do I hide the first CUDA device from llama.cpp?",
+    "requirements": [
+      [
+        "22c940786f921db031768f09"
+      ],
+      [
+        "6b415808cd52b82b4dbd2ae8"
+      ]
+    ],
+    "previous_four": [
+      "6b415808cd52b82b4dbd2ae8",
+      "3bd22857fdfe584c4870eaf8",
+      "2875ad3d9ea15abc0c3b70a5",
+      "22c940786f921db031768f09"
+    ],
+    "parts": [
+      "Which single-GPU selection flag should I use",
+      "how do I hide the first CUDA device from llama.cpp?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "6b415808cd52b82b4dbd2ae8",
+          "fbd868d4857029bf821cfe3a",
+          "7645c83b3cb995fc039c340e",
+          "786c24381c0e0581db9258b7",
+          "74322cc284ef9b4f78f94750"
+        ],
+        "prompt_tokens": 1010,
+        "prompt_sha256": "cecfeb75aad2e84a803db9d797eeffc471d9c9a96fe2ed0c7645d4de394e62c9",
+        "output_cap": 4974,
+        "evidence": [
+          {
+            "id": "6b415808cd52b82b4dbd2ae8",
+            "text": "You may set the [cuda environmental variables](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#env-vars) at runtime.\n\n```bash\n# Use `CUDA_VISIBLE_DEVICES` to hide the first compute device.\nCUDA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```"
+          },
+          {
+            "id": "fbd868d4857029bf821cfe3a",
+            "text": "If `nvcc` cannot detect your gpu, you may get compile warnings such as:\n ```text\nnvcc warning : Cannot find valid GPU for '-arch=native', default arch is used\n```\n\nOne option is to do a non-native build as described above.\nHowever, this will result in a large binary that takes a long time to compile.\nAlternatively it is also possible to explicitly specify CUDA architectures.\nThis may also make sense for a non-native build, for that one should look at the logic in `ggml/src/ggml-cuda/CMakeLists.txt` as a starting point.\n\nTo override the default CUDA architectures:"
+          },
+          {
+            "id": "7645c83b3cb995fc039c340e",
+            "text": "The GPU may still be used to accelerate some parts of the computation even when using the `-ngl 0` option. You can fully disable GPU acceleration by using `--device none`.\n\nIn most cases, it is possible to build and use multiple backends at the same time. For example, you can build llama.cpp with both CUDA and Vulkan support by using the `-DGGML_CUDA=ON -DGGML_VULKAN=ON` options with CMake. At runtime, you can specify which backend devices to use with the `--device` option. To see a list of available devices, use the `--list-devices` option.\n\nBackends can be built as dynamic libraries that can be loaded dynamically at runtime. This allows you to use the same llama.cpp binary on different machines with different GPUs. To enable this feature, use the `GGML_BACKEND_DL` option when building."
+          },
+          {
+            "id": "786c24381c0e0581db9258b7",
+            "text": "You may set the [musa environmental variables](https://docs.mthreads.com/musa-sdk/musa-sdk-doc-online/programming_guide/Z%E9%99%84%E5%BD%95/) at runtime.\n\n```bash\n# Use `MUSA_VISIBLE_DEVICES` to hide the first compute device.\nMUSA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```"
+          },
+          {
+            "id": "74322cc284ef9b4f78f94750",
+            "text": "Second, after verifying that you have followed all of the SDK installation/setup steps, use this command to make sure before proceeding:\n```bash\nvulkaninfo\n```\n\nThen, assuming you have `cd` into your llama.cpp folder and there are no errors with running `vulkaninfo`, you can proceed to build llama.cpp using the CMake commands below:\n```bash\ncmake -B build -DGGML_VULKAN=1\ncmake --build build --config Release\n```\n\nFinally, after finishing your build, you should be able to do something like this:\n```bash\n# Test the output binary\n# \"-ngl 99\" should offload all of the layers to GPU for most (if not all) models.\n./build/bin/llama-cli -m \"PATH_TO_MODEL\" -p \"Hi you how are you\" -ngl 99\n\n# You should see in the output, ggml_vulkan detected your GPU. For example:\n# ggml_vulkan: Using Intel(R) Graphics (ADL GT2) | uma: 1 | fp16: 1 | warp size: 32\n```"
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 154,
+        "prompt_sha256": "fb170672ed4bad299e87eaf53e9e37f08d1e4f59355e8dc84784b6b771833bed",
+        "output_cap": 5830,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "6b415808cd52b82b4dbd2ae8",
+          "fbd868d4857029bf821cfe3a",
+          "7645c83b3cb995fc039c340e",
+          "786c24381c0e0581db9258b7",
+          "74322cc284ef9b4f78f94750"
+        ],
+        "prompt_tokens": 1010,
+        "prompt_sha256": "cecfeb75aad2e84a803db9d797eeffc471d9c9a96fe2ed0c7645d4de394e62c9",
+        "output_cap": 4974,
+        "evidence": [
+          {
+            "id": "6b415808cd52b82b4dbd2ae8",
+            "text": "You may set the [cuda environmental variables](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#env-vars) at runtime.\n\n```bash\n# Use `CUDA_VISIBLE_DEVICES` to hide the first compute device.\nCUDA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```"
+          },
+          {
+            "id": "fbd868d4857029bf821cfe3a",
+            "text": "If `nvcc` cannot detect your gpu, you may get compile warnings such as:\n ```text\nnvcc warning : Cannot find valid GPU for '-arch=native', default arch is used\n```\n\nOne option is to do a non-native build as described above.\nHowever, this will result in a large binary that takes a long time to compile.\nAlternatively it is also possible to explicitly specify CUDA architectures.\nThis may also make sense for a non-native build, for that one should look at the logic in `ggml/src/ggml-cuda/CMakeLists.txt` as a starting point.\n\nTo override the default CUDA architectures:"
+          },
+          {
+            "id": "7645c83b3cb995fc039c340e",
+            "text": "The GPU may still be used to accelerate some parts of the computation even when using the `-ngl 0` option. You can fully disable GPU acceleration by using `--device none`.\n\nIn most cases, it is possible to build and use multiple backends at the same time. For example, you can build llama.cpp with both CUDA and Vulkan support by using the `-DGGML_CUDA=ON -DGGML_VULKAN=ON` options with CMake. At runtime, you can specify which backend devices to use with the `--device` option. To see a list of available devices, use the `--list-devices` option.\n\nBackends can be built as dynamic libraries that can be loaded dynamically at runtime. This allows you to use the same llama.cpp binary on different machines with different GPUs. To enable this feature, use the `GGML_BACKEND_DL` option when building."
+          },
+          {
+            "id": "786c24381c0e0581db9258b7",
+            "text": "You may set the [musa environmental variables](https://docs.mthreads.com/musa-sdk/musa-sdk-doc-online/programming_guide/Z%E9%99%84%E5%BD%95/) at runtime.\n\n```bash\n# Use `MUSA_VISIBLE_DEVICES` to hide the first compute device.\nMUSA_VISIBLE_DEVICES=\"-0\" ./build/bin/llama-server --model /srv/models/llama.gguf\n```"
+          },
+          {
+            "id": "74322cc284ef9b4f78f94750",
+            "text": "Second, after verifying that you have followed all of the SDK installation/setup steps, use this command to make sure before proceeding:\n```bash\nvulkaninfo\n```\n\nThen, assuming you have `cd` into your llama.cpp folder and there are no errors with running `vulkaninfo`, you can proceed to build llama.cpp using the CMake commands below:\n```bash\ncmake -B build -DGGML_VULKAN=1\ncmake --build build --config Release\n```\n\nFinally, after finishing your build, you should be able to do something like this:\n```bash\n# Test the output binary\n# \"-ngl 99\" should offload all of the layers to GPU for most (if not all) models.\n./build/bin/llama-cli -m \"PATH_TO_MODEL\" -p \"Hi you how are you\" -ngl 99\n\n# You should see in the output, ggml_vulkan detected your GPU. For example:\n# ggml_vulkan: Using Intel(R) Graphics (ADL GT2) | uma: 1 | fp16: 1 | warp size: 32\n```"
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 1,
+      "four_same_prefill": 0,
+      "selector_six": 1
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-08",
+    "cohort": "software",
+    "question": "How do I remove the development suffix when building a release, and which script installs official prebuilt release binaries?",
+    "requirements": [
+      [
+        "4f3bde942d89910974788405"
+      ],
+      [
+        "06ae32e92cfe12f097456b30"
+      ]
+    ],
+    "previous_four": [
+      "4f3bde942d89910974788405",
+      "06ae32e92cfe12f097456b30",
+      "e1e46ec84f4593d3601c733d",
+      "c088fca8b4d8d5d032bebf6c"
+    ],
+    "parts": [
+      "How do I remove the development suffix when building a release",
+      "which script installs official prebuilt release binaries?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "4f3bde942d89910974788405",
+          "06ae32e92cfe12f097456b30",
+          "e1e46ec84f4593d3601c733d",
+          "e6c56d5ddb1febc980896f81",
+          "496f19587f27f769817e3eec"
+        ],
+        "prompt_tokens": 767,
+        "prompt_sha256": "75f4d0b3fe5ab279203a856d1de9ce23c18a77f1c898e7d931c73254e09b4d08",
+        "output_cap": 5217,
+        "evidence": [
+          {
+            "id": "4f3bde942d89910974788405",
+            "text": "By default, `LLAMA_BUILD_IS_DEV=ON` which appends a `-dev` suffix to `LLAMA_VERSION`,\nmarking the build as a nightly/development build. Distributors building from a\nrelease tag must pass `-DLLAMA_BUILD_IS_DEV=OFF` to produce a clean version string\n(e.g. `0.1.0` instead of `0.1.0-dev`)."
+          },
+          {
+            "id": "06ae32e92cfe12f097456b30",
+            "text": "Currently releases are not published to github releases, only nightly/development\nbuilds are available there. The way users can access releases are using the following\nchannels:\n\n- **llama-install.sh**  — downloads pre-built binaries built from the release tag.\n- **Package managers**  — consume the git tag directly.\n- **Build from source** — users clone the repo and check out the tag."
+          },
+          {
+            "id": "e1e46ec84f4593d3601c733d",
+            "text": "Releases are created by running the [make-release](.github/workflows/make-release.yml)\nwhich is a manual workflow.\n\nThe workflow runs against the branch selected in the \"Run workflow\" dialog\n(default `master`) and takes an optional `commit` SHA. When a commit is given,\nthe workflow validates that the commit belongs to the branch and is not older\nthan 3 days from the branch HEAD, then releases that commit instead of the\nbranch HEAD.\n\nThe workflow creates an annotated git tag (e.g. `v0.1.0`) and pushes it to the\nremote. No GitHub Release object is created, the tag is the release artifact."
+          },
+          {
+            "id": "e6c56d5ddb1febc980896f81",
+            "text": "| Change type | Version component |\n|---|---|\n| Breaking change to the public C API (`include/llama.h`)         | `MAJOR` |\n| Backward-compatible features, model support, or API addition    | `MINOR` |\n| Bug fix with no API change                                      | `PATCH` |\n\nThe version is set in the three variables at the top of the root `CMakeLists.txt`:\n\n```cmake\nset(LLAMA_VERSION_MAJOR 0)\nset(LLAMA_VERSION_MINOR 1)\nset(LLAMA_VERSION_PATCH 0)\n```\n\n_A version bump should be included in the PR that introduces the change, or in a\ndedicated bump commit merged before the release is cut._\n\n_TODO: add PR labels (`semver: patch`, `semver: minor`, `semver: major`) to help\nidentify which PRs require a version bump before cutting a release._"
+          },
+          {
+            "id": "496f19587f27f769817e3eec",
+            "text": "llama.cpp uses [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`)."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 154,
+        "prompt_sha256": "073a358c7ae5cf1b57397b5e7039334fe18641f911dd3af033d6fffef370980b",
+        "output_cap": 5830,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "4f3bde942d89910974788405",
+          "06ae32e92cfe12f097456b30",
+          "e1e46ec84f4593d3601c733d",
+          "e6c56d5ddb1febc980896f81",
+          "496f19587f27f769817e3eec"
+        ],
+        "prompt_tokens": 767,
+        "prompt_sha256": "75f4d0b3fe5ab279203a856d1de9ce23c18a77f1c898e7d931c73254e09b4d08",
+        "output_cap": 5217,
+        "evidence": [
+          {
+            "id": "4f3bde942d89910974788405",
+            "text": "By default, `LLAMA_BUILD_IS_DEV=ON` which appends a `-dev` suffix to `LLAMA_VERSION`,\nmarking the build as a nightly/development build. Distributors building from a\nrelease tag must pass `-DLLAMA_BUILD_IS_DEV=OFF` to produce a clean version string\n(e.g. `0.1.0` instead of `0.1.0-dev`)."
+          },
+          {
+            "id": "06ae32e92cfe12f097456b30",
+            "text": "Currently releases are not published to github releases, only nightly/development\nbuilds are available there. The way users can access releases are using the following\nchannels:\n\n- **llama-install.sh**  — downloads pre-built binaries built from the release tag.\n- **Package managers**  — consume the git tag directly.\n- **Build from source** — users clone the repo and check out the tag."
+          },
+          {
+            "id": "e1e46ec84f4593d3601c733d",
+            "text": "Releases are created by running the [make-release](.github/workflows/make-release.yml)\nwhich is a manual workflow.\n\nThe workflow runs against the branch selected in the \"Run workflow\" dialog\n(default `master`) and takes an optional `commit` SHA. When a commit is given,\nthe workflow validates that the commit belongs to the branch and is not older\nthan 3 days from the branch HEAD, then releases that commit instead of the\nbranch HEAD.\n\nThe workflow creates an annotated git tag (e.g. `v0.1.0`) and pushes it to the\nremote. No GitHub Release object is created, the tag is the release artifact."
+          },
+          {
+            "id": "e6c56d5ddb1febc980896f81",
+            "text": "| Change type | Version component |\n|---|---|\n| Breaking change to the public C API (`include/llama.h`)         | `MAJOR` |\n| Backward-compatible features, model support, or API addition    | `MINOR` |\n| Bug fix with no API change                                      | `PATCH` |\n\nThe version is set in the three variables at the top of the root `CMakeLists.txt`:\n\n```cmake\nset(LLAMA_VERSION_MAJOR 0)\nset(LLAMA_VERSION_MINOR 1)\nset(LLAMA_VERSION_PATCH 0)\n```\n\n_A version bump should be included in the PR that introduces the change, or in a\ndedicated bump commit merged before the release is cut._\n\n_TODO: add PR labels (`semver: patch`, `semver: minor`, `semver: major`) to help\nidentify which PRs require a version bump before cutting a release._"
+          },
+          {
+            "id": "496f19587f27f769817e3eec",
+            "text": "llama.cpp uses [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`)."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 0,
+      "selector_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-09",
+    "cohort": "software",
+    "question": "For speculative decoding without a draft model, how do I require an n-gram to have been seen repeatedly before using it?",
+    "requirements": [
+      [
+        "ad8c7a567112f78529716c23",
+        "eee1e4beeae004163be5ce94",
+        "3903226652e24e07da6230b1"
+      ]
+    ],
+    "previous_four": [
+      "deedde2e81755a0053893f2a",
+      "b8632c7affe8036cd4f3ab87",
+      "68ce3e4e3a7299237b9eb421",
+      "2c4eade05960fd903cde9844"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 156,
+        "prompt_sha256": "491e711273d887fbc36c1a839e245f28456509be507b810d82060c30bd60e1d2",
+        "output_cap": 5828,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 156,
+        "prompt_sha256": "491e711273d887fbc36c1a839e245f28456509be507b810d82060c30bd60e1d2",
+        "output_cap": 5828,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 156,
+        "prompt_sha256": "491e711273d887fbc36c1a839e245f28456509be507b810d82060c30bd60e1d2",
+        "output_cap": 5828,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 0.0,
+    "recall6": 0.0
+  },
+  {
+    "id": "SW-10",
+    "cohort": "software",
+    "question": "Can the n-gram cache load statistics from another file?",
+    "requirements": [
+      [
+        "68ce3e4e3a7299237b9eb421"
+      ]
+    ],
+    "previous_four": [
+      "68ce3e4e3a7299237b9eb421",
+      "deedde2e81755a0053893f2a",
+      "d26c202baa49eecd28de5343"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 142,
+        "prompt_sha256": "2c2928c5c19ada0faddeb32c29ee423a377c397ecdb35d34015f9f011243c16d",
+        "output_cap": 5842,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 142,
+        "prompt_sha256": "2c2928c5c19ada0faddeb32c29ee423a377c397ecdb35d34015f9f011243c16d",
+        "output_cap": 5842,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 142,
+        "prompt_sha256": "2c2928c5c19ada0faddeb32c29ee423a377c397ecdb35d34015f9f011243c16d",
+        "output_cap": 5842,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-11",
+    "cohort": "software",
+    "question": "Where can I put a system-wide Windows INI configuration, and does a command-line option override it?",
+    "requirements": [
+      [
+        "b8450113a85c9510ba364d29"
+      ],
+      [
+        "b8450113a85c9510ba364d29"
+      ]
+    ],
+    "previous_four": [
+      "b8450113a85c9510ba364d29",
+      "4bc2f78a7ae7720ff3cd4e75",
+      "14fd259cc47b5e1e86f09ad2",
+      "8168df419e5c102cad974ec2"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "b8450113a85c9510ba364d29",
+          "4bc2f78a7ae7720ff3cd4e75",
+          "a4899fef88102c5698c17048",
+          "8168df419e5c102cad974ec2",
+          "0e0fec2d2ca255acd23f4f05",
+          "1c323c40335c036843a60d49"
+        ],
+        "prompt_tokens": 1399,
+        "prompt_sha256": "56cf1f4675c4625d6c26be96a851c34f0833595f4d57689e3b9014f42d0a7ac4",
+        "output_cap": 4585,
+        "evidence": [
+          {
+            "id": "b8450113a85c9510ba364d29",
+            "text": "The system-level config, added in PR [#26118](https://github.com/ggml-org/llama.cpp/pull/26118), allows sharing the same set of options among multiple tools and examples. Unlike the sections above, it is not limited to the server.\n\nThese files are loaded on startup if present. A later file overrides an earlier one:\n1. System-wide: `/etc/llama.cpp/config.ini` (or `%PROGRAMDATA%\\llama.cpp\\config.ini` on Windows)\n2. User-level: `$XDG_CONFIG_HOME/llama.cpp/config.ini`, `~/.config/llama.cpp/config.ini` by default (or `%APPDATA%\\llama.cpp\\config.ini` on Windows)\n\nThe config file is applied first, then its options are overridden by ENV variables, CLI arguments and model presets (in router mode)."
+          },
+          {
+            "id": "4bc2f78a7ae7720ff3cd4e75",
+            "text": "Note:\n- Only the `[*]` and default sections are used; options written before any section header belong to \"default. Named sections are ignored\n- Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it\n- `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected"
+          },
+          {
+            "id": "a4899fef88102c5698c17048",
+            "text": "> [!IMPORTANT]\n>\n> Please only use presets that you can trust! Unknown presets may be unsafe\n\nYou can push your preset to Hugging Face Hub and share with other users by:\n1. Creating an empty model repository on Hugging Face\n2. Creating a `preset.ini` file in the root directory of the repository\n\nExample of a `preset.ini`:\n\n```ini\n[*]\nctx-size             = 0\nmmap                 = 1\nkv-unified           = 1\nparallel             = 4\nspec-default         = 1\n\n[Qwen3.5-4B]\nhf                   = unsloth/Qwen3.5-4B-GGUF:Q4_K_M\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\n\n[gpt-oss-120b-hf]\nhf                   = ggml-org/gpt-oss-120b-GGUF\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nThe preset will be loaded similarly to the `--models-preset` option. Therefore, you can also override certain params via CLI arguments:\n\n```sh\n# Force temp = 0.1, overriding the preset value\nllama-cli -hf username/my-preset --temp 0.1\n```"
+          },
+          {
+            "id": "8168df419e5c102cad974ec2",
+            "text": "When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details."
+          },
+          {
+            "id": "0e0fec2d2ca255acd23f4f05",
+            "text": "If you want to define multiple preset configurations for one or more GGUF models, you can create a blank HF repo containing a single `preset.ini` file that references the actual model(s):\n\n```ini\n[*]\nmmap = 1\n\n[gpt-oss-20b-hf]\nhf          = ggml-org/gpt-oss-20b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n\n[gpt-oss-120b-hf]\nhf          = ggml-org/gpt-oss-120b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nYou can then use it via `llama-cli` or `llama-server`, example:\n\n```sh\nllama-server -hf user/repo:gpt-oss-120b-hf\n```\n\nPlease make sure to provide the correct `hf-repo` for each child preset. Otherwise, you may get error: `The specified tag is not a valid quantization scheme.`"
+          },
+          {
+            "id": "1c323c40335c036843a60d49",
+            "text": "The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 150,
+        "prompt_sha256": "163ac97da80320f38ccec15b989b2340693acdf28743982247b969b8c216b0da",
+        "output_cap": 5834,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "b8450113a85c9510ba364d29",
+          "4bc2f78a7ae7720ff3cd4e75",
+          "a4899fef88102c5698c17048",
+          "8168df419e5c102cad974ec2",
+          "0e0fec2d2ca255acd23f4f05",
+          "1c323c40335c036843a60d49"
+        ],
+        "prompt_tokens": 1399,
+        "prompt_sha256": "56cf1f4675c4625d6c26be96a851c34f0833595f4d57689e3b9014f42d0a7ac4",
+        "output_cap": 4585,
+        "evidence": [
+          {
+            "id": "b8450113a85c9510ba364d29",
+            "text": "The system-level config, added in PR [#26118](https://github.com/ggml-org/llama.cpp/pull/26118), allows sharing the same set of options among multiple tools and examples. Unlike the sections above, it is not limited to the server.\n\nThese files are loaded on startup if present. A later file overrides an earlier one:\n1. System-wide: `/etc/llama.cpp/config.ini` (or `%PROGRAMDATA%\\llama.cpp\\config.ini` on Windows)\n2. User-level: `$XDG_CONFIG_HOME/llama.cpp/config.ini`, `~/.config/llama.cpp/config.ini` by default (or `%APPDATA%\\llama.cpp\\config.ini` on Windows)\n\nThe config file is applied first, then its options are overridden by ENV variables, CLI arguments and model presets (in router mode)."
+          },
+          {
+            "id": "4bc2f78a7ae7720ff3cd4e75",
+            "text": "Note:\n- Only the `[*]` and default sections are used; options written before any section header belong to \"default. Named sections are ignored\n- Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it\n- `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected"
+          },
+          {
+            "id": "a4899fef88102c5698c17048",
+            "text": "> [!IMPORTANT]\n>\n> Please only use presets that you can trust! Unknown presets may be unsafe\n\nYou can push your preset to Hugging Face Hub and share with other users by:\n1. Creating an empty model repository on Hugging Face\n2. Creating a `preset.ini` file in the root directory of the repository\n\nExample of a `preset.ini`:\n\n```ini\n[*]\nctx-size             = 0\nmmap                 = 1\nkv-unified           = 1\nparallel             = 4\nspec-default         = 1\n\n[Qwen3.5-4B]\nhf                   = unsloth/Qwen3.5-4B-GGUF:Q4_K_M\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\n\n[gpt-oss-120b-hf]\nhf                   = ggml-org/gpt-oss-120b-GGUF\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nThe preset will be loaded similarly to the `--models-preset` option. Therefore, you can also override certain params via CLI arguments:\n\n```sh\n# Force temp = 0.1, overriding the preset value\nllama-cli -hf username/my-preset --temp 0.1\n```"
+          },
+          {
+            "id": "8168df419e5c102cad974ec2",
+            "text": "When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details."
+          },
+          {
+            "id": "0e0fec2d2ca255acd23f4f05",
+            "text": "If you want to define multiple preset configurations for one or more GGUF models, you can create a blank HF repo containing a single `preset.ini` file that references the actual model(s):\n\n```ini\n[*]\nmmap = 1\n\n[gpt-oss-20b-hf]\nhf          = ggml-org/gpt-oss-20b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n\n[gpt-oss-120b-hf]\nhf          = ggml-org/gpt-oss-120b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nYou can then use it via `llama-cli` or `llama-server`, example:\n\n```sh\nllama-server -hf user/repo:gpt-oss-120b-hf\n```\n\nPlease make sure to provide the correct `hf-repo` for each child preset. Otherwise, you may get error: `The specified tag is not a valid quantization scheme.`"
+          },
+          {
+            "id": "1c323c40335c036843a60d49",
+            "text": "The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 0,
+      "selector_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-12",
+    "cohort": "software",
+    "question": "How can I select a named Hugging Face preset for llama-server, and where is the user-level configuration on Windows?",
+    "requirements": [
+      [
+        "0e0fec2d2ca255acd23f4f05"
+      ],
+      [
+        "b8450113a85c9510ba364d29"
+      ]
+    ],
+    "previous_four": [
+      "a4899fef88102c5698c17048"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "a4899fef88102c5698c17048",
+          "0e0fec2d2ca255acd23f4f05",
+          "b8450113a85c9510ba364d29",
+          "4bc2f78a7ae7720ff3cd4e75",
+          "8168df419e5c102cad974ec2",
+          "1c323c40335c036843a60d49"
+        ],
+        "prompt_tokens": 1404,
+        "prompt_sha256": "68322d52e967f4206acf4cae899a2907fa59661771607c5d3c67789d31702a5c",
+        "output_cap": 4580,
+        "evidence": [
+          {
+            "id": "a4899fef88102c5698c17048",
+            "text": "> [!IMPORTANT]\n>\n> Please only use presets that you can trust! Unknown presets may be unsafe\n\nYou can push your preset to Hugging Face Hub and share with other users by:\n1. Creating an empty model repository on Hugging Face\n2. Creating a `preset.ini` file in the root directory of the repository\n\nExample of a `preset.ini`:\n\n```ini\n[*]\nctx-size             = 0\nmmap                 = 1\nkv-unified           = 1\nparallel             = 4\nspec-default         = 1\n\n[Qwen3.5-4B]\nhf                   = unsloth/Qwen3.5-4B-GGUF:Q4_K_M\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\n\n[gpt-oss-120b-hf]\nhf                   = ggml-org/gpt-oss-120b-GGUF\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nThe preset will be loaded similarly to the `--models-preset` option. Therefore, you can also override certain params via CLI arguments:\n\n```sh\n# Force temp = 0.1, overriding the preset value\nllama-cli -hf username/my-preset --temp 0.1\n```"
+          },
+          {
+            "id": "0e0fec2d2ca255acd23f4f05",
+            "text": "If you want to define multiple preset configurations for one or more GGUF models, you can create a blank HF repo containing a single `preset.ini` file that references the actual model(s):\n\n```ini\n[*]\nmmap = 1\n\n[gpt-oss-20b-hf]\nhf          = ggml-org/gpt-oss-20b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n\n[gpt-oss-120b-hf]\nhf          = ggml-org/gpt-oss-120b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nYou can then use it via `llama-cli` or `llama-server`, example:\n\n```sh\nllama-server -hf user/repo:gpt-oss-120b-hf\n```\n\nPlease make sure to provide the correct `hf-repo` for each child preset. Otherwise, you may get error: `The specified tag is not a valid quantization scheme.`"
+          },
+          {
+            "id": "b8450113a85c9510ba364d29",
+            "text": "The system-level config, added in PR [#26118](https://github.com/ggml-org/llama.cpp/pull/26118), allows sharing the same set of options among multiple tools and examples. Unlike the sections above, it is not limited to the server.\n\nThese files are loaded on startup if present. A later file overrides an earlier one:\n1. System-wide: `/etc/llama.cpp/config.ini` (or `%PROGRAMDATA%\\llama.cpp\\config.ini` on Windows)\n2. User-level: `$XDG_CONFIG_HOME/llama.cpp/config.ini`, `~/.config/llama.cpp/config.ini` by default (or `%APPDATA%\\llama.cpp\\config.ini` on Windows)\n\nThe config file is applied first, then its options are overridden by ENV variables, CLI arguments and model presets (in router mode)."
+          },
+          {
+            "id": "4bc2f78a7ae7720ff3cd4e75",
+            "text": "Note:\n- Only the `[*]` and default sections are used; options written before any section header belong to \"default. Named sections are ignored\n- Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it\n- `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected"
+          },
+          {
+            "id": "8168df419e5c102cad974ec2",
+            "text": "When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details."
+          },
+          {
+            "id": "1c323c40335c036843a60d49",
+            "text": "The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 155,
+        "prompt_sha256": "b7fd6620fa2073e913b40c15162d9f0ccd8fbf141b74ad7c9feb6bf89fce62e8",
+        "output_cap": 5829,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [
+          "a4899fef88102c5698c17048",
+          "0e0fec2d2ca255acd23f4f05",
+          "b8450113a85c9510ba364d29",
+          "4bc2f78a7ae7720ff3cd4e75",
+          "8168df419e5c102cad974ec2",
+          "1c323c40335c036843a60d49"
+        ],
+        "prompt_tokens": 1404,
+        "prompt_sha256": "68322d52e967f4206acf4cae899a2907fa59661771607c5d3c67789d31702a5c",
+        "output_cap": 4580,
+        "evidence": [
+          {
+            "id": "a4899fef88102c5698c17048",
+            "text": "> [!IMPORTANT]\n>\n> Please only use presets that you can trust! Unknown presets may be unsafe\n\nYou can push your preset to Hugging Face Hub and share with other users by:\n1. Creating an empty model repository on Hugging Face\n2. Creating a `preset.ini` file in the root directory of the repository\n\nExample of a `preset.ini`:\n\n```ini\n[*]\nctx-size             = 0\nmmap                 = 1\nkv-unified           = 1\nparallel             = 4\nspec-default         = 1\n\n[Qwen3.5-4B]\nhf                   = unsloth/Qwen3.5-4B-GGUF:Q4_K_M\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\n\n[gpt-oss-120b-hf]\nhf                   = ggml-org/gpt-oss-120b-GGUF\nctx-size             = 262144\nbatch-size           = 2048\nubatch-size          = 2048\ntop-p                = 1.0\ntop-k                = 0\nmin-p                = 0.01\ntemp                 = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nThe preset will be loaded similarly to the `--models-preset` option. Therefore, you can also override certain params via CLI arguments:\n\n```sh\n# Force temp = 0.1, overriding the preset value\nllama-cli -hf username/my-preset --temp 0.1\n```"
+          },
+          {
+            "id": "0e0fec2d2ca255acd23f4f05",
+            "text": "If you want to define multiple preset configurations for one or more GGUF models, you can create a blank HF repo containing a single `preset.ini` file that references the actual model(s):\n\n```ini\n[*]\nmmap = 1\n\n[gpt-oss-20b-hf]\nhf          = ggml-org/gpt-oss-20b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n\n[gpt-oss-120b-hf]\nhf          = ggml-org/gpt-oss-120b-GGUF\nbatch-size  = 2048\nubatch-size = 2048\ntop-p       = 1.0\ntop-k       = 0\nmin-p       = 0.01\ntemp        = 1.0\nchat-template-kwargs = {\"reasoning_effort\": \"high\"}\n```\n\nYou can then use it via `llama-cli` or `llama-server`, example:\n\n```sh\nllama-server -hf user/repo:gpt-oss-120b-hf\n```\n\nPlease make sure to provide the correct `hf-repo` for each child preset. Otherwise, you may get error: `The specified tag is not a valid quantization scheme.`"
+          },
+          {
+            "id": "b8450113a85c9510ba364d29",
+            "text": "The system-level config, added in PR [#26118](https://github.com/ggml-org/llama.cpp/pull/26118), allows sharing the same set of options among multiple tools and examples. Unlike the sections above, it is not limited to the server.\n\nThese files are loaded on startup if present. A later file overrides an earlier one:\n1. System-wide: `/etc/llama.cpp/config.ini` (or `%PROGRAMDATA%\\llama.cpp\\config.ini` on Windows)\n2. User-level: `$XDG_CONFIG_HOME/llama.cpp/config.ini`, `~/.config/llama.cpp/config.ini` by default (or `%APPDATA%\\llama.cpp\\config.ini` on Windows)\n\nThe config file is applied first, then its options are overridden by ENV variables, CLI arguments and model presets (in router mode)."
+          },
+          {
+            "id": "4bc2f78a7ae7720ff3cd4e75",
+            "text": "Note:\n- Only the `[*]` and default sections are used; options written before any section header belong to \"default. Named sections are ignored\n- Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it\n- `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected"
+          },
+          {
+            "id": "8168df419e5c102cad974ec2",
+            "text": "When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details."
+          },
+          {
+            "id": "1c323c40335c036843a60d49",
+            "text": "The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 0,
+      "selector_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-13",
+    "cohort": "software",
+    "question": "Which flag turns off Metal at compile time and which CMake flag builds the Vulkan backend?",
+    "requirements": [
+      [
+        "157a2ecb7c34ab12632bcbc4"
+      ],
+      [
+        "6f073d49f779bab7d18118c4",
+        "a59bd08ec40e73ba8860f819",
+        "74322cc284ef9b4f78f94750",
+        "5a51b5c6568414d357de5cf8",
+        "7645c83b3cb995fc039c340e"
+      ]
+    ],
+    "previous_four": [
+      "157a2ecb7c34ab12632bcbc4",
+      "0b13c3c2d82c602ea75c5795",
+      "5a51b5c6568414d357de5cf8",
+      "25069fc5d3e7cf616194f0ee"
+    ],
+    "parts": [
+      "Which flag turns off Metal at compile time",
+      "which CMake flag builds the Vulkan backend?"
+    ],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "6d57dce7e125d6f44c8db2b4c94eac94b3c701704a4f74e6d69e4533841a500e",
+        "output_cap": 5835,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "6d57dce7e125d6f44c8db2b4c94eac94b3c701704a4f74e6d69e4533841a500e",
+        "output_cap": 5835,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "6d57dce7e125d6f44c8db2b4c94eac94b3c701704a4f74e6d69e4533841a500e",
+        "output_cap": 5835,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-14",
+    "cohort": "software",
+    "question": "How can I use the published Docker server image and expose port 8080 on the host?",
+    "requirements": [
+      [
+        "c9585283f5e0d547562595ce"
+      ]
+    ],
+    "previous_four": [
+      "e1af59d010af86ebef7d3771",
+      "62a1c9d472069d2eafab4d96"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "5351fe104933d73993e1d5cdd90b3c2a73c8f70ae7d53c0d45343d445522bb90",
+        "output_cap": 5835,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "5351fe104933d73993e1d5cdd90b3c2a73c8f70ae7d53c0d45343d445522bb90",
+        "output_cap": 5835,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 149,
+        "prompt_sha256": "5351fe104933d73993e1d5cdd90b3c2a73c8f70ae7d53c0d45343d445522bb90",
+        "output_cap": 5835,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  },
+  {
+    "id": "SW-15",
+    "cohort": "software",
+    "question": "What is the documented CUDA tensor split ratio for an RTX 5090 paired with a 12 GB card?",
+    "requirements": [],
+    "previous_four": [
+      "22c940786f921db031768f09",
+      "900039f2200b94e7e0091217",
+      "c3aeb85ebaf805a8ad1ecaaf"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [],
+        "prompt_tokens": 154,
+        "prompt_sha256": "469019cd10f2b718c2fc006bce45a4a0182c3cdcef1b87d2a5fd947dff6c8e47",
+        "output_cap": 5830,
+        "evidence": []
+      },
+      "four_same_prefill": {
+        "ids": [],
+        "prompt_tokens": 154,
+        "prompt_sha256": "469019cd10f2b718c2fc006bce45a4a0182c3cdcef1b87d2a5fd947dff6c8e47",
+        "output_cap": 5830,
+        "evidence": []
+      },
+      "selector_six": {
+        "ids": [],
+        "prompt_tokens": 154,
+        "prompt_sha256": "469019cd10f2b718c2fc006bce45a4a0182c3cdcef1b87d2a5fd947dff6c8e47",
+        "output_cap": 5830,
+        "evidence": []
+      }
+    },
+    "counts": {
+      "six": 0,
+      "four_same_prefill": 0,
+      "selector_six": 0
+    },
+    "recall4": null,
+    "recall6": null
+  },
+  {
+    "id": "SW-16",
+    "cohort": "software",
+    "question": "What specific Android SDK tools and arm64 ABI do I pass when cross-compiling the CLI from a host machine?",
+    "requirements": [
+      [
+        "36197ca9aef23da5a65734ae"
+      ],
+      [
+        "36197ca9aef23da5a65734ae"
+      ]
+    ],
+    "previous_four": [
+      "36197ca9aef23da5a65734ae",
+      "ab907efc879a24cc4fa345fb",
+      "b4dbd5a2c6d7f37dbec1a6f5"
+    ],
+    "parts": [],
+    "replay_match": null,
+    "arms": {
+      "six": {
+        "ids": [
+          "36197ca9aef23da5a65734ae",
+          "94e26f6a4d061175ed2e7717",
+          "35336a16611c5b9765416478",
+          "347cc9c1bb19b947ab59c2b6"
+        ],
+        "prompt_tokens": 1611,
+        "prompt_sha256": "a1d789f85384c7f93580fab4636d4adcf721d39691a8eec7983ffc7900981ee9",
+        "output_cap": 4373,
+        "evidence": [
+          {
+            "id": "36197ca9aef23da5a65734ae",
+            "text": "It's possible to build `llama.cpp` for Android on your host system via CMake and the Android NDK. If you are interested in this path, ensure you already have an environment prepared to cross-compile programs for Android (i.e., install the Android SDK/NDK and set `ANDROID_NDK` to the NDK root). Note that, unlike desktop environments, the Android environment ships with a limited set of native libraries, and so only those libraries are available to CMake when building with the Android NDK (see: https://developer.android.com/ndk/guides/stable_apis.)\n\nOnce you're ready and have cloned `llama.cpp`, invoke the following in the project directory:\n\n```\n$ cmake \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DGGML_NATIVE=OFF \\\n  -DGGML_OPENMP=OFF \\\n  -DGGML_LLAMAFILE=OFF \\\n  -DLLAMA_OPENSSL=OFF \\\n  -B build-android\n```\n\nNotes:\n  - `GGML_NATIVE=OFF` is required for cross-compilation because the host CPU is not the Android target CPU\n  - While later versions of Android NDK ship with OpenMP, it must still be installed by CMake as a dependency, which is not supported at this time\n  - `llamafile` does not appear to support Android devices (see: https://github.com/Mozilla-Ocho/llamafile/issues/325)\n  - `LLAMA_OPENSSL=OFF` avoids depending on OpenSSL, which is not part of the Android NDK stable native API set"
+          },
+          {
+            "id": "94e26f6a4d061175ed2e7717",
+            "text": "The above command configures a portable Android `arm64-v8a` build. Do not add a global `-march` flag unless you intentionally want to raise the baseline instruction set for every compiled source.\n\nFor optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build.md#arm-kleidiai).\n\nFeel free to adjust the Android ABI for your target. Once the project is configured:\n\n```\n$ cmake --build build-android --config Release -j{n}\n$ cmake --install build-android --prefix {install-dir} --config Release\n```\n\nAfter installing, go ahead and download the model of your choice to your host system. Then:\n\n```\n$ adb shell \"mkdir /data/local/tmp/llama.cpp\"\n$ adb push {install-dir} /data/local/tmp/llama.cpp/\n$ adb push {model}.gguf /data/local/tmp/llama.cpp/\n$ adb shell\n```\n\nIn the `adb shell`:\n\n```\n$ cd /data/local/tmp/llama.cpp\n$ LD_LIBRARY_PATH=lib ./bin/llama-simple -m {model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nThat's it!\n\nBe aware that Android will not find the library path `lib` on its own, so we must specify `LD_LIBRARY_PATH` in order to run the installed executables. Android does support `RPATH` in later API levels, so this could change in the future. Refer to the previous section for information about `context-size` (very important!) and running other `examples`."
+          },
+          {
+            "id": "35336a16611c5b9765416478",
+            "text": "[Termux](https://termux.dev/en/) is an Android terminal emulator and Linux environment app (no root required). As of writing, Termux is available experimentally in the Google Play Store; otherwise, it may be obtained directly from the project repo or on F-Droid.\n\nWith Termux, you can install and run `llama.cpp` as if the environment were Linux. Once in the Termux shell:\n\n```\n$ apt update && apt upgrade -y\n$ apt install git cmake libandroid-spawn\n```\n\nThen, follow the [build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md), specifically for CMake.\n\nOnce the binaries are built, download your model of choice (e.g., from Hugging Face). It's recommended to place it in the `~/` directory for best performance:\n\n```\n$ curl -L {model-url} -o ~/{model}.gguf\n```\n\nThen, if you are not already in the repo directory, `cd` into `llama.cpp` and:\n\n```\n$ ./build/bin/llama-cli -m ~/{model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nHere, we show `llama-cli`, but any of the executables under `examples` should work, in theory. Be sure to set `context-size` to a reasonable number (say, 4096) to start with; otherwise, memory could spike and kill your terminal.\n\nTo see what it might look like visually, here's an old demo of an interactive session running on a Pixel 5 phone:\n\nhttps://user-images.githubusercontent.com/271616/225014776-1d567049-ad71-4ef2-b050-55b0b3b9274c.mp4"
+          },
+          {
+            "id": "347cc9c1bb19b947ab59c2b6",
+            "text": "Import the `examples/llama.android` directory into Android Studio, then perform a Gradle sync and build the project.\n![Project imported into Android Studio](./android/imported-into-android-studio.jpg)\n\nThis Android binding supports hardware acceleration up to `SME2` for **Arm** and `AMX` for **x86-64** CPUs on Android and ChromeOS devices.\nIt automatically detects the host's hardware to load compatible kernels. As a result, it runs seamlessly on both the latest premium devices and older devices that may lack modern CPU features or have limited RAM, without requiring any manual configuration.\n\nA minimal Android app frontend is included to showcase the binding’s core functionalities:\n1.\t**Parse GGUF metadata** via `GgufMetadataReader` from either a `ContentResolver` provided `Uri` from shared storage, or a local `File` from your app's private storage.\n2.\t**Obtain a `InferenceEngine`** instance through the `AiChat` facade and load your selected model via its app-private file path.\n3.\t**Send a raw user prompt** for automatic template formatting, prefill, and batch decoding. Then collect the generated tokens in a Kotlin `Flow`."
+          }
+        ]
+      },
+      "four_same_prefill": {
+        "ids": [
+          "36197ca9aef23da5a65734ae",
+          "94e26f6a4d061175ed2e7717",
+          "35336a16611c5b9765416478",
+          "347cc9c1bb19b947ab59c2b6"
+        ],
+        "prompt_tokens": 1611,
+        "prompt_sha256": "a1d789f85384c7f93580fab4636d4adcf721d39691a8eec7983ffc7900981ee9",
+        "output_cap": 4373,
+        "evidence": [
+          {
+            "id": "36197ca9aef23da5a65734ae",
+            "text": "It's possible to build `llama.cpp` for Android on your host system via CMake and the Android NDK. If you are interested in this path, ensure you already have an environment prepared to cross-compile programs for Android (i.e., install the Android SDK/NDK and set `ANDROID_NDK` to the NDK root). Note that, unlike desktop environments, the Android environment ships with a limited set of native libraries, and so only those libraries are available to CMake when building with the Android NDK (see: https://developer.android.com/ndk/guides/stable_apis.)\n\nOnce you're ready and have cloned `llama.cpp`, invoke the following in the project directory:\n\n```\n$ cmake \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DGGML_NATIVE=OFF \\\n  -DGGML_OPENMP=OFF \\\n  -DGGML_LLAMAFILE=OFF \\\n  -DLLAMA_OPENSSL=OFF \\\n  -B build-android\n```\n\nNotes:\n  - `GGML_NATIVE=OFF` is required for cross-compilation because the host CPU is not the Android target CPU\n  - While later versions of Android NDK ship with OpenMP, it must still be installed by CMake as a dependency, which is not supported at this time\n  - `llamafile` does not appear to support Android devices (see: https://github.com/Mozilla-Ocho/llamafile/issues/325)\n  - `LLAMA_OPENSSL=OFF` avoids depending on OpenSSL, which is not part of the Android NDK stable native API set"
+          },
+          {
+            "id": "94e26f6a4d061175ed2e7717",
+            "text": "The above command configures a portable Android `arm64-v8a` build. Do not add a global `-march` flag unless you intentionally want to raise the baseline instruction set for every compiled source.\n\nFor optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build.md#arm-kleidiai).\n\nFeel free to adjust the Android ABI for your target. Once the project is configured:\n\n```\n$ cmake --build build-android --config Release -j{n}\n$ cmake --install build-android --prefix {install-dir} --config Release\n```\n\nAfter installing, go ahead and download the model of your choice to your host system. Then:\n\n```\n$ adb shell \"mkdir /data/local/tmp/llama.cpp\"\n$ adb push {install-dir} /data/local/tmp/llama.cpp/\n$ adb push {model}.gguf /data/local/tmp/llama.cpp/\n$ adb shell\n```\n\nIn the `adb shell`:\n\n```\n$ cd /data/local/tmp/llama.cpp\n$ LD_LIBRARY_PATH=lib ./bin/llama-simple -m {model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nThat's it!\n\nBe aware that Android will not find the library path `lib` on its own, so we must specify `LD_LIBRARY_PATH` in order to run the installed executables. Android does support `RPATH` in later API levels, so this could change in the future. Refer to the previous section for information about `context-size` (very important!) and running other `examples`."
+          },
+          {
+            "id": "35336a16611c5b9765416478",
+            "text": "[Termux](https://termux.dev/en/) is an Android terminal emulator and Linux environment app (no root required). As of writing, Termux is available experimentally in the Google Play Store; otherwise, it may be obtained directly from the project repo or on F-Droid.\n\nWith Termux, you can install and run `llama.cpp` as if the environment were Linux. Once in the Termux shell:\n\n```\n$ apt update && apt upgrade -y\n$ apt install git cmake libandroid-spawn\n```\n\nThen, follow the [build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md), specifically for CMake.\n\nOnce the binaries are built, download your model of choice (e.g., from Hugging Face). It's recommended to place it in the `~/` directory for best performance:\n\n```\n$ curl -L {model-url} -o ~/{model}.gguf\n```\n\nThen, if you are not already in the repo directory, `cd` into `llama.cpp` and:\n\n```\n$ ./build/bin/llama-cli -m ~/{model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nHere, we show `llama-cli`, but any of the executables under `examples` should work, in theory. Be sure to set `context-size` to a reasonable number (say, 4096) to start with; otherwise, memory could spike and kill your terminal.\n\nTo see what it might look like visually, here's an old demo of an interactive session running on a Pixel 5 phone:\n\nhttps://user-images.githubusercontent.com/271616/225014776-1d567049-ad71-4ef2-b050-55b0b3b9274c.mp4"
+          },
+          {
+            "id": "347cc9c1bb19b947ab59c2b6",
+            "text": "Import the `examples/llama.android` directory into Android Studio, then perform a Gradle sync and build the project.\n![Project imported into Android Studio](./android/imported-into-android-studio.jpg)\n\nThis Android binding supports hardware acceleration up to `SME2` for **Arm** and `AMX` for **x86-64** CPUs on Android and ChromeOS devices.\nIt automatically detects the host's hardware to load compatible kernels. As a result, it runs seamlessly on both the latest premium devices and older devices that may lack modern CPU features or have limited RAM, without requiring any manual configuration.\n\nA minimal Android app frontend is included to showcase the binding’s core functionalities:\n1.\t**Parse GGUF metadata** via `GgufMetadataReader` from either a `ContentResolver` provided `Uri` from shared storage, or a local `File` from your app's private storage.\n2.\t**Obtain a `InferenceEngine`** instance through the `AiChat` facade and load your selected model via its app-private file path.\n3.\t**Send a raw user prompt** for automatic template formatting, prefill, and batch decoding. Then collect the generated tokens in a Kotlin `Flow`."
+          }
+        ]
+      },
+      "selector_six": {
+        "ids": [
+          "36197ca9aef23da5a65734ae",
+          "94e26f6a4d061175ed2e7717",
+          "35336a16611c5b9765416478",
+          "347cc9c1bb19b947ab59c2b6"
+        ],
+        "prompt_tokens": 1611,
+        "prompt_sha256": "a1d789f85384c7f93580fab4636d4adcf721d39691a8eec7983ffc7900981ee9",
+        "output_cap": 4373,
+        "evidence": [
+          {
+            "id": "36197ca9aef23da5a65734ae",
+            "text": "It's possible to build `llama.cpp` for Android on your host system via CMake and the Android NDK. If you are interested in this path, ensure you already have an environment prepared to cross-compile programs for Android (i.e., install the Android SDK/NDK and set `ANDROID_NDK` to the NDK root). Note that, unlike desktop environments, the Android environment ships with a limited set of native libraries, and so only those libraries are available to CMake when building with the Android NDK (see: https://developer.android.com/ndk/guides/stable_apis.)\n\nOnce you're ready and have cloned `llama.cpp`, invoke the following in the project directory:\n\n```\n$ cmake \\\n  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \\\n  -DANDROID_ABI=arm64-v8a \\\n  -DANDROID_PLATFORM=android-28 \\\n  -DGGML_NATIVE=OFF \\\n  -DGGML_OPENMP=OFF \\\n  -DGGML_LLAMAFILE=OFF \\\n  -DLLAMA_OPENSSL=OFF \\\n  -B build-android\n```\n\nNotes:\n  - `GGML_NATIVE=OFF` is required for cross-compilation because the host CPU is not the Android target CPU\n  - While later versions of Android NDK ship with OpenMP, it must still be installed by CMake as a dependency, which is not supported at this time\n  - `llamafile` does not appear to support Android devices (see: https://github.com/Mozilla-Ocho/llamafile/issues/325)\n  - `LLAMA_OPENSSL=OFF` avoids depending on OpenSSL, which is not part of the Android NDK stable native API set"
+          },
+          {
+            "id": "94e26f6a4d061175ed2e7717",
+            "text": "The above command configures a portable Android `arm64-v8a` build. Do not add a global `-march` flag unless you intentionally want to raise the baseline instruction set for every compiled source.\n\nFor optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build.md#arm-kleidiai).\n\nFeel free to adjust the Android ABI for your target. Once the project is configured:\n\n```\n$ cmake --build build-android --config Release -j{n}\n$ cmake --install build-android --prefix {install-dir} --config Release\n```\n\nAfter installing, go ahead and download the model of your choice to your host system. Then:\n\n```\n$ adb shell \"mkdir /data/local/tmp/llama.cpp\"\n$ adb push {install-dir} /data/local/tmp/llama.cpp/\n$ adb push {model}.gguf /data/local/tmp/llama.cpp/\n$ adb shell\n```\n\nIn the `adb shell`:\n\n```\n$ cd /data/local/tmp/llama.cpp\n$ LD_LIBRARY_PATH=lib ./bin/llama-simple -m {model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nThat's it!\n\nBe aware that Android will not find the library path `lib` on its own, so we must specify `LD_LIBRARY_PATH` in order to run the installed executables. Android does support `RPATH` in later API levels, so this could change in the future. Refer to the previous section for information about `context-size` (very important!) and running other `examples`."
+          },
+          {
+            "id": "35336a16611c5b9765416478",
+            "text": "[Termux](https://termux.dev/en/) is an Android terminal emulator and Linux environment app (no root required). As of writing, Termux is available experimentally in the Google Play Store; otherwise, it may be obtained directly from the project repo or on F-Droid.\n\nWith Termux, you can install and run `llama.cpp` as if the environment were Linux. Once in the Termux shell:\n\n```\n$ apt update && apt upgrade -y\n$ apt install git cmake libandroid-spawn\n```\n\nThen, follow the [build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md), specifically for CMake.\n\nOnce the binaries are built, download your model of choice (e.g., from Hugging Face). It's recommended to place it in the `~/` directory for best performance:\n\n```\n$ curl -L {model-url} -o ~/{model}.gguf\n```\n\nThen, if you are not already in the repo directory, `cd` into `llama.cpp` and:\n\n```\n$ ./build/bin/llama-cli -m ~/{model}.gguf -c {context-size} -p \"{your-prompt}\"\n```\n\nHere, we show `llama-cli`, but any of the executables under `examples` should work, in theory. Be sure to set `context-size` to a reasonable number (say, 4096) to start with; otherwise, memory could spike and kill your terminal.\n\nTo see what it might look like visually, here's an old demo of an interactive session running on a Pixel 5 phone:\n\nhttps://user-images.githubusercontent.com/271616/225014776-1d567049-ad71-4ef2-b050-55b0b3b9274c.mp4"
+          },
+          {
+            "id": "347cc9c1bb19b947ab59c2b6",
+            "text": "Import the `examples/llama.android` directory into Android Studio, then perform a Gradle sync and build the project.\n![Project imported into Android Studio](./android/imported-into-android-studio.jpg)\n\nThis Android binding supports hardware acceleration up to `SME2` for **Arm** and `AMX` for **x86-64** CPUs on Android and ChromeOS devices.\nIt automatically detects the host's hardware to load compatible kernels. As a result, it runs seamlessly on both the latest premium devices and older devices that may lack modern CPU features or have limited RAM, without requiring any manual configuration.\n\nA minimal Android app frontend is included to showcase the binding’s core functionalities:\n1.\t**Parse GGUF metadata** via `GgufMetadataReader` from either a `ContentResolver` provided `Uri` from shared storage, or a local `File` from your app's private storage.\n2.\t**Obtain a `InferenceEngine`** instance through the `AiChat` facade and load your selected model via its app-private file path.\n3.\t**Send a raw user prompt** for automatic template formatting, prefill, and batch decoding. Then collect the generated tokens in a Kotlin `Flow`."
+          }
+        ]
+      }
+    },
+    "counts": {
+      "six": 2,
+      "four_same_prefill": 2,
+      "selector_six": 2
+    },
+    "recall4": 1.0,
+    "recall6": 1.0
+  }
+]

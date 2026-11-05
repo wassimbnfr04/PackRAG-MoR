@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <provider android:name="org.packrag.product.AssetFixtureProvider"
-            android:authorities="org.packrag.product.test.asset-fixtures"
+            android:authorities="org.packrag.product.improved.test.asset-fixtures"
             android:exported="false" android:grantUriPermissions="true" />
         <provider android:name="org.packrag.product.AssetFixtureDocumentsProvider"
-            android:authorities="org.packrag.product.test.asset-documents"
+            android:authorities="org.packrag.product.improved.test.asset-documents"
             android:exported="true" android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS">
             <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER" /></intent-filter>

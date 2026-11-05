@@ -1,0 +1,1 @@
+The thinking-off contrast failed source review (wrong working-hours and invented limitation-period claims). Do not spend the remaining three planned LFM2 control calls. Actual original experiment:21requests,19scorable records, one lost initial final and one failed budget probe. Higher-budget/phone experiments were separately authorized and use a new ledger. No model promotion.

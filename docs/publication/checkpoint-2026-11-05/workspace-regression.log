@@ -1,0 +1,53 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+..............................................F.F....................... [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+F.............................................................           [100%]
+================================== FAILURES ===================================
+_ test_normalization_contract[\x85 \xef\xbc\xa1\xef\xbc\xb3\xef\xbc\xb4\xef\xbc\xa5\xef\xbc\xb2-\xef\xbc\u2122 \x85-aster-9] _
+product\tests\test_database.py:40: in test_normalization_contract
+    def test_normalization_contract(value,expected): assert normalize(value)==expected
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert '\xef1\u20444\xa1\xef1\u204443\xef1...\xa5\xef1\u204442-\xef1\u20444tm' == 'aster-9'
+E     
+E     - aster-9
+E     + \xef1\u20444\xa1\xef1\u204443\xef1\u20444 \u0301\xef1\u20444\xa5\xef1\u204442-\xef1\u20444tm
+_ test_normalization_contract[\xd8\xb3\xd9\u017d\xd9\u20ac\xd9\u201e\xd8\xa7\xd9\u2026-\xd8\xb3\xd9\u201e\xd8\xa7\xd9\u2026] _
+product\tests\test_database.py:40: in test_normalization_contract
+    def test_normalization_contract(value,expected): assert normalize(value)==expected
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert '�3���������...' == 'سلام'
+E     
+E     - سلام
+E     + �3���������...
+___ test_local_dependency_copy_verifies_before_acceptance_and_keeps_source ____
+tests\test_distribution_bootstrap.py:26: in test_local_dependency_copy_verifies_before_acceptance_and_keeps_source
+    assert boot.acquire(root, entry(b'fixed bytes', 'asset'), source_root=source) == 'INSTALLED_HASH_VERIFIED'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\bootstrap_packrag.py:88: in acquire
+    os.link(partial, destination)
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Fkagf\\Downloads\\MOR CAPTSONE\\PackRAG-Improved-2026-10-27\\.cache\\publication-test-scratch\\pytest-0001\\test_local_dependency_copy_ver0\\clone\\asset.part-97c86096fe2e43bbba8c7b01126cc529' -> 'C:\\Users\\Fkagf\\Downloads\\MOR CAPTSONE\\PackRAG-Improved-2026-10-27\\.cache\\publication-test-scratch\\pytest-0001\\test_local_dependency_copy_ver0\\clone\\asset'
+- generated xml file: C:\Users\Fkagf\Downloads\MOR CAPTSONE\PackRAG-Improved-2026-10-27\docs\publication\checkpoint-2026-11-05\workspace-regression.xml -
+=========================== short test summary info ===========================
+FAILED product/tests/test_database.py::test_normalization_contract[\x85 \xef\xbc\xa1\xef\xbc\xb3\xef\xbc\xb4\xef\xbc\xa5\xef\xbc\xb2-\xef\xbc\u2122 \x85-aster-9]
+FAILED product/tests/test_database.py::test_normalization_contract[\xd8\xb3\xd9\u017d\xd9\u20ac\xd9\u201e\xd8\xa7\xd9\u2026-\xd8\xb3\xd9\u201e\xd8\xa7\xd9\u2026]
+FAILED tests/test_distribution_bootstrap.py::test_local_dependency_copy_verifies_before_acceptance_and_keeps_source
+3 failed, 1643 passed in 98.01s (0:01:38)

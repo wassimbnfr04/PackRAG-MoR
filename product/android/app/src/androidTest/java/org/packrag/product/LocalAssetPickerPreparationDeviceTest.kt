@@ -19,7 +19,7 @@ class LocalAssetPickerPreparationDeviceTest {
         val intent=Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
         val target=context.packageManager.resolveActivity(intent,PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
         val shell=support.documentPickerPackage();assertNotEquals(context.packageName,shell)
-        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.test.asset-documents","full-template")
+        val uri=DocumentsContract.buildDocumentUri("org.packrag.product.improved.test.asset-documents","full-template")
         assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission("android.permission.MANAGE_DOCUMENTS"))
         assertEquals(PackageManager.PERMISSION_DENIED,context.checkUriPermission(uri,Process.myPid(),Process.myUid(),Intent.FLAG_GRANT_READ_URI_PERMISSION))
         assertThrows(SecurityException::class.java){context.contentResolver.openFileDescriptor(uri,"r")?.close()}

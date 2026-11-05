@@ -1,0 +1,85 @@
+{
+  "case": "DEV-051-fr",
+  "question": "Quelles sont la condition d'ancienneté et les tranches du barème de l'indemnité de licenciement en CDI ?",
+  "required": [
+    52,
+    53
+  ],
+  "top": [
+    53,
+    55,
+    59,
+    351
+  ],
+  "selected": [
+    53,
+    55,
+    59,
+    351
+  ],
+  "generated": false,
+  "evidence_tokens": 712,
+  "prefill_tokens": 1120,
+  "state": "PROMPT_READY",
+  "sources": [
+    "Le montant de l'indemnité de licenciement pour chaque année ou fraction d'année de travail effectif est égal à : - 96 heures de salaire pour les cinq premières années d'ancienneté ; - 144 heures de salaire pour la période d'ancienneté allant de 6 à 10 ans ; - 192 heures de salaire pour la période d'ancienneté allant de 11 à 15 ans ; - 240 heures de salaire pour la période d'ancienneté dépassant 15 ans. Des dispositions plus favorables au salarié peuvent être prévues dans le contrat de travail, la convention collective de travail ou le règlement intérieur. Le salarié a également le droit de bénéficier, conformément à la législation et la réglementation en vigueur de l'indemnité de perte d'emploi pour des raisons économiques, technologiques ou structurelles.",
+    "L'indemnité de licenciement est calculée sur la base de la moyenne des salaires perçus au cours des cinquante-deux semaines qui ont précédé la rupture du contrat.",
+    "Le salarié bénéficie, en cas de licenciement abusif, de versement de dommage-intérêts et de l'indemnité de préavis prévus respectivement aux articles 41 et 51 ci-dessus. Il bénéficie également de l'indemnité de perte d'emploi.",
+    "Les services visés à l'article 350 ci-dessus s'entendent des périodes de service, continues ou non, dans la même entreprise ou chez le même employeur. Les périodes de service, continues ou non, ne sont prises en considération pour l'octroi de la prime d'ancienneté que si elles ne sont pas déjà entrées en ligne de compte pour le calcul de l'indemnité de licenciement octroyée antérieurement, en ce qui concerne le salarié licencié puis réengagé."
+  ],
+  "prompt_sha256": "d5f74479d457128f65ba991ee8118ca2bedfcb418f7f6f9aca9e3770a82aabe6",
+  "trials": [
+    {
+      "cap": 1536,
+      "state": "INSUFFICIENT_EVIDENCE",
+      "reason": null,
+      "final": "INSUFFICIENT_EVIDENCE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1128,
+        "prompt_ms": 30444.666,
+        "prompt_per_token_ms": 26.989952127659574,
+        "prompt_per_second": 37.050825257862904,
+        "predicted_n": 268,
+        "predicted_ms": 20904.43,
+        "predicted_per_token_ms": 78.29374531835207,
+        "predicted_per_second": 12.77241235470185,
+        "host_generation_wall_ms": 51375.72769999679,
+        "emitted_token_count": 268,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 11,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    },
+    {
+      "cap": 4096,
+      "state": "INSUFFICIENT_EVIDENCE",
+      "reason": null,
+      "final": "INSUFFICIENT_EVIDENCE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1128,
+        "prompt_ms": 29753.655,
+        "prompt_per_token_ms": 26.377353723404255,
+        "prompt_per_second": 37.91130871148436,
+        "predicted_n": 268,
+        "predicted_ms": 18619.282,
+        "predicted_per_token_ms": 69.73513857677902,
+        "predicted_per_second": 14.339972937731972,
+        "host_generation_wall_ms": 48395.27959999759,
+        "emitted_token_count": 268,
+        "reasoning_token_count": 257,
+        "final_and_terminal_token_count": 11,
+        "token_partition_method": "actual_emitted_ids",
+        "ttft_ms": null,
+        "stop_type": "eos",
+        "output_truncated": false,
+        "ttft_measurement": "not_measured_nonstreaming"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "FRENCH_RANKING_MEASURED_NOT_PROFILE_PROMOTION",
+  "questions": 18,
+  "native_generator_calls": 0,
+  "source_articles": 9,
+  "source_chunks": 9,
+  "answer_bearing_support": {
+    "questions": 18,
+    "supported_questions": 12,
+    "unsupported_questions": 6,
+    "macro_root_recall_at_k": {
+      "1": 1.0,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "complete_required_queries_at_k": {
+      "1": 12,
+      "3": 12,
+      "5": 12,
+      "10": 12
+    },
+    "admission_tp": 0,
+    "admission_fp": 0,
+    "admission_fn": 12,
+    "candidate_admission_precision": null,
+    "candidate_admission_recall": 0.0,
+    "complete_required_queries_admitted": 0,
+    "unsupported_false_admission_queries": 0
+  },
+  "context_tp": 0,
+  "context_fp": 0,
+  "context_fn": 16,
+  "pilot_context_gate": true,
+  "admission_unchanged": true,
+  "phone_performance_measured": false,
+  "note": "UNCALI rejects natural query admission. Ranked-context generation, if separately run, is an explicit diagnostic bypass, not an integrated product acceptance."
+}

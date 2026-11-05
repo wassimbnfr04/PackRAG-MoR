@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="2.612" timestamp="2026-10-29T14:02:40.733399+00:00" hostname="razer"><testcase classname="product.tests.test_labour_pack_evaluation" name="test_metrics_separate_fractional_recall_complete_coverage_and_negatives" time="0.002" /><testcase classname="product.tests.test_labour_pack_evaluation" name="test_expansion_is_bounded_source_data_not_gold_context" time="0.001" /><testcase classname="product.tests.test_labour_pack_evaluation" name="test_unsupported_context_rate_is_not_reported_as_answer_accuracy" time="0.001"><failure message="KeyError: 'articles'">product\tests\test_labour_pack_evaluation.py:21: in test_unsupported_context_rate_is_not_reported_as_answer_accuracy
+    r=aggregate([record],bootstrap=0)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kpack_builder\labour\evaluation.py:163: in aggregate
+    nonempty=[r for r in records if r['context']['articles']]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'articles'</failure></testcase></testsuite></testsuites>

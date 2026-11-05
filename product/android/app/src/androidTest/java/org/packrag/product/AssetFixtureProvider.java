@@ -44,7 +44,7 @@ public final class AssetFixtureProvider extends ContentProvider {
     private final Set<String> fixtures=new HashSet<>(Arrays.asList(GRANTED));
     @Override public boolean onCreate(){return true;}
     private void allowed(Uri uri) {
-        if(!"content".equals(uri.getScheme()) || !"org.packrag.product.test.asset-fixtures".equals(uri.getAuthority())
+        if(!"content".equals(uri.getScheme()) || !"org.packrag.product.improved.test.asset-fixtures".equals(uri.getAuthority())
             || uri.getPath()==null || (!fixtures.contains(uri.getPath().substring(1)) && !Arrays.asList(FULL_ASSETS).contains(uri.getPath().substring(1)) && !"/no-grant".equals(uri.getPath())) || uri.getQuery()!=null || uri.getFragment()!=null)
             throw new IllegalArgumentException("Unknown fixture");
     }

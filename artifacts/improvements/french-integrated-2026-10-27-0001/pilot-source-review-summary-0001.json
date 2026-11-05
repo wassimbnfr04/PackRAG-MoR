@@ -1,0 +1,33 @@
+{
+  "scope": "Five actual integrated LFM calls, including one broad failure and four focused development cases; no independent approval",
+  "native_calls": 5,
+  "revalidation_native_calls": 0,
+  "model": {
+    "backend": "llama.cpp-windows-cpu-research",
+    "generation_profile_id": "plain-grounded-fr-v1",
+    "llama_cpp_commit": "19e28a27702117d8f2eb16b825b9a308111f67d9",
+    "model_sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03",
+    "quantization": "QAD-Q4_0",
+    "reasoning_budget_tokens": 1024,
+    "research_only": true,
+    "runtime_binary_sha256": "85f3a187114b08f8c97e6718cc5e166f43cd5ebb04c754f6e818605e62a225bd",
+    "template_sha256": "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"
+  },
+  "focused_requested_core_correct": 4,
+  "focused_fully_adequate": 3,
+  "focused_cases": 4,
+  "focused_completeness_defect": "FR12 unrequested daily-authority explanation omits consultation qualification",
+  "focused_layout_false_rejection": "FR14 isolated nonfactual heading; saved-final replay changes contract state only",
+  "focused_emitted_tokens": 3147,
+  "focused_reasoning_partition_tokens": 2553,
+  "model_only_controls": 0,
+  "fresh_answer_gate_complete": false,
+  "phone_performance_measured": false,
+  "record_sha256": {
+    "smoke-0001": "d325b52e91e2bfe11236fe699d79ebe70d2372e690daf016a0ab4a3353c2cc63",
+    "smoke-focused-0001": "73d4b85dcbe93420160865a03996cb170bb23a43e1977462cf1b808a34c64540",
+    "pilot-focused-FR01-0001": "85bf328c251a26f06af3623adfa3b8b72e635ba79afa700ecb3783fec1665a4c",
+    "pilot-focused-FR12-0001": "59d595952e00a4db5af14237b1870ead45327467eec7f5cd6ef0ed2f36a8e28c",
+    "pilot-focused-FR14-0001": "dc8df10b420e34fe7b864a57541b776ae45a38b06444594950b2692d89af8dd7"
+  }
+}

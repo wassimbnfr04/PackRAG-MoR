@@ -17,7 +17,7 @@ import org.json.JSONObject;
 
 /** Test APK only: actual system-picker grants. MANAGE_DOCUMENTS protects every document. */
 public final class AssetFixtureDocumentsProvider extends DocumentsProvider {
-    private static final String AUTHORITY="org.packrag.product.test.asset-documents";
+    private static final String AUTHORITY="org.packrag.product.improved.test.asset-documents";
     private static final String[] IDS={"full-template","corrupt","blocked-pipe","signed-kpack","invalid-kpack"};
     private final AtomicInteger opens=new AtomicInteger();
     private static final String[] ROOT_COLUMNS={DocumentsContract.Root.COLUMN_ROOT_ID,DocumentsContract.Root.COLUMN_DOCUMENT_ID,
@@ -91,7 +91,7 @@ public final class AssetFixtureDocumentsProvider extends DocumentsProvider {
         long identity=Binder.clearCallingIdentity();
         try {
             ParcelFileDescriptor descriptor=("signed-kpack".equals(id) || "invalid-kpack".equals(id))?packDescriptor(id):
-                getContext().getContentResolver().openFileDescriptor(Uri.parse("content://org.packrag.product.test.asset-fixtures/"+id),"r",signal);
+                getContext().getContentResolver().openFileDescriptor(Uri.parse("content://org.packrag.product.improved.test.asset-fixtures/"+id),"r",signal);
             if(descriptor==null)throw new FileNotFoundException("Test document unavailable");
             try {
                 JSONObject audit=new JSONObject().put("opens",opens.incrementAndGet()).put("last_document_id",id).put("calling_uid",caller)
