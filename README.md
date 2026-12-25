@@ -1,9 +1,13 @@
 # PackRAG-MoR
 
-**Current source checkpoint — 5 November 2026.** This repository contains the
-cumulative Android application, Python runtime, pack builders, tests and research
-through the improvement workspace checkpoint. Start with the
-[checkpoint guide](docs/CURRENT_CHECKPOINT_2026-11-05.md),
+**Current Android checkpoint — 17 November 2026.** [Build and run the phone-tested demo](docs/ANDROID_DEMO_CHECKPOINT.md).
+The debug app uses six passages, a 6,144-token context and six CPU threads.
+See the [Galaxy S24 Ultra results](artifacts/s24-2026-11-17-0001/RESULTS.md)
+for the cited answer, source navigation and unsupported-question check.
+
+This repository contains the cumulative Android application, Python runtime,
+pack builders, tests and research. Start with the
+[5 November checkpoint guide](docs/CURRENT_CHECKPOINT_2026-11-05.md),
 [developer import](docs/DEVELOPER_IMPORT.md), [current status](STATUS.md),
 [remaining plan](PLAN.md) and [decisions](DECISIONS.md).
 The development app installs separately as **PackRAG Improved** and supports
@@ -13,8 +17,8 @@ builder, host/phone measurements, model comparisons and retrieval research.
 
 The agreed current **host evaluation baseline is six evidence chunks, 2,400 prompt
 tokens and 6,000 total context tokens**. This is a measured research profile.
-Android's existing QUOTES profile and the experimental host profiles have separate
-configurations and acceptance records. General conversation without a pack and
+The Android demo uses the [ranked six-passage profile](docs/ANDROID_UPDATED_6144.md).
+General conversation without a pack and
 message history remain pending. Experimental proposals, including language-based
 retrieval routing, are documented with their actual implementation status.
 

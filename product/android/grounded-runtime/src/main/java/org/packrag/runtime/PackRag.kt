@@ -27,7 +27,9 @@ data class RuntimeTrace(val answer: Answer, val selected: List<String>, val pref
 
 class PackRag(private val registry: PackRegistry, private val encoder: GraniteEncoder, private val generator: GeneratorBackend,
     private val admissionProfile:AdmissionProfile=AdmissionProfile.LEGACY,
+    private val allowDevelopmentContext:Boolean=false,
     private val sparseLookup:(org.packrag.packs.ActivePack,String)->List<String> = { pack,terms -> pack.sparse(terms) }) {
+    init { require(admissionProfile!=AdmissionProfile.DEVELOPMENT_RANKED || allowDevelopmentContext){"DEVELOPMENT_CONTEXT_DISABLED"} }
     private val cancellation = AtomicLong(0)
     @Synchronized fun ask(query: Query, cancelled: () -> Boolean = { false }): RuntimeTrace = registry.withSnapshot { packs -> askFrozen(query,packs,cancelled) }
     private fun askFrozen(query: Query, packs: List<org.packrag.packs.ActivePack>, cancelled: () -> Boolean): RuntimeTrace {
@@ -45,25 +47,27 @@ class PackRag(private val registry: PackRegistry, private val encoder: GraniteEn
             val manifests=packs.map { it.manifest.toString() }
             val generatorIdentity=generator.identity
             val generationPolicy=generator.generationPolicy
+            val developmentContext=admissionProfile==AdmissionProfile.DEVELOPMENT_RANKED && generationPolicy.ranked &&
+                packs.any { it.manifest.getJSONObject("calibration").optString("status")=="UNCALIBRATED" }
             context=GenerationContext(query,identities,FrozenProfile.from(generationPolicy),generatorIdentity,manifests)
             val embeddingStart=System.nanoTime();val vector=encoder.encode(query.normalized)
             embeddingMs=(System.nanoTime()-embeddingStart)/1e6
             val retrievalStart=System.nanoTime();val retrieved = Retrieval.retrieve(packs, query, vector,sparseLookup,
-                candidateWise=admissionProfile==AdmissionProfile.FOCUSED)
+                candidateWise=admissionProfile!=AdmissionProfile.LEGACY)
             retrievalMs=(System.nanoTime()-retrievalStart)/1e6
             candidates=retrieved.candidates.map(::candidateDiagnostic)
             if (ticket != cancellation.get() || cancelled()) return RuntimeTrace(Answer("CANCELLED"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
             if (retrieved.ambiguous) return RuntimeTrace(Answer("IDENTIFIER_AMBIGUOUS"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
-            if (retrieved.candidates.none { it.relevant }) return RuntimeTrace(Answer("NO_RELEVANT_EVIDENCE"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
+            if (!developmentContext && retrieved.candidates.none { it.relevant }) return RuntimeTrace(Answer("NO_RELEVANT_EVIDENCE"), emptyList(), totalMs = elapsed(),diagnostics=diagnostic())
             val admissionStart=System.nanoTime()
             val prepared = try {
-                val scoped=if(admissionProfile==AdmissionProfile.FOCUSED) try { Retrieval.admittedCandidates(retrieved.candidates) }
+                val scoped=if(admissionProfile==AdmissionProfile.FOCUSED && !generationPolicy.ranked) try { Retrieval.admittedCandidates(retrieved.candidates) }
                     catch(failure:AdmissionScopeFailure) { throw AdmissionFailure(failure.state) } else retrieved.candidates
-                Prompt.prepare(query, packs, scoped, generator,generationPolicy)
+                Prompt.prepare(query, packs, scoped, generator,generationPolicy,allowUncalibratedContext=developmentContext)
             }
                 finally { admissionMs=(System.nanoTime()-admissionStart)/1e6 }
             if(prepared.evidence.any { !eligible(it.chunk,prepared.context.query) }) throw AdmissionFailure("EVIDENCE_NO_LONGER_ELIGIBLE")
-            if(prepared.evidence.none { it.relevant }) throw AdmissionFailure("NO_RELEVANT_EVIDENCE")
+            if(!developmentContext && prepared.evidence.none { it.relevant }) throw AdmissionFailure("NO_RELEVANT_EVIDENCE")
             if(identities!=registry.snapshot().map { PackIdentity(it.id,it.version,it.manifestHash) }
                 || identities!=prepared.context.identities || manifests!=prepared.context.manifests
                 || manifests!=packs.map { it.manifest.toString() }) throw AdmissionFailure("ACTIVE_PACK_CHANGED")

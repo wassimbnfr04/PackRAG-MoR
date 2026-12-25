@@ -58,7 +58,8 @@ class LlamaGenerator(model: File, template: File, vocabularyOnly: Boolean = fals
         try {
             // A cancellation during admission must survive the native per-query reset.
             if (cancelled()) LlamaNative.cancel(current)
-            return LlamaNative.generate(current, request.tokens, request.maximum,request.grammar?.toByteArray(Charsets.UTF_8),if(generationPolicy.quoted)1 else 0)
+            return LlamaNative.generate(current, request.tokens, request.maximum,request.grammar?.toByteArray(Charsets.UTF_8),
+                if(generationPolicy.ranked)2 else if(generationPolicy.quoted)1 else 0)
         } finally { isGenerating = false }
     }
     override fun cancel() { LlamaNative.cancel(handle.get()) }
@@ -66,8 +67,8 @@ class LlamaGenerator(model: File, template: File, vocabularyOnly: Boolean = fals
     companion object {
         // Acceptance inspects actual APK library bytes against this pin.
         // This field is not an in-process library hash measurement.
-        const val NATIVE_SHA = "5cf4b9131b3532f65d4fcfe88a7dfd172183518f738f971ee7d8321e6f5682a7"
-        const val X86_NATIVE_SHA = "e7cf27062fc074bb3cef513593e9d4d213c8dc3e6432344a3c18a73058105715"
+        const val NATIVE_SHA = "fc9128fad9c117ff78bff633a4203c6469671b7f2eced9f06e9c6618d4c98f88"
+        const val X86_NATIVE_SHA = "63365f71597371a0920490e9fb090f21a7f88292a0218cc1100ae7e483c735bc"
         fun nativeSha(abi:String)=when(abi){"arm64-v8a"->NATIVE_SHA;"x86_64"->X86_NATIVE_SHA;else->error("Unsupported generator ABI")}
         const val MODEL_SHA = "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03"
         const val TEMPLATE_SHA = "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"

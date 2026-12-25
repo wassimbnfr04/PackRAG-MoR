@@ -65,10 +65,14 @@ class PackRagViewModel(application: Application, private val registryRoot: File 
     private fun session(): ProductSession {
         if (session == null) {
             val app = getApplication<Application>()
-            val policy=GenerationPolicy.quotes(app.assets.open("generation-profile-quotes-v1.json").use{it.readBytes()})
+            val policy=if (BuildConfig.ALLOW_DEVELOPMENT_PACKS) {
+                GenerationPolicy.rankedSixDemo(app.assets.open("generation-profile-ranked-six-fr-demo-v1.json").use{it.readBytes()})
+            } else {
+                GenerationPolicy.rankedSix(app.assets.open("generation-profile-ranked-six-v1.json").use{it.readBytes()})
+            }
             session = ProductSession(app, registryRoot, ProductConfiguration.keys(app), developerMode = BuildConfig.ALLOW_DEVELOPMENT_PACKS,
                 generationPolicy=policy,allowUnsignedDevelopment=BuildConfig.ALLOW_DEVELOPMENT_PACKS,
-                admissionProfile=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) org.packrag.model.AdmissionProfile.FOCUSED else org.packrag.model.AdmissionProfile.LEGACY)
+                admissionProfile=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS) org.packrag.model.AdmissionProfile.DEVELOPMENT_RANKED else org.packrag.model.AdmissionProfile.FOCUSED)
         }
         return session!!
     }
@@ -84,7 +88,10 @@ class PackRagViewModel(application: Application, private val registryRoot: File 
             PackRow(it.packId, it.version, it.manifestHash, it.trustState,
                 PackIdentity(it.packId,it.version,it.manifestHash) in activeIdentities, registry.newestVersion(it.packId), registry.previousVersion(it.packId),overview)
         }
-        return UiState(message = message ?: if(active.isEmpty()) "No active knowledge pack." else ProductConfiguration.readyMessage(),
+        val developmentWarning=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS && snapshot.any {
+            it.manifest.getJSONObject("calibration").optString("status")=="UNCALIBRATED"
+        }) " Development test: ranked context from uncalibrated packs; relevance is not certified." else ""
+        return UiState(message = (message ?: if(active.isEmpty()) "No active knowledge pack." else ProductConfiguration.readyMessage())+developmentWarning,
             answer = answer, packs = active.map { "${it.key}@${it.value}" }, installed = rows, decision = pending,
             activeFreshness = snapshot.map { PackFreshness(PackIdentity(it.id,it.version,it.manifestHash),it.manifest.getJSONObject("freshness").getString("update_check_after")) },
             localAssets=session().localAssetStatuses())

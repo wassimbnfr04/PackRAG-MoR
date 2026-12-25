@@ -6,11 +6,27 @@ import org.json.JSONObject
 
 /** Immutable, hash-approved generation settings; retrieval compatibility stays mobile-v1. */
 class GenerationPolicy private constructor(val profileId:String,val context:Int,val generated:Int,
-    val suffix:String,val quoted:Boolean,val configSha256:String?) {
-    fun system(baseline:String)=baseline+if(quoted) "\n$suffix" else ""
+    val suffix:String,val quoted:Boolean,val configSha256:String?,val ranked:Boolean=false,
+    val prefill:Int=1536,val evidence:Int=1200,val chunks:Int=4,val margin:Int=0,val finalReserve:Int=0) {
+    fun system(baseline:String)=if(ranked) suffix else baseline+if(quoted) "\n$suffix" else ""
     companion object {
         val BASELINE=GenerationPolicy("mobile-v1",2048,512,"",false,null)
         const val QUOTE_CONFIG_SHA="dae71e602caa7f10e9030f4a19e21b44d513067ebccbc9ccee600b996965225d"
+        const val RANKED_CONFIG_SHA="fd69566e6163810dfe14fbed0cf6b57dd93f92c03fe8552cd29019f9d5a27417"
+        const val DEMO_CONFIG_SHA="716768fa07c105b905b060229f4266039733333b7fa3194151456a09b691ca5e"
+        fun rankedSix(bytes:ByteArray):GenerationPolicy = rankedSixPinned(bytes,RANKED_CONFIG_SHA)
+        fun rankedSixDemo(bytes:ByteArray):GenerationPolicy = rankedSixPinned(bytes,DEMO_CONFIG_SHA)
+        private fun rankedSixPinned(bytes:ByteArray,expectedHash:String):GenerationPolicy {
+            val owned=bytes.copyOf()
+            val hash=MessageDigest.getInstance("SHA-256").digest(owned).joinToString(""){"%02x".format(it.toInt() and 255)}
+            require(hash==expectedHash){"GENERATION_POLICY_HASH_MISMATCH"}
+            val row=JSONObject(owned.toString(Charsets.UTF_8))
+            require(row.getInt("schema_version")==1 && row.getInt("context_tokens")==6144
+                && row.getInt("prefill_tokens_cap")==2400 && row.getInt("max_evidence_chunks")==6
+                && row.getInt("boundary_margin_tokens")==16 && row.getInt("final_reserve_tokens")==1024)
+            return GenerationPolicy(row.getString("profile_id"),6144,6128,row.getString("system_prompt"),false,hash,
+                ranked=true,prefill=2400,evidence=2400,chunks=6,margin=16,finalReserve=1024)
+        }
         fun quotes(bytes:ByteArray):GenerationPolicy {
             val owned=bytes.copyOf()
             val hash=MessageDigest.getInstance("SHA-256").digest(owned).joinToString(""){"%02x".format(it.toInt() and 255)}
@@ -81,8 +97,11 @@ class GenerationRequest(val policy:GenerationPolicy,tokens:IntArray,val maximum:
     val tokens:IntArray get()=ownedTokens.copyOf()
     val units:List<String> = if(policy.quoted)QuoteProtocol.units(texts) else emptyList()
     val grammar:String? = if(policy.quoted)QuoteProtocol.grammar(units) else null
+    val reasoningBudget:Int? = if(policy.ranked) maximum-policy.finalReserve else null
     init {
-        require(ownedTokens.size in 1..1536 && maximum in 1..policy.generated && ownedTokens.size+maximum<=policy.context){"INPUT_TOO_LONG"}
+        require(ownedTokens.size in 1..policy.prefill && maximum in 1..policy.generated
+            && ownedTokens.size+maximum<=policy.context-policy.margin
+            && (reasoningBudget==null || reasoningBudget>0)){"INPUT_TOO_LONG"}
     }
     override fun toString()="GenerationRequest(profile=${policy.profileId},prefill=${ownedTokens.size},maximum=$maximum)"
 }

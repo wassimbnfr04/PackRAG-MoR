@@ -130,9 +130,12 @@ def native(root, install=False):
         git(root, 'submodule', 'update', '--init', '--depth', '1', '--', 'vendor/llama.cpp')
     if not (path / 'CMakeLists.txt').is_file():
         raise FileNotFoundError('Run: git submodule update --init --depth 1 -- vendor/llama.cpp')
-    if git(path, 'rev-parse', 'HEAD') != expected or git(path, 'status', '--porcelain'):
-        raise ValueError('llama.cpp must be clean at ' + expected)
-    return {'status': 'PINNED_NATIVE_SOURCE_VERIFIED', 'commit': expected}
+    # Also supports the complete source ZIP, which intentionally excludes .git.
+    try:
+        from scripts.native_source_identity import verify as verify_native
+    except ModuleNotFoundError:
+        from native_source_identity import verify as verify_native
+    return {'status': 'PINNED_NATIVE_SOURCE_VERIFIED', **verify_native(root,expected)}
 
 
 def configure(root, sdk, java_home=None):

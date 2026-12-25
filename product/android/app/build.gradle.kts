@@ -11,19 +11,21 @@ android {
         applicationId = "org.packrag.product"
         minSdk = 28
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.3.0-dev"
+        versionCode = 2
+        versionName = "1.3.1-ranked6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += if(providers.gradleProperty("packragEmulatorNative").orNull=="true") listOf("arm64-v8a","x86_64") else listOf("arm64-v8a") }
     }
     buildFeatures { compose = true; buildConfig = true }
+    packaging { jniLibs.keepDebugSymbols += "**/libpackrag_jni.so" }
     buildTypes {
         getByName("debug") {
             applicationIdSuffix = ".improved"
             versionNameSuffix = "-improved-dev"
             buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true")
+            buildConfigField("int","GENERATOR_THREADS","6")
         }
-        getByName("release") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","false") }
+        getByName("release") { buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","false"); buildConfigField("int","GENERATOR_THREADS","4") }
         create("demo") {
             initWith(getByName("release"))
             isDebuggable = true // Instrumentation only; not final release acceptance.

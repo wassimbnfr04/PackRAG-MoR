@@ -15,6 +15,7 @@ import org.packrag.model.SelectionItem
 import org.packrag.model.SelectionValue
 import org.packrag.model.SelectionPlan
 import org.packrag.model.SelectionFailure
+import org.packrag.model.RankedPrefixSelection
 import org.packrag.model.validityProvenance
 import org.packrag.model.sourceMetadata
 import org.packrag.model.FrozenEvidence
@@ -32,7 +33,7 @@ data class FrozenProfile(val profileId:String="mobile-v1",val context:Int=P.CONT
     val global:Int=P.CROSS_PACK_CAP,val graph:Boolean=false,val generationPolicySha256:String?=null) {
     companion object {
         fun from(policy:GenerationPolicy)=FrozenProfile(profileId=policy.profileId,context=policy.context,
-            generated=policy.generated,generationPolicySha256=policy.configSha256)
+            generated=policy.generated,prefill=policy.prefill,evidence=policy.evidence,chunks=policy.chunks,generationPolicySha256=policy.configSha256)
     }
 }
 class GenerationContext(val query:Query,identities:List<PackIdentity>,val profile:FrozenProfile,val generator:GeneratorIdentity?,
@@ -85,7 +86,8 @@ object Prompt {
         return "<QUESTION>\n${xmlEscape(query.raw)}\n</QUESTION>\n\n<CONTEXT>\nas_of_date=${query.asOf}\nactive_packs=${xmlEscape(identities)}\n</CONTEXT>\n\n<VERIFIED_EVIDENCE>\n${evidenceBlock(candidates,representations)}\n</VERIFIED_EVIDENCE>"
     }
     fun prepare(query: Query, packs: List<ActivePack>, candidates: List<Candidate>, tokenizer: GeneratorTokenizer,
-        generationPolicy:GenerationPolicy=(tokenizer as? GeneratorBackend)?.generationPolicy ?: GenerationPolicy.BASELINE): PreparedPrompt {
+        generationPolicy:GenerationPolicy=(tokenizer as? GeneratorBackend)?.generationPolicy ?: GenerationPolicy.BASELINE,
+        allowUncalibratedContext:Boolean=false): PreparedPrompt {
         val sorted=packs.sortedBy { it.id }
         val context=GenerationContext(query.copy(),sorted.map { PackIdentity(it.id,it.version,it.manifestHash) },FrozenProfile.from(generationPolicy),
             (tokenizer as? GeneratorBackend)?.identity,sorted.map { it.manifest.toString() })
@@ -95,8 +97,13 @@ object Prompt {
             sourceMetadata(item.chunk,item.pack.manifest.getJSONObject("publisher").getString("key_id"),item.pack.relations),representation(item)) }
         if(frozen.any { it.packIdentity !in context.identities }) throw AdmissionFailure("ACTIVE_PACK_CHANGED")
         val system=generationPolicy.system(SYSTEM)
-        val empty = tokenizer.renderTokens(system, userIdentities(context.query, context.identities, emptyList()))
-        val available = minOf(P.EVIDENCE, P.PREFILL - empty.size)
+        fun block(rows:List<EvidenceView>,renderings:Map<String,GeneratorRepresentation>?=null)=
+            if(generationPolicy.ranked) rankedEvidence(rows,renderings) else evidenceBlock(rows,renderings)
+        fun user(rows:List<EvidenceView>,renderings:Map<String,GeneratorRepresentation>?=null)=
+            if(generationPolicy.ranked) { checkText(context.query.raw);"Question:\n${context.query.raw}\n\nEvidence:\n${block(rows,renderings)}" }
+            else userIdentities(context.query,context.identities,rows,renderings)
+        val empty = tokenizer.renderTokens(system, user(emptyList()))
+        val available = minOf(context.profile.evidence, context.profile.prefill - empty.size)
         if (available <= 0) throw AdmissionFailure("INPUT_TOO_LONG")
         val representations=frozen.associate { it.originKey to representation(it) }
         val byKey=frozen.associateBy { it.originKey }
@@ -109,22 +116,40 @@ object Prompt {
             SelectionItem(item.originKey,item.finalRank ?: index+1,chunk.originalSha256 to chunk.textSha256,chunk.originalSha256,
                 SelectionValue(if(item.exact) 0 else 1,item.rrf,if(item.exact) 1 else 0,item.cosine),redundancy,
                 item.conflicts.flatMap { it.required }.distinct(),item.conflicts.all { it.resolved }) }
-        val selection=try { EvidenceSelection.select(rows,P.EVIDENCE_CHUNKS,available,P.PREFILL) { keys ->
+        val measure:(List<String>)->Pair<Int,Int> = { keys ->
             val trial=keys.map { byKey.getValue(it) }
-            tokenizer.tokenize(evidenceBlock(trial,representations)).size to tokenizer.renderTokens(system,userIdentities(context.query,context.identities,trial,representations)).size
-        } } catch(failure:SelectionFailure) { throw AdmissionFailure(failure.state,failure.selection) }
+            tokenizer.tokenize(block(trial,representations)).size to tokenizer.renderTokens(system,user(trial,representations)).size
+        }
+        val selection=try {
+            if(generationPolicy.ranked) RankedPrefixSelection.select(rows,frozen.associate { item ->
+                val chunk=item.chunk
+                val group=when { chunk.article!=null -> "article:${chunk.sourceId}:${chunk.article}"
+                    chunk.parentSectionId!=null -> "section:${chunk.sourceId}:${chunk.parentSectionId}"
+                    else -> "chunk:${chunk.id}" }
+                item.originKey to "${item.packIdentity}#$group"
+            },context.profile.chunks,context.profile.prefill,measure)
+            else EvidenceSelection.select(rows,P.EVIDENCE_CHUNKS,available,P.PREFILL,measure)
+        } catch(failure:SelectionFailure) { throw AdmissionFailure(failure.state,failure.selection) }
         val selected=selection.keys.map { byKey.getValue(it) }
         if (selected.isEmpty()) throw AdmissionFailure("INPUT_TOO_LONG",ownedSelection(selection.copy(keys=emptyList(),sources=emptyList(),admission="INPUT_TOO_LONG")))
-        if (selected.none { it.relevant }) throw AdmissionFailure("NO_RELEVANT_EVIDENCE",ownedSelection(selection.copy(keys=emptyList(),sources=emptyList(),admission="NO_RELEVANT_EVIDENCE")))
+        if (!allowUncalibratedContext && selected.none { it.relevant }) throw AdmissionFailure("NO_RELEVANT_EVIDENCE",ownedSelection(selection.copy(keys=emptyList(),sources=emptyList(),admission="NO_RELEVANT_EVIDENCE")))
         val canonical=selected.map { it.chunk.originalSha256 to it.chunk.textSha256 }.toSet()
         for(candidate in selected) for(conflict in candidate.conflicts) {
             if(!conflict.resolved) throw AdmissionFailure("LEGAL_CONFLICT_UNRESOLVED")
             if(!canonical.containsAll(conflict.required)) throw AdmissionFailure("INCOMPLETE_LEGAL_CONFLICT_EVIDENCE")
         }
-        val tokens = tokenizer.renderTokens(system, userIdentities(context.query, context.identities, selected,representations))
-        val maximum = minOf(context.profile.generated, context.profile.context - tokens.size)
+        val tokens = tokenizer.renderTokens(system, user(selected,representations))
+        val maximum = minOf(context.profile.generated, context.profile.context - generationPolicy.margin - tokens.size)
         if (maximum <= 0) throw AdmissionFailure("INPUT_TOO_LONG")
-        return PreparedPrompt(tokens, selected, tokenizer.tokenize(evidenceBlock(selected,representations)).size, maximum,
+        return PreparedPrompt(tokens, selected, tokenizer.tokenize(block(selected,representations)).size, maximum,
             selected.map { representations.getValue(it.originKey) },selection,context,generationPolicy)
     }
+    fun rankedEvidence(candidates:List<EvidenceView>,representations:Map<String,GeneratorRepresentation>?=null)=
+        candidates.mapIndexed { index,item ->
+            val chunk=item.chunk
+            val rendering=representations?.getValue(item.originKey) ?: representation(item)
+            listOf(chunk.sourceTitle,chunk.locator,rendering.text).forEach(::checkText)
+            val label=chunk.article?.let{"Article $it"} ?: "${chunk.sourceTitle} — ${chunk.locator}"
+            "[S${index+1}] $label\n${rendering.text}"
+        }.joinToString("\n\n")
 }

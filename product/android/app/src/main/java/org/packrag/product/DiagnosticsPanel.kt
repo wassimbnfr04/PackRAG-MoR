@@ -12,6 +12,7 @@ import org.packrag.runtime.RuntimeTrace
 @Composable fun DiagnosticsPanel(trace:RuntimeTrace) {
     Text("Completed query diagnostics",style=MaterialTheme.typography.titleLarge,modifier=Modifier.testTag("completed-diagnostics"))
     Text("These are captured functional measurements. First emitted tokens may be reasoning; remaining emission includes terminal tokens. Session time excludes queue waiting, session construction and UI display. Missing measurements remain unknown. No visible-answer latency, peak memory, throughput or thermal conclusion is inferred.")
+    Text("Generator CPU threads in this build: "+BuildConfig.GENERATOR_THREADS)
     diagnosticLines(trace).forEach { Text("${it.label}: ${it.value}") }
     val context=trace.diagnostics?.context
     context?.let {

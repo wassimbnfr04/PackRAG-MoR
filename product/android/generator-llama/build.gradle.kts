@@ -6,9 +6,8 @@ android {
     defaultConfig {
         minSdk = 28
         ndk { abiFilters += if(providers.gradleProperty("packragEmulatorNative").orNull=="true") listOf("arm64-v8a","x86_64") else listOf("arm64-v8a") }
-        externalNativeBuild { cmake { arguments += listOf("-DANDROID_PLATFORM=android-28", "-DCMAKE_BUILD_TYPE=Release") } }
     }
-    externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.31.1" } }
+    // Demo builds reuse the verified JNI binaries from the installed November 5 APK.
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 dependencies {

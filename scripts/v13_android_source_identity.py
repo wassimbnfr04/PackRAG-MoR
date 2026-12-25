@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from product.packrag.config import file_sha
 from scripts.v13_result_manifest import public_path, public_tree_files
+from scripts.native_source_identity import verify as verify_native
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,15 +23,11 @@ def main():
     files += [path for path in public_tree_files(ROOT,"product/tests") if path.suffix == ".json"]
     files += [ROOT / "kpack_builder/schema.sql"]
     files += [ROOT / "scripts/v13_build_android.ps1", ROOT / "scripts/v13_result_manifest.py", Path(__file__).resolve()]
+    files += [ROOT / "scripts" / name for name in ("build_android_portable.ps1","bootstrap_packrag.py","native_source_identity.py","v13_install_phone_assets.py")]
     record = {"recorded_utc": datetime.now(timezone.utc).isoformat(), "scope": "ANDROID_PRODUCT_BUILD_CONFIG_SHARED_HOST_FIXTURES_AT_BUILD_START",
               "files": {str(path.relative_to(ROOT)).replace("\\", "/"): file_sha(path) for path in sorted(files)}}
-    vendor = ROOT / "vendor/llama.cpp"
-    git = ["git", "-c", "safe.directory=" + vendor.as_posix(), "-C", str(vendor)]
-    commit = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
-    dirty = subprocess.check_output(git + ["status", "--short"], text=True).strip()
     lock = json.loads((ROOT / "product/config/toolchain.lock.json").read_text(encoding="utf-8"))
-    assert commit == lock["generator"]["llama_cpp_commit"] and not dirty, "Pinned native runtime must be clean"
-    record["native_vendor"] = {"commit": commit, "working_tree_clean": not dirty}
+    record["native_vendor"] = verify_native(ROOT,lock["generator"]["llama_cpp_commit"])
     output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":

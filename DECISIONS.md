@@ -1,3 +1,15 @@
+## GPU follow-up promotion decision — 17 November 2026
+
+Keep the verified S24 CPU6/GPU0 APK unchanged after the owner's requested additional GPU test. Full model offload is demonstrably possible in the existing separate Vulkan runtime, but no real GPU answer configuration passed correctness/completion/stability at the tested6144 context and1024 output cap. Synthetic speed or an exit0 cannot authorize integration. The default GPU replay's unrelated text, GPU12 driver/device-loss crash and full-GPU missing final are distinct outcomes, not a single model-accuracy statistic. Exact native numerical/kernel root cause remains open.
+
+The bounded --no-host experiment followed an observed loss of CPU_REPACK allocation under ordinary partial offload. It changed only isolated CLI commands, not production policy or source. It does not justify a new app architecture. The duplicate-BOS/CRLF setup error was corrected in a separate recorded attempt; it is excluded from all scored results. See `artifacts/s24-gpu-2026-11-17-0001/RESULTS.md`, METHOD.md and GPU_FAULT_DIAGNOSIS.md there. No additional GPU runs are queued; further backend development needs a separate bounded plan.
+
+## S24 CPU worker selection — 17 November 2026
+
+Use six generation CPU threads in this demo fork's debug build, passed through BuildConfig to ProductSession and shown in diagnostics. The matched JNI performance probe completed at four and six; eight remained unfinished. The full six-thread UI path then produced the same source-supported accepted answer twice, with source navigation and unsupported abstention passing. This is a local device/build setting supported by a narrow comparison, not a universal optimal thread count. Other build variants retain their prior defaults.
+
+Keep the original JNI, model, French prompt, six passages, 6144 context and output validator. Do not enable the separate Vulkan stack in the product based on GPU detection or the synthetic partial-offload result. Full offload crashed; stable integrated GPU acceleration remains unproven. Preserve every failed/incomplete attempt and distinguish synthetic throughput from actual app decode throughput. Detailed evidence is `artifacts/s24-2026-11-17-0001/RESULTS.md`.
+
 # Implementation decisions
 
 Phase12self-contained offlineguide embedsall1056actual records,real152/184/278
@@ -1561,3 +1573,21 @@ Gradle wrapper, pinned llama.cpp submodule and checksum-based setup helpers.
 The exported-source regression uses Python UTF-8 mode on Windows and verifies
 1,646 tests. No new APK or physical-device acceptance is implied by this source
 checkpoint.
+
+5 November Android synchronization follows ADR-031. Port the tested ranked group
+prefix approach and host answer instructions, with the owner's exact 6144 context,
+without promoting proposed language routing, applicability heuristics or no-pack
+conversation/history. Keep historical profiles and outputs unchanged. The dev APK
+explicitly identifies uncalibrated ranked context instead of relabeling it calibrated
+evidence. Schema 1.1 preferred French canonical text is supported; richer pack
+formats retain their own compatibility gates. Strict release admission remains.
+
+The full source ZIP includes the pinned llama.cpp tree and an exact file-hash manifest
+so it can be verified without Git metadata. Git checkouts still require a clean
+pinned submodule. Runtime weights, actual private signing material and installed
+toolchains are excluded under the owner's standing packaging preference. The asset
+installer gets an explicit improved-app package argument. Package build 0004 with
+109 passing Android JVM tests and its original test records, and mark Android
+instrumentation/native/UI acceptance pending due unavailable hardware and an
+ADB-offline suspended software emulator. A compiled test is never recorded as a
+passed device test. No new release or publication is authorized by this ZIP task.

@@ -1,5 +1,6 @@
 #include <jni.h>
 #include <llama.h>
+#include "reasoning-budget.h"
 #include <atomic>
 #include <chrono>
 #include <memory>
@@ -63,7 +64,7 @@ extern "C" JNIEXPORT jlong JNICALL
 Java_org_packrag_generator_LlamaNative_load(JNIEnv * env, jobject, jbyteArray file, jboolean vocabulary_only, jint threads, jint context_tokens) {
     try {
         if (threads < 1 || threads > 8) throw std::runtime_error("Invalid CPU thread count");
-        if (context_tokens != 2048 && context_tokens != 3072) throw std::runtime_error("Invalid generation profile context");
+        if (context_tokens != 2048 && context_tokens != 3072 && context_tokens != 6144) throw std::runtime_error("Invalid generation profile context");
         std::call_once(backend_once, [] {
             llama_log_set([](ggml_log_level, const char *, void *) {}, nullptr);
             llama_backend_init();
@@ -148,10 +149,12 @@ Java_org_packrag_generator_LlamaNative_generate(JNIEnv * env, jobject, jlong han
     try {
         auto state = session(handle); std::lock_guard<std::mutex> lock(state->mutex);
         auto size = env->GetArrayLength(prompt);
-        if (mode != 0 && mode != 1) throw std::runtime_error("Unknown generation mode");
-        const int required_context = mode == 0 ? 2048 : 3072;
-        const int generated_limit = mode == 0 ? 512 : 1536;
-        if (!state->context || state->context_limit != required_context || size < 1 || size > 1536 || maximum < 1 || maximum > generated_limit || size + maximum > required_context)
+        if (mode < 0 || mode > 2) throw std::runtime_error("Unknown generation mode");
+        const int required_context = mode == 2 ? 6144 : mode == 0 ? 2048 : 3072;
+        const int generated_limit = mode == 2 ? 6128 : mode == 0 ? 512 : 1536;
+        const int prefill_limit = mode == 2 ? 2400 : 1536;
+        const int margin = mode == 2 ? 16 : 0;
+        if (!state->context || state->context_limit != required_context || size < 1 || size > prefill_limit || maximum < 1 || maximum > generated_limit || size + maximum > required_context - margin || (mode == 2 && maximum <= 1024))
             throw std::runtime_error("Invalid generation context/budget");
         if ((mode == 1) != (grammar_bytes != nullptr)) throw std::runtime_error("Generation grammar/profile mismatch");
         std::vector<llama_token> input(size); env->GetIntArrayRegion(prompt, 0, size, input.data());
@@ -185,6 +188,17 @@ Java_org_packrag_generator_LlamaNative_generate(JNIEnv * env, jobject, jlong han
             auto constrained = llama_sampler_init_grammar_lazy_patterns(vocab, grammar.c_str(), "root", nullptr, 0, &closing, 1);
             if (!constrained) throw std::runtime_error("Output grammar creation failed");
             llama_sampler_chain_add(sampler.get(), constrained);
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
+        } else if (mode == 2) {
+            llama_token opening, closing;
+            if (llama_tokenize(vocab, "<think>", 7, &opening, 1, false, true) != 1 ||
+                llama_tokenize(vocab, "</think>", 8, &closing, 1, false, true) != 1)
+                throw std::runtime_error("Unexpected reasoning boundary token");
+            sampler.reset(llama_sampler_chain_init(llama_sampler_chain_default_params()));
+            auto budget = common_reasoning_budget_init(vocab, {{opening}}, {{closing}}, {closing},
+                maximum - 1024, REASONING_BUDGET_COUNTING);
+            if (!sampler || !budget) throw std::runtime_error("Reasoning budget sampler creation failed");
+            llama_sampler_chain_add(sampler.get(), budget);
             llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
         } else sampler.reset(llama_sampler_init_greedy());
         std::vector<llama_token> emitted; std::string output;

@@ -55,7 +55,8 @@ object ManifestSchema {
     }
     fun validate(manifest: JSONObject, expectedProfile: JSONObject, developerMode: Boolean) {
         fields(manifest, setOf("schema_version", "pack_id", "name", "version", "release_timestamp", "publisher", "languages", "jurisdictions", "domain", "freshness", "embedding_profile", "compatible_retrieval_profile", "generator_compatibility", "counts", "calibration", "build", "files"))
-        require(text(manifest, "schema_version") == "1.0")
+        val schemaVersion=text(manifest, "schema_version")
+        require(schemaVersion in setOf("1.0","1.1"))
         val packId = text(manifest,"pack_id")
         require(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)+").matches(packId) && packId.toByteArray(Charsets.UTF_8).size <= 255) { "Pack ID exceeds portable installation component" }
         text(manifest, "name"); text(manifest, "domain")
@@ -74,7 +75,10 @@ object ManifestSchema {
         require(Crypto.canonical(obj(manifest, "embedding_profile").toString()).contentEquals(Crypto.canonical(expectedProfile.toString())))
         require(text(manifest, "compatible_retrieval_profile") == "mobile-v1")
         val generator = obj(manifest, "generator_compatibility"); fields(generator, setOf("core_api", "preferred_generator_language", "neural_cache_required"))
-        require(text(generator, "core_api") == "1.x" && text(generator, "preferred_generator_language") == "en" && generator.get("neural_cache_required") == false)
+        val preferred=text(generator,"preferred_generator_language")
+        require(generator.get("neural_cache_required") == false)
+        require(if(schemaVersion=="1.0") text(generator,"core_api")=="1.x" && preferred=="en"
+            else text(generator,"core_api")=="1.1" && LanguageTags.valid(preferred) && preferred in languages)
         val counts = obj(manifest, "counts"); fields(counts, setOf("sources", "chunks", "relations"))
         for (key in listOf("sources", "chunks", "relations")) integer(counts, key, Int.MAX_VALUE.toLong())
         val calibration = obj(manifest, "calibration")

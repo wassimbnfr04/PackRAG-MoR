@@ -32,12 +32,12 @@ class ActivePack internal constructor(val root: File, val manifest: JSONObject) 
 
     init {
         execute(db, "PRAGMA trusted_schema=OFF"); execute(db, "PRAGMA query_only=ON")
-        chunks = rows(db, "SELECT c.chunk_id,c.source_id,c.title,s.title,c.section,c.locator,c.canonical_text,c.text_sha256,s.sha256_original,c.dense_row,s.jurisdiction,s.effective_from,s.effective_until_excl,c.effective_from,c.effective_until_excl,s.legal_status,s.publisher,s.canonical_uri,s.language,s.authority_rank,s.document_version,s.issued_at,c.article,s.retrieved_at,s.license,s.redistribution_allowed,s.source_type,s.snapshot_path,s.notes,c.page_start,c.page_end,c.character_start,c.character_end FROM chunks c JOIN sources s USING(source_id) ORDER BY c.dense_row").map { r ->
+        chunks = rows(db, "SELECT c.chunk_id,c.source_id,c.title,s.title,c.section,c.locator,c.canonical_text,c.text_sha256,s.sha256_original,c.dense_row,s.jurisdiction,s.effective_from,s.effective_until_excl,c.effective_from,c.effective_until_excl,s.legal_status,s.publisher,s.canonical_uri,s.language,s.authority_rank,s.document_version,s.issued_at,c.article,s.retrieved_at,s.license,s.redistribution_allowed,s.source_type,s.snapshot_path,s.notes,c.page_start,c.page_end,c.character_start,c.character_end,c.parent_section_id FROM chunks c JOIN sources s USING(source_id) ORDER BY c.dense_row").map { r ->
             Chunk(r[0]!!, r[1]!!, r[2] ?: "", r[3]!!, r[4], r[5]!!, r[6]!!, r[7]!!, r[8]!!,
                 r[9]!!.toInt(), r[10], r[11], r[12], r[13], r[14], r[15], r[16]!!, r[17], r[18]!!,
                 r[19]?.toInt(),r[20],r[21],r[22],
                 SourceAttribution(r[17],r[23]!!,r[24]!!,r[25]!! == "1",r[26]!!,r[27],r[28]),
-                SourceLocation(r[2],r[4],r[29]?.toLong(),r[30]?.toLong(),r[31]?.toLong(),r[32]?.toLong()))
+                SourceLocation(r[2],r[4],r[29]?.toLong(),r[30]?.toLong(),r[31]?.toLong(),r[32]?.toLong()),r[33])
         }
         byId = chunks.associateBy { it.id }
         aliases = rows(db, "SELECT normalized_alias,target_type,target_id FROM aliases").map { Alias(it[0]!!, it[1]!!, it[2]!!) }

@@ -58,14 +58,15 @@ class PackVerifier(private val keys: List<ByteArray>, private val expectedProfil
                 observation.checked(PackImportStage.MANIFEST_PROFILE_POLICY) {
                 ManifestSchema.validate(manifest, expectedProfile, developerMode)
                 require(manifest.keys().asSequence().toSet() == setOf("schema_version", "pack_id", "name", "version", "release_timestamp", "publisher", "languages", "jurisdictions", "domain", "freshness", "embedding_profile", "compatible_retrieval_profile", "generator_compatibility", "counts", "calibration", "build", "files"))
-                require(manifest.getString("schema_version") == "1.0")
+                require(manifest.getString("schema_version") in setOf("1.0","1.1"))
                 require(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)+").matches(manifest.getString("pack_id")))
                 require(Regex("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?").matches(manifest.getString("version")))
                 require(manifest.getString("compatible_retrieval_profile") == "mobile-v1")
                 require(Crypto.canonical(manifest.getJSONObject("embedding_profile").toString()).contentEquals(Crypto.canonical(expectedProfile.toString())))
                 val generator = manifest.getJSONObject("generator_compatibility")
                 require(generator.keys().asSequence().toSet() == setOf("core_api", "preferred_generator_language", "neural_cache_required"))
-                require(generator.getString("core_api") == "1.x" && generator.getString("preferred_generator_language") == "en" && !generator.getBoolean("neural_cache_required"))
+                // Versioned generator compatibility is validated once by ManifestSchema above.
+                require(!generator.getBoolean("neural_cache_required"))
                 val calibration = manifest.getJSONObject("calibration")
                 require(calibration.keys().asSequence().toSet().all { it in setOf("status", "dataset_sha256", "method", "min_agreed_dense_cosine", "min_dense_only_cosine", "precision", "recall") })
                 require(developerMode || calibration.optString("status") != "UNCALIBRATED")

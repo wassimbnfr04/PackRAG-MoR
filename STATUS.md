@@ -1,3 +1,19 @@
+## GPU follow-up complete — 17 November 2026
+
+Requested additional GPU testing is complete. Existing local Vulkan runtime offloaded real layers on the S24, including31/31 in short and real6144-context execution. No GPU configuration passed the actual-answer gate. Corrected CPU control answered the retrieved question correctly; default partial GPU produced an unrelated capped essay; substantial partial GPU with no-host crashed with a device-loss/Adreno fault-reporting trace; full GPU with small batches exhausted1024 tokens without a finalized answer. These are isolated model-only tests, not an updated GPU APK. Single-prompt evidence does not establish broad model accuracy or all possible GPU implementations.
+
+The installed APK is unchanged, SHA2569776e77faa908a4cee8bc30a3735ab64d122d2bc5960ba26607de5fa95c20692, CPU6/GPU0. Its private model and pack remain. This experiment's temporary shell runtime/model directory was removed and the app reopened. No tests remain running for this task. Full exposed answers, allocation/timing evidence, failed framing attempt, crash symbolization, scope and stopping decision are in `artifacts/s24-gpu-2026-11-17-0001/RESULTS.md`. Any compatible GPU-runtime development is separate work requiring correctness/stability before integration.
+
+## GPU follow-up work log — superseded by completion above
+
+The owner requested additional actual GPU testing after the CPU6 handoff. Eight bounded screening configurations completed on the S24 with the existing local Vulkan runtime and same model. Real offload is confirmed in verbose logs and KGSL counters. Full 31-layer offload completed at batch64/microbatch32; all GPU screening times exceeded CPU6 in this separate runtime. Confirmation and exact retrieved-prompt CPU/GPU comparison are now running. Installed product remains unchanged. Evidence is `artifacts/s24-gpu-2026-11-17-0001/`; final review and cleanup remain.
+
+## Current demo checkpoint — 17 November 2026
+
+S24 Ultra execution and CPU/GPU investigation completed in this demo fork. Installed debug APK uses six CPU threads and zero GPU layers. One real supported question passed twice in 130.341 and 136.237 seconds, source navigation passed, and one unsupported repair question returned insufficient evidence in 94.752 seconds. The historical same-answer S22 measurement was 299.702 seconds and the S24 four-thread run was 180.276 seconds. This is a narrow sequential device comparison. All 110 Android JVM tests passed and the final composite device test passed. The output validator, six-chunk selection and 6144 context remain unchanged. Prior copies and historical evidence are preserved.
+
+GPU acceleration is unresolved. Partial offload completed in a separate runtime, full offload crashed, and the eight-thread JNI probe remained incomplete. Neither maximal hardware utilization nor broad answer accuracy is claimed. The verified six-thread app and private assets remain on the phone; temporary shell benchmarks were removed. Full answers, evidence, timings, review and limitations are in `artifacts/s24-2026-11-17-0001/RESULTS.md`. No more inference is running for this task. Next action is user demo use, with any further GPU work treated as a separate bounded task.
+
 # PackRAG implementation through M4
 
 Labour development-pack mission0–12delivered locally. Final1645tests pass,
@@ -844,3 +860,26 @@ original environment-failure log are retained in
 `docs/publication/checkpoint-2026-11-05/`. The checkpoint guide describes current
 features and experimental limits. No new Android build or phone acceptance was
 performed for this source publication.
+
+Android synchronization is now in progress under ADR-031 at the owner's request.
+Target is six chunks, 2400 rendered prompt tokens and 6144 total context, with
+the ranked host path and source-language schema 1.1 compatibility. Native budgeting,
+contracts, build, parity/runtime checks and the complete Android ZIP remain.
+
+5 November Android build update: the port is implemented and build 0004 passes
+109 Android JVM tests, 1646 existing host tests and 20 targeted distribution tests
+(the latter rerun 17 existing tests plus three new archive checks). Both ARM64 and
+x86-64 APK libraries match their refreshed identity pins. The embedded profile is
+ranked-six-6144-v1, six chunks / 2400 prompt / 6144 context. French schema 1.1
+canonical rendering and explicit warned development-ranked context are implemented.
+All 691 build-recorded source/config inputs match the delivered build.
+
+Android runtime acceptance remains pending. The owner confirmed the phone is
+unavailable. The existing software emulator stayed ADB-offline with suspended VM
+threads; no instrumentation test started. The prepared 142-case real SQLite/native
+tokenizer parity test and small native-generation smoke have not passed or failed
+on-device: they are UNRUN. No Android generation-quality or performance score is
+claimed. See docs/ANDROID_UPDATED_6144.md and the versioned
+artifacts/improvements/android-sync-6144-2026-11-05-0001 records. Packaging includes
+the complete current Android source, pinned native source, APKs, shared source,
+journey documentation and exact hashes; weights and installed toolchains remain out.

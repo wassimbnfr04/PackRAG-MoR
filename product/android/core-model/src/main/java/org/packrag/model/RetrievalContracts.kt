@@ -26,7 +26,7 @@ data class Chunk(
     val effectiveFrom: String?, val effectiveUntil: String?, val legalStatus: String?,
     val publisher: String, val canonicalUri: String?, val language: String,
     val authorityRank: Int? = null, val documentVersion: String? = null, val issuedAt: String? = null, val article: String? = null,
-    val attribution:SourceAttribution?=null,val location:SourceLocation?=null,
+    val attribution:SourceAttribution?=null,val location:SourceLocation?=null,val parentSectionId:String?=null,
 )
 
 fun eligible(chunk: Chunk, query: Query): Boolean {

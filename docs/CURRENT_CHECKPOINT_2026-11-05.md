@@ -1,5 +1,11 @@
 # PackRAG source checkpoint, 5 November 2026
 
+Subsequent local Android work is documented in
+[Updated Android build](ANDROID_UPDATED_6144.md): ranked six-chunk preparation,
+2,400-token prompt and 6,144-token native context. Its APK/source ZIP has separate
+validation records; device acceptance remains pending. This section below describes
+the earlier published source checkpoint, not a device acceptance result for the new APK.
+
 This GitHub update captures the current improvement workspace. It includes the
 cumulative implementation and documented experiments that followed the October
 M4 distribution. The default branch is the current source checkpoint. The M4

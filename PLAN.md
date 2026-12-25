@@ -1,3 +1,19 @@
+## GPU follow-up acceptance outcome — 17 November 2026
+
+Completed verified GPU staging, eight initial short configurations, fastest-default confirmation, three bounded allocation checks and real retrieved-prompt correctness/performance gates. Preserved one invalid CLI-framing attempt and every failed real GPU result. Completed source-based review, final report, APK identity verification and removal of temporary device files. Evidence is `artifacts/s24-gpu-2026-11-17-0001/RESULTS.md`.
+
+GPU execution capability passed; GPU product-promotion criteria failed. Retain installed CPU6. A future GPU integration requires a compatible runtime/driver path with actual answers grounded in fixed retrieved evidence, correct prompt accounting, realistic-prefill stability and useful measured performance. No architecture or app-native change was made by this GPU-test task. All earlier milestones retain their documented scope.
+
+## GPU follow-up requested 17 November 2026
+
+Screen bounded GPU offload levels with verified local model/runtime, confirm the fastest observed GPU configuration, then compare CPU and GPU on the actual six-passage retrieved demo prompt at context6144. Require observed offload, actual prompt parity, final-answer source review and clear distinction from installed-app timings. Record failures and resource observations. Keep the installed CPU6 APK unchanged while this separate-runtime comparison runs. Clean only this experiment's temporary files after review.
+
+## S24 demo gate — completed 17 November 2026
+
+Acceptance required verified on-device assets and APK identity, real Granite/retrieval/native-generation execution, an accepted supported answer reviewed against its retained source, source navigation, a repeated request, an unsupported control and relevant build regressions. These passed with six CPU threads. Preserve the original four-thread APK and historical failed attempts. Results and delivery are recorded in `artifacts/s24-2026-11-17-0001/RESULTS.md`.
+
+Remaining hardware opportunity is a compatible, stable Vulkan path integrated into the pinned app runtime. Current full GPU probe failed and eight-thread probe was incomplete, so no GPU or maximum-utilization acceptance is marked complete. Further development must use a bounded independent comparison and rerun the real flow after any native change. The present narrow demo does not close broader retrieval or generation-quality milestones in the inherited plan below.
+
 # PackRAG-MoR v1.3 implementation plan
 
 CurrentLabourdevelopment missioncomplete:0–12outputs/code/measurements and
@@ -451,5 +467,28 @@ experiment on 5 November. Publication verification covers source completeness,
 dependency pointers, sensitive-file exclusions and all 1,646 exported host tests.
 The current source map is `docs/CURRENT_CHECKPOINT_2026-11-05.md`, with exact
 publication evidence under `docs/publication/checkpoint-2026-11-05/`.
+
+## Android synchronization requested 5 November 2026
+
+1. Port the versioned ranked six-chunk profile, grouped prefix selection, native
+   6144 context and reasoning/final budgeting, schema 1.1 source rendering and
+   explicit development-ranked admission. Acceptance is focused contracts plus
+   historical regressions. ADR-031 binds the scope.
+2. Build current Android APKs and verify native/source/config identities. Compare
+   Android selection and token budgeting with the host reference, then run the
+   available emulator or physical runtime smoke. Repair failed gates first.
+3. Package complete Android source, pinned native source, APKs, shared build
+   inputs, documentation and exact validation manifests in a ZIP. Exclude weights,
+   signing custody and installed toolchain caches under the owner's standing rule.
+
+Port contracts and APK builds have passed. Final Android JVM result: 109 tests,
+zero failures/errors/skips; host regression 1646 passed; targeted distribution
+regression 20 passed. Build 0004 has verified APK config/native hashes and no
+source drift across its 691 recorded inputs. The 142-case Android parity fixture
+and bounded native smoke compile but remain UNRUN: no phone is available and the
+software emulator stayed ADB-offline with suspended VM threads. Do not promote this
+to device acceptance. Next hardware action: run RankedSixDeviceTest parity, then
+native smoke and interactive cited-answer/source check. Package the built snapshot
+with this limit explicit; physical-device availability remains an external gate.
 
 The first native-budget query wording comparison gives a development signal for curated pack terms. Freeze hint dictionaries and fresh questions independently and rerun on realistic repair variants, a reference pack and the law regression. Track discovery, rank, admission and packing separately. Generated rewriting has no promotion evidence at the tested budget. Evaluate device/version applicability and the selected four-chunk evidence before considering a shared production change.

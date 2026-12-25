@@ -574,3 +574,24 @@ Known limits remain: G0C02 missing6A countedFAIL (24/25 meets9/4/4/4 minima), re
 The first public checkpoint whitelist contains5748 public source/doc/result files (81791613bytes); repeated source blobs are hash-identical and Git deduplicates them. Large APKs remain locally retained and hash-bound. Unrelated dirty Week1/rootREADME/reference/fallback changes are intentionally excluded. Public raw staged blobs must match declared file hashes; no newline conversion may change signed/profile/fixture bytes. An earlier invalidPython module invocation failed before executing preparation; direct runpy invocation completed. A console print of a minus sign raised cp1252 after successfulUTF8 documentation writes; future invocations explicitly use-Xutf8. No historical files were affected by these tooling errors.
 
 After the checkpoint is verified, M4 is complete and M5 software is next. Final owner knowledge-pack content/licensing/human review/calibration/gold remains excluded. M5–M8 builder/evaluation/release/resource work remains; no full-project completion claim.
+# Android port addendum — 5 November 2026
+
+The complete Android update is described in [the 6144 build guide](../ANDROID_UPDATED_6144.md),
+with ADR-031, current PLAN/STATUS/DECISIONS and versioned records under
+`artifacts/improvements/android-sync-6144-2026-11-05-0001`. This addendum does not
+rewrite prior experiments. The source build now includes ranked six-chunk group
+prefix selection, the host's cited explanation prompt, actual 6144 native context,
+dynamic reasoning/final allowance, French schema 1.1 canonical evidence and visible
+development uncalibrated-context permission. The first native compilation supplied
+new ARM64/x86-64 identity hashes; build 0004 is the delivered source-identified APK.
+
+109 Android JVM tests, 1646 host regressions and 20 targeted distribution checks
+passed. The owner had no phone available. Software emulator launches stayed offline
+with suspended VM threads, so no instrumentation or native generation began.
+142 real-host-vector parity cases and a bounded native smoke are prepared and
+compiled, not passed device results. Final hardware acceptance remains open.
+The ZIP includes full Kotlin/Java/C++ source, wrapper and pinned native tree, actual
+APKs, source manifests and detailed reproduction instructions. Actual model weights,
+private owner keys and toolchain caches are excluded. Native source ZIP verification
+and explicit improved-app ADB asset installation were added to make extraction
+usable without relying on this workstation's Git metadata or the old app package.

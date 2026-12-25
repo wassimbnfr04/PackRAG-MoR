@@ -6,6 +6,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GeneratorRepresentationTest {
+    @Test fun schema11PreferredFrenchUsesHashVerifiedCanonicalText() {
+        val text="Le salarié conserve les conditions les plus favorables."
+        val hash=java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString(""){"%02x".format(it.toInt() and 255)}
+        val result=GeneratorRepresentations.select(text,hash,"fr",emptyList(),"fr")
+        assertEquals(text,result.text);assertEquals("canonical",result.derivationMethod);assertEquals("fr",result.language)
+        assertThrows(RepresentationFailure::class.java){GeneratorRepresentations.select(text+" altered",hash,"fr",emptyList(),"fr")}
+        assertThrows(RepresentationFailure::class.java){GeneratorRepresentations.select(text,hash,"fr",emptyList())}
+    }
     @Test fun thirtyTwoIndependentlyFixedRepresentationContracts() {
         val cases=JSONObject(File(System.getProperty("packrag.repo"),"product/tests/fixtures/representation-contracts.json").readText()).getJSONArray("cases")
         assertEquals(32,cases.length())

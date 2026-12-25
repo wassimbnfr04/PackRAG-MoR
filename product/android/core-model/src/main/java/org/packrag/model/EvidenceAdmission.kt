@@ -1,7 +1,7 @@
 package org.packrag.model
 
 enum class AdmissionProfile(val id:String) {
-    LEGACY("candidate-admission-v1"), FOCUSED("candidate-admission-v2")
+    LEGACY("candidate-admission-v1"), FOCUSED("candidate-admission-v2"), DEVELOPMENT_RANKED("development-ranked-context-v1")
 }
 
 data class AdmissionItem(val key:String,val canonical:Pair<String,String>,val relevant:Boolean,

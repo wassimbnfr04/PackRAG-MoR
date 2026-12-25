@@ -8,6 +8,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class StrictManifestTest {
+    @Test fun versionedFrenchCanonicalCompatibilityPreservesStrictLegacyContract() {
+        val root=File(System.getProperty("packrag.repo"))
+        val raw=ZipFile(File(root,"export/labour-code-L3-android-dev-0001.kpack")).use { zip ->
+            zip.getInputStream(zip.getEntry("manifest.json")).readBytes().toString(Charsets.UTF_8)
+        }
+        val manifest=JSONObject(raw);val profile=manifest.getJSONObject("embedding_profile")
+        ManifestSchema.validate(manifest,profile,true)
+        assertEquals("1.1",manifest.getString("schema_version"))
+        assertThrows(IllegalArgumentException::class.java){ManifestSchema.validate(JSONObject(raw).put("schema_version","1.0"),profile,true)}
+        val wrong=JSONObject(raw);wrong.getJSONObject("generator_compatibility").put("preferred_generator_language","de")
+        assertThrows(IllegalArgumentException::class.java){ManifestSchema.validate(wrong,profile,true)}
+        assertThrows(PackPolicyRejected::class.java){ManifestSchema.validate(JSONObject(raw),profile,false)}
+    }
     @Test fun sqlNormalizationPreservesLiteralSemantics() {
         assertEquals(DatabaseMetadata.normalizedSql("CREATE TABLE t( a TEXT -- field\n, b INTEGER)"),DatabaseMetadata.normalizedSql("create table t(a text,b integer)"))
         assertNotEquals(DatabaseMetadata.normalizedSql("CHECK(a='ACTIVE')"),DatabaseMetadata.normalizedSql("CHECK(a='active')"))

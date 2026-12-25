@@ -33,7 +33,8 @@ data class Candidate(val pack: ActivePack, override val chunk: Chunk, val exact:
     override val packIdentity:PackIdentity get()=PackIdentity(pack.id,pack.version,pack.manifestHash)
     override val originKey:String get()="${pack.id}@${pack.version}:${pack.manifestHash}#${chunk.id}"
     override val generatorRendering:GeneratorRepresentation get()=GeneratorRepresentations.select(
-        chunk.canonicalText,chunk.textSha256,chunk.language,pack.derivedByChunk[chunk.id].orEmpty())
+        chunk.canonicalText,chunk.textSha256,chunk.language,pack.derivedByChunk[chunk.id].orEmpty(),
+        if(pack.manifest.getString("schema_version")=="1.1") pack.manifest.getJSONObject("generator_compatibility").getString("preferred_generator_language") else "en")
     fun captureOrigin():EvidenceOrigin {
         val calibration=pack.manifest.getJSONObject("calibration")
         val status=calibration.optString("status","CALIBRATED")
