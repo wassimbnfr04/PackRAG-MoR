@@ -1,0 +1,79 @@
+"""One integrated question path with explicit abstention states and immutable identities."""
+from __future__ import annotations
+
+import time
+
+from .config import LOCK, RuntimeContractError
+from .generator_api import GeneratorBackend
+from .output import validate_output
+from .prompt import prepare
+from .retrieval import Query, eligible, retrieve
+
+
+class PackRAG:
+    def __init__(self, registry, encoder, generator: GeneratorBackend):
+        self.registry, self.encoder, self.generator = registry, encoder, generator
+
+    def answer(self, query: Query) -> dict:
+        started = time.perf_counter()
+        packs = self.registry.snapshot()
+        result = dict(state="NO_ACTIVE_PACK", answer=None, citations=[], sources=[],
+                      query={"raw": query.raw, "as_of": query.as_of, "jurisdiction": query.jurisdiction,
+                             "current_law": query.current_law, "normalized": query.normalized}, active_packs=[list(pack.identity) for pack in packs],
+                      generator=self.generator.metadata, embedding_revision=LOCK["embedder"]["revision"],
+                      timings={}, candidates=[], selected=[], warnings=[])
+        for pack in packs:
+            if query.as_of >= pack.manifest["freshness"]["update_check_after"]:
+                result["warnings"].append({"pack_id": pack.identity[0], "reason": "freshness_advisory"})
+        if not packs:
+            return result
+        try:
+            phase = time.perf_counter()
+            vector = self.encoder.encode(query.normalized)
+            result["timings"]["embedding_ms"] = (time.perf_counter() - phase) * 1000
+            phase = time.perf_counter()
+            candidates, ambiguous = retrieve(packs, query, vector)
+            result["timings"]["retrieval_ms"] = (time.perf_counter() - phase) * 1000
+            result["candidates"] = [dict(pack_id=item.pack.identity[0], chunk_id=item.chunk["chunk_id"],
+                                          exact=item.exact, sparse_rank=item.sparse_rank, dense_rank=item.dense_rank,
+                                          dense_cosine=item.dense_cosine, rrf=item.rrf, relevant=item.relevant,
+                                          origins=[list(origin) for origin in item.origins]) for item in candidates]
+            if ambiguous:
+                result["state"] = "IDENTIFIER_AMBIGUOUS"
+                return result
+            if not candidates or not any(item.relevant for item in candidates):
+                result["state"] = "NO_RELEVANT_EVIDENCE"
+                return result
+            identities = tuple(pack.identity for pack in packs)
+            prompt = prepare(query, identities, candidates, self.generator)
+            # Final gate operates on selected evidence and frozen pack identity, not
+            # discarded candidate relevance. No semantic sufficiency claim is made.
+            if identities != tuple(pack.identity for pack in self.registry.snapshot()):
+                raise RuntimeContractError("ACTIVE_PACK_CHANGED")
+            if not all(eligible(item.chunk, query) for item in prompt.evidence):
+                raise RuntimeContractError("EVIDENCE_NO_LONGER_ELIGIBLE")
+            result["selected"] = [dict(id=f"S{index}", pack_id=item.pack.identity[0],
+                                       version=item.pack.identity[1], manifest_sha256=item.pack.identity[2],
+                                       chunk_id=item.chunk["chunk_id"], text_sha256=item.chunk["text_sha256"],
+                                       relevant=item.relevant) for index, item in enumerate(prompt.evidence, 1)]
+            result["token_budget"] = dict(prefill=prompt.prefill_tokens, evidence=prompt.evidence_tokens,
+                                          max_new=prompt.max_new_tokens)
+            generated = self.generator.generate(prompt)
+            output = validate_output(generated.buffer, {item["id"] for item in result["selected"]},
+                                     truncated=generated.truncated)
+            result.update(state=output.state, answer=output.text, citations=list(output.citations),
+                          rejection_reason=output.reason)
+            result["timings"]["generation"] = generated.timings
+            # Canonical records only for references actually used by the accepted answer.
+            if output.state == "ANSWER_ACCEPTED":
+                result["sources"] = [dict(id=f"S{index}", canonical_text=item.chunk["canonical_text"],
+                                           title=item.chunk["source_title"], locator=item.chunk["locator"],
+                                           publisher=item.chunk["publisher"], canonical_uri=item.chunk["canonical_uri"],
+                                           pack_id=item.pack.identity[0], version=item.pack.identity[1])
+                                     for index, item in enumerate(prompt.evidence, 1) if f"S{index}" in output.citations]
+            return result
+        except RuntimeContractError as error:
+            result["state"] = str(error)
+            return result
+        finally:
+            result["timings"]["end_to_end_ms"] = (time.perf_counter() - started) * 1000
