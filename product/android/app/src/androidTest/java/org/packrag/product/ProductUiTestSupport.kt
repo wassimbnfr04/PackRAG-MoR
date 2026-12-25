@@ -31,7 +31,7 @@ object ProductUiTestSupport {
             android.os.SystemClock.sleep(50)
             packageName=instrument.uiAutomation.rootInActiveWindow?.packageName?.toString()
         }
-        assertEquals("org.packrag.product",packageName)
+        assertEquals(context.packageName,packageName)
     }
     fun awaitForeground(scenario:ActivityScenario<MainActivity>) {
         val deadline=android.os.SystemClock.uptimeMillis()+5_000
@@ -43,11 +43,11 @@ object ProductUiTestSupport {
                     it.lifecycle.currentState==androidx.lifecycle.Lifecycle.State.RESUMED
             }
             packageName=instrument.uiAutomation.rootInActiveWindow?.packageName?.toString()
-            if(focusedResumed && packageName=="org.packrag.product")return
+            if(focusedResumed && packageName==context.packageName)return
             android.os.SystemClock.sleep(50)
         } while(android.os.SystemClock.uptimeMillis()<deadline)
         assertTrue("Launched Activity did not become focused/resumed; accessibility package=$packageName",focusedResumed)
-        assertEquals("org.packrag.product",packageName)
+        assertEquals(context.packageName,packageName)
     }
     fun ready(compose:ComposeTestRule,model:PackRagViewModel) {
         compose.waitUntil(600_000){!model.state.value.busy};compose.waitForIdle();foreground()

@@ -10,7 +10,8 @@ import org.junit.Test
 class StrictManifestTest {
     @Test fun versionedFrenchCanonicalCompatibilityPreservesStrictLegacyContract() {
         val root=File(System.getProperty("packrag.repo"))
-        val raw=ZipFile(File(root,"export/labour-code-L3-android-dev-0001.kpack")).use { zip ->
+        val fixture = File(root, "product/android/app/src/androidTest/assets/s24-labour.kpack")
+        val raw = ZipFile(fixture).use { zip ->
             zip.getInputStream(zip.getEntry("manifest.json")).readBytes().toString(Charsets.UTF_8)
         }
         val manifest=JSONObject(raw);val profile=manifest.getJSONObject("embedding_profile")

@@ -46,7 +46,12 @@ data class UiState(val busy: Boolean = false, val message: String = "No active k
                    val activeFreshness: List<PackFreshness> = emptyList(), val inputError: String? = null,
                    val detailRequest:PackIdentity?=null,val details:PackDetails?=null,val detailsError:String?=null,
                    val completedResultId:String?=null,val localAssets:List<LocalAssetStatus> = emptyList(),
-                   val localAssetImport:LocalAssetImportUi?=null,val packImportEvents:List<PackImportEvent> = emptyList())
+                   val localAssetImport:LocalAssetImportUi?=null,val packImportEvents:List<PackImportEvent> = emptyList(),
+                   val presentOfflineFiles: Set<LocalAssetSlot> = emptySet()) {
+    val needsOfflineSetup: Boolean get() =
+        presentOfflineFiles.size != LocalAssetSlot.entries.size ||
+            localAssets.any { it.condition != LocalAssetCondition.UNCHECKED && it.condition != LocalAssetCondition.VERIFIED }
+}
 
 class PackRagViewModel(application: Application, private val registryRoot: File = ProductConfiguration.defaultRoot(application)) : AndroidViewModel(application) {
     private val mutable = MutableStateFlow(UiState())
@@ -91,10 +96,16 @@ class PackRagViewModel(application: Application, private val registryRoot: File 
         val developmentWarning=if(BuildConfig.ALLOW_DEVELOPMENT_PACKS && snapshot.any {
             it.manifest.getJSONObject("calibration").optString("status")=="UNCALIBRATED"
         }) " Development test: ranked context from uncalibrated packs; relevance is not certified." else ""
+        // Size and presence guide the welcome screen. The session still verifies every hash before model load.
+        val modelsDir = File(getApplication<Application>().filesDir, "models")
+        val presentFiles = LocalAssetSlot.entries.filterTo(mutableSetOf()) { slot ->
+            val file = File(modelsDir, slot.relativePath)
+            file.isFile && file.length() == slot.expectedBytes
+        }.toSet()
         return UiState(message = (message ?: if(active.isEmpty()) "No active knowledge pack." else ProductConfiguration.readyMessage())+developmentWarning,
             answer = answer, packs = active.map { "${it.key}@${it.value}" }, installed = rows, decision = pending,
             activeFreshness = snapshot.map { PackFreshness(PackIdentity(it.id,it.version,it.manifestHash),it.manifest.getJSONObject("freshness").getString("update_check_after")) },
-            localAssets=session().localAssetStatuses())
+            localAssets=session().localAssetStatuses(), presentOfflineFiles = presentFiles)
     }
     private fun clearPending() {
         pendingTransport?.let { check(!it.exists() || it.delete()) { "Could not delete private pending import" } }

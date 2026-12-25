@@ -1,16 +1,19 @@
 # PackRAG-MoR
 
-**Current Android checkpoint — 17 November 2026.** [Build and run the phone-tested demo](docs/ANDROID_DEMO_CHECKPOINT.md).
+**Current Android source — November 22 interface.** [Build and run PackRAG](docs/ANDROID_UI_CHECKPOINT.md).
 The debug app uses six passages, a 6,144-token context and six CPU threads.
-See the [Galaxy S24 Ultra results](artifacts/s24-2026-11-17-0001/RESULTS.md)
-for the cited answer, source navigation and unsupported-question check.
+The [November 17 demo](docs/ANDROID_DEMO_CHECKPOINT.md) has the
+[Galaxy S24 Ultra results](artifacts/s24-2026-11-17-0001/RESULTS.md) for the
+cited answer, source navigation and unsupported-question check.
 
 This repository contains the cumulative Android application, Python runtime,
 pack builders, tests and research. Start with the
 [5 November checkpoint guide](docs/CURRENT_CHECKPOINT_2026-11-05.md),
 [developer import](docs/DEVELOPER_IMPORT.md), [current status](STATUS.md),
 [remaining plan](PLAN.md) and [decisions](DECISIONS.md).
-The development app installs separately as **PackRAG Improved** and supports
+[Earlier source checkpoints](https://github.com/wassimbnfr04/PackRAG-MoR/tree/codex/source-checkpoints/source-checkpoints)
+preserve implementation versions and experiment code from the capstone workspace.
+The current Android debug app installs as **PackRAG** and supports
 explicit unsigned developer pack import with visible trust labels. The repository
 also includes experimental admission and answer profiles, the French Labour Code
 builder, host/phone measurements, model comparisons and retrieval research.

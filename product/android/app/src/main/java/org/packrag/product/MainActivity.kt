@@ -1,193 +1,322 @@
 package org.packrag.product
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.ui.graphics.Color
+import android.provider.DocumentsContract
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import org.packrag.sources.SourceScreen
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.packrag.sources.PackDetailsScreen
+import org.packrag.sources.SourceScreen
 import java.time.LocalDate
 
-/** Local chat product; every answer still passes the v1.3 verified evidence pipeline. */
+private enum class Screen { CHAT, PACKS, OFFLINE_FILES, SETTINGS, FILTERS, SOURCE, SUPPORT }
+
+/** Let Android open the known local folder when the file provider can resolve it. */
+private class PackRagDocument : ActivityResultContracts.OpenDocument() {
+    override fun createIntent(context: Context, input: Array<String>): Intent =
+        super.createIntent(context, input).addCategory(Intent.CATEGORY_OPENABLE).putExtra(
+            DocumentsContract.EXTRA_INITIAL_URI,
+            DocumentsContract.buildDocumentUri(
+                "com.android.externalstorage.documents", "primary:Download/PackRAG",
+            ),
+        )
+}
+
 class MainActivity : ComponentActivity() {
-    private val model by viewModels<PackRagViewModel> { object : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            require(modelClass == PackRagViewModel::class.java)
-            val root = ProductConfiguration.launchRoot(application,intent)
-            return PackRagViewModel(application,root) as T
+    private val model by viewModels<PackRagViewModel> {
+        object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                require(modelClass == PackRagViewModel::class.java)
+                return PackRagViewModel(application, ProductConfiguration.launchRoot(application, intent)) as T
+            }
         }
-    } }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        val testLayout=isolatedUiLayout(BuildConfig.ALLOW_DEVELOPMENT_PACKS,intent.getStringExtra("packrag.debug.uiTestId"),
-            intent.getFloatExtra("packrag.debug.uiTestFontScale",1f),intent.getIntExtra("packrag.debug.uiTestWidthDp",0))
-        setTheme(android.R.style.Theme_DeviceDefault_NoActionBar)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val testLayout = isolatedUiLayout(
+            BuildConfig.ALLOW_DEVELOPMENT_PACKS, intent.getStringExtra("packrag.debug.uiTestId"),
+            intent.getFloatExtra("packrag.debug.uiTestFontScale", 1f), intent.getIntExtra("packrag.debug.uiTestWidthDp", 0),
+        )
         setContent {
             ProductLayoutScope(testLayout) {
-            val state by model.state.collectAsStateWithLifecycle()
-            val turns by model.turns.collectAsStateWithLifecycle()
-            var question by rememberSaveable { mutableStateOf("") }
-            var asOf by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
-            var jurisdiction by rememberSaveable { mutableStateOf("") }
-            var currentLaw by rememberSaveable { mutableStateOf(false) }
-            var diagnosticsEnabled by rememberSaveable { mutableStateOf(false) }
-            var sourceEvidenceId by rememberSaveable { mutableStateOf<String?>(null) }
-            var sourceResultId by rememberSaveable { mutableStateOf<String?>(null) }
-            var managing by rememberSaveable { mutableStateOf(false) }
-            var checkingAssets by rememberSaveable { mutableStateOf(false) }
-            var selectedAssetSlot by rememberSaveable { mutableStateOf<String?>(null) }
-            val canonical=chatSource(turns,sourceResultId,sourceEvidenceId) ?: capturedSource(state.answer,state.completedResultId,sourceEvidenceId,sourceResultId)
-            LaunchedEffect(state.completedResultId,turns.map{it.resultId}) {
-                if(sourceResultId!=null && state.completedResultId!=sourceResultId && turns.none{it.resultId==sourceResultId}) {
-                    sourceEvidenceId=null;sourceResultId=null
-                }
-            }
-            BackHandler(enabled=canonical!=null || managing || checkingAssets) {
-                // Consume local Back while verification runs; never cancel a pack commit.
-                if(!state.busy) {
-                    if(checkingAssets) checkingAssets=false
-                    else if(canonical!=null) { sourceEvidenceId=null;sourceResultId=null }
-                    else if(state.detailRequest!=null) model.closeDetails()
-                    else managing=false
-                }
-            }
-            val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) model.importPack(uri) }
-            val assetPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-                val slot=LocalAssetSlot.entries.singleOrNull{it.name==selectedAssetSlot};selectedAssetSlot=null
-                if(uri!=null && slot!=null)model.importLocalAsset(slot,uri)
-            }
-            val dark=isSystemInDarkTheme()
-            MaterialTheme(colorScheme=if(dark) darkColorScheme(primary=Color(0xFFE8E8E8),onPrimary=Color(0xFF151515),surface=Color(0xFF181818),background=Color(0xFF181818),surfaceContainer=Color(0xFF2B2B2B))
-                else lightColorScheme(primary=Color(0xFF202020),onPrimary=Color.White,surface=Color.White,background=Color.White,surfaceContainer=Color(0xFFF1F1F1))) {
-                Surface(modifier=Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background) {
-                androidx.compose.foundation.layout.Box {
-                Surface(modifier=(if(testLayout!=null) Modifier.widthIn(max=testLayout.maximumWidthDp.dp) else Modifier).fillMaxSize().safeDrawingPadding().imePadding().testTag("product-shell")) {
-                    state.decision?.let { decision ->
-                        val removal = decision.kind == "REMOVE"
-                        AlertDialog(modifier=if(testLayout!=null) Modifier.widthIn(max=testLayout.maximumWidthDp.dp) else Modifier,
-                            properties=DialogProperties(usePlatformDefaultWidth=testLayout==null),onDismissRequest = { if(!state.busy) model.cancelDecision() },
-                            title = { Text(if(removal) "Remove installed version?" else "Older content") },
-                            text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(if(removal) "Remove ${decision.id}@${decision.version}? If active, this pack will be deactivated. No other version will be activated automatically."
-                                else "Activate ${decision.id}@${decision.version}? Newest previously installed: ${decision.newest}. This version is older than, or shares the version number of, the newest content previously installed. Recent changes may be missing.") } },
-                            confirmButton = { TextButton(onClick = model::confirmDecision, enabled = !state.busy, modifier = Modifier.heightIn(min=48.dp).testTag("confirm-pack-change")) { Text(if(removal) "Remove version" else "Activate older content") } },
-                            dismissButton = { TextButton(onClick = model::cancelDecision, enabled = !state.busy, modifier = Modifier.heightIn(min=48.dp).testTag("cancel-pack-change")) { Text("Cancel change") } })
-                    }
-                    if(!checkingAssets && canonical==null && !managing) {
-                        ChatScreen(state,turns,question,{question=it},asOf,{asOf=it},jurisdiction,{jurisdiction=it},currentLaw,{currentLaw=it},
-                            onAsk={model.ask(question,asOf,jurisdiction,currentLaw);if(model.state.value.submission!=null)question=""},onCancel=model::cancel,
-                            onNewChat={model.newChat();question="";sourceEvidenceId=null;sourceResultId=null;diagnosticsEnabled=false},
-                            onPacks={sourceEvidenceId=null;sourceResultId=null;managing=true},onAssets={checkingAssets=true},
-                            onImport={picker.launch(arrayOf("application/octet-stream","application/zip"))},
-                            onSource={id,source->sourceEvidenceId=source.evidenceId;sourceResultId=id},
-                            onInspect={identity->managing=true;model.inspectPack(identity.packId,identity.version,identity.manifestSha256)},
-                            diagnosticsEnabled=diagnosticsEnabled,onDiagnostics={diagnosticsEnabled=!diagnosticsEnabled},testLayout=testLayout)
-                    } else Column(Modifier.testTag("product-body").fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-                        Text("PackRAG", style = MaterialTheme.typography.headlineMedium,modifier=Modifier.semantics { heading() })
-                        testLayout?.let { Text("ISOLATED UI TEST: ${it.maximumWidthDp}dp / ${it.fontScale}x font scale; phone settings unchanged",modifier=Modifier.testTag("ui-test-layout")) }
-                        Text("Local processing · app has no network permission",modifier = Modifier.testTag("local-processing"))
-                        PackImportScreen(state.packImportEvents)
-                        if(checkingAssets) {
-                            ProductButton(onClick={checkingAssets=false},enabled=!state.busy,modifier=Modifier.testTag("local-assets-back")) { Text("Back to answer") }
-                            LocalAssetsScreen(state.localAssets,state.busy,model::checkLocalAssets,state.localAssetImport,state.message,
-                                onImport={slot->selectedAssetSlot=slot.name;assetPicker.launch(arrayOf("*/*"))},onCancelImport=model::cancelLocalAssetImport)
-                        } else if (canonical != null) {
-                            ProductButton(onClick = { sourceEvidenceId=null;sourceResultId=null },enabled=!state.busy,modifier=Modifier.testTag("source-back-answer")) { Text("Back to answer") }
-                            SourceScreen(canonical)
-                        } else if(managing) {
-                            ProductButton(onClick = { model.closeDetails();managing = false },enabled=!state.busy,modifier=Modifier.testTag("packs-back-answer")) { Text("Back to answer") }
-                            val requested=state.detailRequest
-                            if(requested!=null) {
-                                ProductButton(onClick=model::closeDetails,enabled=!state.busy,modifier=Modifier.testTag("details-back-packs")) { Text("Back to installed packs") }
-                                Text("Requested: ${requested.packId}@${requested.version} · ${requested.manifestSha256}")
-                                if(state.busy) Text("Reverifying installed pack details…")
-                                state.detailsError?.let { Text("Pack details verification failed: $it",modifier=Modifier.testTag("pack-details-error")) }
-                                state.details?.let { details ->
-                                    PackDetailsScreen(details)
-                                    state.installed.singleOrNull { it.id==requested.packId && it.version==requested.version && it.hash==requested.manifestSha256 }?.let {
-                                        Text(if(it.active) "Currently active" else "Currently inactive")
-                                        PackControls(it,model,state.busy)
-                                    }
-                                }
-                            } else {
-                            Text("Installed packs", style = MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
-                            Text(state.message,modifier=Modifier.testTag("operation-status").semantics { liveRegion=LiveRegionMode.Polite })
-                            if(state.installed.isEmpty()) Text("No installed versions.")
-                            state.installed.forEach { pack ->
-                                Text(pack.tag, style = MaterialTheme.typography.titleMedium)
-                                if(pack.trust=="DEVELOPMENT_UNSIGNED") Text("Unsigned developer pack · publisher NOT authenticated")
-                                InstalledPackOverview(pack,LocalDate.now().toString())
-                                if(authenticatedOverview(pack)==null)Text("Requested manifest SHA256: ${pack.hash}")
-                                Text("Newest previously installed: ${pack.newest}")
-                                ProductButton(onClick={model.inspectPack(pack.id,pack.version,pack.hash)},enabled=!state.busy,modifier=Modifier.testTag("details-${pack.tag}").semantics { contentDescription="View verified details for ${pack.tag}" }) { Text("View verified details") }
-                                PackControls(pack,model,state.busy)
-                            }
+                PackRagTheme {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                            val width = if (testLayout != null) Modifier.widthIn(max = testLayout.maximumWidthDp.dp) else Modifier
+                            Column(
+                                width.fillMaxSize().safeDrawingPadding().imePadding().testTag("product-shell"),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                ProductNavigation()
                             }
                         }
                     }
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun ProductNavigation() {
+        val state by model.state.collectAsStateWithLifecycle()
+        val turns by model.turns.collectAsStateWithLifecycle()
+        val retained = rememberSaveableStateHolder()
+        var screen by rememberSaveable { mutableStateOf(Screen.CHAT) }
+        var toolParent by rememberSaveable { mutableStateOf(Screen.CHAT) }
+        var question by rememberSaveable { mutableStateOf("") }
+        var asOf by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
+        var jurisdiction by rememberSaveable { mutableStateOf("") }
+        var currentLaw by rememberSaveable { mutableStateOf(false) }
+        var sourceEvidenceId by rememberSaveable { mutableStateOf<String?>(null) }
+        var sourceResultId by rememberSaveable { mutableStateOf<String?>(null) }
+        var selectedAssetSlot by rememberSaveable { mutableStateOf<String?>(null) }
+        val source = chatSource(turns, sourceResultId, sourceEvidenceId)
+            ?: capturedSource(state.answer, state.completedResultId, sourceEvidenceId, sourceResultId)
+        val packPicker = rememberLauncherForActivityResult(PackRagDocument()) { uri ->
+            if (uri != null) model.importPack(uri)
+        }
+        val assetPicker = rememberLauncherForActivityResult(PackRagDocument()) { uri ->
+            val slot = LocalAssetSlot.entries.singleOrNull { it.name == selectedAssetSlot }
+            selectedAssetSlot = null
+            if (uri != null && slot != null) model.importLocalAsset(slot, uri)
+        }
+
+        fun openTool(tool: Screen) {
+            toolParent = screen
+            screen = tool
+        }
+
+        fun goBack() {
+            when (screen) {
+                Screen.CHAT -> Unit
+                Screen.SOURCE -> {
+                    sourceEvidenceId = null
+                    sourceResultId = null
+                    screen = Screen.CHAT
                 }
+                Screen.PACKS -> {
+                    if (state.busy) return
+                    if (state.detailRequest != null) model.closeDetails() else screen = Screen.CHAT
+                }
+                Screen.OFFLINE_FILES -> if (!state.busy) screen = toolParent
+                Screen.FILTERS -> screen = toolParent
+                Screen.SUPPORT -> screen = Screen.SETTINGS
+                Screen.SETTINGS -> screen = Screen.CHAT
+            }
+        }
+        BackHandler(enabled = screen != Screen.CHAT, onBack = ::goBack)
+        LaunchedEffect(screen, source, turns.size) {
+            if (screen == Screen.SOURCE && source == null && turns.isNotEmpty()) goBack()
+        }
+
+        state.decision?.let { PackChangeDialog(it, state.installed, state.busy, model::confirmDecision, model::cancelDecision) }
+        when (screen) {
+            Screen.CHAT -> retained.SaveableStateProvider("chat") {
+                ChatScreen(
+                    state = state, turns = turns, question = question, onQuestion = { question = it },
+                    filtersActive = currentLaw || jurisdiction.isNotEmpty() || asOf != LocalDate.now().toString(),
+                    onAsk = {
+                        val prior = model.state.value
+                        model.ask(question, asOf, jurisdiction, currentLaw)
+                        val current = model.state.value
+                        if (current !== prior && current.submission != null) question = ""
+                    },
+                    onCancel = {
+                        if (question.isBlank()) question = state.submission?.query?.raw.orEmpty()
+                        model.cancel()
+                    },
+                    onNewChat = { model.newChat(); question = "" },
+                    onPacks = { screen = Screen.PACKS },
+                    onAssets = { openTool(Screen.OFFLINE_FILES) },
+                    onSettings = { screen = Screen.SETTINGS },
+                    onFilters = { openTool(Screen.FILTERS) },
+                    onSource = { resultId, record ->
+                        sourceEvidenceId = record.evidenceId
+                        sourceResultId = resultId
+                        screen = Screen.SOURCE
+                    },
+                )
+            }
+            Screen.SOURCE -> {
+                ScreenHeader("Source", ::goBack, "source-back-answer", "Back to answer") {
+                    if (source != null) {
+                        IconButton(
+                            onClick = {
+                                getSystemService(ClipboardManager::class.java)
+                                    .setPrimaryClip(ClipData.newPlainText("Source passage", source.canonicalText))
+                            },
+                            modifier = Modifier.size(48.dp).testTag("copy-source"),
+                        ) { ProductIcon(R.drawable.pr_copy, "Copy passage") }
+                    }
+                }
+                ScrollPage {
+                    if (source != null) {
+                        key(sourceResultId, sourceEvidenceId) { SourceScreen(source) }
+                    } else {
+                        NoticeCard("This passage is unavailable", "Go back to the chat and open the source from the answer.",
+                            actionLabel = "Back to chat", onAction = ::goBack)
+                    }
                 }
             }
+            Screen.PACKS -> {
+                val requested = state.detailRequest
+                if (requested == null) {
+                    ScreenHeader("Knowledge packs", ::goBack, "packs-back-answer", "Back to chat", backEnabled = !state.busy)
+                    retained.SaveableStateProvider("pack-library") {
+                        ScrollPage {
+                            PackLibraryScreen(
+                                state,
+                                onImport = { packPicker.launch(arrayOf("*/*")) },
+                                onDetails = { model.inspectPack(it.id, it.version, it.hash) },
+                            )
+                        }
+                    }
+                } else {
+                    ScreenHeader("Pack details", ::goBack, "details-back-packs", "Back to knowledge packs", backEnabled = !state.busy)
+                    ScrollPage {
+                        val details = state.details
+                        if (state.busy) {
+                            Text("Checking the pack…")
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                        } else if (details != null) {
+                            val row = state.installed.singleOrNull { it.identity == requested }
+                            PackDetailsScreen(details, title = row?.let(::packDisplayName) ?: details.name) {
+                                row?.let { PackActions(it, state.busy, model) }
+                            }
+                        } else {
+                            NoticeCard("Couldn’t read these pack details", "Try checking the pack again.",
+                                Modifier.testTag("pack-details-error"), "Try again",
+                                { model.inspectPack(requested.packId, requested.version, requested.manifestSha256) })
+                        }
+                    }
+                }
+            }
+            Screen.OFFLINE_FILES -> {
+                ScreenHeader("Offline files", ::goBack, "local-assets-back", backEnabled = !state.busy)
+                ScrollPage {
+                    LocalAssetsScreen(
+                        state, model::checkLocalAssets,
+                        onImport = { slot ->
+                            selectedAssetSlot = slot.name
+                            assetPicker.launch(arrayOf("*/*"))
+                        },
+                        onCancelImport = model::cancelLocalAssetImport,
+                    )
+                }
+            }
+            Screen.SETTINGS -> {
+                ScreenHeader("Settings", ::goBack, "settings-back")
+                ScrollPage {
+                    Text("On this device", style = MaterialTheme.typography.headlineMedium)
+                    Text("PackRAG processes your questions on this phone and reads the files you choose.",
+                        style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    MenuRow("Offline files", R.drawable.pr_device, { openTool(Screen.OFFLINE_FILES) },
+                        Modifier.testTag("settings-offline-files"), subtitle = "Add or check the files for local answers")
+                    MenuRow("Question filters", R.drawable.pr_sliders, { openTool(Screen.FILTERS) },
+                        Modifier.testTag("settings-filters"), subtitle = "Set a date or region when your pack uses them")
+                    MenuRow("Troubleshooting", R.drawable.pr_settings, { screen = Screen.SUPPORT },
+                        Modifier.testTag("diagnostics-toggle"), subtitle = "Checks from the last question or pack import")
+                }
+            }
+            Screen.FILTERS -> {
+                ScreenHeader("Question filters", ::goBack, "query-controls-back")
+                ScrollPage {
+                    Text("Use these when your pack organizes sources by date or region.",
+                        style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedTextField(
+                        asOf, { asOf = it }, label = { Text("Reference date") }, supportingText = { Text("YYYY-MM-DD") },
+                        singleLine = true, modifier = Modifier.fillMaxWidth().testTag("query-date"),
+                    )
+                    OutlinedTextField(
+                        jurisdiction, { jurisdiction = it }, label = { Text("Region code") }, supportingText = { Text("Optional, for example MA") },
+                        singleLine = true, modifier = Modifier.fillMaxWidth().testTag("query-jurisdiction"),
+                    )
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("query-current-law")
+                            .toggleable(currentLaw, role = Role.Switch) { currentLaw = it },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text("Current law only", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                        Switch(checked = currentLaw, onCheckedChange = null)
+                    }
+                    ProductButton(::goBack, modifier = Modifier.fillMaxWidth().testTag("filters-done")) { Text("Done") }
+                    TextButton(
+                        onClick = { asOf = LocalDate.now().toString(); jurisdiction = ""; currentLaw = false },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("filters-reset"),
+                    ) { Text("Reset filters") }
+                }
+            }
+            Screen.SUPPORT -> {
+                ScreenHeader("Troubleshooting", ::goBack, "support-back")
+                ScrollPage {
+                    if (state.trace == null && state.packImportEvents.isEmpty()) {
+                        NoticeCard("No recent checks", "Ask a question or import a pack to see its checks here.",
+                            Modifier.testTag("diagnostics-unavailable"))
+                    }
+                    state.trace?.let { DiagnosticsPanel(it) }
+                    PackImportScreen(state.packImportEvents)
+                }
             }
         }
     }
 }
 
-/** Both list/details use the same already-tested ViewModel consent/mutation path. */
-@Composable private fun PackControls(pack:PackRow,model:PackRagViewModel,busy:Boolean) {
-    if(pack.active) {
-        ProductButton(onClick={model.deactivate(pack.id)},enabled=!busy,modifier=Modifier.testTag("deactivate-${pack.tag}").semantics { contentDescription="Deactivate ${pack.tag}" }) { Text("Deactivate") }
-        if(pack.previous!=null) ProductButton(onClick={model.rollback(pack.id)},enabled=!busy,modifier=Modifier.testTag("rollback-${pack.tag}").semantics { contentDescription="Rollback ${pack.tag}" }) { Text("Roll back to ${pack.previous}") }
-    } else ProductButton(onClick={model.activate(pack.id,pack.version)},enabled=!busy,modifier=Modifier.testTag("activate-${pack.tag}").semantics { contentDescription="Activate ${pack.tag}" }) { Text("Activate") }
-    ProductButton(onClick={model.requestRemove(pack.id,pack.version)},enabled=!busy,modifier=Modifier.testTag("remove-${pack.tag}").semantics { contentDescription="Remove ${pack.tag}" }) { Text("Remove") }
+@Composable
+private fun PackChangeDialog(
+    decision: PackDecision, installed: List<PackRow>, busy: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit,
+) {
+    val removing = decision.kind == "REMOVE"
+    val name = installed.firstOrNull { it.id == decision.id && it.version == decision.version }
+        ?.let(::packDisplayName) ?: "this pack"
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text(if (removing) "Remove pack?" else "Use an older version?") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(if (removing) {
+                    "Remove $name from this device. If it’s in use, PackRAG will stop using it in new answers."
+                } else {
+                    "Version ${decision.version} may be missing changes included in a newer version."
+                })
+            }
+        },
+        confirmButton = {
+            TextButton(onConfirm, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).testTag("confirm-pack-change")) {
+                Text(if (removing) "Remove" else "Use older version")
+            }
+        },
+        dismissButton = {
+            TextButton(onDismiss, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).testTag("cancel-pack-change")) {
+                Text("Cancel")
+            }
+        },
+    )
 }

@@ -20,8 +20,8 @@ android {
     packaging { jniLibs.keepDebugSymbols += "**/libpackrag_jni.so" }
     buildTypes {
         getByName("debug") {
-            applicationIdSuffix = ".improved"
-            versionNameSuffix = "-improved-dev"
+            applicationIdSuffix = ".ui"
+            versionNameSuffix = "-ui"
             buildConfigField("boolean","ALLOW_DEVELOPMENT_PACKS","true")
             buildConfigField("int","GENERATOR_THREADS","6")
         }

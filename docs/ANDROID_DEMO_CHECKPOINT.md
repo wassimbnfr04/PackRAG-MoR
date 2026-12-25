@@ -11,6 +11,7 @@ Install Git and Python 3.12. The recursive clone checks out the pinned llama.cpp
 ```powershell
 git clone --recurse-submodules https://github.com/wassimbnfr04/PackRAG-MoR.git
 Set-Location PackRAG-MoR
+git switch --detach bc1fba19467c63801356796e027bb7a7b963fd48
 py -3.12 scripts/bootstrap_packrag.py native
 py -3.12 scripts/bootstrap_packrag.py tools --download
 ```

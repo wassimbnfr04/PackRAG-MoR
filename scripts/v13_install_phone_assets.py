@@ -17,7 +17,11 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--include-generator", action="store_true")
-    parser.add_argument("--package", choices=("org.packrag.product","org.packrag.product.improved"),default=PACKAGE)
+    parser.add_argument(
+        "--package",
+        choices=(PACKAGE, "org.packrag.product.improved", "org.packrag.product.ui"),
+        default=PACKAGE,
+    )
     parser.add_argument("--adb", type=Path, help="ADB executable from an existing SDK; otherwise use a detected project-local platform-tools install")
     args = parser.parse_args()
     portable_adb = ROOT / "vendor/android-sdk/platform-tools/adb.exe"

@@ -1,158 +1,429 @@
 package org.packrag.product
 
-import androidx.compose.foundation.Canvas
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.packrag.model.SourceRecord
 
-@Composable fun ChatIcon(kind:String,modifier:Modifier=Modifier) {
-    val color=LocalContentColor.current
-    Canvas(modifier.size(22.dp)) {
-        val w=size.width;val h=size.height;val stroke=2.dp.toPx()
-        when(kind) {
-            "menu" -> for(y in listOf(.25f,.5f,.75f))drawLine(color,Offset(w*.15f,h*y),Offset(w*.85f,h*y),stroke)
-            "plus" -> {drawLine(color,Offset(w*.5f,h*.15f),Offset(w*.5f,h*.85f),stroke);drawLine(color,Offset(w*.15f,h*.5f),Offset(w*.85f,h*.5f),stroke)}
-            "send" -> {drawLine(color,Offset(w*.5f,h*.85f),Offset(w*.5f,h*.15f),stroke);drawLine(color,Offset(w*.15f,h*.5f),Offset(w*.5f,h*.15f),stroke);drawLine(color,Offset(w*.85f,h*.5f),Offset(w*.5f,h*.15f),stroke)}
-            "stop" -> drawRect(color,topLeft=Offset(w*.2f,h*.2f),size=androidx.compose.ui.geometry.Size(w*.6f,h*.6f))
-            else -> {drawCircle(color,radius=w*.34f,style=Stroke(stroke));drawCircle(color,radius=w*.10f)}
+private val CitationPattern = Regex("""\[(S[1-9][0-9]*)]""")
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ChatScreen(
+    state: UiState,
+    turns: List<ChatTurn>,
+    question: String,
+    onQuestion: (String) -> Unit,
+    filtersActive: Boolean,
+    onAsk: () -> Unit,
+    onCancel: () -> Unit,
+    onNewChat: () -> Unit,
+    onPacks: () -> Unit,
+    onAssets: () -> Unit,
+    onSettings: () -> Unit,
+    onFilters: () -> Unit,
+    onSource: (String, SourceRecord) -> Unit,
+) {
+    var menuOpen by rememberSaveable { mutableStateOf(false) }
+    var newChatConfirmation by rememberSaveable { mutableStateOf(false) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focus = LocalFocusManager.current
+    val submit = {
+        focus.clearFocus()
+        keyboard?.hide()
+        onAsk()
+    }
+    val shown = if (turns.isEmpty() && state.completedResultId != null && state.submission != null && state.answer != null) {
+        listOf(ChatTurn(state.completedResultId, state.submission, state.answer))
+    } else turns
+    val pending = state.submission?.takeIf { state.busy }
+    val listState = rememberLazyListState()
+    var lastScrollKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val newest = shown.lastOrNull()?.resultId
+    val scrollKey = if (pending != null) "pending-$newest-${pending.query.raw}" else newest
+    LaunchedEffect(scrollKey, state.inputError) {
+        if (state.inputError != null) {
+            listState.scrollToItem(shown.size.coerceAtLeast(1))
+        } else if (scrollKey != null && lastScrollKey != scrollKey) {
+            listState.scrollToItem(if (pending != null) shown.size else shown.lastIndex)
+            lastScrollKey = scrollKey
+        }
+    }
+
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        ChatHeader(
+            state,
+            onMenu = { focus.clearFocus(); menuOpen = true },
+            onPacks = onPacks,
+            onNewChat = {
+                if (shown.isNotEmpty() || question.isNotBlank()) newChatConfirmation = true else onNewChat()
+            },
+        )
+        LazyColumn(
+            modifier = Modifier.weight(1f).widthIn(max = 680.dp).fillMaxWidth().testTag("product-body"),
+            state = listState,
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp),
+        ) {
+            if (shown.isEmpty() && pending == null) {
+                item("welcome") { WelcomeCard(state, onPacks, onAssets) }
+            }
+            items(shown, key = { it.resultId }) { turn ->
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    QuestionBubble(turn.submission.query.raw, Modifier.testTag("user-${turn.resultId}"))
+                    AnswerBlock(
+                        turn, latest = turn.resultId == state.completedResultId, sourceEnabled = !state.busy,
+                        onSource = { onSource(turn.resultId, it) }, onPacks = onPacks, onAssets = onAssets,
+                        needsOfflineSetup = state.needsOfflineSetup,
+                    )
+                }
+            }
+            if (pending != null) {
+                item("pending") {
+                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        QuestionBubble(pending.query.raw)
+                        Row(
+                            Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                            Column {
+                                Text("Preparing your answer", style = MaterialTheme.typography.titleMedium)
+                                Text("On this device. The first answer may take a few minutes.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+            if (state.inputError != null) {
+                item("input-error") {
+                    NoticeCard("Check your question", inputHelp(state.inputError),
+                        Modifier.testTag("query-input-error").semantics { liveRegion = LiveRegionMode.Polite })
+                }
+            } else if (state.answer != null && state.completedResultId == null && !state.busy) {
+                item("status") {
+                    AnswerNotice(state.answer.state, Modifier.testTag("answer-guidance"),
+                        state.needsOfflineSetup, onPacks, onAssets)
+                }
+            }
+        }
+        Composer(
+            question, onQuestion, busy = state.busy, answering = pending != null, filtersActive = filtersActive,
+            onAsk = submit, onCancel = onCancel, onFilters = { focus.clearFocus(); onFilters() },
+        )
+    }
+
+    if (menuOpen) {
+        ModalBottomSheet(
+            onDismissRequest = { menuOpen = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = MaterialTheme.colorScheme.background,
+        ) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text("PackRAG", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                MenuRow("Knowledge packs", R.drawable.pr_packs, { menuOpen = false; onPacks() },
+                    Modifier.testTag("menu-packs"), enabled = !state.busy, subtitle = "Choose what PackRAG can draw on")
+                MenuRow("Offline files", R.drawable.pr_device, { menuOpen = false; onAssets() },
+                    Modifier.testTag("local-assets-open"), enabled = !state.busy, subtitle = "Set up on-device answers")
+                MenuRow("Settings", R.drawable.pr_settings, { menuOpen = false; onSettings() },
+                    Modifier.testTag("settings-open"), enabled = !state.busy)
+            }
+        }
+    }
+
+    if (newChatConfirmation) {
+        AlertDialog(
+            onDismissRequest = { newChatConfirmation = false },
+            title = { Text("Start a new chat?") },
+            text = { Text("This clears the draft and messages in this session.") },
+            confirmButton = {
+                TextButton(onClick = { newChatConfirmation = false; onNewChat() }, modifier = Modifier.testTag("confirm-new-chat")) {
+                    Text("New chat")
+                }
+            },
+            dismissButton = { TextButton(onClick = { newChatConfirmation = false }) { Text("Keep chat") } },
+        )
+    }
+}
+
+@Composable
+private fun ChatHeader(state: UiState, onMenu: () -> Unit, onPacks: () -> Unit, onNewChat: () -> Unit) {
+    Row(
+        Modifier.widthIn(max = 680.dp).fillMaxWidth().heightIn(min = 62.dp).padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onMenu, modifier = Modifier.size(48.dp).testTag("app-menu")) {
+            ProductIcon(R.drawable.pr_menu, "Open menu")
+        }
+        Column(Modifier.weight(1f).padding(start = 6.dp)) {
+            Text("PackRAG", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            Text("On-device assistant", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("local-processing"))
+        }
+        IconButton(onNewChat, enabled = !state.busy, modifier = Modifier.size(48.dp).testTag("new-chat")) {
+            ProductIcon(R.drawable.pr_edit, "New chat")
+        }
+    }
+    val active = state.installed.filter { it.active }
+    val label = when (active.size) {
+        0 -> "Choose a knowledge pack"
+        1 -> packDisplayName(active.single())
+        else -> "${active.size} active packs"
+    }
+    Surface(
+        onClick = onPacks,
+        enabled = !state.busy,
+        modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp)
+            .testTag("manage-packs"),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(15.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            ProductIcon(R.drawable.pr_packs)
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            ProductIcon(R.drawable.pr_next)
+        }
+    }
+    Spacer(Modifier.height(4.dp))
+}
+
+@Composable
+private fun WelcomeCard(state: UiState, onPacks: () -> Unit, onAssets: () -> Unit) {
+    Column(Modifier.padding(top = 20.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        AccentTile(R.drawable.pr_book, Modifier.padding(bottom = 4.dp))
+        when {
+            state.busy -> {
+                Text("Getting your packs ready", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+            state.packs.isEmpty() -> {
+                Text("Start with a pack", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                Text("A knowledge pack gives PackRAG documents to look up and cite in its answers.",
+                    style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("active-packs-empty"))
+                ProductButton(onPacks, modifier = Modifier.testTag("welcome-packs")) { Text("Choose a pack") }
+                if (state.needsOfflineSetup) {
+                    TextButton(onAssets, modifier = Modifier.heightIn(min = 48.dp).testTag("welcome-assets")) {
+                        Text("Set up offline files")
+                    }
+                }
+            }
+            state.needsOfflineSetup -> {
+                Text("Set up offline answers", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                Text("Your pack is ready. Add the model files that let PackRAG answer on this phone.",
+                    style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ProductButton(onAssets, modifier = Modifier.testTag("welcome-assets")) { Text("Set up offline files") }
+            }
+            else -> {
+                Text("Ask your pack", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                Text("Describe what you want to know. Tap a source in the answer to read the passage it came from.",
+                    style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
 
-@Composable fun ChatScreen(state:UiState,turns:List<ChatTurn>,question:String,onQuestion:(String)->Unit,
-    asOf:String,onDate:(String)->Unit,jurisdiction:String,onJurisdiction:(String)->Unit,currentLaw:Boolean,onCurrentLaw:(Boolean)->Unit,
-    onAsk:()->Unit,onCancel:()->Unit,onNewChat:()->Unit,onPacks:()->Unit,onAssets:()->Unit,onImport:()->Unit,
-    onSource:(String,SourceRecord)->Unit,onInspect:(org.packrag.model.PackIdentity)->Unit,
-    diagnosticsEnabled:Boolean,onDiagnostics:()->Unit,testLayout:ProductUiLayout?) {
-    var menu by rememberSaveable { mutableStateOf(false) }
-    var controls by rememberSaveable { mutableStateOf(false) }
-    var importDetails by rememberSaveable { mutableStateOf(false) }
-    BackHandler(enabled=menu || controls) { if(menu) menu=false else controls=false }
-    val scroll=rememberScrollState()
-    val shown=if(turns.isEmpty() && state.completedResultId!=null && state.submission!=null && state.answer!=null)
-        listOf(ChatTurn(state.completedResultId,state.submission,state.answer)) else turns
-    LaunchedEffect(shown.lastOrNull()?.resultId,state.busy) { scroll.animateScrollTo(scroll.maxValue) }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val composerHeight=minOf(360.dp,maxOf(100.dp,maxHeight-100.dp))
-        Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal=10.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically) {
-                IconButton(onClick={menu=!menu},modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("app-menu").semantics{contentDescription="Open app menu"}) { ChatIcon("menu") }
-                TextButton(onClick=onPacks,enabled=!state.busy,modifier=Modifier.weight(1f).heightIn(min=48.dp).testTag("manage-packs")) {
-                    Column(horizontalAlignment=Alignment.CenterHorizontally) {
-                        Text("PackRAG",fontWeight=FontWeight.SemiBold,fontSize=20.sp,modifier=Modifier.semantics{heading()})
-                        Text("Local · ${state.packs.size} active pack${if(state.packs.size==1) "" else "s"}",fontSize=11.sp,maxLines=2)
+@Composable
+private fun QuestionBubble(question: String, modifier: Modifier = Modifier) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        Surface(
+            modifier = modifier.fillMaxWidth(0.88f),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 7.dp),
+        ) {
+            Text(question, Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content))
+        }
+    }
+}
+
+@Composable
+private fun AnswerBlock(
+    turn: ChatTurn, latest: Boolean, sourceEnabled: Boolean, onSource: (SourceRecord) -> Unit,
+    onPacks: () -> Unit, onAssets: () -> Unit, needsOfflineSetup: Boolean,
+) {
+    val answer = turn.answer
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth().testTag("assistant-${turn.resultId}"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val text = answer.text
+        if (text != null) {
+            val accent = MaterialTheme.colorScheme.primary
+            val linkBackground = MaterialTheme.colorScheme.primaryContainer
+            val annotated = buildAnnotatedString {
+                append(text)
+                if (sourceEnabled) {
+                    val sources = answer.sources.associateBy { it.evidenceId }
+                    CitationPattern.findAll(text).forEach { match ->
+                        val source = sources[match.groupValues[1]] ?: return@forEach
+                        addLink(LinkAnnotation.Clickable(
+                            tag = source.evidenceId,
+                            styles = TextLinkStyles(style = SpanStyle(color = accent, background = linkBackground,
+                                fontWeight = FontWeight.SemiBold)),
+                            linkInteractionListener = { onSource(source) },
+                        ), match.range.first, match.range.last + 1)
                     }
                 }
-                IconButton(onClick=onNewChat,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("new-chat").semantics{contentDescription="New chat"}) { ChatIcon("plus") }
             }
-            if(menu) Surface(color=MaterialTheme.colorScheme.surfaceContainer,shape=RoundedCornerShape(20.dp),modifier=Modifier.padding(horizontal=12.dp).fillMaxWidth()) {
-                Column(Modifier.heightIn(max=240.dp).verticalScroll(rememberScrollState()).padding(12.dp)) {
-                    Text("Your local assistant",style=MaterialTheme.typography.titleMedium)
-                    ProductButton(onClick={menu=false;onAssets()},enabled=!state.busy,modifier=Modifier.testTag("local-assets-open")){Text("Local model & files")}
-                    ProductButton(onClick={menu=false;onImport()},enabled=!state.busy,modifier=Modifier.testTag("menu-import-kpack")){Text("Import knowledge pack")}
-                    ProductButton(onClick=onDiagnostics,modifier=Modifier.testTag("diagnostics-toggle")){Text(if(diagnosticsEnabled) "Hide diagnostics" else "Show diagnostics")}
-                    ActivePackChips(state.installed,state.busy){menu=false;onInspect(it)}
-                    Text("This app processes your question locally.",fontSize=12.sp,modifier=Modifier.testTag("local-processing"))
-                }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AccentTile(R.drawable.pr_book, Modifier.size(32.dp))
+                Text("PackRAG", Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.titleMedium)
+                IconButton(
+                    onClick = { context.getSystemService(ClipboardManager::class.java)
+                        .setPrimaryClip(ClipData.newPlainText("PackRAG answer", text)) },
+                    modifier = Modifier.size(48.dp).testTag("copy-answer-${turn.resultId}"),
+                ) { ProductIcon(R.drawable.pr_copy, "Copy answer") }
             }
-            Column(Modifier.weight(1f).fillMaxWidth().testTag("product-body").verticalScroll(scroll).padding(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                testLayout?.let { Text("ISOLATED UI TEST: ${it.maximumWidthDp}dp / ${it.fontScale}x; phone settings unchanged",fontSize=10.sp,modifier=Modifier.testTag("ui-test-layout")) }
-                if(shown.isEmpty() && !state.busy) {
-                    Spacer(Modifier.height(44.dp))
-                    Text("How can I help?",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.SemiBold)
-                    Text("Choose a verified pack, then describe the device and the problem.",color=MaterialTheme.colorScheme.onSurfaceVariant)
-                    if(state.packs.isEmpty()) Text("No active knowledge pack.",modifier=Modifier.testTag("active-packs-empty"))
-                }
-                if(state.packImportEvents.isNotEmpty()) {
-                    TextButton(onClick={importDetails=!importDetails},modifier=Modifier.testTag("pack-import-details")){Text(if(importDetails) "Hide import details" else "View pack import checks")}
-                    if(importDetails || state.busy) PackImportScreen(state.packImportEvents)
-                }
-                shown.forEach { turn ->
-                    key(turn.resultId) {
-                    var context by rememberSaveable { mutableStateOf(false) }
-                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
-                        Surface(color=MaterialTheme.colorScheme.surfaceContainer,shape=RoundedCornerShape(22.dp),modifier=Modifier.widthIn(max=320.dp).testTag("user-${turn.resultId}")) {
-                            Text(turn.submission.query.raw,modifier=Modifier.padding(16.dp),fontSize=17.sp,lineHeight=25.sp)
-                        }
-                    }
-                    Column(Modifier.fillMaxWidth().testTag("assistant-${turn.resultId}"),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-                        val latest=turn.resultId==state.completedResultId
-                        turn.answer.text?.let{Text(it,fontSize=17.sp,lineHeight=26.sp)}
-                        Text(answerGuidance(turn.answer.state),fontSize=12.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier=Modifier.testTag(if(latest) "answer-guidance" else "answer-guidance-${turn.resultId}").semantics{liveRegion=LiveRegionMode.Polite})
-                        turn.answer.sources.forEach { source ->
-                            OutlinedButton(onClick={onSource(turn.resultId,source)},enabled=!state.busy,
-                                modifier=Modifier.heightIn(min=48.dp).testTag("source-${turn.resultId}-${source.evidenceId}")) {
-                                Text("[${source.evidenceId}] ${source.title} · ${source.locator}")
-                            }
-                        }
-                        TextButton(onClick={context=!context},modifier=Modifier.testTag("query-context-${turn.resultId}")){Text(if(context) "Hide answer context" else "Answer context")}
-                        if(context) {
-                            Text("Submitted context",fontWeight=FontWeight.Medium)
-                            Text("Question: ${turn.submission.query.raw}",fontSize=12.sp)
-                            Text("As-of: ${turn.submission.query.asOf} · Jurisdiction: ${turn.submission.query.jurisdiction ?: "all"} · Current law only: ${turn.submission.query.currentLaw}",fontSize=12.sp,
-                                modifier=Modifier.testTag(if(latest) "submitted-query-context" else "submitted-query-context-${turn.resultId}"))
-                            turn.submission.packs.forEach { pack ->
-                                Text("Submitted pack: ${pack.identity.packId}@${pack.identity.version} · ${pack.identity.manifestSha256}",fontSize=12.sp)
-                                if(pack.advisoryAt(turn.submission.query.asOf))Text("Freshness advisory: update check due ${pack.updateCheckAfter}, compared with submitted date ${turn.submission.query.asOf}. This is advisory; it does not reject otherwise valid evidence.",fontSize=12.sp,modifier=Modifier.testTag("submitted-freshness"))
-                            }
-                        }
-                    }
-                    }
-                }
-                if(state.busy && state.submission!=null) {
-                    Surface(color=MaterialTheme.colorScheme.surfaceContainer,shape=RoundedCornerShape(22.dp)){Text(state.submission.query.raw,modifier=Modifier.padding(16.dp))}
-                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-                        CircularProgressIndicator(Modifier.size(18.dp),strokeWidth=2.dp);Text("Working locally…",fontSize=14.sp)
-                    }
-                }
-                Text(if(state.completedResultId!=null || (shown.isEmpty() && !state.busy && state.packs.isEmpty() && state.message=="No active knowledge pack.")) "" else state.message,fontSize=12.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.testTag("operation-status").semantics{liveRegion=LiveRegionMode.Polite})
-                state.inputError?.let { Text("${queryInputGuidance(it)} ($it)",color=MaterialTheme.colorScheme.error,modifier=Modifier.testTag("query-input-error")) }
-                if(state.answer!=null && state.completedResultId==null && !state.busy)Text(answerGuidance(state.answer.state),modifier=Modifier.testTag("answer-guidance"))
-                if(diagnosticsEnabled)state.trace?.let{DiagnosticsPanel(it)} ?: Text("No completed query trace is available.",modifier=Modifier.testTag("diagnostics-unavailable"))
+            SelectionContainer {
+                Text(annotated, Modifier.testTag("answer-text-${turn.resultId}"),
+                    style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content))
             }
-            Surface(color=MaterialTheme.colorScheme.surfaceContainer,shape=RoundedCornerShape(28.dp),modifier=Modifier.padding(horizontal=12.dp,vertical=6.dp).fillMaxWidth().heightIn(max=composerHeight).testTag("chat-composer")) {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(10.dp)) {
-                    OutlinedTextField(value=question,onValueChange=onQuestion,placeholder={Text("Message PackRAG")},maxLines=5,modifier=Modifier.fillMaxWidth().testTag("query-question"),
-                        colors=OutlinedTextFieldDefaults.colors(focusedBorderColor=Color.Transparent,unfocusedBorderColor=Color.Transparent))
-                    if(controls) {
-                        OutlinedTextField(asOf,onDate,label={Text("As-of date",maxLines=1)},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("query-date"))
-                        Text("Date format: YYYY-MM-DD. Check the device clock.",fontSize=12.sp)
-                        OutlinedTextField(jurisdiction,onJurisdiction,label={Text("Jurisdiction",maxLines=1)},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("query-jurisdiction"))
-                        Text("Leave jurisdiction empty to query all jurisdictions.",fontSize=12.sp)
-                        Row(Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("query-current-law").toggleable(currentLaw,role=Role.Checkbox,onValueChange=onCurrentLaw),verticalAlignment=Alignment.CenterVertically) {
-                            Checkbox(currentLaw,null,modifier=Modifier.clearAndSetSemantics{});Text("Current law only (exclude repealed/superseded)",fontSize=14.sp)
+        }
+        if (answer.state != "ANSWER_ACCEPTED") {
+            AnswerNotice(answer.state, Modifier.testTag(if (latest) "answer-guidance" else "answer-guidance-${turn.resultId}"),
+                needsOfflineSetup, onPacks, onAssets)
+        }
+        if (answer.sources.isNotEmpty()) {
+            Text(if (answer.sources.size == 1) "Source" else "Sources", Modifier.semantics { heading() },
+                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            answer.sources.forEach { source ->
+                MenuRow(
+                    "[${source.evidenceId}] ${source.title}", R.drawable.pr_page, { onSource(source) },
+                    Modifier.testTag("source-${turn.resultId}-${source.evidenceId}"), enabled = sourceEnabled,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnswerNotice(state: String, modifier: Modifier, needsOfflineSetup: Boolean, onPacks: () -> Unit, onAssets: () -> Unit) {
+    val live = modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    when (state) {
+        "NO_ACTIVE_PACK" -> NoticeCard("Choose a knowledge pack",
+            "Add or activate a pack that covers your question.", live, "Open packs", onPacks)
+        "NO_RELEVANT_EVIDENCE", "INSUFFICIENT_EVIDENCE" -> NoticeCard("I couldn’t find enough in your packs",
+            "Try adding a relevant detail or using a pack that covers the topic.", live, "Open packs", onPacks)
+        "OUTPUT_REJECTED" -> NoticeCard("I couldn’t show that answer",
+            "Try asking in a different way or use another pack.", live)
+        "IDENTIFIER_AMBIGUOUS" -> NoticeCard("More than one source matches",
+            "Add the document name or another detail to your question.", live)
+        "CANCELLED" -> NoticeCard("Answer stopped", "You can edit the question and send it again.", live)
+        "INVALID_QUERY" -> NoticeCard("Check your question", "Check the question and any filters, then try again.", live)
+        else -> if (needsOfflineSetup) {
+            NoticeCard("Offline files need attention", "Open setup to add or replace the required files.",
+                live, "Set up offline files", onAssets)
+        } else {
+            NoticeCard("PackRAG couldn’t finish", "Try again. You can check your files in Settings if the problem continues.", live)
+        }
+    }
+}
+
+@Composable
+private fun Composer(
+    question: String, onQuestion: (String) -> Unit, busy: Boolean, answering: Boolean, filtersActive: Boolean,
+    onAsk: () -> Unit, onCancel: () -> Unit, onFilters: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
+            .testTag("chat-composer"),
+        shape = RoundedCornerShape(24.dp),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = 2.dp,
+    ) {
+        Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 6.dp)) {
+            BasicTextField(
+                value = question,
+                onValueChange = onQuestion,
+                modifier = Modifier.fillMaxWidth().testTag("query-question"),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface, textDirection = TextDirection.Content),
+                cursorBrush = SolidColor(colors.primary),
+                minLines = 1,
+                maxLines = 4,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                decorationBox = { inner ->
+                    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.CenterStart) {
+                        if (question.isEmpty()) {
+                            Text("Message PackRAG", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                         }
+                        inner()
                     }
-                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                        IconButton(onClick=onImport,enabled=!state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("import-kpack").semantics{contentDescription="Import knowledge pack"}){ChatIcon("plus")}
-                        TextButton(onClick={controls=!controls},modifier=Modifier.heightIn(min=48.dp).testTag("query-controls-toggle")){Text(if(controls) "Close filters" else "Filters")}
-                        Spacer(Modifier.weight(1f))
-                        if(state.busy && state.submission!=null) IconButton(onClick=onCancel,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("query-cancel").semantics{contentDescription="Cancel"}){ChatIcon("stop")}
-                        else IconButton(onClick=onAsk,enabled=question.isNotBlank() && !state.busy,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).testTag("query-submit").semantics{contentDescription="Ask"}){ChatIcon("send")}
-                    }
+                },
+            )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                val filterColors = IconButtonDefaults.iconButtonColors(
+                    containerColor = if (filtersActive) colors.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent,
+                )
+                IconButton(onFilters, enabled = !busy, colors = filterColors,
+                    modifier = Modifier.size(48.dp).testTag("query-controls-toggle")) {
+                    ProductIcon(R.drawable.pr_sliders, if (filtersActive) "Question filters, active" else "Question filters")
+                }
+                Spacer(Modifier.weight(1f))
+                FilledIconButton(
+                    onClick = if (answering) onCancel else onAsk,
+                    enabled = answering || (!busy && question.isNotBlank()),
+                    shape = CircleShape,
+                    modifier = Modifier.size(48.dp).testTag(if (answering) "query-cancel" else "query-submit"),
+                ) {
+                    ProductIcon(if (answering) R.drawable.pr_stop else R.drawable.pr_send,
+                        if (answering) "Stop answer" else "Send question")
                 }
             }
         }
     }
+}
+
+internal fun inputHelp(code: String): String = when (code) {
+    "QUERY_TOO_LONG" -> "Shorten the question and send it again."
+    "INVALID_QUERY_DATE" -> "In question filters, enter a date in YYYY-MM-DD format."
+    "INVALID_QUERY_JURISDICTION" -> "In question filters, use a code such as MA or leave the field blank."
+    else -> queryInputGuidance(code)
 }
